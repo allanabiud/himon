@@ -322,7 +322,7 @@ class LibraryUpdateNotifier(
         return when (displayableChapterNumbers.size) {
             // No sensible chapter numbers to show (i.e. no chapters have parsed chapter number)
             0 -> {
-                // "1 new chapter" or "5 new chapters"
+                // "1 new issue" or "5 new issues"
                 context.pluralStringResource(
                     MR.plurals.notification_chapters_generic,
                     chapters.size,
@@ -333,13 +333,13 @@ class LibraryUpdateNotifier(
             1 -> {
                 val remaining = chapters.size - displayableChapterNumbers.size
                 if (remaining == 0) {
-                    // "Chapter 2.5"
+                    // "Issue 2.5"
                     context.stringResource(
                         MR.strings.notification_chapters_single,
                         displayableChapterNumbers.first(),
                     )
                 } else {
-                    // "Chapter 2.5 and 10 more"
+                    // "Issue 2.5 and 10 more"
                     context.stringResource(
                         MR.strings.notification_chapters_single_and_more,
                         displayableChapterNumbers.first(),
@@ -351,7 +351,7 @@ class LibraryUpdateNotifier(
             else -> {
                 val shouldTruncate = displayableChapterNumbers.size > NOTIF_MAX_CHAPTERS
                 if (shouldTruncate) {
-                    // "Chapters 1, 2.5, 3, 4, 5 and 10 more"
+                    // "Issues 1, 2.5, 3, 4, 5 and 10 more"
                     val remaining = displayableChapterNumbers.size - NOTIF_MAX_CHAPTERS
                     val joinedChapterNumbers = displayableChapterNumbers
                         .take(NOTIF_MAX_CHAPTERS)
@@ -363,7 +363,7 @@ class LibraryUpdateNotifier(
                         remaining,
                     )
                 } else {
-                    // "Chapters 1, 2.5, 3"
+                    // "Issues 1, 2.5, 3"
                     context.stringResource(
                         MR.strings.notification_chapters_multiple,
                         displayableChapterNumbers.joinToString(", "),

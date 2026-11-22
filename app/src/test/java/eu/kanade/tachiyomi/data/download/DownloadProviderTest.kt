@@ -5,6 +5,7 @@ import eu.kanade.tachiyomi.util.storage.DiskUtil
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.shouldBe
 import io.mockk.mockk
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
@@ -53,6 +54,14 @@ class DownloadProviderTest {
 
         provider(disallowNonAscii).getValidChapterDirNames(name, scanlator, URL) shouldContain
             dirName0210(name, scanlator, URL, disallowNonAscii)
+    }
+
+    @Test
+    fun `finds blank-named chapters downloaded under the old folder placeholder`() {
+        val names = provider(disallowNonAscii = false).getValidChapterDirNames("", null, URL)
+
+        names shouldContain "Issue_${md5(URL).take(6)}"
+        names shouldContain "Chapter_${md5(URL).take(6)}"
     }
 
     companion object {

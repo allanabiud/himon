@@ -297,7 +297,13 @@ class DownloadProvider(
             disallowNonAscii = libraryPreferences.disallowNonAsciiFilenames.get(),
             enableHash = libraryPreferences.enableChapterNameHash.get(),
         )
-        val legacyChapterDirNames = getLegacyChapterDirNames(parts)
+        val legacyChapterDirNames = buildSet {
+            addAll(getLegacyChapterDirNames(parts))
+            // Blank names were once written with a "Chapter" folder name, which must stay findable
+            if (chapterName.isBlank()) {
+                addAll(getLegacyChapterDirNames(ChapterDirNameParts("Chapter", chapterScanlator, chapterUrl)))
+            }
+        }
 
         return buildList {
             // Folder of images
@@ -326,7 +332,7 @@ private val chapterDirLookupDispatcher = Dispatchers.IO.limitedParallelism(CHAPT
 private class ChapterDirNameParts(chapterName: String, val chapterScanlator: String?, private val chapterUrl: String) {
 
     /** The chapter name, or a placeholder when it's blank. */
-    val chapterName = chapterName.ifBlank { "Chapter" }
+    val chapterName = chapterName.ifBlank { "Issue" }
 
     private val hashSuffix by lazy(LazyThreadSafetyMode.NONE) { "_${md5(chapterUrl).take(6)}" }
 
