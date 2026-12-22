@@ -17,6 +17,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Show issues with their own covers, in a list or a cover grid
 - Add settings for the covers per row in the cover grid and for loading issue covers only on Wi-Fi
 - Let extensions sync reading progress with their server and link to issue covers
+- Include the store with Himon's own extensions
 
 ### Changed
 - Rename the app to Himon, with its own icon

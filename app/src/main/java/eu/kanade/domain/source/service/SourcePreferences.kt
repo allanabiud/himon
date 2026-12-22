@@ -38,6 +38,11 @@ class SourcePreferences(
 
     val pinnedSources: Preference<Set<String>> = preferenceStore.getStringSet("pinned_catalogues", emptySet())
 
+    val defaultExtensionStoreAdded: Preference<Boolean> = preferenceStore.getBoolean(
+        Preference.appStateKey("default_extension_store_added"),
+        false,
+    )
+
     val enabledContentWarnings: Preference<Set<ContentWarning>> = preferenceStore.getEnumSet(
         "enabled_content_warnings",
         setOf(ContentWarning.SAFE, ContentWarning.MIXED, ContentWarning.NSFW),

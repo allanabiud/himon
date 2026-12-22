@@ -33,8 +33,9 @@ to Himon too.
 
 Extensions let Himon read from other places, such as your own comic server. Mihon extensions work too.
 
-1. Install an extension, either from its APK or from an extension store. Stores are added in
-   **Settings → Browse → Extension stores**, and their extensions are listed in **Browse → Extensions**.
+1. Install an extension from **Browse → Extensions**. [Himon's own extensions](https://github.com/allanabiud/himon-extensions)
+   for comic servers are already listed there. For others, add their store in **Settings → Browse → Extension stores**
+   or install their APK.
 2. If the extension is shown as untrusted in **Browse → Extensions**, trust it.
 3. If it needs setting up, like a server's address, open its settings from the same list.
 4. Open the source in **Browse → Sources**, find a series and add it to your library.
@@ -42,8 +43,6 @@ Extensions let Himon read from other places, such as your own comic server. Miho
 Some server extensions also sync your reading progress. Each extension's own page explains what it supports.
 
 An extension can run any code inside the app, so only add stores and trust extensions from people you trust.
-
-Himon's developer makes some extensions for comic servers, which are kept separate from the app.
 
 ## Make it yours
 
