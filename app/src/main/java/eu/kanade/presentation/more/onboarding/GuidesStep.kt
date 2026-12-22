@@ -56,7 +56,7 @@ internal class GuidesStep(
     }
 }
 
-const val GETTING_STARTED_URL = "https://github.com/allanabiud/himon/blob/main/docs/getting-started.md"
+const val GETTING_STARTED_URL = "https://github.com/allanabiud/himon/wiki/Getting-started"
 
 @PreviewLightDark
 @Composable

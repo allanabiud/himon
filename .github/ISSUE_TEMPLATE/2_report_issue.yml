@@ -93,7 +93,7 @@ body:
           required: true
         - label: I have written a short but informative title.
           required: true
-        - label: I have gone through the [help page](https://github.com/allanabiud/himon/blob/main/docs/help.md).
+        - label: I have gone through the [help page](https://github.com/allanabiud/himon/wiki/Help).
           required: true
         - label: I have updated the app to version **[0.1.0](https://github.com/allanabiud/himon/releases/latest)**.
           required: true
