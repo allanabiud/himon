@@ -45,7 +45,6 @@ import eu.kanade.tachiyomi.ui.updates.UpdatesScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import mihon.feature.migration.config.MigrationConfigScreen
 import mihon.feature.migration.list.MigrationListScreen
-import mihon.feature.upcoming.UpcomingScreen
 
 fun EntryProviderScope<NavKey>.appEntries() {
     entry<HomeRoute> {
@@ -79,9 +78,6 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<HistoryRoute> {
         HistoryScreen()
-    }
-    entry<UpcomingRoute> {
-        UpcomingScreen()
     }
 
     entry<BrowseSourceRoute> { route ->

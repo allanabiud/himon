@@ -17,7 +17,6 @@ import tachiyomi.domain.backup.repository.RestoreRepository
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaUpdate
 import tachiyomi.domain.manga.repository.MangaRepository
 import kotlin.math.max
 import kotlin.time.Instant
@@ -31,17 +30,17 @@ class RestoreRepositoryImpl(
     private val chapterRepository: ChapterRepository,
 ) : RestoreRepository {
 
-    override suspend fun restoreManga(entries: List<RestoredManga>, update: suspend (Manga) -> MangaUpdate) {
+    override suspend fun restoreManga(entries: List<RestoredManga>) {
         database.transaction {
             entries.forEach { entry ->
                 // A cancelled restore stops between entries and rolls the whole batch back
                 currentCoroutineContext().ensureActive()
-                mangaRepository.update(update(restore(entry)))
+                restore(entry)
             }
         }
     }
 
-    private suspend fun restore(entry: RestoredManga): Manga {
+    private suspend fun restore(entry: RestoredManga) {
         val dbManga = mangaRepository.getMangaByUrlAndSourceId(entry.manga.url, entry.manga.source)
         val manga = if (dbManga == null) {
             entry.manga.copy(id = insertManga(entry.manga))
@@ -55,7 +54,6 @@ class RestoreRepositoryImpl(
         restoreChapters(manga, entry.chapters)
         restoreHistory(manga, entry.history)
         restoreExcludedScanlators(manga, entry.excludedScanlators)
-        return manga
     }
 
     private fun mergeManga(manga: Manga, dbManga: Manga): Manga {
@@ -80,7 +78,6 @@ class RestoreRepositoryImpl(
             initialized = dbManga.initialized || manga.initialized,
             // Merge both backup and local data with local winning
             memo = JsonObject(manga.memo + dbManga.memo),
-            nextUpdate = dbManga.nextUpdate ?: manga.nextUpdate,
         )
     }
 

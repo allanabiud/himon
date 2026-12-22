@@ -38,9 +38,6 @@ data object UpdatesRoute : NavKey
 data object HistoryRoute : NavKey
 
 @Serializable
-data object UpcomingRoute : NavKey
-
-@Serializable
 data class BrowseSourceRoute(
     val sourceId: Long,
     val listingQuery: String?,

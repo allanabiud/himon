@@ -3,25 +3,16 @@ package eu.kanade.tachiyomi.data.backup.restore.restorers
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.models.BackupCategory
 import eu.kanade.tachiyomi.data.backup.models.BackupManga
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import tachiyomi.domain.backup.model.RestoredHistory
 import tachiyomi.domain.backup.model.RestoredManga
 import tachiyomi.domain.backup.repository.RestoreRepository
 import tachiyomi.domain.category.interactor.GetCategories
-import tachiyomi.domain.manga.interactor.FetchInterval
-import kotlin.time.Clock
 
 @Inject
 class MangaRestorer(
     private val restoreRepository: RestoreRepository,
     private val getCategories: GetCategories,
-    private val fetchInterval: FetchInterval,
 ) {
-
-    private val timeZone = TimeZone.currentSystemDefault()
-    private val now = Clock.System.now().toLocalDateTime(timeZone)
-    private val currentFetchWindow = fetchInterval.getWindow(now.date, timeZone)
 
     /**
      * Restores [backupMangas] all together, so either every one of them is restored or none is.
@@ -50,13 +41,6 @@ class MangaRestorer(
             )
         }
 
-        restoreRepository.restoreManga(entries) { manga ->
-            fetchInterval.withFetchInterval(manga, now, timeZone, currentFetchWindow).apply {
-                // A next update still ahead was worked out with the chapters the backup came from
-                manga.nextUpdate
-                    ?.takeIf { it >= currentFetchWindow.start }
-                    ?.let { nextUpdate = it }
-            }
-        }
+        restoreRepository.restoreManga(entries)
     }
 }

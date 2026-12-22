@@ -35,11 +35,6 @@
         <item quantity="other">%1$s remaining</item>
     </plurals>
 
-    <plurals name="day">
-        <item quantity="one">1 day</item>
-        <item quantity="other">%d days</item>
-    </plurals>
-
     <plurals name="pref_pages">
         <item quantity="one">1 page</item>
         <item quantity="other">%1$s pages</item>

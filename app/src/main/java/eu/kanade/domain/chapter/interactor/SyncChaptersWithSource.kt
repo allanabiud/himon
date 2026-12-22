@@ -11,9 +11,6 @@ import eu.kanade.tachiyomi.data.download.DownloadProvider
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.online.HttpSource
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import tachiyomi.data.chapter.ChapterSanitizer
 import tachiyomi.domain.chapter.interactor.ShouldUpdateDbChapter
 import tachiyomi.domain.chapter.model.Chapter
@@ -53,16 +50,12 @@ class SyncChaptersWithSource(
         rawSourceChapters: List<SChapter>,
         manga: Manga,
         source: Source,
-        manualFetch: Boolean = false,
-        fetchWindow: ClosedRange<Instant>? = null,
     ): List<Chapter> {
         if (rawSourceChapters.isEmpty() && !source.isLocal()) {
             throw NoChaptersException()
         }
 
-        val timeZone = TimeZone.currentSystemDefault()
-        val now = Clock.System.now().toLocalDateTime(timeZone)
-        val nowInstant = now.toInstant(timeZone)
+        val now = Clock.System.now()
 
         val sourceChapters = rawSourceChapters
             .distinctBy { it.url }
@@ -110,7 +103,7 @@ class SyncChaptersWithSource(
 
             if (dbChapter == null) {
                 val toAddChapter = if (chapter.dateUpload == null) {
-                    chapter.copy(dateUpload = maxSeenUploadDate ?: nowInstant)
+                    chapter.copy(dateUpload = maxSeenUploadDate ?: now)
                 } else {
                     maxSeenUploadDate = listOfNotNull(maxSeenUploadDate, chapter.dateUpload).maxOrNull()
                     chapter
@@ -155,16 +148,6 @@ class SyncChaptersWithSource(
 
         // Return if there's nothing to add, delete, or update to avoid unnecessary db transactions.
         if (newChapters.isEmpty() && removedChapters.isEmpty() && updatedChapters.isEmpty()) {
-            val isNextUpdateBeforeWindow = fetchWindow != null &&
-                manga.nextUpdate.let { it == null || it < fetchWindow.start }
-            if (manualFetch || manga.fetchInterval == 0 || isNextUpdateBeforeWindow) {
-                updateManga.awaitUpdateFetchInterval(
-                    manga,
-                    timeZone,
-                    now,
-                    fetchWindow,
-                )
-            }
             return emptyList()
         }
 
@@ -196,7 +179,7 @@ class SyncChaptersWithSource(
         // Sources MUST return the chapters from most to less recent, which is common.
         var itemCount = newChapters.size
         val toAdd = newChapters.map { toAddItem ->
-            var chapter = toAddItem.copy(dateFetch = nowInstant + (itemCount--).milliseconds)
+            var chapter = toAddItem.copy(dateFetch = now + (itemCount--).milliseconds)
 
             if (chapter.chapterNumber in readChapterNumbers && markDuplicateAsRead) {
                 changedOrDuplicateReadUrls.add(chapter.url)
@@ -228,16 +211,9 @@ class SyncChaptersWithSource(
 
         val excludedScanlators = getExcludedScanlators.await(manga.id).toHashSet()
 
-        // A first fetch lists the back catalogue, and chapters coming back under a deleted number were out already
-        val foundRelease = dbChapters.isNotEmpty() &&
-            toAdd.any { chapter ->
-                chapter.scanlator !in excludedScanlators &&
-                    !(chapter.isRecognizedNumber && chapter.chapterNumber in deletedChapterNumbers)
-            }
-
         // Set this manga as updated since chapters were changed
         // Note that last_update actually represents last time the chapter list changed at all
-        updateManga.awaitUpdateFetchIntervalAndLastUpdate(manga, timeZone, now, fetchWindow, foundRelease)
+        updateManga.awaitUpdateLastUpdate(manga.id)
 
         return added.filterNot { it.url in changedOrDuplicateReadUrls || it.scanlator in excludedScanlators }
     }

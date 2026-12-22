@@ -15,7 +15,6 @@ import mihon.domain.library.model.search.NotNode
 import mihon.domain.library.model.search.OrNode
 import mihon.domain.library.model.search.QueryNode
 import tachiyomi.source.local.LocalSource
-import kotlin.math.abs
 import kotlin.time.Instant
 
 fun QueryNode.matches(item: LibraryItem): Boolean {
@@ -118,11 +117,6 @@ private fun ComparisonQueryNode.matches(item: LibraryItem): Boolean {
         ComparisonField.ID -> value.toLongOrNull()?.let { queryComparator.apply(manga.id, it) }
 
         ComparisonField.DATE_ADDED -> manga.favoriteAt?.let { compareDates(it, value) }
-
-        ComparisonField.FETCH_INTERVAL -> value.toIntOrNull()
-            ?.let { queryComparator.apply(abs(manga.fetchInterval), it) }
-
-        ComparisonField.NEXT_UPDATE -> manga.nextUpdate?.let { compareDates(it, value) }
 
         ComparisonField.UNREAD -> {
             value.toLongOrNull()?.let {

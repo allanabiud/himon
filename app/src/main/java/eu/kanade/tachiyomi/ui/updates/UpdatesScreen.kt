@@ -16,7 +16,6 @@ import eu.kanade.tachiyomi.ui.updates.UpdatesViewModel.Event
 import kotlinx.coroutines.flow.collectLatest
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.MangaRoute
-import mihon.core.navigation.UpcomingRoute
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 
@@ -46,7 +45,6 @@ fun UpdatesScreen() {
             val intent = ReaderActivity.newIntent(context, it.update.mangaId, it.update.chapterId)
             context.startActivity(intent)
         },
-        onCalendarClicked = { navigator.push(UpcomingRoute) },
         onFilterClicked = viewModel::showFilterDialog,
         hasActiveFilters = state.hasActiveFilters,
     )

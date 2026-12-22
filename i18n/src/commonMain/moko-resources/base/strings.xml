@@ -26,7 +26,6 @@
     <string name="label_download_queue">Download queue</string>
     <string name="label_library">Library</string>
     <string name="label_recent_updates">Updates</string>
-    <string name="label_upcoming">Upcoming</string>
     <string name="label_recent_manga">History</string>
     <string name="label_sources">Sources</string>
     <string name="label_backup">Backup and restore</string>
@@ -55,7 +54,6 @@
     <string name="action_filter_bookmarked">Bookmarked</string>
     <string name="action_filter_tracked">Tracked</string>
     <string name="action_filter_unread">Unread</string>
-    <string name="action_filter_interval_custom">Customized update frequency</string>
     <!-- reserved for #4048 -->
     <string name="action_sort_alpha">Alphabetically</string>
     <string name="action_sort_count">Total entries</string>
@@ -310,7 +308,6 @@
     <string name="pref_update_only_completely_read">Skip entries with unread issue(s)</string>
     <string name="pref_update_only_non_completed">Skip entries with \"Completed\" status</string>
     <string name="pref_update_only_started">Skip unstarted entries</string>
-    <string name="pref_update_only_in_release_period">Predict next release time</string>
     <string name="pref_library_update_show_tab_badge">Show new issue count on More icon</string>
 
     <string name="pref_library_update_refresh_metadata">Automatically refresh metadata</string>
@@ -790,10 +787,6 @@
     <!-- Issues -->
     <string name="display_mode_chapter">Issue %1$s</string>
     <!-- "... around 2 days" -->
-    <string name="manga_interval_expected_update">New issues predicted to be released in around %1$s, checking around every %2$s.</string>
-    <string name="manga_interval_expected_update_null">This series is either completed, or there is no predicted release date.</string>
-    <string name="manga_interval_expected_update_soon">Soon</string>
-    <string name="manga_interval_custom_amount">Custom update frequency:</string>
     <string name="chapter_downloading_progress">Downloading (%1$d/%2$d)</string>
     <string name="chapter_error">Error</string>
     <string name="chapter_paused">Paused</string>
@@ -899,15 +892,10 @@
     <string name="updates_last_update_info">Library last updated: %s</string>
     <string name="updates_last_update_info_just_now">Just now</string>
     <string name="relative_time_span_never">Never</string>
-    <string name="action_view_upcoming">View Upcoming Updates</string>
     <string name="action_filter_excluded_scanlators">Filter excluded scanlators</string>
     <string name="pref_filter_update_categories_details">Updates in excluded categories will not be shown even if they are also in any included categories.</string>
 
     <!-- Upcoming -->
-    <string name="upcoming_guide">Upcoming Guide</string>
-    <string name="upcoming_calendar_next">Next Month</string>
-    <string name="upcoming_calendar_prev">Previous Month</string>
-    <string name="pref_filter_upcoming_categories_details">Titles in excluded categories are not shown, even if they are also in any of the included categories.</string>
 
     <!-- History -->
     <string name="recent_manga_time">Iss. %1$s - %2$s</string>
@@ -972,7 +960,6 @@
     <string name="skipped_reason_not_caught_up">Skipped because there are unread issues</string>
     <string name="skipped_reason_not_started">Skipped because no issues are read</string>
     <string name="skipped_reason_not_always_update">Skipped because series does not require updates</string>
-    <string name="skipped_reason_not_in_release_period">Skipped because no release was expected today</string>
 
     <!-- File Picker Titles -->
     <string name="file_picker_error">No file picker app found</string>

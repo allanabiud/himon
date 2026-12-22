@@ -24,8 +24,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Say "issue" and "series" instead of "chapter" and "manga"
 - Show issues in a cover grid, sorted by issue number from the first, by default
 - Read from left to right by default
-- Update every series that isn't completed by default, without waiting for its predicted release
-- Show the predicted release time only when predicting it is enabled
+- Update every series that isn't completed by default
 - Show the icon of each series' source on its cover in the library, instead of only marking local ones
 - List each source once, pinned ones first, instead of in sections
 - Move History to the library toolbar and Updates to More
@@ -35,6 +34,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 ### Removed
 - Remove the built-in trackers, which are left to extensions
 - Remove Mihon's donation prompts
+- Remove release predictions, with the upcoming calendar and the custom update frequency
 
 ### Fixed
 - Fix years in file names being taken as issue numbers
