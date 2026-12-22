@@ -36,8 +36,7 @@ import eu.kanade.presentation.browse.components.BrowseSourceToolbar
 import eu.kanade.presentation.browse.components.RemoveMangaDialog
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
 import eu.kanade.presentation.manga.DuplicateMangaDialog
-import eu.kanade.tachiyomi.source.online.HttpSource
-import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Listing
+import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Content
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mihon.core.navigation.CategoryRoute
@@ -49,8 +48,6 @@ import mihon.core.navigation.WebViewRoute
 import mihon.feature.migration.dialog.MigrateMangaDialog
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
-import mihon.icons.materialsymbols.rounded.Verified
-import mihon.icons.materialsymbols.roundedfilled.Favorite
 import mihon.presentation.core.util.collectAsLazyPagingItems
 import tachiyomi.core.common.Constants
 import tachiyomi.domain.source.model.StubSource
@@ -64,11 +61,11 @@ import tachiyomi.source.local.LocalSource
 @Composable
 fun BrowseSourceScreen(
     sourceId: Long,
-    listingQuery: String?,
+    searchQuery: String?,
 ) {
     val viewModel =
         assistedMetroViewModel<BrowseSourceViewModel, BrowseSourceViewModel.Factory> {
-            create(sourceId = sourceId, listingQuery = listingQuery)
+            create(sourceId = sourceId, searchQuery = searchQuery)
         }
     val state by viewModel.state.collectAsState()
 
@@ -101,19 +98,12 @@ fun BrowseSourceScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val onHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) }
-    val onWebViewClick = f@{
-        val httpSource = source as? HttpSource ?: return@f
-        navigator.push(
-            WebViewRoute(
-                url = httpSource.getHomeUrl(),
-                initialTitle = httpSource.name,
-                sourceId = httpSource.id,
-            ),
-        )
+    val onWebViewClick: () -> Unit = {
+        source.homeUrl?.let { navigator.push(WebViewRoute(url = it, initialTitle = source.name)) }
     }
 
     LaunchedEffect(source) {
-        setAssistUrl((source as? HttpSource)?.getHomeUrl())
+        setAssistUrl(source.homeUrl)
     }
 
     Scaffold(
@@ -142,47 +132,16 @@ fun BrowseSourceScreen(
                         .padding(horizontal = MaterialTheme.padding.small),
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
                 ) {
-                    FilterChip(
-                        selected = state.listing == Listing.Popular,
-                        onClick = {
-                            viewModel.resetFilters()
-                            viewModel.setListing(Listing.Popular)
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = MaterialSymbols.RoundedFilled.Favorite,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(FilterChipDefaults.IconSize),
-                            )
-                        },
-                        label = {
-                            Text(text = stringResource(MR.strings.popular))
-                        },
-                    )
-                    if (source.supportsLatest) {
+                    source.listings.forEach { listing ->
                         FilterChip(
-                            selected = state.listing == Listing.Latest,
-                            onClick = {
-                                viewModel.resetFilters()
-                                viewModel.setListing(Listing.Latest)
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = MaterialSymbols.Rounded.Verified,
-                                    contentDescription = null,
-                                    modifier = Modifier
-                                        .size(FilterChipDefaults.IconSize),
-                                )
-                            },
-                            label = {
-                                Text(text = stringResource(MR.strings.latest))
-                            },
+                            selected = (state.content as? Content.Browse)?.listing?.key == listing.key,
+                            onClick = { viewModel.browse(listing) },
+                            label = { Text(text = listing.name) },
                         )
                     }
                     if (state.filters.isNotEmpty()) {
                         FilterChip(
-                            selected = state.listing is Listing.Search,
+                            selected = state.content is Content.Search,
                             onClick = viewModel::openFilterSheet,
                             leadingIcon = {
                                 Icon(
@@ -238,8 +197,7 @@ fun BrowseSourceScreen(
                 onDismissRequest = onDismissRequest,
                 filters = state.filters,
                 onReset = viewModel::resetFilters,
-                onFilter = { viewModel.search(filters = state.filters) },
-                onUpdate = viewModel::setFilters,
+                onFilter = viewModel::applyFilters,
             )
         }
         is BrowseSourceViewModel.Dialog.AddDuplicateManga -> {

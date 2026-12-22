@@ -1,6 +1,13 @@
 package tachiyomi.core.metadata.comicinfo
 
-import eu.kanade.tachiyomi.source.model.SManga
+import app.himon.source.model.Creator
+import app.himon.source.model.CreatorRole
+import app.himon.source.model.IssueFormat
+import app.himon.source.model.ReadingDirection
+import app.himon.source.model.ReleaseDate
+import app.himon.source.model.SeriesStatus
+import app.himon.source.model.SourceIssue
+import app.himon.source.model.SourceSeries
 import kotlinx.serialization.Serializable
 import nl.adaptivity.xmlutil.serialization.XmlElement
 import nl.adaptivity.xmlutil.serialization.XmlSerialName
@@ -8,87 +15,120 @@ import nl.adaptivity.xmlutil.serialization.XmlValue
 
 const val COMIC_INFO_FILE = "ComicInfo.xml"
 
-fun SManga.getComicInfo() = ComicInfo(
-    series = ComicInfo.Series(title),
-    summary = description?.let { ComicInfo.Summary(it) },
-    writer = author?.let { ComicInfo.Writer(it) },
-    penciller = artist?.let { ComicInfo.Penciller(it) },
-    genre = genre?.let { ComicInfo.Genre(it) },
-    publishingStatus = ComicInfo.PublishingStatusTachiyomi(
-        ComicInfoPublishingStatus.toComicInfoValue(status.toLong()),
-    ),
-    title = null,
-    number = null,
-    web = null,
-    translator = null,
-    inker = null,
-    colorist = null,
-    letterer = null,
-    coverArtist = null,
-    tags = null,
-    year = null,
-    month = null,
-    day = null,
-    categories = null,
-    source = null,
-)
+/**
+ * The creators, without the ones a metadata file repeats in the same role.
+ */
+fun ComicInfo.getCreators(): List<Creator> = buildList {
+    addNames(writer?.value, CreatorRole.WRITER)
+    addNames(penciller?.value, CreatorRole.PENCILLER)
+    addNames(inker?.value, CreatorRole.INKER)
+    addNames(colorist?.value, CreatorRole.COLORIST)
+    addNames(letterer?.value, CreatorRole.LETTERER)
+    addNames(coverArtist?.value, CreatorRole.COVER_ARTIST)
+    addNames(editor?.value, CreatorRole.EDITOR)
+    addNames(translator?.value, CreatorRole.TRANSLATOR)
+}
 
-fun SManga.copyFromComicInfo(comicInfo: ComicInfo) {
+private fun MutableList<Creator>.addNames(names: String?, role: CreatorRole) {
+    names.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct().mapTo(this) { Creator(it, role) }
+}
+
+fun SourceSeries.copyFromComicInfo(comicInfo: ComicInfo) {
     comicInfo.series?.let { title = it.value }
-    comicInfo.writer?.let { author = it.value }
     comicInfo.summary?.let { description = it.value }
+    comicInfo.publisher?.let { publisher = it.value.trim().ifEmpty { null } }
+    comicInfo.count?.let { issueCount = it.value.takeIf { count -> count > 0 } }
+    // The volume is the year the series started, unless it just counts them
+    comicInfo.volume?.let { startYear = it.value.takeIf { volume -> volume in 1900..2100 } }
+    comicInfo.manga?.let {
+        readingDirection = ReadingDirection.RIGHT_TO_LEFT.takeIf { _ -> it.value == "YesAndRightToLeft" }
+    }
+    comicInfo.getCreators().takeIf { it.isNotEmpty() }?.let { creators = it }
 
     listOfNotNull(
         comicInfo.genre?.value,
         comicInfo.tags?.value,
         comicInfo.categories?.value,
     )
+        .flatMap { it.split(',') }
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
         .distinct()
-        .joinToString(", ") { it.trim() }
         .takeIf { it.isNotEmpty() }
-        ?.let { genre = it }
+        ?.let { genres = it }
 
-    listOfNotNull(
-        comicInfo.penciller?.value,
-        comicInfo.inker?.value,
-        comicInfo.colorist?.value,
-        comicInfo.letterer?.value,
-        comicInfo.coverArtist?.value,
-    )
-        .flatMap { it.split(", ") }
-        .distinct()
-        .joinToString(", ") { it.trim() }
-        .takeIf { it.isNotEmpty() }
-        ?.let { artist = it }
-
-    status = ComicInfoPublishingStatus.toSMangaValue(comicInfo.publishingStatus?.value)
+    status = ComicInfoPublishingStatus.toSeriesStatus(comicInfo.publishingStatus?.value)
 }
+
+fun SourceIssue.copyFromComicInfo(comicInfo: ComicInfo) {
+    comicInfo.title?.let { name = it.value }
+    comicInfo.number?.let { number = it.value }
+    comicInfo.translator?.let { releaseGroup = it.value }
+    comicInfo.pageCount?.let { pageCount = it.value.takeIf { count -> count > 0 } }
+    format = comicInfo.format?.value.toIssueFormat()
+
+    releaseDate = comicInfo.year?.value?.takeIf { it > 0 }?.let { year ->
+        val month = comicInfo.month?.value?.takeIf { it in 1..12 }
+        ReleaseDate(year, month, comicInfo.day?.value?.takeIf { month != null && it in 1..31 })
+    }
+}
+
+/** Recognizes what comic taggers write as the format. */
+fun String?.toIssueFormat(): IssueFormat {
+    val format = orEmpty().lowercase()
+    return when {
+        "annual" in format -> IssueFormat.ANNUAL
+        collectionFormats.any { it in format } -> IssueFormat.COLLECTION
+        specialFormats.any { it in format } -> IssueFormat.SPECIAL
+        else -> IssueFormat.ISSUE
+    }
+}
+
+private val collectionFormats = listOf(
+    "trade paper",
+    "tpb",
+    "hardcover",
+    "hard cover",
+    "hard-cover",
+    "omnibus",
+    "graphic novel",
+    "box set",
+    "compendium",
+)
+private val specialFormats = listOf("special", "one-shot", "one shot", "oneshot", "preview", "fcbd")
 
 // https://anansi-project.github.io/docs/comicinfo/schemas/v2.0
 @Suppress("UNUSED")
 @Serializable
 @XmlSerialName("ComicInfo", "", "")
 data class ComicInfo(
-    val title: Title?,
-    val series: Series?,
-    val number: Number?,
-    val summary: Summary?,
-    val writer: Writer?,
-    val penciller: Penciller?,
-    val inker: Inker?,
-    val colorist: Colorist?,
-    val letterer: Letterer?,
-    val coverArtist: CoverArtist?,
-    val translator: Translator?,
-    val genre: Genre?,
-    val tags: Tags?,
-    val web: Web?,
-    val year: Year?,
-    val month: Month?,
-    val day: Day?,
-    val publishingStatus: PublishingStatusTachiyomi?,
-    val categories: CategoriesTachiyomi?,
-    val source: SourceMihon?,
+    val title: Title? = null,
+    val series: Series? = null,
+    val number: Number? = null,
+    val count: Count? = null,
+    val volume: Volume? = null,
+    val summary: Summary? = null,
+    val writer: Writer? = null,
+    val penciller: Penciller? = null,
+    val inker: Inker? = null,
+    val colorist: Colorist? = null,
+    val letterer: Letterer? = null,
+    val coverArtist: CoverArtist? = null,
+    val editor: Editor? = null,
+    val translator: Translator? = null,
+    val publisher: Publisher? = null,
+    val genre: Genre? = null,
+    val tags: Tags? = null,
+    val web: Web? = null,
+    val pageCount: PageCount? = null,
+    val format: Format? = null,
+    val manga: Manga? = null,
+    val year: Year? = null,
+    val month: Month? = null,
+    val day: Day? = null,
+    val publishingStatus: PublishingStatusTachiyomi? = null,
+    val categories: CategoriesTachiyomi? = null,
+    val source: SourceMihon? = null,
 ) {
     @XmlElement(false)
     @XmlSerialName("xmlns:xsd", "", "")
@@ -109,6 +149,14 @@ data class ComicInfo(
     @Serializable
     @XmlSerialName("Number", "", "")
     data class Number(@XmlValue(true) val value: String = "")
+
+    @Serializable
+    @XmlSerialName("Count", "", "")
+    data class Count(@XmlValue(true) val value: Int = -1)
+
+    @Serializable
+    @XmlSerialName("Volume", "", "")
+    data class Volume(@XmlValue(true) val value: Int = -1)
 
     @Serializable
     @XmlSerialName("Summary", "", "")
@@ -139,8 +187,16 @@ data class ComicInfo(
     data class CoverArtist(@XmlValue(true) val value: String = "")
 
     @Serializable
+    @XmlSerialName("Editor", "", "")
+    data class Editor(@XmlValue(true) val value: String = "")
+
+    @Serializable
     @XmlSerialName("Translator", "", "")
     data class Translator(@XmlValue(true) val value: String = "")
+
+    @Serializable
+    @XmlSerialName("Publisher", "", "")
+    data class Publisher(@XmlValue(true) val value: String = "")
 
     @Serializable
     @XmlSerialName("Genre", "", "")
@@ -153,6 +209,19 @@ data class ComicInfo(
     @Serializable
     @XmlSerialName("Web", "", "")
     data class Web(@XmlValue(true) val value: String = "")
+
+    @Serializable
+    @XmlSerialName("PageCount", "", "")
+    data class PageCount(@XmlValue(true) val value: Int = -1)
+
+    @Serializable
+    @XmlSerialName("Format", "", "")
+    data class Format(@XmlValue(true) val value: String = "")
+
+    /** `Yes`, `YesAndRightToLeft`, `No` or `Unknown`. */
+    @Serializable
+    @XmlSerialName("Manga", "", "")
+    data class Manga(@XmlValue(true) val value: String = "")
 
     @Serializable
     @XmlSerialName("Year", "", "")
@@ -182,26 +251,20 @@ data class ComicInfo(
 
 enum class ComicInfoPublishingStatus(
     val comicInfoValue: String,
-    val sMangaModelValue: Int,
+    val seriesStatus: SeriesStatus,
 ) {
-    ONGOING("Ongoing", SManga.ONGOING),
-    COMPLETED("Completed", SManga.COMPLETED),
-    LICENSED("Licensed", SManga.LICENSED),
-    PUBLISHING_FINISHED("Publishing finished", SManga.PUBLISHING_FINISHED),
-    CANCELLED("Cancelled", SManga.CANCELLED),
-    ON_HIATUS("On hiatus", SManga.ON_HIATUS),
-    UNKNOWN("Unknown", SManga.UNKNOWN),
+    ONGOING("Ongoing", SeriesStatus.ONGOING),
+    COMPLETED("Completed", SeriesStatus.FINISHED),
+    PUBLISHING_FINISHED("Publishing finished", SeriesStatus.FINISHED),
+    CANCELLED("Cancelled", SeriesStatus.CANCELLED),
+    ON_HIATUS("On hiatus", SeriesStatus.ON_HIATUS),
+    UNKNOWN("Unknown", SeriesStatus.UNKNOWN),
     ;
 
     companion object {
-        fun toComicInfoValue(value: Long): String {
-            return entries.firstOrNull { it.sMangaModelValue == value.toInt() }?.comicInfoValue
-                ?: UNKNOWN.comicInfoValue
-        }
+        fun toComicInfoValue(status: SeriesStatus): String = entries.first { it.seriesStatus == status }.comicInfoValue
 
-        fun toSMangaValue(value: String?): Int {
-            return entries.firstOrNull { it.comicInfoValue == value }?.sMangaModelValue
-                ?: UNKNOWN.sMangaModelValue
-        }
+        fun toSeriesStatus(value: String?): SeriesStatus =
+            entries.find { it.comicInfoValue == value }?.seriesStatus ?: SeriesStatus.UNKNOWN
     }
 }

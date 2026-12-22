@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.data.backup.create.creators
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.create.BackupOptions
+import eu.kanade.tachiyomi.data.backup.models.BackupCreator
 import eu.kanade.tachiyomi.data.backup.models.BackupHistory
 import eu.kanade.tachiyomi.data.backup.models.BackupManga
 import eu.kanade.tachiyomi.data.backup.models.toBackupChapter
@@ -98,9 +99,13 @@ private fun Manga.toBackupManga() =
         viewer = (this.viewerFlags.toInt() and ReadingMode.MASK),
         viewer_flags = this.viewerFlags.toInt(),
         chapterFlags = this.chapterFlags.toInt(),
-        updateStrategy = this.updateStrategy,
         notes = this.notes,
         initialized = this.initialized,
         memo = this.memo.toByteArray(),
         nextUpdate = this.nextUpdate.toEpochMillisOrZero(),
+        creators = this.creators.map { BackupCreator(it.name, it.role.name) },
+        publisher = this.publisher,
+        startYear = this.startYear,
+        issueCount = this.issueCount,
+        readingDirection = this.readingDirection?.name,
     )

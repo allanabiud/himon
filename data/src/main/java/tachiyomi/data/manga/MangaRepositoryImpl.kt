@@ -177,8 +177,9 @@ class MangaRepositoryImpl(
                 database.mangaQueries.insertNetworkManga(
                     sourceId = it.source,
                     remoteUrl = it.url,
-                    remoteArtist = it.artist,
-                    remoteAuthor = it.author,
+                    remoteCreators = it.creators,
+                    remotePublisher = it.publisher,
+                    remoteStartYear = it.startYear,
                     remoteDescription = it.description,
                     remoteGenre = it.genre,
                     remoteTitle = it.title,
@@ -192,7 +193,8 @@ class MangaRepositoryImpl(
                     userReaderFlags = it.viewerFlags,
                     userChapterFlags = it.chapterFlags,
                     stateCoverLastModified = it.coverLastModified,
-                    remoteUpdateStrategy = it.updateStrategy,
+                    remoteIssueCount = it.issueCount,
+                    remoteReadingDirection = it.readingDirection,
                     remoteMemo = it.memo,
                     updateTitle = it.title.isNotBlank(),
                     updateCover = !it.thumbnailUrl.isNullOrBlank(),
@@ -207,8 +209,9 @@ class MangaRepositoryImpl(
     override suspend fun updateRemote(update: MangaRemoteUpdate): Boolean {
         return try {
             database.mangaQueries.updateRemote(
-                remoteArtist = update.artist,
-                remoteAuthor = update.author,
+                remoteCreators = update.creators,
+                remotePublisher = update.publisher,
+                remoteStartYear = update.startYear,
                 remoteDescription = update.description,
                 remoteGenre = update.genre,
                 remoteTitle = update.title,
@@ -216,7 +219,8 @@ class MangaRepositoryImpl(
                 remoteCover = update.thumbnailUrl,
                 stateInitialized = update.initialized,
                 stateCoverLastModified = update.coverLastModified,
-                remoteUpdateStrategy = update.updateStrategy,
+                remoteIssueCount = update.issueCount,
+                remoteReadingDirection = update.readingDirection,
                 remoteMemo = update.memo,
                 id = update.id,
             )

@@ -45,9 +45,7 @@ fun sourcesTab(): TabContent {
             SourcesScreen(
                 state = state,
                 contentPadding = contentPadding,
-                onClickItem = { source, listing ->
-                    navigator.push(BrowseSourceRoute(source.id, listing.query))
-                },
+                onClickItem = { navigator.push(BrowseSourceRoute(it.id)) },
                 onClickPin = viewModel::togglePin,
                 onLongClickItem = viewModel::showSourceDialog,
             )

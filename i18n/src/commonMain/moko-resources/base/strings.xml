@@ -721,6 +721,10 @@
     <string name="action_global_search_hint">Global search…</string>
     <string name="action_global_search_query">Search for \"%1$s\" globally</string>
     <string name="latest">Latest</string>
+    <string name="not_set">Not set</string>
+    <string name="action_check_connection">Check connection</string>
+    <string name="connection_checking">Checking…</string>
+    <string name="connection_works">Connected</string>
     <string name="popular">Popular</string>
     <string name="browse">Browse</string>
     <string name="has_results">Has results</string>

@@ -11,6 +11,11 @@ class ShouldUpdateDbChapter {
             dbChapter.name != sourceChapter.name ||
             dbChapter.dateUpload != sourceChapter.dateUpload ||
             dbChapter.chapterNumber != sourceChapter.chapterNumber ||
+            dbChapter.printedNumber != sourceChapter.printedNumber ||
+            dbChapter.format != sourceChapter.format ||
+            dbChapter.releaseDate != sourceChapter.releaseDate ||
+            dbChapter.pageCount != sourceChapter.pageCount ||
+            dbChapter.coverUrl != sourceChapter.coverUrl ||
             dbChapter.sourceOrder != sourceChapter.sourceOrder ||
             dbChapter.memo != sourceChapter.memo
     }

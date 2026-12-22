@@ -19,7 +19,6 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.extension.model.Extension
 import eu.kanade.tachiyomi.network.NetworkHelper
-import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -81,7 +80,7 @@ class ExtensionDetailsViewModel(
                         { !it.enabled },
                         { item ->
                             item.source.name.takeIf { item.labelAsName }
-                                ?: LocaleHelper.getSourceDisplayName(item.source.lang, context).lowercase()
+                                ?: LocaleHelper.getSourceDisplayName(item.source.language, context).lowercase()
                         },
                     ),
                 )
@@ -95,11 +94,7 @@ class ExtensionDetailsViewModel(
     fun clearCookies() {
         val extension = successState?.extension ?: return
 
-        val urls = extension.sources
-            .filterIsInstance<HttpSource>()
-            .flatMap { listOf(it.baseUrl, it.getHomeUrl()) }
-            .filter { it.isNotEmpty() }
-            .distinct()
+        val urls = extension.sources.mapNotNull { it.homeUrl }.distinct()
 
         val cleared = urls.sumOf {
             try {

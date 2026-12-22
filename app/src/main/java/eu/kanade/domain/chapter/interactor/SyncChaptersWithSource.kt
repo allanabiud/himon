@@ -1,16 +1,12 @@
 package eu.kanade.domain.chapter.interactor
 
+import app.himon.source.Source
+import app.himon.source.model.SourceIssue
 import dev.zacsweers.metro.Inject
-import eu.kanade.domain.chapter.model.copyFromSChapter
-import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.domain.manga.interactor.GetExcludedScanlators
 import eu.kanade.domain.manga.interactor.UpdateManga
-import eu.kanade.domain.manga.model.toSManga
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.DownloadProvider
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.model.SChapter
-import eu.kanade.tachiyomi.source.online.HttpSource
 import tachiyomi.data.chapter.ChapterSanitizer
 import tachiyomi.domain.chapter.interactor.ShouldUpdateDbChapter
 import tachiyomi.domain.chapter.model.Chapter
@@ -20,6 +16,7 @@ import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.chapter.service.ChapterRecognition
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.source.model.toChapter
 import tachiyomi.source.local.isLocal
 import java.lang.Long.max
 import java.util.TreeSet
@@ -41,29 +38,32 @@ class SyncChaptersWithSource(
     /**
      * Method to synchronize db chapters with source ones
      *
-     * @param rawSourceChapters the chapters from the source.
+     * @param sourceIssues the issues from the source, in reading order.
      * @param manga the manga the chapters belong to.
      * @param source the source the manga belongs to.
      * @return Newly added chapters
      */
     suspend fun await(
-        rawSourceChapters: List<SChapter>,
+        sourceIssues: List<SourceIssue>,
         manga: Manga,
         source: Source,
     ): List<Chapter> {
-        if (rawSourceChapters.isEmpty() && !source.isLocal()) {
+        if (sourceIssues.isEmpty() && !source.isLocal()) {
             throw NoChaptersException()
         }
 
         val now = Clock.System.now()
 
-        val sourceChapters = rawSourceChapters
-            .distinctBy { it.url }
-            .mapIndexed { i, sChapter ->
-                Chapter.create()
-                    .copyFromSChapter(sChapter)
-                    .copy(name = with(ChapterSanitizer) { sChapter.name.sanitize(manga.title) })
-                    .copy(mangaId = manga.id, sourceOrder = i.toLong())
+        val sourceChapters = sourceIssues
+            .distinctBy { it.key }
+            // Kept from the most to the least recent
+            .asReversed()
+            .mapIndexed { i, issue ->
+                issue.toChapter().copy(
+                    name = with(ChapterSanitizer) { issue.name.sanitize(manga.title) },
+                    mangaId = manga.id,
+                    sourceOrder = i.toLong(),
+                )
             }
 
         val dbChapters = chapterRepository.getChapterByMangaId(manga.id)
@@ -77,22 +77,9 @@ class SyncChaptersWithSource(
         // to a higher value than newer chapters
         var maxSeenUploadDate: Instant? = null
 
-        // Update metadata from source if necessary.
-        val preparedChapters = if (source is HttpSource) {
-            val sManga = manga.toSManga()
-            sourceChapters.map { chapter ->
-                val sChapter = chapter.toSChapter()
-                @Suppress("DEPRECATION")
-                source.prepareNewChapter(sChapter, sManga)
-                chapter.copyFromSChapter(sChapter)
-            }
-        } else {
-            sourceChapters
-        }
-
         // Recognize chapter numbers, from the whole list since names alone don't always tell.
-        val recognizedChapters = preparedChapters
-            .zip(ChapterRecognition.parseChapterNumbers(manga.title, preparedChapters)) { chapter, numbering ->
+        val recognizedChapters = sourceChapters
+            .zip(ChapterRecognition.parseChapterNumbers(manga.title, sourceChapters)) { chapter, numbering ->
                 chapter.copy(chapterNumber = numbering.chapter?.let(ChapterRecognition::toDouble) ?: -1.0)
             }
 
@@ -129,6 +116,11 @@ class SyncChaptersWithSource(
                             id = dbChapter.id,
                             name = chapter.name,
                             chapterNumber = chapter.chapterNumber,
+                            printedNumber = chapter.printedNumber,
+                            format = chapter.format,
+                            releaseDate = chapter.releaseDate,
+                            pageCount = chapter.pageCount,
+                            coverUrl = chapter.coverUrl,
                             scanlator = chapter.scanlator,
                             sourceOrder = chapter.sourceOrder,
                             dateUpload = chapter.dateUpload,
@@ -176,7 +168,6 @@ class SyncChaptersWithSource(
             .contains(LibraryPreferences.MARK_DUPLICATE_CHAPTER_READ_NEW)
 
         // Date fetch is set in such a way that the upper ones will have bigger value than the lower ones
-        // Sources MUST return the chapters from most to less recent, which is common.
         var itemCount = newChapters.size
         val toAdd = newChapters.map { toAddItem ->
             var chapter = toAddItem.copy(dateFetch = now + (itemCount--).milliseconds)

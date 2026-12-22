@@ -1,9 +1,11 @@
 package eu.kanade.domain.chapter.interactor
 
+import app.himon.source.ProgressSync
+import app.himon.source.Source
+import app.himon.source.model.IssueProgress
+import app.himon.source.model.ReadingState
+import app.himon.source.model.SourceIssue
 import eu.kanade.domain.chapter.store.PendingProgressStore
-import eu.kanade.tachiyomi.source.ProgressSyncSource
-import eu.kanade.tachiyomi.source.model.ReadingProgress
-import eu.kanade.tachiyomi.source.model.SChapter
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -21,12 +23,15 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.repository.MangaRepository
 import tachiyomi.domain.source.service.SourceManager
 import java.io.IOException
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
 class SyncReadingProgressTest {
 
     private val manga = Manga.create().copy(id = 1, source = 10, title = "Series", url = "series")
-    private val source = mockk<ProgressSyncSource>(relaxed = true)
+    private val source = mockk<Source>(moreInterfaces = arrayOf(ProgressSync::class))
+    private val progressSync = source as ProgressSync
     private val sourceManager = mockk<SourceManager>()
     private val mangaRepository = mockk<MangaRepository>()
     private val chapterRepository = mockk<ChapterRepository>(relaxed = true)
@@ -45,11 +50,13 @@ class SyncReadingProgressTest {
         coEvery { sourceManager.get(10) } returns source
         coEvery { mangaRepository.getMangaById(1) } returns manga
         every { pendingProgressStore.getAll() } returns emptyMap()
+        coEvery { progressSync.getProgress(any(), any()) } returns emptyList()
+        coEvery { progressSync.setProgress(any(), any()) } returns Unit
     }
 
     @Test
     fun `progress from the source is applied`() = runTest {
-        val updates = pull(chapter(1), progress(1, page = 7))
+        val updates = pull(chapter(1), progress(1, ReadingState.OnPage(7)))
 
         updates.single().run {
             id shouldBe 1
@@ -60,48 +67,70 @@ class SyncReadingProgressTest {
 
     @Test
     fun `an issue read again elsewhere follows the source`() = runTest {
-        pull(chapter(1, page = 12), progress(1, page = 3)).single().lastPageRead shouldBe 3
+        pull(chapter(1, page = 12), progress(1, ReadingState.OnPage(3))).single().lastPageRead shouldBe 3
     }
 
     @Test
     fun `an unread issue in the source keeps the local progress`() = runTest {
-        pull(chapter(1, page = 12), progress(1)) shouldBe emptyList()
+        pull(chapter(1, page = 12), progress(1, ReadingState.Unread)) shouldBe emptyList()
     }
 
     @Test
     fun `a read issue never becomes unread`() = runTest {
-        pull(chapter(1, page = 20, read = true), progress(1, page = 3)).single().read shouldBe true
+        pull(chapter(1, page = 20, read = true), progress(1, ReadingState.OnPage(3))).single().read shouldBe true
     }
 
     @Test
     fun `progress that is still queued is kept`() = runTest {
         val chapter = chapter(1, page = 12)
         queued(chapter)
-        coEvery { source.updateReadingProgress(any(), any()) } throws IOException()
+        coEvery { progressSync.setProgress(any(), any()) } throws IOException()
 
-        pull(chapter, progress(1, page = 3)) shouldBe emptyList()
+        pull(chapter, progress(1, ReadingState.OnPage(3))) shouldBe emptyList()
     }
 
     @Test
     fun `sent progress leaves the queue`() = runTest {
         queued(chapter(1, page = 12))
-        val sent = slot<List<ReadingProgress>>()
-        coEvery { source.updateReadingProgress(any(), capture(sent)) } returns Unit
+        val sent = slot<List<IssueProgress>>()
+        coEvery { progressSync.setProgress(any(), capture(sent)) } returns Unit
 
         syncReadingProgress.push() shouldBe true
 
         sent.captured.single().run {
-            page shouldBe 12
-            read shouldBe false
-            readAt shouldBe QUEUED_AT.toEpochMilliseconds()
+            state shouldBe ReadingState.OnPage(12)
+            readAt shouldBe QUEUED_AT
         }
         verify { pendingProgressStore.remove(mapOf(1L to QUEUED_AT)) }
     }
 
     @Test
+    fun `newer progress in the source is not overwritten`() = runTest {
+        queued(chapter(1, page = 12))
+        coEvery { progressSync.getProgress(any(), any()) } returns
+            listOf(progress(1, ReadingState.OnPage(3), readAt = QUEUED_AT + 1.hours))
+
+        syncReadingProgress.push() shouldBe true
+
+        coVerify(exactly = 0) { progressSync.setProgress(any(), any()) }
+        verify { pendingProgressStore.remove(mapOf(1L to QUEUED_AT)) }
+    }
+
+    @Test
+    fun `progress is sent if the source's clock is slightly ahead`() = runTest {
+        queued(chapter(1, page = 12))
+        coEvery { progressSync.getProgress(any(), any()) } returns
+            listOf(progress(1, ReadingState.OnPage(3), readAt = QUEUED_AT + 1.minutes))
+
+        syncReadingProgress.push() shouldBe true
+
+        coVerify(exactly = 1) { progressSync.setProgress(any(), any()) }
+    }
+
+    @Test
     fun `progress that fails to send stays queued`() = runTest {
         queued(chapter(1, page = 12))
-        coEvery { source.updateReadingProgress(any(), any()) } throws IOException()
+        coEvery { progressSync.setProgress(any(), any()) } throws IOException()
 
         syncReadingProgress.push() shouldBe false
 
@@ -118,15 +147,13 @@ class SyncReadingProgressTest {
         verify(exactly = 0) { pendingProgressStore.remove(mapOf(1L to QUEUED_AT)) }
     }
 
-    private suspend fun pull(chapter: Chapter, progress: ReadingProgress): List<ChapterUpdate> {
+    private suspend fun pull(chapter: Chapter, progress: IssueProgress): List<ChapterUpdate> {
         val updates = mutableListOf<ChapterUpdate>()
         coEvery { chapterRepository.getChapterByMangaId(1) } returns listOf(chapter)
         coEvery { chapterRepository.updateAll(any()) } answers { updates += firstArg<List<ChapterUpdate>>() }
-        coEvery { source.getReadingProgress(any(), any()) } returns listOf(progress)
+        coEvery { progressSync.getProgress(any(), any()) } returns listOf(progress)
 
         syncReadingProgress.pull(manga)
-
-        coVerify(exactly = 1) { source.getReadingProgress(any(), any()) }
         return updates
     }
 
@@ -138,12 +165,8 @@ class SyncReadingProgressTest {
     private fun chapter(id: Long, page: Int = 0, read: Boolean = false) =
         Chapter.create().copy(id = id, mangaId = 1, url = "issue/$id", lastPageRead = page, read = read)
 
-    private fun progress(id: Long, page: Int = 0, read: Boolean = false) = ReadingProgress(
-        chapter = SChapter.create().also { it.url = "issue/$id" },
-        page = page,
-        read = read,
-        readAt = 0,
-    )
+    private fun progress(id: Long, state: ReadingState, readAt: Instant? = null) =
+        IssueProgress(SourceIssue("issue/$id", ""), state, readAt)
 
     private companion object {
         val QUEUED_AT = Instant.fromEpochMilliseconds(1_000)

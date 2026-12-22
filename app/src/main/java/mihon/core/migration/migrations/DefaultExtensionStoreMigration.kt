@@ -45,6 +45,5 @@ private val HIMON_STORE = ExtensionStore(
         website = "https://github.com/allanabiud/himon-extensions",
         discord = null,
     ),
-    isLegacy = false,
     extensionListUrl = null,
 )

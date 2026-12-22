@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.data.coil
 
 import androidx.core.net.toUri
+import app.himon.source.Source
 import coil3.Extras
 import coil3.ImageLoader
 import coil3.decode.DataSource
@@ -15,7 +16,7 @@ import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.data.coil.MangaCoverFetcher.Companion.USE_CUSTOM_COVER_KEY
 import eu.kanade.tachiyomi.network.await
-import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.source.isOnline
 import logcat.LogPriority
 import okhttp3.CacheControl
 import okhttp3.Call
@@ -23,7 +24,6 @@ import okhttp3.Request
 import okhttp3.Response
 import okio.FileSystem
 import okio.Path.Companion.toOkioPath
-import okio.Source
 import okio.buffer
 import okio.sink
 import okio.source
@@ -33,6 +33,7 @@ import tachiyomi.domain.manga.model.MangaCover
 import tachiyomi.domain.source.service.SourceManager
 import java.io.File
 import java.io.IOException
+import okio.Source as OkioSource
 
 /**
  * A [Fetcher] that fetches cover image for [Manga] object.
@@ -51,7 +52,8 @@ class MangaCoverFetcher(
     private val coverFileLazy: Lazy<File?>,
     private val customCoverFileLazy: Lazy<File>,
     private val diskCacheKeyLazy: Lazy<String>,
-    private val getSource: suspend () -> HttpSource?,
+    /** Only for a source that covers are loaded through, which decides what their addresses mean. */
+    private val getSource: suspend () -> Source?,
     private val callFactoryLazy: Lazy<Call.Factory>,
     private val imageLoader: ImageLoader,
 ) : Fetcher {
@@ -71,7 +73,7 @@ class MangaCoverFetcher(
 
         // diskCacheKey is thumbnail_url
         if (url == null) error("No cover specified")
-        return when (getResourceType(url)) {
+        return when (if (getSource() != null) Type.URL else getResourceType(url)) {
             Type.File -> fileLoader(File(url.substringAfter("file://")))
             Type.URI -> fileUriLoader(url)
             // Requests for the same cover at different sizes or through Manga and MangaCover would each download it
@@ -180,15 +182,8 @@ class MangaCoverFetcher(
         return response
     }
 
-    private fun newRequest(source: HttpSource?): Request {
-        val request = Request.Builder().apply {
-            url(url!!)
-
-            val sourceHeaders = source?.headers
-            if (sourceHeaders != null) {
-                headers(sourceHeaders)
-            }
-        }
+    private suspend fun newRequest(source: Source?): Request {
+        val request = source?.imageRequest(url!!)?.newBuilder() ?: Request.Builder().url(url!!)
 
         when {
             options.networkCachePolicy.readEnabled -> {
@@ -233,7 +228,7 @@ class MangaCoverFetcher(
         }
     }
 
-    private fun writeSourceToCoverCache(input: Source, cacheFile: File) {
+    private fun writeSourceToCoverCache(input: OkioSource, cacheFile: File) {
         cacheFile.parentFile?.mkdirs()
         cacheFile.delete()
         try {
@@ -312,7 +307,7 @@ class MangaCoverFetcher(
                 coverFileLazy = lazy { coverCache.getCoverFile(data.thumbnailUrl) },
                 customCoverFileLazy = lazy { coverCache.getCustomCoverFile(data.id) },
                 diskCacheKeyLazy = lazy { imageLoader.components.key(data, options)!! },
-                getSource = { sourceManager.get(data.source) as? HttpSource },
+                getSource = { sourceManager.get(data.source) ?.takeIf { it.isOnline() } },
                 callFactoryLazy = callFactoryLazy,
                 imageLoader = imageLoader,
             )
@@ -333,7 +328,7 @@ class MangaCoverFetcher(
                 coverFileLazy = lazy { coverCache.getCoverFile(data.url) },
                 customCoverFileLazy = lazy { coverCache.getCustomCoverFile(data.mangaId) },
                 diskCacheKeyLazy = lazy { imageLoader.components.key(data, options)!! },
-                getSource = { sourceManager.get(data.sourceId) as? HttpSource },
+                getSource = { sourceManager.get(data.sourceId) ?.takeIf { it.isOnline() } },
                 callFactoryLazy = callFactoryLazy,
                 imageLoader = imageLoader,
             )

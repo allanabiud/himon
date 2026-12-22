@@ -1,7 +1,6 @@
 package eu.kanade.tachiyomi.util
 
 import eu.kanade.domain.manga.interactor.UpdateManga
-import eu.kanade.domain.manga.model.toSManga
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.source.local.image.LocalCoverManager
@@ -20,7 +19,7 @@ suspend fun Manga.editCover(
     coverCache: CoverCache,
 ) {
     if (isLocal()) {
-        coverManager.update(toSManga(), stream)
+        coverManager.update(url, stream)
         updateManga.awaitUpdateCoverLastModified(id)
     } else if (favorite) {
         coverCache.setCustomCoverToCache(this, stream)

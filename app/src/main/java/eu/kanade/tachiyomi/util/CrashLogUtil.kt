@@ -87,7 +87,7 @@ class CrashLogUtil(
             .map { extension ->
                 buildString {
                     appendLine("- ${extension.name}")
-                    appendLine("  Installed: ${extension.versionName} (lib ${extension.libVersion ?: "?"})")
+                    appendLine("  Installed: ${extension.versionName} (lib ${extension.apiVersion ?: "?"})")
                     append("  Not loaded: ${extension.reason.description}")
 
                     val reason = extension.reason
@@ -114,7 +114,7 @@ private val Extension.NotLoaded.Reason.description: String
         is Extension.NotLoaded.Reason.Untrusted -> "Untrusted"
         Extension.NotLoaded.Reason.Filtered -> "Filtered by content warning"
         Extension.NotLoaded.Reason.Unsigned -> "Unsigned"
-        Extension.NotLoaded.Reason.UnsupportedLibVersion -> "Unsupported lib version"
+        Extension.NotLoaded.Reason.UnsupportedApiVersion -> "Unsupported API version"
         Extension.NotLoaded.Reason.Malformed -> "Malformed"
         is Extension.NotLoaded.Reason.Failed -> "Failed ($message)"
     }

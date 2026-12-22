@@ -2,11 +2,11 @@ package eu.kanade.tachiyomi.ui.reader.loader
 
 import android.content.Context
 import android.net.Uri
+import app.himon.source.Source
 import com.hippo.unifile.UniFile
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.DownloadProvider
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.model.Page
+import eu.kanade.tachiyomi.data.page.Page
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import mihon.core.archive.archiveReader
@@ -57,7 +57,7 @@ internal class DownloadPageLoader(
     private suspend fun getPagesFromDirectory(): List<ReaderPage> {
         val pages = downloadManager.buildPageList(source, manga, chapter.chapter)
         return pages.map { page ->
-            ReaderPage(page.index, page.url, page.imageUrl) {
+            ReaderPage(page.index) {
                 context.contentResolver.openInputStream(page.uri ?: Uri.EMPTY)!!
             }.apply {
                 status = Page.State.Ready

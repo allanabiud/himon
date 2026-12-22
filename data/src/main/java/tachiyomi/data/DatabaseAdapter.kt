@@ -1,10 +1,12 @@
 package tachiyomi.data
 
 import app.cash.sqldelight.ColumnAdapter
-import eu.kanade.tachiyomi.source.model.UpdateStrategy
+import app.himon.source.model.CreatorRole
 import kotlinx.serialization.json.JsonObject
 import mihon.core.common.extensions.toByteArray
 import mihon.core.common.extensions.toJsonObject
+import tachiyomi.domain.chapter.model.ReleaseDate
+import tachiyomi.domain.manga.model.Creator
 import kotlin.time.Instant
 
 object InstantColumnAdapter : ColumnAdapter<Instant, Long> {
@@ -24,11 +26,22 @@ object StringListColumnAdapter : ColumnAdapter<List<String>, String> {
     )
 }
 
-object UpdateStrategyColumnAdapter : ColumnAdapter<UpdateStrategy, Long> {
-    override fun decode(databaseValue: Long): UpdateStrategy =
-        UpdateStrategy.entries.getOrElse(databaseValue.toInt()) { UpdateStrategy.ALWAYS_UPDATE }
+/** A line for each creator, their role first. */
+object CreatorsColumnAdapter : ColumnAdapter<List<Creator>, String> {
+    override fun decode(databaseValue: String): List<Creator> = databaseValue.lines().mapNotNull { line ->
+        val role = CreatorRole.entries.find { it.name == line.substringBefore(' ') } ?: return@mapNotNull null
+        Creator(line.substringAfter(' '), role)
+    }
 
-    override fun encode(value: UpdateStrategy): Long = value.ordinal.toLong()
+    override fun encode(value: List<Creator>): String =
+        value.joinToString("\n") { "${it.role.name} ${it.name.replace('\n', ' ')}" }
+}
+
+object ReleaseDateColumnAdapter : ColumnAdapter<ReleaseDate, String> {
+    override fun decode(databaseValue: String): ReleaseDate =
+        ReleaseDate.parse(databaseValue) ?: error("Invalid date $databaseValue")
+
+    override fun encode(value: ReleaseDate): String = value.toString()
 }
 
 object MemoColumnAdapter : ColumnAdapter<JsonObject, ByteArray> {

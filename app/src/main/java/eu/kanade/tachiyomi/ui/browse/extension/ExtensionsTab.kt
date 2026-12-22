@@ -77,7 +77,6 @@ fun extensionsTab(
                             WebViewRoute(
                                 url = it.baseUrl,
                                 initialTitle = it.name,
-                                sourceId = it.id,
                             ),
                         )
                     }

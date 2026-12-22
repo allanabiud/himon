@@ -13,16 +13,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.himon.source.model.Filter
 import eu.kanade.presentation.components.AdaptiveSheet
-import eu.kanade.tachiyomi.source.model.Filter
-import eu.kanade.tachiyomi.source.model.FilterList
 import tachiyomi.core.common.preference.TriState
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.CheckboxItem
 import tachiyomi.presentation.core.components.CollapsibleBox
-import tachiyomi.presentation.core.components.HeadingItem
 import tachiyomi.presentation.core.components.SelectItem
 import tachiyomi.presentation.core.components.SortItem
 import tachiyomi.presentation.core.components.TextItem
@@ -33,12 +35,12 @@ import tachiyomi.presentation.core.i18n.stringResource
 @Composable
 fun SourceFilterDialog(
     onDismissRequest: () -> Unit,
-    filters: FilterList,
+    filters: List<Filter>,
     onReset: () -> Unit,
     onFilter: () -> Unit,
-    onUpdate: (FilterList) -> Unit,
 ) {
-    val updateFilters = { onUpdate(filters) }
+    // The filters hold the choices themselves, which Compose can't see changing
+    var revision by remember { mutableIntStateOf(0) }
 
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
         LazyColumn {
@@ -70,55 +72,57 @@ fun SourceFilterDialog(
             }
 
             items(filters) {
-                FilterItem(it, updateFilters)
+                FilterItem(it, revision, onUpdate = { revision++ })
             }
         }
     }
 }
 
 @Composable
-private fun FilterItem(filter: Filter<*>, onUpdate: () -> Unit) {
+private fun FilterItem(filter: Filter, revision: Int, onUpdate: () -> Unit) {
     when (filter) {
-        is Filter.Header -> {
-            HeadingItem(filter.name)
-        }
-        is Filter.Separator -> {
-            HorizontalDivider()
-        }
-        is Filter.CheckBox -> {
+        is Filter.Toggle -> {
             CheckboxItem(
                 label = filter.name,
-                checked = filter.state,
+                checked = filter.isOn,
             ) {
-                filter.state = !filter.state
+                filter.isOn = !filter.isOn
                 onUpdate()
             }
         }
         is Filter.TriState -> {
             TriStateItem(
                 label = filter.name,
-                state = filter.state.toTriStateFilter(),
+                state = when (filter.state) {
+                    Filter.TriState.State.IGNORED -> TriState.DISABLED
+                    Filter.TriState.State.INCLUDED -> TriState.ENABLED_IS
+                    Filter.TriState.State.EXCLUDED -> TriState.ENABLED_NOT
+                },
             ) {
-                filter.state = filter.state.toTriStateFilter().next().toTriStateInt()
+                filter.state = when (filter.state) {
+                    Filter.TriState.State.IGNORED -> Filter.TriState.State.INCLUDED
+                    Filter.TriState.State.INCLUDED -> Filter.TriState.State.EXCLUDED
+                    Filter.TriState.State.EXCLUDED -> Filter.TriState.State.IGNORED
+                }
                 onUpdate()
             }
         }
         is Filter.Text -> {
             TextItem(
                 label = filter.name,
-                value = filter.state,
+                value = filter.text,
             ) {
-                filter.state = it
+                filter.text = it
                 onUpdate()
             }
         }
-        is Filter.Select<*> -> {
+        is Filter.Choice -> {
             SelectItem(
                 label = filter.name,
-                options = filter.values,
-                selectedIndex = filter.state,
+                options = filter.options.toTypedArray(),
+                selectedIndex = filter.selected,
             ) {
-                filter.state = it
+                filter.selected = it
                 onUpdate()
             }
         }
@@ -127,22 +131,13 @@ private fun FilterItem(filter: Filter<*>, onUpdate: () -> Unit) {
                 heading = filter.name,
             ) {
                 Column {
-                    filter.values.mapIndexed { index, item ->
-                        val sortAscending = filter.state?.ascending
-                            ?.takeIf { index == filter.state?.index }
+                    filter.options.forEachIndexed { index, option ->
                         SortItem(
-                            label = item,
-                            sortDescending = if (sortAscending != null) !sortAscending else null,
+                            label = option,
+                            sortDescending = if (index == filter.selected) !filter.isAscending else null,
                             onClick = {
-                                val ascending = if (index == filter.state?.index) {
-                                    !filter.state!!.ascending
-                                } else {
-                                    filter.state?.ascending ?: true
-                                }
-                                filter.state = Filter.Sort.Selection(
-                                    index = index,
-                                    ascending = ascending,
-                                )
+                                if (index == filter.selected) filter.isAscending = !filter.isAscending
+                                filter.selected = index
                                 onUpdate()
                             },
                         )
@@ -150,33 +145,14 @@ private fun FilterItem(filter: Filter<*>, onUpdate: () -> Unit) {
                 }
             }
         }
-        is Filter.Group<*> -> {
+        is Filter.Group -> {
             CollapsibleBox(
                 heading = filter.name,
             ) {
                 Column {
-                    filter.state
-                        .filterIsInstance<Filter<*>>()
-                        .map { FilterItem(filter = it, onUpdate = onUpdate) }
+                    filter.filters.forEach { FilterItem(it, revision, onUpdate) }
                 }
             }
         }
-    }
-}
-
-private fun Int.toTriStateFilter(): TriState {
-    return when (this) {
-        Filter.TriState.STATE_IGNORE -> TriState.DISABLED
-        Filter.TriState.STATE_INCLUDE -> TriState.ENABLED_IS
-        Filter.TriState.STATE_EXCLUDE -> TriState.ENABLED_NOT
-        else -> TriState.DISABLED
-    }
-}
-
-private fun TriState.toTriStateInt(): Int {
-    return when (this) {
-        TriState.DISABLED -> Filter.TriState.STATE_IGNORE
-        TriState.ENABLED_IS -> Filter.TriState.STATE_INCLUDE
-        TriState.ENABLED_NOT -> Filter.TriState.STATE_EXCLUDE
     }
 }

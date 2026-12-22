@@ -7,7 +7,7 @@ import kotlinx.serialization.protobuf.ProtoNumber
 import mihon.data.extension.model.NetworkExtensionStore.ContentWarning
 import mihon.data.extension.model.NetworkExtensionStore.ExtensionList
 import mihon.domain.extension.model.ExtensionStore
-import eu.kanade.tachiyomi.extension.model.Extension as TachiyomiExtension
+import eu.kanade.tachiyomi.extension.model.Extension as DomainExtension
 import mihon.domain.extension.model.ContentWarning as DomainContentWarning
 
 @SuppressLint("UnsafeOptInUsageError")
@@ -19,7 +19,7 @@ data class NetworkExtensionStore(
     @ProtoNumber(4) val contact: Contact,
     @ProtoNumber(101) val extensionList: ExtensionList?,
     @ProtoNumber(102) val extensionListUrl: String?,
-) : BaseNetworkExtensionStore {
+) {
     @Serializable
     data class Contact(
         @ProtoNumber(1) val website: String,
@@ -34,7 +34,7 @@ data class NetworkExtensionStore(
         @ProtoNumber(1) val name: String,
         @ProtoNumber(2) val packageName: String,
         @ProtoNumber(3) val resources: Resources,
-        @ProtoNumber(4) val extensionLib: String,
+        @ProtoNumber(4) val apiVersion: Int,
         @ProtoNumber(5) val versionCode: Long,
         @ProtoNumber(6) val versionName: String,
         @ProtoNumber(7) val contentWarning: ContentWarning,
@@ -77,7 +77,7 @@ data class NetworkExtensionStore(
         NSFW,
     }
 
-    override fun toExtensionStore(indexUrl: String): ExtensionStore {
+    fun toExtensionStore(indexUrl: String): ExtensionStore {
         return ExtensionStore(
             indexUrl = indexUrl,
             name = name,
@@ -87,21 +87,20 @@ data class NetworkExtensionStore(
                 website = contact.website,
                 discord = contact.discord,
             ),
-            isLegacy = false,
             extensionListUrl = extensionListUrl,
         )
     }
 }
 
-fun ExtensionList.toAvailableExtensions(store: ExtensionStore): List<TachiyomiExtension.Available> {
+fun ExtensionList.toAvailableExtensions(store: ExtensionStore): List<DomainExtension.Available> {
     return extensions.map { extension ->
         val lang = extension.sources.map { it.language }.toSet()
-        TachiyomiExtension.Available(
+        DomainExtension.Available(
             name = extension.name,
             pkgName = extension.packageName,
             apkUrl = extension.resources.apkUrl,
             iconUrl = extension.resources.iconUrl,
-            libVersion = extension.extensionLib.toDouble(),
+            apiVersion = extension.apiVersion,
             versionCode = extension.versionCode,
             versionName = extension.versionName,
             lang = if (lang.size == 1) lang.first() else "all",
@@ -112,7 +111,7 @@ fun ExtensionList.toAvailableExtensions(store: ExtensionStore): List<TachiyomiEx
                 else -> DomainContentWarning.SAFE
             },
             sources = extension.sources.map { source ->
-                TachiyomiExtension.Available.Source(
+                DomainExtension.Available.Source(
                     id = source.id,
                     name = source.name,
                     lang = source.language,

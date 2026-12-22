@@ -1,13 +1,12 @@
 package eu.kanade.domain.chapter.interactor
 
 import android.content.Context
+import app.himon.source.ProgressSync
+import app.himon.source.model.IssueProgress
+import app.himon.source.model.ReadingState
 import dev.zacsweers.metro.Inject
-import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.domain.chapter.service.ReadingProgressWorker
 import eu.kanade.domain.chapter.store.PendingProgressStore
-import eu.kanade.domain.manga.model.toSManga
-import eu.kanade.tachiyomi.source.ProgressSyncSource
-import eu.kanade.tachiyomi.source.model.ReadingProgress
 import kotlinx.coroutines.CancellationException
 import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
@@ -16,8 +15,12 @@ import tachiyomi.domain.chapter.model.ChapterUpdate
 import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.repository.MangaRepository
+import tachiyomi.domain.source.model.toSourceIssue
+import tachiyomi.domain.source.model.toSourceSeries
 import tachiyomi.domain.source.service.SourceManager
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 
 /**
  * Keeps the reading progress in sync with the sources that support it.
@@ -36,7 +39,7 @@ class SyncReadingProgress(
      */
     suspend fun queue(chapters: List<Chapter>) {
         val chapterIds = chapters.groupBy { it.mangaId }
-            .filterKeys { sourceManager.get(mangaRepository.getMangaById(it).source) is ProgressSyncSource }
+            .filterKeys { sourceManager.get(mangaRepository.getMangaById(it).source) is ProgressSync }
             .flatMap { (_, chapters) -> chapters.map { it.id } }
         if (chapterIds.isEmpty()) return
 
@@ -60,19 +63,10 @@ class SyncReadingProgress(
             .forEach { (id, chapters) ->
                 val manga = mangaRepository.getMangaById(id)
                 // Stays queued in case the extension comes back
-                val source = sourceManager.get(manga.source) as? ProgressSyncSource ?: return@forEach
+                val source = sourceManager.get(manga.source) ?: return@forEach
+                if (source !is ProgressSync) return@forEach
                 try {
-                    source.updateReadingProgress(
-                        manga = manga.toSManga(),
-                        progress = chapters.map {
-                            ReadingProgress(
-                                chapter = it.toSChapter(),
-                                page = it.lastPageRead,
-                                read = it.read,
-                                readAt = pending.getValue(it.id).toEpochMilliseconds(),
-                            )
-                        },
-                    )
+                    send(source, manga, chapters.associateWith { pending.getValue(it.id) })
                     pendingProgressStore.remove(chapters.associate { it.id to pending.getValue(it.id) })
                 } catch (e: CancellationException) {
                     throw e
@@ -89,14 +83,14 @@ class SyncReadingProgress(
      */
     suspend fun pull(manga: Manga) {
         try {
-            val source = sourceManager.get(manga.source) as? ProgressSyncSource ?: return
+            val source = sourceManager.get(manga.source) as? ProgressSync ?: return
             push(manga.id)
 
             val chapters = chapterRepository.getChapterByMangaId(manga.id)
             if (chapters.isEmpty()) return
 
-            val progress = source.getReadingProgress(manga.toSManga(), chapters.map { it.toSChapter() })
-                .associateBy { it.chapter.url }
+            val progress = source.getProgress(manga.toSourceSeries(), chapters.map { it.toSourceIssue() })
+                .associateBy { it.issue.key }
             // Read after the request, as the user may have kept reading during it
             val pending = pendingProgressStore.getAll()
             val updates = chapters
@@ -111,16 +105,49 @@ class SyncReadingProgress(
     }
 
     /**
+     * Sends the progress of [chapters], made at the time each is mapped to, unless the source has newer progress from
+     * another device.
+     */
+    private suspend fun send(source: ProgressSync, manga: Manga, chapters: Map<Chapter, Instant>) {
+        val series = manga.toSourceSeries()
+        val issues = chapters.keys.associateWith { it.toSourceIssue() }
+        val remote = source.getProgress(series, issues.values.toList()).associateBy { it.issue.key }
+        val toSend = chapters.filter { (chapter, changedAt) ->
+            val remoteReadAt = remote[chapter.url]?.readAt
+            remoteReadAt == null || remoteReadAt <= changedAt + CLOCK_TOLERANCE
+        }
+        if (toSend.isEmpty()) return
+
+        source.setProgress(
+            series,
+            toSend.map { (chapter, changedAt) ->
+                val state = when {
+                    chapter.read -> ReadingState.Finished
+                    chapter.lastPageRead > 0 -> ReadingState.OnPage(chapter.lastPageRead)
+                    else -> ReadingState.Unread
+                }
+                IssueProgress(issues.getValue(chapter), state, changedAt)
+            },
+        )
+    }
+
+    /**
      * The source can't tell a chapter that was never synced from one marked as unread, so it never removes progress.
      */
-    private fun getUpdate(chapter: Chapter, progress: ReadingProgress): ChapterUpdate? {
-        val newRead = chapter.read || progress.read
-        val newPage = if (progress.page > 0) progress.page else chapter.lastPageRead
+    private fun getUpdate(chapter: Chapter, progress: IssueProgress): ChapterUpdate? {
+        val state = progress.state
+        val newRead = chapter.read || state is ReadingState.Finished
+        val newPage = (state as? ReadingState.OnPage)?.index?.takeIf { it > 0 } ?: chapter.lastPageRead
         if (newRead == chapter.read && newPage == chapter.lastPageRead) return null
 
         return ChapterUpdate(chapter.id) {
             read = newRead
             lastPageRead = newPage
         }
+    }
+
+    private companion object {
+        /** How far the clocks of this device and the source's may be apart. */
+        val CLOCK_TOLERANCE = 5.minutes
     }
 }

@@ -3,6 +3,7 @@ package eu.kanade.tachiyomi.data.coil
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Rect
+import app.himon.source.Source
 import ca.mpreg.imagedecoder.ImageDecoder
 import coil3.ImageLoader
 import coil3.decode.DataSource
@@ -13,12 +14,9 @@ import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
 import coil3.key.Keyer
 import coil3.request.Options
-import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.tachiyomi.data.download.DownloadProvider
-import eu.kanade.tachiyomi.network.GET
 import eu.kanade.tachiyomi.network.awaitSuccess
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.source.isOnline
 import eu.kanade.tachiyomi.ui.reader.loader.ArchivePageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.DirectoryPageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.EpubPageLoader
@@ -26,8 +24,6 @@ import eu.kanade.tachiyomi.ui.reader.loader.PageLoader
 import eu.kanade.tachiyomi.util.system.activeNetworkState
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.contentOrNull
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
 import mihon.data.cache.ChapterCache
@@ -35,6 +31,7 @@ import okio.Buffer
 import okio.FileSystem
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.library.service.LibraryPreferences
+import tachiyomi.domain.source.model.toSourceIssue
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
 import tachiyomi.source.local.io.Format
@@ -95,8 +92,8 @@ class IssueThumbnailFetcher(
             } finally {
                 loader.recycle()
             }
-            source is HttpSource && !canLoadOnline() -> error("Not connected to Wi-Fi")
-            source is HttpSource -> onlineRequests.withPermit { createThumbnail(openOnlinePage(source)) }
+            source.isOnline() && !canLoadOnline() -> error("Not connected to Wi-Fi")
+            source.isOnline() -> onlineRequests.withPermit { createThumbnail(openOnlinePage(source)) }
             else -> error("No pages available")
         }
         writeToDiskCache(thumbnail)
@@ -114,7 +111,7 @@ class IssueThumbnailFetcher(
     private suspend fun getLocalPageLoader(source: Source): PageLoader? {
         val chapter = data.chapter
         if (source is LocalSource) {
-            return when (val format = source.getFormat(chapter.toSChapter())) {
+            return when (val format = source.getFormat(chapter.url)) {
                 is Format.Directory -> DirectoryPageLoader(format.file)
                 is Format.Archive -> ArchivePageLoader(format.file.archiveReader(context))
                 is Format.Epub -> EpubPageLoader(format.file.epubReader(context))
@@ -132,21 +129,19 @@ class IssueThumbnailFetcher(
     }
 
     // Goes through the reader's cache, so opening the issue afterwards doesn't download the page again
-    private suspend fun openOnlinePage(source: HttpSource): InputStream {
+    private suspend fun openOnlinePage(source: Source): InputStream {
         val chapter = data.chapter
-        val coverUrl = (chapter.memo[COVER_URL_KEY] as? JsonPrimitive)?.contentOrNull
-        if (coverUrl != null) {
-            val url = if (coverUrl.startsWith("/")) source.baseUrl + coverUrl else coverUrl
-            return source.client.newCall(GET(url, source.headers)).awaitSuccess().body.byteStream()
+        chapter.coverUrl?.let {
+            return source.client.newCall(source.imageRequest(it)).awaitSuccess().body.byteStream()
         }
 
-        val pages = chapterCache.getPageList(chapter)
-            ?: source.getPageList(chapter.toSChapter()).also { chapterCache.putPageList(chapter, it) }
-        val page = pages.first()
-        val imageUrl = page.imageUrl?.ifEmpty { null }
-            ?: source.getImageUrl(page).also { page.imageUrl = it }
+        val imageUrls = chapterCache.getPageList(chapter)
+            ?: source.getPages(chapter.toSourceIssue()).map {
+                it.imageUrl
+            }.also { chapterCache.putPageList(chapter, it) }
+        val imageUrl = imageUrls.first()
         val file = chapterCache.getImageFile(imageUrl)
-            ?: chapterCache.putImage(imageUrl, source.getImage(page))
+            ?: chapterCache.putImage(imageUrl, source.client.newCall(source.imageRequest(imageUrl)).awaitSuccess())
         return file.inputStream()
     }
 
@@ -198,7 +193,6 @@ class IssueThumbnailFetcher(
     }
 
     private companion object {
-        const val COVER_URL_KEY = "himon.cover_url"
         const val MIME_TYPE = "image/jpeg"
         const val THUMBNAIL_WIDTH = 400
         const val MAX_HEIGHT_RATIO = 2

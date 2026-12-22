@@ -2,11 +2,11 @@ package eu.kanade.tachiyomi.data.download
 
 import android.content.ContentResolver
 import android.content.Context
+import app.himon.source.Source
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.util.lang.Hash.md5
 import eu.kanade.tachiyomi.util.storage.DiskUtil
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +21,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.source.model.visualName
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.i18n.MR
 import java.io.IOException
@@ -199,7 +200,7 @@ class DownloadProvider(
      */
     fun getSourceDirName(source: Source): String {
         return DiskUtil.buildValidFilename(
-            source.toString(),
+            source.visualName,
             disallowNonAscii = libraryPreferences.disallowNonAsciiFilenames.get(),
         )
     }

@@ -85,7 +85,7 @@ class ExtensionManager(
                 .groupBy { it.pkgName to it.store.signingKey }
                 .values
                 .map { listings ->
-                    listings.maxWith(compareBy<Extension.Available> { it.versionCode }.thenBy { it.libVersion })
+                    listings.maxBy { it.versionCode }
                 }
         }
         .stateIn(scope, SharingStarted.Lazily, emptyList())

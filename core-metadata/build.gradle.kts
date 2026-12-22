@@ -10,7 +10,7 @@ android {
 }
 
 dependencies {
-    implementation(projects.sourceApi)
+    implementation(projects.extensionApi)
 
     implementation(libs.bundles.serialization)
 }

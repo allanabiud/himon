@@ -18,8 +18,8 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEventBus
+import app.himon.source.Source
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
-import eu.kanade.domain.manga.model.toSManga
 import eu.kanade.presentation.browse.components.RemoveMangaDialog
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
 import eu.kanade.presentation.manga.ChapterSettingsDialog
@@ -30,9 +30,8 @@ import eu.kanade.presentation.manga.components.DeleteChaptersDialog
 import eu.kanade.presentation.manga.components.MangaCoverDialog
 import eu.kanade.presentation.manga.components.ScanlatorFilterDialog
 import eu.kanade.presentation.manga.components.issueGridColumnChoices
-import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.isLocalOrStub
-import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.source.isOnline
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSearchEvent
 import eu.kanade.tachiyomi.ui.home.TabEvent
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
@@ -59,6 +58,7 @@ import mihon.presentation.core.util.isTabletUi
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.source.model.toSourceSeries
 import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.collectAsState
 
@@ -86,18 +86,12 @@ fun MangaScreen(
     }
 
     val successState = state as MangaViewModel.State.Success
-    val isHttpSource = remember { successState.source is HttpSource }
+    val seriesUrl = remember(successState.manga.url, successState.source) {
+        getMangaUrl(successState.manga, successState.source)
+    }
 
-    LaunchedEffect(successState.manga, viewModel.source) {
-        if (isHttpSource) {
-            try {
-                withContext(Dispatchers.IO) {
-                    setAssistUrl(getMangaUrl(viewModel.manga, viewModel.source))
-                }
-            } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to get manga URL" }
-            }
-        }
+    LaunchedEffect(seriesUrl) {
+        if (seriesUrl != null) setAssistUrl(seriesUrl)
     }
 
     val issueGridColumns by viewModel.issueGridColumns.collectAsState()
@@ -121,27 +115,17 @@ fun MangaScreen(
             }
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         },
-        onWebViewClicked = {
-            openMangaInWebView(
-                navigator,
-                viewModel.manga,
-                viewModel.source,
-            )
-        }.takeIf { isHttpSource },
-        onWebViewLongClicked = {
-            copyMangaUrl(
-                context,
-                viewModel.manga,
-                viewModel.source,
-            )
-        }.takeIf { isHttpSource },
+        onWebViewClicked = seriesUrl?.let {
+            { navigator.push(WebViewRoute(url = it, initialTitle = successState.manga.title)) }
+        },
+        onWebViewLongClicked = seriesUrl?.let { { context.copyToClipboard(it, it) } },
         onTagSearch = { performGenreSearch(navigator, resultEventBus, it, viewModel.source!!) },
         onFilterButtonClicked = viewModel::showSettingsDialog,
         onRefresh = viewModel::fetchAllFromSource,
         onContinueReading = { continueReading(context, viewModel.getNextUnreadChapter()) },
         onSearch = { query, global -> performSearch(navigator, resultEventBus, query, global) },
         onCoverClicked = viewModel::showCoverDialog,
-        onShareClicked = { shareManga(context, viewModel.manga, viewModel.source) }.takeIf { isHttpSource },
+        onShareClicked = seriesUrl?.let { { shareUrl(context, it) } },
         onDownloadActionClicked = viewModel::runDownloadAction.takeIf { !successState.source.isLocalOrStub() },
         onEditCategoryClicked = viewModel::showChangeCategoryDialog.takeIf { successState.manga.favorite },
         onMigrateClicked = {
@@ -279,35 +263,16 @@ private fun openChapter(context: Context, chapter: Chapter) {
     context.startActivity(ReaderActivity.newIntent(context, chapter.mangaId, chapter.id))
 }
 
-private fun getMangaUrl(manga_: Manga?, source_: Source?): String? {
-    val manga = manga_ ?: return null
-    val source = source_ as? HttpSource ?: return null
-
-    return try {
-        source.getMangaUrl(manga.toSManga())
-    } catch (e: Exception) {
-        null
-    }
+private fun getMangaUrl(manga: Manga, source: Source): String? = try {
+    source.getWebUrl(manga.toSourceSeries())
+} catch (e: Exception) {
+    source.logcat(LogPriority.ERROR, e) { "Failed to get the URL of ${manga.title}" }
+    null
 }
 
-private fun openMangaInWebView(navigator: Navigator, manga_: Manga?, source_: Source?) {
-    getMangaUrl(manga_, source_)?.let { url ->
-        navigator.push(
-            WebViewRoute(
-                url = url,
-                initialTitle = manga_?.title,
-                sourceId = source_?.id,
-            ),
-        )
-    }
-}
-
-private fun shareManga(context: Context, manga_: Manga?, source_: Source?) {
+private fun shareUrl(context: Context, url: String) {
     try {
-        getMangaUrl(manga_, source_)?.let { url ->
-            val intent = url.toUri().toShareIntent(context, type = "text/plain")
-            context.startActivity(intent)
-        }
+        context.startActivity(url.toUri().toShareIntent(context, type = "text/plain"))
     } catch (e: Exception) {
         context.toast(e.message)
     }
@@ -352,20 +317,10 @@ private fun performGenreSearch(
     genreName: String,
     source: Source,
 ) {
-    if (navigator.previous is BrowseSourceRoute && source is HttpSource) {
+    if (navigator.previous is BrowseSourceRoute && source.isOnline()) {
         navigator.pop()
         resultEventBus.sendResult(BrowseSearchEvent(genreName, genre = true))
     } else {
         performSearch(navigator, resultEventBus, genreName, global = false)
     }
-}
-
-/**
- * Copy Manga URL to Clipboard
- */
-private fun copyMangaUrl(context: Context, manga_: Manga?, source_: Source?) {
-    val manga = manga_ ?: return
-    val source = source_ as? HttpSource ?: return
-    val url = source.getMangaUrl(manga.toSManga())
-    context.copyToClipboard(url, url)
 }

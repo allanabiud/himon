@@ -43,7 +43,6 @@ import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.presentation.browse.components.SourceIcon
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
-import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -353,16 +352,14 @@ class MigrationConfigViewModel(
         val includedSources = sourcePreferences.migrationSources.get()
         val disabledSources = sourcePreferences.disabledSources.get()
             .mapNotNull { it.toLongOrNull() }
-        val sources = sourceManager.getAll()
+        val sources = sourceManager.getOnlineSources()
             .asSequence()
-            .filterIsInstance<HttpSource>()
-            .filter { it.lang in languages }
+            .filter { it.language in languages }
             .map {
                 val source = Source(
                     id = it.id,
-                    lang = it.lang,
+                    lang = it.language,
                     name = it.name,
-                    supportsLatest = false,
                     isStub = false,
                 )
                 MigrationSource(

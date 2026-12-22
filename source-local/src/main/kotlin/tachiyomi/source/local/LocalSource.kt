@@ -1,35 +1,30 @@
 package tachiyomi.source.local
 
 import android.content.Context
+import app.himon.source.Source
+import app.himon.source.model.Filter
+import app.himon.source.model.Listing
+import app.himon.source.model.Page
+import app.himon.source.model.SeriesPage
+import app.himon.source.model.SeriesUpdate
+import app.himon.source.model.SourceIssue
+import app.himon.source.model.SourceSeries
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.UnmeteredSource
-import eu.kanade.tachiyomi.source.model.FilterList
-import eu.kanade.tachiyomi.source.model.MangasPage
-import eu.kanade.tachiyomi.source.model.Page
-import eu.kanade.tachiyomi.source.model.SChapter
-import eu.kanade.tachiyomi.source.model.SManga
-import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import eu.kanade.tachiyomi.util.lang.compareToCaseInsensitiveNaturalOrder
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.supervisorScope
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromStream
 import logcat.LogPriority
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
 import nl.adaptivity.xmlutil.core.AndroidXmlReader
 import nl.adaptivity.xmlutil.serialization.XML
+import okhttp3.OkHttpClient
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.storage.extension
 import tachiyomi.core.common.storage.nameWithoutExtension
@@ -38,12 +33,8 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.core.metadata.comicinfo.COMIC_INFO_FILE
 import tachiyomi.core.metadata.comicinfo.ComicInfo
 import tachiyomi.core.metadata.comicinfo.copyFromComicInfo
-import tachiyomi.core.metadata.comicinfo.getComicInfo
-import tachiyomi.core.metadata.tachiyomi.MangaDetails
-import tachiyomi.domain.chapter.service.ChapterRecognition
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
-import tachiyomi.source.local.filter.OrderBy
 import tachiyomi.source.local.image.LocalCoverManager
 import tachiyomi.source.local.io.Archive
 import tachiyomi.source.local.io.Format
@@ -52,6 +43,7 @@ import tachiyomi.source.local.metadata.fillMetadata
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Instant
 import tachiyomi.domain.source.model.Source as DomainSource
 
 @Inject
@@ -60,172 +52,113 @@ class LocalSource(
     private val context: Context,
     private val fileSystem: LocalSourceFileSystem,
     private val coverManager: LocalCoverManager,
-    private val json: Json,
     private val xml: XML,
-) : Source, UnmeteredSource {
-
-    @Suppress("PrivatePropertyName")
-    private val PopularFilters = FilterList(OrderBy.Popular(context))
-
-    @Suppress("PrivatePropertyName")
-    private val LatestFilters = FilterList(OrderBy.Latest(context))
+) : Source() {
 
     override val name: String = context.stringResource(MR.strings.local_source)
 
     override val id: Long = ID
 
-    override val lang: String = "other"
+    override val isPersonalServer: Boolean = true
 
-    override fun toString() = name
+    override val client: OkHttpClient
+        get() = error("The local source has no client")
 
-    override val supportsLatest: Boolean = true
+    private val all = Listing("all", context.stringResource(MR.strings.all))
 
-    // Browse related
-    override suspend fun getPopularManga(page: Int) = getSearchManga(page, "", PopularFilters)
+    private val recent = Listing("recent", context.stringResource(MR.strings.latest))
 
-    override suspend fun getLatestUpdates(page: Int) = getSearchManga(page, "", LatestFilters)
+    override val listings: List<Listing> = listOf(all, recent)
 
-    override suspend fun getSearchManga(page: Int, query: String, filters: FilterList): MangasPage = withContext(
-        Dispatchers.IO,
-    ) {
-        val lastModifiedLimit = if (filters === LatestFilters) {
-            System.currentTimeMillis() - LATEST_THRESHOLD
+    override suspend fun browse(listing: Listing, page: Int): SeriesPage = withContext(Dispatchers.IO) {
+        val directories = getSeriesDirectories()
+        if (listing.key == recent.key) {
+            val limit = System.currentTimeMillis() - LATEST_THRESHOLD
+            directories.filter { it.lastModified() >= limit }.sortedByDescending(UniFile::lastModified)
         } else {
-            0L
+            directories.sortedByName()
+        }
+            .toSeriesPage()
+    }
+
+    override suspend fun getFilters(): List<Filter> = listOf(
+        Filter.Sort(
+            context.stringResource(MR.strings.local_filter_order_by),
+            listOf(context.stringResource(MR.strings.title), context.stringResource(MR.strings.date)),
+        ),
+    )
+
+    override suspend fun search(query: String, filters: List<Filter>, page: Int): SeriesPage =
+        withContext(Dispatchers.IO) {
+            val directories = getSeriesDirectories().filter { it.name.orEmpty().contains(query, ignoreCase = true) }
+            val sort = filters.firstNotNullOfOrNull { it as? Filter.Sort }
+            val sorted = if (sort?.selected == 1) {
+                directories.sortedBy(UniFile::lastModified)
+            } else {
+                directories.sortedByName()
+            }
+            (if (sort?.isAscending == false) sorted.reversed() else sorted).toSeriesPage()
         }
 
-        var mangaDirs = fileSystem.getFilesInBaseDirectory()
-            // Filter out files that are hidden and is not a folder
-            .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
-            .distinctBy { it.name }
-            .filter {
-                if (lastModifiedLimit == 0L && query.isBlank()) {
-                    true
-                } else if (lastModifiedLimit == 0L) {
-                    it.name.orEmpty().contains(query, ignoreCase = true)
-                } else {
-                    it.lastModified() >= lastModifiedLimit
-                }
-            }
+    private fun getSeriesDirectories(): List<UniFile> = fileSystem.getFilesInBaseDirectory()
+        // Filter out files that are hidden and is not a folder
+        .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
+        .distinctBy { it.name }
 
-        filters.forEach { filter ->
-            when (filter) {
-                is OrderBy.Popular -> {
-                    mangaDirs = if (filter.state!!.ascending) {
-                        mangaDirs.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
-                    } else {
-                        mangaDirs.sortedWith(compareByDescending(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
-                    }
-                }
-                is OrderBy.Latest -> {
-                    mangaDirs = if (filter.state!!.ascending) {
-                        mangaDirs.sortedBy(UniFile::lastModified)
-                    } else {
-                        mangaDirs.sortedByDescending(UniFile::lastModified)
-                    }
-                }
-                else -> {
-                    /* Do nothing */
-                }
+    private fun List<UniFile>.sortedByName() =
+        sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
+
+    private suspend fun List<UniFile>.toSeriesPage(): SeriesPage = coroutineScope {
+        val series = map { directory ->
+            async {
+                val name = directory.name.orEmpty()
+                SourceSeries(name, name).apply { cover = coverManager.find(name)?.uri?.toString() }
             }
         }
-
-        val mangas = mangaDirs
-            .map { mangaDir ->
-                async {
-                    SManga.create().apply {
-                        title = mangaDir.name.orEmpty()
-                        url = mangaDir.name.orEmpty()
-
-                        // Try to find the cover
-                        coverManager.find(mangaDir.name.orEmpty())?.let {
-                            thumbnail_url = it.uri.toString()
-                        }
-                    }
-                }
-            }
             .awaitAll()
-
-        MangasPage(mangas, false)
+        SeriesPage(series, false)
     }
 
-    override suspend fun getMangaUpdate(
-        manga: SManga,
-        chapters: List<SChapter>,
-        fetchDetails: Boolean,
-        fetchChapters: Boolean,
-    ): SMangaUpdate = supervisorScope {
-        val asyncManga = if (fetchDetails) async { getMangaDetails(manga) } else null
-        val asyncChapters = if (fetchChapters) async { getChapterList(manga) } else null
-        SMangaUpdate(asyncManga?.await() ?: manga, asyncChapters?.await() ?: chapters)
-    }
-
-    // Manga details related
-    private suspend fun getMangaDetails(manga: SManga): SManga = withContext(Dispatchers.IO) {
-        coverManager.find(manga.url)?.let {
-            manga.thumbnail_url = it.uri.toString()
+    override suspend fun getSeries(series: SourceSeries, known: List<SourceIssue>): SeriesUpdate =
+        withContext(Dispatchers.IO) {
+            setDetails(series)
+            SeriesUpdate(series, getIssues(series))
         }
 
-        // Augment manga details based on metadata files
-        try {
-            val mangaDir = fileSystem.getMangaDirectory(manga.url) ?: error("${manga.url} is not a valid directory")
-            val mangaDirFiles = mangaDir.listFiles().orEmpty()
+    private fun setDetails(series: SourceSeries) {
+        coverManager.find(series.key)?.let {
+            series.cover = it.uri.toString()
+        }
 
-            val comicInfoFile = mangaDirFiles
-                .firstOrNull { it.name == COMIC_INFO_FILE }
-            val noXmlFile = mangaDirFiles
-                .firstOrNull { it.name == ".noxml" }
-            val legacyJsonDetailsFile = mangaDirFiles
-                .firstOrNull { it.extension == "json" }
+        // Augment details based on metadata files
+        try {
+            val directory = fileSystem.getMangaDirectory(series.key) ?: error("${series.key} is not a valid directory")
+            val files = directory.listFiles().orEmpty()
+
+            val comicInfoFile = files.firstOrNull { it.name == COMIC_INFO_FILE }
+            val noXmlFile = files.firstOrNull { it.name == ".noxml" }
 
             when {
                 // Top level ComicInfo.xml
                 comicInfoFile != null -> {
                     noXmlFile?.delete()
-                    setMangaDetailsFromComicInfoFile(comicInfoFile.openInputStream(), manga)
+                    series.copyFromComicInfo(parseComicInfo(comicInfoFile.openInputStream()))
                 }
 
-                // Old custom JSON format
-                // TODO: remove support for this entirely after a while
-                legacyJsonDetailsFile != null -> {
-                    json.decodeFromStream<MangaDetails>(legacyJsonDetailsFile.openInputStream()).run {
-                        title?.let { manga.title = it }
-                        author?.let { manga.author = it }
-                        artist?.let { manga.artist = it }
-                        description?.let { manga.description = it }
-                        genre?.let { manga.genre = it.joinToString() }
-                        status?.let { manga.status = it }
-                    }
-                    // Replace with ComicInfo.xml file
-                    val comicInfo = manga.getComicInfo()
-                    mangaDir
-                        .createFile(COMIC_INFO_FILE)
-                        ?.openOutputStream()
-                        ?.use {
-                            val comicInfoString = xml.encodeToString(ComicInfo.serializer(), comicInfo)
-                            it.write(comicInfoString.toByteArray())
-                            legacyJsonDetailsFile.delete()
-                        }
-                }
-
-                // Copy ComicInfo.xml from chapter archive to top level if found
+                // Copy ComicInfo.xml from an issue's archive to top level if found
                 noXmlFile == null -> {
-                    val chapterArchives = mangaDirFiles.filter(Archive::isSupported)
-
-                    val copiedFile = copyComicInfoFileFromChapters(chapterArchives, mangaDir)
+                    val copiedFile = copyComicInfoFileFromChapters(files.filter(Archive::isSupported), directory)
                     if (copiedFile != null) {
-                        setMangaDetailsFromComicInfoFile(copiedFile.openInputStream(), manga)
+                        series.copyFromComicInfo(parseComicInfo(copiedFile.openInputStream()))
                     } else {
                         // Avoid re-scanning
-                        mangaDir.createFile(".noxml")
+                        directory.createFile(".noxml")
                     }
                 }
             }
-        } catch (e: Throwable) {
-            logcat(LogPriority.ERROR, e) { "Error setting manga details from local metadata for ${manga.title}" }
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Error setting details from local metadata for ${series.title}" }
         }
-
-        return@withContext manga
     }
 
     private fun <T> getComicInfoForChapter(chapter: UniFile, block: (InputStream) -> T): T? {
@@ -262,91 +195,43 @@ class LocalSource(
         }
     }
 
-    private fun setMangaDetailsFromComicInfoFile(stream: InputStream, manga: SManga) {
-        manga.copyFromComicInfo(parseComicInfo(stream))
-    }
-
-    private fun setChapterDetailsFromComicInfoFile(stream: InputStream, chapter: SChapter) {
-        val comicInfo = parseComicInfo(stream)
-
-        comicInfo.title?.let { chapter.name = it.value }
-        comicInfo.number?.value?.toFloatOrNull()?.let { chapter.chapter_number = it }
-        comicInfo.translator?.let { chapter.scanlator = it.value }
-
-        // only bother with partial dates if the year is not null, abandon date parsing otherwise
-        val year = comicInfo.year?.value?.takeIf { it > 0 }?.toString()?.padStart(4, '0') ?: return
-        val month = (comicInfo.month?.value?.coerceIn(1, 12) ?: 1).toString().padStart(2, '0')
-        val day = (comicInfo.day?.value?.coerceIn(1, 31) ?: 1).toString().padStart(2, '0')
-
-        val dateInstant = try {
-            LocalDate.parse("$year-$month-$day").atStartOfDayIn(TimeZone.currentSystemDefault())
-        } catch (e: Exception) {
-            logcat(LogPriority.ERROR, e)
-            null
-        }
-        dateInstant?.let { chapter.date_upload = it.toEpochMilliseconds() }
-    }
-
-    // Chapters
-    private suspend fun getChapterList(manga: SManga): List<SChapter> = withContext(Dispatchers.IO) {
-        val chapters = fileSystem.getFilesInMangaDirectory(manga.url)
+    private fun getIssues(series: SourceSeries): List<SourceIssue> {
+        val issues = fileSystem.getFilesInMangaDirectory(series.key)
             // Only keep supported formats
             .filterNot { it.name.orEmpty().startsWith('.') }
             .filter { it.isDirectory || Archive.isSupported(it) || it.extension.equals("epub", true) }
-            .map { chapterFile ->
-                SChapter.create().apply {
-                    url = "${manga.url}/${chapterFile.name}"
-                    name = if (chapterFile.isDirectory) {
-                        chapterFile.name
-                    } else {
-                        chapterFile.nameWithoutExtension
-                    }.orEmpty()
-                    date_upload = chapterFile.lastModified()
-                    chapter_number = ChapterRecognition
-                        .parseChapterNumber(manga.title, this.name, this.chapter_number.toDouble())
-                        .toFloat()
+            .map { file ->
+                val name = if (file.isDirectory) file.name else file.nameWithoutExtension
+                SourceIssue("${series.key}/${file.name}", name.orEmpty()).apply {
+                    addedAt = Instant.fromEpochMilliseconds(file.lastModified())
 
                     try {
-                        val format = Format.valueOf(chapterFile)
+                        val format = Format.valueOf(file)
                         if (format is Format.Epub) {
-                            format.file.epubReader(context).use { epub ->
-                                epub.fillMetadata(manga, this)
-                            }
+                            format.file.epubReader(context).use { it.fillMetadata(series, this) }
                         } else {
-                            getComicInfoForChapter(chapterFile) { stream ->
-                                setChapterDetailsFromComicInfoFile(stream, this)
-                            }
+                            getComicInfoForChapter(file) { copyFromComicInfo(parseComicInfo(it)) }
                         }
-                    } catch (e: CancellationException) {
-                        throw e
                     } catch (e: Exception) {
-                        logcat(LogPriority.ERROR, e) { "Failed to read metadata for ${chapterFile.name}" }
+                        logcat(LogPriority.ERROR, e) { "Failed to read metadata for ${file.name}" }
                     }
                 }
             }
-            .sortedWith { c1, c2 ->
-                c2.name.compareToCaseInsensitiveNaturalOrder(c1.name)
-            }
+            .sortedWith { a, b -> a.name.compareToCaseInsensitiveNaturalOrder(b.name) }
 
-        // Copy the cover from the first chapter found if not available
-        if (manga.thumbnail_url.isNullOrBlank()) {
-            chapters.lastOrNull()?.let { chapter ->
-                updateCover(chapter, manga)
-            }
+        // Copy the cover from the first issue found if not available
+        if (series.cover.isNullOrBlank()) {
+            issues.firstOrNull()?.let { series.cover = createCover(it, series)?.uri?.toString() }
         }
 
-        chapters
+        return issues
     }
 
-    // Filters
-    override fun getFilterList() = FilterList(OrderBy.Popular(context))
+    override suspend fun getPages(issue: SourceIssue): List<Page> = throw UnsupportedOperationException("Unused")
 
-    // Unused stuff
-    override suspend fun getPageList(chapter: SChapter): List<Page> = throw UnsupportedOperationException("Unused")
-
-    fun getFormat(chapter: SChapter): Format {
+    fun getFormat(issueKey: String): Format {
         try {
-            val (mangaDirName, chapterName) = chapter.url.split('/', limit = 2)
+            val (mangaDirName, chapterName) = issueKey.split('/', limit = 2)
             return fileSystem.getBaseDirectory()
                 ?.findFile(mangaDirName)
                 ?.findFile(chapterName)
@@ -359,9 +244,9 @@ class LocalSource(
         }
     }
 
-    private fun updateCover(chapter: SChapter, manga: SManga): UniFile? {
+    private fun createCover(issue: SourceIssue, series: SourceSeries): UniFile? {
         return try {
-            when (val format = getFormat(chapter)) {
+            when (val format = getFormat(issue.key)) {
                 is Format.Directory -> {
                     val entry = format.file.listFiles()
                         ?.sortedWith { f1, f2 ->
@@ -373,7 +258,7 @@ class LocalSource(
                             !it.isDirectory && ImageUtil.isImage(it.name) { it.openInputStream() }
                         }
 
-                    entry?.let { coverManager.update(manga, it.openInputStream()) }
+                    entry?.let { coverManager.update(series.key, it.openInputStream()) }
                 }
                 is Format.Archive -> {
                     format.file.archiveReader(context).use { reader ->
@@ -383,19 +268,19 @@ class LocalSource(
                                 .find { it.isFile && ImageUtil.isImage(it.name) { reader.getInputStream(it.name)!! } }
                         }
 
-                        entry?.let { coverManager.update(manga, reader.getInputStream(it.name)!!) }
+                        entry?.let { coverManager.update(series.key, reader.getInputStream(it.name)!!) }
                     }
                 }
                 is Format.Epub -> {
                     format.file.epubReader(context).use { epub ->
                         val entry = epub.getImagesFromPages().firstOrNull()
 
-                        entry?.let { coverManager.update(manga, epub.getInputStream(it)!!) }
+                        entry?.let { coverManager.update(series.key, epub.getInputStream(it)!!) }
                     }
                 }
             }
         } catch (e: Throwable) {
-            logcat(LogPriority.ERROR, e) { "Error updating cover for ${manga.title}" }
+            logcat(LogPriority.ERROR, e) { "Error updating cover for ${series.title}" }
             null
         }
     }

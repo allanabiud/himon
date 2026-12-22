@@ -1,12 +1,12 @@
 package eu.kanade.tachiyomi.source
 
+import app.himon.source.Source
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.extension.ExtensionManager
-import eu.kanade.tachiyomi.source.online.HttpSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,8 +90,8 @@ class AndroidSourceManager(
         return sourcesMap().values.toList()
     }
 
-    override suspend fun getOnlineSources(): List<HttpSource> {
-        return sourcesMap().values.filterIsInstance<HttpSource>()
+    override suspend fun getOnlineSources(): List<Source> {
+        return sourcesMap().values.filter { it.isOnline() }
     }
 
     override suspend fun getStubSources(): List<StubSource> {
@@ -103,7 +103,7 @@ class AndroidSourceManager(
         scope.launch {
             val dbSource = sourceRepository.getStubSource(source.id)
             if (dbSource == source) return@launch
-            sourceRepository.upsertStubSource(source.id, source.lang, source.name)
+            sourceRepository.upsertStubSource(source.id, source.language, source.name)
             if (dbSource != null) {
                 downloadManager.value.renameSource(dbSource, source)
             }
@@ -118,6 +118,6 @@ class AndroidSourceManager(
             registerStubSource(it)
             return it
         }
-        return StubSource(id = id, lang = "", name = "")
+        return StubSource(id = id, language = "", name = "")
     }
 }

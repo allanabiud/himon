@@ -1,22 +1,21 @@
-import eu.kanade.tachiyomi.source.model.UpdateStrategy;
+import app.himon.source.model.ReadingDirection;
 import kotlin.Boolean;
+import kotlin.Int;
 import kotlin.String;
 import kotlin.collections.List;
 import kotlin.time.Instant;
 import kotlinx.serialization.json.JsonObject;
+import tachiyomi.domain.manga.model.Creator;
 
 CREATE TABLE manga(
     id INTEGER NOT NULL PRIMARY KEY,
     source_id INTEGER NOT NULL,
     remote_url TEXT NOT NULL,
     remote_title TEXT NOT NULL,
-    remote_author TEXT,
-    remote_artist TEXT,
     remote_description TEXT,
     remote_genre TEXT AS List<String>,
     remote_status INTEGER NOT NULL,
     remote_cover TEXT,
-    remote_update_strategy INTEGER AS UpdateStrategy NOT NULL,
     remote_memo BLOB AS JsonObject NOT NULL,
     user_favorite_at INTEGER AS Instant,
     user_notes TEXT NOT NULL,
@@ -27,6 +26,11 @@ CREATE TABLE manga(
     state_chapter_fetch_interval INTEGER NOT NULL,
     state_cover_last_modified INTEGER AS Instant,
     state_initialized INTEGER AS Boolean NOT NULL,
+    remote_creators TEXT AS List<Creator> NOT NULL DEFAULT '',
+    remote_publisher TEXT,
+    remote_start_year INTEGER AS Int,
+    remote_issue_count INTEGER AS Int,
+    remote_reading_direction TEXT AS ReadingDirection,
     UNIQUE(source_id, remote_url)
 );
 
@@ -34,8 +38,9 @@ CREATE INDEX manga_user_favorite_at_index ON manga(user_favorite_at) WHERE user_
 
 getMangaById:
 SELECT
-    id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -44,8 +49,9 @@ WHERE id = :id;
 
 getMangaByUrlAndSource:
 SELECT
-    id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -55,8 +61,9 @@ AND remote_url = :remoteUrl;
 
 getFavorites:
 SELECT
-    id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -65,8 +72,9 @@ WHERE user_favorite_at IS NOT NULL;
 
 getReadMangaNotInLibrary:
 SELECT
-    id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -87,8 +95,9 @@ GROUP BY source_id;
 
 getFavoriteBySourceId:
 SELECT
-    id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -98,9 +107,9 @@ AND source_id = :sourceId;
 
 getDuplicateLibraryManga:
 SELECT
-    M.id, M.source_id, M.remote_url, M.remote_title, M.remote_author, M.remote_artist,
-    M.remote_description, M.remote_genre, M.remote_status, M.remote_cover,
-    M.remote_update_strategy, M.remote_memo, M.user_favorite_at, M.user_notes,
+    M.id, M.source_id, M.remote_url, M.remote_title, M.remote_creators, M.remote_publisher,
+    M.remote_start_year, M.remote_description, M.remote_genre, M.remote_status, M.remote_cover,
+    M.remote_issue_count, M.remote_reading_direction, M.remote_memo, M.user_favorite_at, M.user_notes,
     M.user_reader_flags, M.user_chapter_flags, M.state_chapter_last_update,
     M.state_chapter_next_update, M.state_chapter_fetch_interval,
     M.state_cover_last_modified, M.state_initialized,
@@ -147,15 +156,17 @@ AND (
 
 insertReturningId:
 INSERT INTO manga(
-    source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-    remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+    source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+    remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
     state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
     state_cover_last_modified, state_initialized
 )
 VALUES (
-    :sourceId, :remoteUrl, :remoteTitle, :remoteAuthor, :remoteArtist, :remoteDescription,
-    :remoteGenre, :remoteStatus, :remoteCover, :remoteUpdateStrategy, :remoteMemo,
+    :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remotePublisher, :remoteStartYear,
+    :remoteDescription, :remoteGenre, :remoteStatus, :remoteCover, :remoteIssueCount,
+    :remoteReadingDirection, :remoteMemo,
     :userFavoriteAt, :userNotes, :userReaderFlags, :userChapterFlags,
     :stateChapterLastUpdate, :stateChapterNextUpdate, :stateChapterFetchInterval,
     :stateCoverLastModified, :stateInitialized
@@ -178,13 +189,15 @@ WHERE id = :id;
 updateFromBackup:
 UPDATE manga SET
     remote_title = coalesce(:remoteTitle, remote_title),
-    remote_author = coalesce(:remoteAuthor, remote_author),
-    remote_artist = coalesce(:remoteArtist, remote_artist),
+    remote_creators = coalesce(:remoteCreators, remote_creators),
+    remote_publisher = coalesce(:remotePublisher, remote_publisher),
+    remote_start_year = coalesce(:remoteStartYear, remote_start_year),
     remote_description = coalesce(:remoteDescription, remote_description),
     remote_genre = coalesce(:remoteGenre, remote_genre),
     remote_status = coalesce(:remoteStatus, remote_status),
     remote_cover = coalesce(:remoteCover, remote_cover),
-    remote_update_strategy = coalesce(:remoteUpdateStrategy, remote_update_strategy),
+    remote_issue_count = coalesce(:remoteIssueCount, remote_issue_count),
+    remote_reading_direction = coalesce(:remoteReadingDirection, remote_reading_direction),
     remote_memo = coalesce(:remoteMemo, remote_memo),
     user_favorite_at = :userFavoriteAt,
     user_notes = coalesce(:userNotes, user_notes),
@@ -198,13 +211,15 @@ WHERE id = :id;
 updateRemote:
 UPDATE manga SET
     remote_title = coalesce(:remoteTitle, remote_title),
-    remote_author = coalesce(:remoteAuthor, remote_author),
-    remote_artist = coalesce(:remoteArtist, remote_artist),
-    remote_description = coalesce(:remoteDescription, remote_description),
-    remote_genre = coalesce(:remoteGenre, remote_genre),
+    remote_creators = :remoteCreators,
+    remote_publisher = :remotePublisher,
+    remote_start_year = :remoteStartYear,
+    remote_description = :remoteDescription,
+    remote_genre = :remoteGenre,
     remote_status = :remoteStatus,
     remote_cover = coalesce(:remoteCover, remote_cover),
-    remote_update_strategy = :remoteUpdateStrategy,
+    remote_issue_count = :remoteIssueCount,
+    remote_reading_direction = :remoteReadingDirection,
     remote_memo = :remoteMemo,
     state_cover_last_modified = coalesce(:stateCoverLastModified, state_cover_last_modified),
     state_initialized = :stateInitialized
@@ -214,15 +229,17 @@ insertNetworkManga {
     -- A new entry is inserted as the source reported it. An existing one takes the fresh details
     -- only while it is outside the library, so a library entry keeps what the user already has.
     INSERT INTO manga(
-        source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-        remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+        source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+        remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+        remote_reading_direction, remote_memo,
         user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
         state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
         state_cover_last_modified, state_initialized
     )
     VALUES (
-        :sourceId, :remoteUrl, :remoteTitle, :remoteAuthor, :remoteArtist, :remoteDescription,
-        :remoteGenre, :remoteStatus, :remoteCover, :remoteUpdateStrategy, :remoteMemo,
+        :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remotePublisher, :remoteStartYear,
+        :remoteDescription, :remoteGenre, :remoteStatus, :remoteCover, :remoteIssueCount,
+        :remoteReadingDirection, :remoteMemo,
         :userFavoriteAt, '', :userReaderFlags, :userChapterFlags,
         :stateChapterLastUpdate, :stateChapterNextUpdate, :stateChapterFetchInterval,
         :stateCoverLastModified, :stateInitialized
@@ -230,22 +247,25 @@ insertNetworkManga {
     ON CONFLICT(source_id, remote_url) DO UPDATE SET
         remote_title = CASE WHEN :updateTitle THEN excluded.remote_title ELSE remote_title END,
         remote_cover = CASE WHEN :updateCover THEN excluded.remote_cover ELSE remote_cover END,
-        remote_author = CASE WHEN :updateDetails THEN excluded.remote_author ELSE remote_author END,
-        remote_artist = CASE WHEN :updateDetails THEN excluded.remote_artist ELSE remote_artist END,
+        remote_creators = CASE WHEN :updateDetails THEN excluded.remote_creators ELSE remote_creators END,
+        remote_publisher = CASE WHEN :updateDetails THEN excluded.remote_publisher ELSE remote_publisher END,
+        remote_start_year = CASE WHEN :updateDetails THEN excluded.remote_start_year ELSE remote_start_year END,
         remote_description = CASE WHEN :updateDetails THEN excluded.remote_description ELSE remote_description END,
         remote_genre = CASE WHEN :updateDetails THEN excluded.remote_genre ELSE remote_genre END,
         remote_status = CASE WHEN :updateDetails THEN excluded.remote_status ELSE remote_status END,
-        remote_update_strategy = CASE
-            WHEN :updateDetails THEN excluded.remote_update_strategy
-            ELSE remote_update_strategy
+        remote_issue_count = CASE WHEN :updateDetails THEN excluded.remote_issue_count ELSE remote_issue_count END,
+        remote_reading_direction = CASE
+            WHEN :updateDetails THEN excluded.remote_reading_direction
+            ELSE remote_reading_direction
         END,
         remote_memo = excluded.remote_memo,
         state_initialized = :updateDetails
     WHERE user_favorite_at IS NULL;
 
     SELECT
-        id, source_id, remote_url, remote_title, remote_author, remote_artist, remote_description,
-        remote_genre, remote_status, remote_cover, remote_update_strategy, remote_memo,
+        id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
+        remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
+        remote_reading_direction, remote_memo,
         user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
         state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
         state_cover_last_modified, state_initialized

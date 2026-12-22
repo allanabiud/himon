@@ -1,21 +1,23 @@
 package tachiyomi.domain.source.model
 
+import app.himon.source.Source as ExtensionSource
+
 data class Source(
     val id: Long,
     val lang: String,
     val name: String,
-    val supportsLatest: Boolean,
     val isStub: Boolean,
     val isPinned: Boolean = false,
 ) {
 
     val visualName: String
-        get() = when {
-            lang.isEmpty() -> name
-            else -> "$name (${lang.uppercase()})"
-        }
+        get() = if (hasLanguage) "$name (${lang.uppercase()})" else name
 
     /** Whether [lang] names a language, rather than standing for several or none. */
     val hasLanguage: Boolean
         get() = lang !in setOf("", "all", "other")
 }
+
+/** Its name, with its language if that tells it apart. */
+val ExtensionSource.visualName: String
+    get() = Source(id = id, lang = language, name = name.ifBlank { id.toString() }, isStub = false).visualName

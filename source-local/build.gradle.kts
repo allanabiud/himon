@@ -16,7 +16,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(projects.sourceApi)
+    implementation(projects.extensionApi)
     implementation(projects.i18n)
 
     implementation(projects.core.archive)
@@ -30,6 +30,4 @@ dependencies {
     implementation(libs.bundles.serialization)
 
     implementation(libs.jsoup)
-
-    implementation(libs.kotlinx.datetime)
 }

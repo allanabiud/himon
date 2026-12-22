@@ -38,5 +38,5 @@ class StubSourceRepositoryImpl(
         id: Long,
         name: String,
         lang: String,
-    ): StubSource = StubSource(id = id, lang = lang, name = name)
+    ): StubSource = StubSource(id = id, language = lang, name = name)
 }

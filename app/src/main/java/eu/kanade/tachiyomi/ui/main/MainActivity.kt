@@ -96,7 +96,6 @@ import mihon.core.metro.metroGraph
 import mihon.core.migration.Migrator
 import mihon.core.navigation.AssistContentManager
 import mihon.core.navigation.BrowseSourceRoute
-import mihon.core.navigation.DeepLinkRoute
 import mihon.core.navigation.ExtensionStoresRoute
 import mihon.core.navigation.GlobalSearchRoute
 import mihon.core.navigation.HistoryRoute
@@ -539,7 +538,7 @@ class MainActivity : BaseActivity() {
                 // Get the search query provided in extras, and if not null, perform a global search with it.
                 val query = intent.getStringExtra(SearchManager.QUERY) ?: intent.getStringExtra(Intent.EXTRA_TEXT)
                 if (!query.isNullOrEmpty()) {
-                    navigator.replaceAll(DeepLinkRoute(query))
+                    navigator.replaceAll(GlobalSearchRoute(query))
                 }
                 null
             }

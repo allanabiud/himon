@@ -30,7 +30,7 @@ import ca.mpreg.webgpuviewer.viewer.ImagePage
 import ca.mpreg.webgpuviewer.viewer.ImageViewer
 import ca.mpreg.webgpuviewer.viewer.ImageViewerContinuousState
 import ca.mpreg.webgpuviewer.viewer.ImageViewerState
-import eu.kanade.tachiyomi.source.model.Page
+import eu.kanade.tachiyomi.data.page.Page
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.reader.loader.HttpPageLoader
 import eu.kanade.tachiyomi.ui.reader.model.DownloadStream
@@ -1137,7 +1137,7 @@ open class WebGpuViewer(
                     if (!synchronized(lock) { pageInCache(page) }) return@takeWhile false
 
                     when (state) {
-                        Page.State.Queue, Page.State.LoadPage -> true
+                        Page.State.Queue -> true
                         Page.State.DownloadImage -> {
                             page.page.downloadStream?.let { startStreamDecode(page, it) }
                             true
@@ -1231,7 +1231,6 @@ open class WebGpuViewer(
     private fun pageName(page: ViewerReaderPage): String {
         val p = page.page
         return p.imageUrl?.takeIf { it.isNotEmpty() }
-            ?: p.url.takeIf { it.isNotEmpty() }
             ?: "${p.chapter.chapter.name} page ${p.index + 1}"
     }
 

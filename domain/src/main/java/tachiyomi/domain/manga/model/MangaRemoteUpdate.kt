@@ -1,19 +1,21 @@
 package tachiyomi.domain.manga.model
 
-import eu.kanade.tachiyomi.source.model.UpdateStrategy
+import app.himon.source.model.ReadingDirection
 import kotlinx.serialization.json.JsonObject
 import kotlin.time.Instant
 
 data class MangaRemoteUpdate(
     val id: Long,
     val title: String?,
-    val author: String?,
-    val artist: String?,
+    val creators: List<Creator>,
+    val publisher: String?,
+    val startYear: Int?,
     val description: String?,
     val genre: List<String>?,
     val status: Long,
     val thumbnailUrl: String?,
-    val updateStrategy: UpdateStrategy,
+    val issueCount: Int?,
+    val readingDirection: ReadingDirection?,
     val memo: JsonObject,
     val initialized: Boolean,
     val coverLastModified: Instant?,

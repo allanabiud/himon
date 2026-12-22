@@ -1,11 +1,13 @@
 package eu.kanade.tachiyomi.data.backup.models
 
-import eu.kanade.tachiyomi.source.model.UpdateStrategy
+import app.himon.source.model.CreatorRole
+import app.himon.source.model.ReadingDirection
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
 import mihon.core.common.extensions.JsonObjectEmptyBytes
 import mihon.core.common.extensions.toInstantOrNull
 import mihon.core.common.extensions.toJsonObject
+import tachiyomi.domain.manga.model.Creator
 import tachiyomi.domain.manga.model.Manga
 import kotlin.time.Instant
 
@@ -39,7 +41,7 @@ class BackupManga(
     // @ProtoNumber(102) var brokenHistory, legacy history model with non-compliant proto number
     @ProtoNumber(103) var viewer_flags: Int? = null,
     @ProtoNumber(104) var history: List<BackupHistory> = emptyList(),
-    @ProtoNumber(105) var updateStrategy: UpdateStrategy = UpdateStrategy.ALWAYS_UPDATE,
+    // @ProtoNumber(105) var updateStrategy, for Mihon's sources
     // @ProtoNumber(106) var lastModifiedAt: Long, artifact of the abandoned sync attempt
     @ProtoNumber(107) var favoriteModifiedAt: Long? = null,
     // Mihon values start here
@@ -49,13 +51,25 @@ class BackupManga(
     @ProtoNumber(111) var initialized: Boolean = false,
     @ProtoNumber(112) var memo: ByteArray = JsonObjectEmptyBytes,
     @ProtoNumber(113) var nextUpdate: Long = 0,
+    // Himon values start here
+    @ProtoNumber(500) var creators: List<BackupCreator> = emptyList(),
+    @ProtoNumber(501) var publisher: String? = null,
+    @ProtoNumber(502) var startYear: Int? = null,
+    @ProtoNumber(503) var issueCount: Int? = null,
+    @ProtoNumber(504) var readingDirection: String? = null,
 ) {
     fun getMangaImpl(): Manga {
         return Manga.create().copy(
             url = this@BackupManga.url,
             title = this@BackupManga.title,
-            artist = this@BackupManga.artist,
-            author = this@BackupManga.author,
+            creators = this@BackupManga.creators.mapNotNull { it.toCreator() }.ifEmpty {
+                Creator.parse(this@BackupManga.author, CreatorRole.WRITER) +
+                    Creator.parse(this@BackupManga.artist, CreatorRole.PENCILLER)
+            },
+            publisher = this@BackupManga.publisher,
+            startYear = this@BackupManga.startYear,
+            issueCount = this@BackupManga.issueCount,
+            readingDirection = ReadingDirection.entries.find { it.name == this@BackupManga.readingDirection },
             description = this@BackupManga.description,
             genre = this@BackupManga.genre,
             status = this@BackupManga.status.toLong(),
@@ -72,11 +86,18 @@ class BackupManga(
             },
             viewerFlags = (this@BackupManga.viewer_flags ?: this@BackupManga.viewer).toLong(),
             chapterFlags = this@BackupManga.chapterFlags.toLong(),
-            updateStrategy = this@BackupManga.updateStrategy,
             notes = this@BackupManga.notes,
             initialized = this@BackupManga.initialized,
             memo = this@BackupManga.memo.toJsonObject(),
             nextUpdate = this@BackupManga.nextUpdate.toInstantOrNull(),
         )
     }
+}
+
+@Serializable
+class BackupCreator(
+    @ProtoNumber(1) var name: String,
+    @ProtoNumber(2) var role: String,
+) {
+    fun toCreator(): Creator? = CreatorRole.entries.find { it.name == role }?.let { Creator(name, it) }
 }

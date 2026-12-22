@@ -23,7 +23,6 @@ class ExtensionStoreRestorer(
                     website = backupStore.contactWebsite,
                     discord = backupStore.contactDiscord,
                 ),
-                isLegacy = backupStore.isLegacy ?: true,
                 extensionListUrl = backupStore.extensionListUrl,
             ),
         )

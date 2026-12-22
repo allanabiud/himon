@@ -1,7 +1,9 @@
+import app.himon.source.model.IssueFormat;
 import kotlin.Boolean;
 import kotlin.Int;
 import kotlin.time.Instant;
 import kotlinx.serialization.json.JsonObject;
+import tachiyomi.domain.chapter.model.ReleaseDate;
 
 CREATE TABLE chapter(
     id INTEGER NOT NULL PRIMARY KEY,
@@ -17,6 +19,11 @@ CREATE TABLE chapter(
     user_bookmark INTEGER AS Boolean NOT NULL,
     user_last_page_read INTEGER AS Int NOT NULL,
     state_date_fetch INTEGER AS Instant NOT NULL,
+    remote_printed_number TEXT,
+    remote_format TEXT AS IssueFormat NOT NULL DEFAULT 'ISSUE',
+    remote_release_date TEXT AS ReleaseDate,
+    remote_page_count INTEGER AS Int,
+    remote_cover TEXT,
     UNIQUE(manga_id, remote_url),
     FOREIGN KEY(manga_id) REFERENCES manga (id)
     ON DELETE CASCADE
@@ -28,6 +35,7 @@ CREATE INDEX chapter_unread_state_date_fetch_index ON chapter(state_date_fetch) 
 getChapterById:
 SELECT
     id, manga_id, remote_url, remote_name, remote_scanlator, remote_chapter_number,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM chapter
@@ -36,7 +44,8 @@ WHERE id = :id;
 getChaptersByMangaId:
 SELECT
     C.id, C.manga_id, C.remote_url, C.remote_name, C.remote_scanlator, C.remote_chapter_number,
-    C.remote_date_upload, C.remote_order, C.remote_memo, C.user_read, C.user_bookmark,
+    C.remote_printed_number, C.remote_format, C.remote_release_date, C.remote_page_count,
+    C.remote_cover, C.remote_date_upload, C.remote_order, C.remote_memo, C.user_read, C.user_bookmark,
     C.user_last_page_read, C.state_date_fetch
 FROM chapter C
 LEFT JOIN excluded_scanlator ES
@@ -52,6 +61,7 @@ getChaptersByMangaIds:
 -- The unique index's order, which getChaptersByMangaId returns too, so backups keep their chapter order
 SELECT
     id, manga_id, remote_url, remote_name, remote_scanlator, remote_chapter_number,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM chapter
@@ -71,6 +81,7 @@ WHERE manga_id = :mangaId;
 getBookmarkedChaptersByMangaId:
 SELECT
     id, manga_id, remote_url, remote_name, remote_scanlator, remote_chapter_number,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM chapter
@@ -80,6 +91,7 @@ AND user_bookmark;
 getChapterByUrlAndMangaId:
 SELECT
     id, manga_id, remote_url, remote_name, remote_scanlator, remote_chapter_number,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM chapter
@@ -93,11 +105,13 @@ WHERE id IN :chapterIds;
 insertReturningId:
 INSERT INTO chapter(
     manga_id, remote_url, remote_name, remote_scanlator, remote_chapter_number,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 )
 VALUES (
     :mangaId, :remoteUrl, :remoteName, :remoteScanlator, :remoteChapterNumber,
+    :remotePrintedNumber, :remoteFormat, :remoteReleaseDate, :remotePageCount, :remoteCover,
     :remoteDateUpload, :remoteOrder, :remoteMemo, :userRead, :userBookmark,
     :userLastPageRead, :stateDateFetch
 )
@@ -127,6 +141,11 @@ UPDATE chapter
 SET remote_name = :remoteName,
     remote_scanlator = coalesce(:remoteScanlator, remote_scanlator),
     remote_chapter_number = :remoteChapterNumber,
+    remote_printed_number = :remotePrintedNumber,
+    remote_format = :remoteFormat,
+    remote_release_date = :remoteReleaseDate,
+    remote_page_count = :remotePageCount,
+    remote_cover = :remoteCover,
     remote_order = :remoteOrder,
     remote_date_upload = coalesce(:remoteDateUpload, remote_date_upload),
     remote_memo = :remoteMemo

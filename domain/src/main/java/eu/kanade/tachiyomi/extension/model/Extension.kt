@@ -1,6 +1,6 @@
 package eu.kanade.tachiyomi.extension.model
 
-import eu.kanade.tachiyomi.source.Source
+import app.himon.source.Source
 import mihon.domain.extension.model.ContentWarning
 import mihon.domain.extension.model.ExtensionStore
 import tachiyomi.domain.source.model.StubSource
@@ -11,7 +11,7 @@ sealed interface Extension {
     val pkgName: String
     val versionName: String
     val versionCode: Long
-    val libVersion: Double?
+    val apiVersion: Int?
     val lang: String?
     val contentWarning: ContentWarning
 
@@ -35,14 +35,11 @@ sealed interface Extension {
         fun findListing(available: Collection<Available>): Available? {
             return available
                 .filter { it.pkgName == pkgName && it.store.signingKey in signatures }
-                .maxWithOrNull(compareBy<Available> { it.versionCode }.thenBy { it.libVersion })
+                .maxByOrNull { it.versionCode }
         }
 
         fun findUpdate(available: Collection<Available>): Available? {
-            val installedLibVersion = libVersion
-            return findListing(available)?.takeIf {
-                it.versionCode > versionCode || (installedLibVersion != null && it.libVersion > installedLibVersion)
-            }
+            return findListing(available)?.takeIf { it.versionCode > versionCode }
         }
     }
 
@@ -54,7 +51,7 @@ sealed interface Extension {
         override val pkgName: String,
         override val versionName: String,
         override val versionCode: Long,
-        override val libVersion: Double,
+        override val apiVersion: Int,
         override val lang: String,
         override val contentWarning: ContentWarning,
         val sources: List<Source>,
@@ -72,7 +69,7 @@ sealed interface Extension {
             fun toStubSource(): StubSource {
                 return StubSource(
                     id = this.id,
-                    lang = this.lang,
+                    language = this.lang,
                     name = this.name,
                 )
             }
@@ -87,12 +84,11 @@ sealed interface Extension {
         override val pkgName: String,
         override val versionName: String,
         override val versionCode: Long,
-        override val libVersion: Double,
+        override val apiVersion: Int,
         override val lang: String,
         override val contentWarning: ContentWarning,
         override val isShared: Boolean,
         override val signatures: List<String>,
-        val pkgFactory: String?,
         val sources: List<Source>,
         override val hasUpdate: Boolean = false,
         val isObsolete: Boolean = false,
@@ -101,7 +97,7 @@ sealed interface Extension {
 
     /**
      * An installed extension that was never loaded, so it provides no sources. [lang] is derived
-     * from the sources and [libVersion] from metadata, so neither is always known here.
+     * from the sources and [apiVersion] from metadata, so neither is always known here.
      */
     data class NotLoaded(
         override val name: String,
@@ -111,7 +107,7 @@ sealed interface Extension {
         override val isShared: Boolean,
         override val contentWarning: ContentWarning,
         override val signatures: List<String>,
-        override val libVersion: Double? = null,
+        override val apiVersion: Int? = null,
         override val lang: String? = null,
         override val hasUpdate: Boolean = false,
         override val store: ExtensionStore? = null,
@@ -128,8 +124,8 @@ sealed interface Extension {
             /** No signature to check against at all. */
             data object Unsigned : Reason
 
-            /** Built against an extension lib this app version can't run. */
-            data object UnsupportedLibVersion : Reason
+            /** Built for a newer version of the extension API. */
+            data object UnsupportedApiVersion : Reason
 
             /** Required package metadata is missing. */
             data object Malformed : Reason

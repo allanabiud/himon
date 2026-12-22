@@ -18,7 +18,6 @@ import androidx.navigation3.runtime.result.LocalResultEventBus
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.BrowseSourceContent
 import eu.kanade.presentation.components.SearchToolbar
-import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel
 import eu.kanade.tachiyomi.ui.browse.source.browse.SourceFilterDialog
 import eu.kanade.tachiyomi.ui.home.TabEvent
@@ -50,7 +49,7 @@ fun MigrateSourceSearchScreen(
 
     val viewModel =
         assistedMetroViewModel<BrowseSourceViewModel, BrowseSourceViewModel.Factory> {
-            create(sourceId = sourceId, listingQuery = query)
+            create(sourceId = sourceId, searchQuery = query)
         }
     val state by viewModel.state.collectAsState()
 
@@ -107,14 +106,7 @@ fun MigrateSourceSearchScreen(
             snackbarHostState = snackbarHostState,
             contentPadding = paddingValues,
             onWebViewClick = {
-                val httpSource = source as? HttpSource ?: return@BrowseSourceContent
-                navigator.push(
-                    WebViewRoute(
-                        url = httpSource.getHomeUrl(),
-                        initialTitle = httpSource.name,
-                        sourceId = httpSource.id,
-                    ),
-                )
+                source.homeUrl?.let { navigator.push(WebViewRoute(url = it, initialTitle = source.name)) }
             },
             onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
             onLocalSourceHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) },
@@ -130,8 +122,7 @@ fun MigrateSourceSearchScreen(
                 onDismissRequest = onDismissRequest,
                 filters = state.filters,
                 onReset = viewModel::resetFilters,
-                onFilter = { viewModel.search(filters = state.filters) },
-                onUpdate = viewModel::setFilters,
+                onFilter = viewModel::applyFilters,
             )
         }
         is BrowseSourceViewModel.Dialog.Migrate -> {

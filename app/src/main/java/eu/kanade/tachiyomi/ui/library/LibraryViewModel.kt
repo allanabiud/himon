@@ -21,8 +21,7 @@ import eu.kanade.presentation.manga.DownloadAction
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.data.download.DownloadCache
 import eu.kanade.tachiyomi.data.download.DownloadManager
-import eu.kanade.tachiyomi.source.model.SManga
-import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.source.isOnline
 import eu.kanade.tachiyomi.util.chapter.getNextUnread
 import eu.kanade.tachiyomi.util.removeCovers
 import kotlinx.coroutines.CoroutineScope
@@ -64,6 +63,7 @@ import tachiyomi.domain.library.model.sort
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.GetLibraryManga
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.manga.model.MangaStatus
 import tachiyomi.domain.manga.model.MangaUpdate
 import tachiyomi.domain.manga.model.applyFilter
 import tachiyomi.domain.source.model.Source
@@ -221,7 +221,7 @@ class LibraryViewModel(
         }
 
         val filterFnCompleted: (LibraryItem) -> Boolean = {
-            applyFilter(filterCompleted) { it.libraryManga.manga.status.toInt() == SManga.COMPLETED }
+            applyFilter(filterCompleted) { it.libraryManga.manga.status == MangaStatus.COMPLETED }
         }
 
         return fastFilter {
@@ -347,9 +347,8 @@ class LibraryViewModel(
                     val source = sourceManager.getOrStub(it)
                     Source(
                         id = source.id,
-                        lang = source.lang,
+                        lang = source.language,
                         name = source.name,
-                        supportsLatest = false,
                         isStub = source is StubSource,
                     )
                 }
@@ -485,7 +484,7 @@ class LibraryViewModel(
 
             if (deleteChapters) {
                 mangas.forEach { manga ->
-                    val source = sourceManager.get(manga.source) as? HttpSource
+                    val source = sourceManager.get(manga.source) ?.takeIf { it.isOnline() }
                     if (source != null) {
                         downloadManager.deleteManga(manga, source)
                     }

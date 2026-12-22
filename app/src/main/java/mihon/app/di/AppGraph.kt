@@ -26,7 +26,7 @@ import eu.kanade.tachiyomi.data.notification.NotificationReceiver
 import eu.kanade.tachiyomi.data.updater.AppUpdateChecker
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.extension.util.ExtensionInstallActivity
-import eu.kanade.tachiyomi.network.JavaScriptEngine
+import eu.kanade.tachiyomi.extension.util.ExtensionSourceContext
 import eu.kanade.tachiyomi.network.NetworkHelper
 import eu.kanade.tachiyomi.network.NetworkPreferences
 import eu.kanade.tachiyomi.ui.base.delegate.SecureActivityDelegateImpl
@@ -104,7 +104,7 @@ interface AppGraph : ViewModelGraph {
     val protoBuf: ProtoBuf
     val xml: XML
     val networkHelper: NetworkHelper
-    val javaScriptEngine: JavaScriptEngine
+    val extensionSourceContext: ExtensionSourceContext
 
     val getFavorites: GetFavorites
     val getCategories: GetCategories

@@ -15,7 +15,7 @@ import okhttp3.Request
  *
  * Functions that load something can throw any exception. Its message is shown to the user.
  */
-abstract class Source(protected val context: SourceContext) {
+abstract class Source {
 
     /**
      * Identifies the source in the user's library, so it can never change. Pick a random number.
@@ -27,8 +27,8 @@ abstract class Source(protected val context: SourceContext) {
      */
     abstract val name: String
 
-    /** An ISO 639-1 code, `all` for several languages, or empty if it doesn't apply. */
-    open val language: String get() = ""
+    /** An ISO 639-1 code, or `all` if it has several languages or none in particular. */
+    open val language: String get() = "all"
 
     /** Whether it's the user's own server, which needs no warnings about loading too much. */
     open val isPersonalServer: Boolean get() = false
@@ -36,8 +36,11 @@ abstract class Source(protected val context: SourceContext) {
     /** What the user can open in a browser, if anything. */
     open val homeUrl: String? get() = null
 
-    /** Used for everything Himon loads from the source, including the images of [imageRequest]. */
-    open val client: OkHttpClient get() = context.client
+    /**
+     * Used for everything Himon loads from the source, including the images of [imageRequest]. Usually the one of
+     * [SourceContext], or derived from it.
+     */
+    abstract val client: OkHttpClient
 
     /** What the user can edit in the extension's settings. */
     open val settings: List<Setting> get() = emptyList()

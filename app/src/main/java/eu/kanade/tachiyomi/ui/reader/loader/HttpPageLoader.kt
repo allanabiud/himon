@@ -1,8 +1,8 @@
 package eu.kanade.tachiyomi.ui.reader.loader
 
-import eu.kanade.domain.chapter.model.toSChapter
-import eu.kanade.tachiyomi.source.model.Page
-import eu.kanade.tachiyomi.source.online.HttpSource
+import app.himon.source.Source
+import eu.kanade.tachiyomi.data.page.Page
+import eu.kanade.tachiyomi.source.fetchImage
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import kotlinx.coroutines.CancellationException
@@ -16,6 +16,7 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mihon.data.cache.ChapterCache
+import tachiyomi.domain.source.model.toSourceIssue
 import java.io.FileNotFoundException
 import java.util.concurrent.ConcurrentHashMap
 
@@ -24,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 internal class HttpPageLoader(
     private val chapter: ReaderChapter,
-    private val source: HttpSource,
+    private val source: Source,
     private val chapterCache: ChapterCache,
     private val appScope: CoroutineScope,
     private val canLoadAhead: () -> Boolean,
@@ -42,11 +43,10 @@ internal class HttpPageLoader(
      * otherwise fallbacks to network.
      */
     override suspend fun getPages(): List<ReaderPage> {
-        val pages = chapterCache.getPageList(chapter.chapter)
-            ?: source.getPageList(chapter.chapter.toSChapter())
-        return pages.mapIndexed { index, page ->
-            // Don't trust sources and use our own indexing
-            ReaderPage(index, page.url, page.imageUrl).also {
+        val imageUrls = chapterCache.getPageList(chapter.chapter)
+            ?: source.getPages(chapter.chapter.toSourceIssue()).map { it.imageUrl }
+        return imageUrls.mapIndexed { index, imageUrl ->
+            ReaderPage(index, imageUrl).also {
                 // Loading starts below, before ChapterLoader gets to set this, and chapter is a lateinit
                 it.chapter = chapter
             }
@@ -107,9 +107,7 @@ internal class HttpPageLoader(
         chapter.pages?.let { pages ->
             appScope.launch(Dispatchers.IO) {
                 try {
-                    // Convert to pages without reader information
-                    val pagesToSave = pages.map { Page(it.index, it.url, it.imageUrl) }
-                    chapterCache.putPageList(chapter.chapter, pagesToSave)
+                    chapterCache.putPageList(chapter.chapter, pages.mapNotNull { it.imageUrl })
                 } catch (e: Throwable) {
                     if (e is CancellationException) {
                         throw e
@@ -212,24 +210,20 @@ internal class HttpPageLoader(
     }
 
     /**
-     * Loads the page, retrieving the image URL and downloading the image if necessary.
+     * Loads the page, downloading the image if necessary.
      * Downloaded images are stored in the chapter cache.
      *
      * @param page the page whose source image has to be downloaded.
      */
     private suspend fun internalLoadPage(page: ReaderPage, force: Boolean = false) {
         try {
-            if (page.imageUrl.isNullOrEmpty()) {
-                page.status = Page.State.LoadPage
-                page.imageUrl = source.getImageUrl(page)
-            }
             val imageUrl = page.imageUrl!!
 
             val file = chapterCache.getImageFile(imageUrl).takeUnless { force } ?: run {
                 val live = page.downloadStream
                 page.status = Page.State.DownloadImage
                 try {
-                    chapterCache.putImage(imageUrl, source.getImage(page), live)
+                    chapterCache.putImage(imageUrl, source.fetchImage(imageUrl, page), live)
                         .also { live?.finish() }
                 } catch (e: Throwable) {
                     live?.finish(e)

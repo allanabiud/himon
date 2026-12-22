@@ -1,4 +1,3 @@
-import eu.kanade.tachiyomi.source.model.UpdateStrategy;
 import kotlin.Boolean;
 import kotlin.String;
 import kotlin.collections.List;
@@ -35,7 +34,7 @@ CREATE TABLE manga(
     remote_genre TEXT AS List<String>,
     remote_status INTEGER NOT NULL,
     remote_cover TEXT,
-    remote_update_strategy INTEGER AS UpdateStrategy NOT NULL,
+    remote_update_strategy INTEGER NOT NULL,
     remote_memo BLOB AS JsonObject NOT NULL,
     user_favorite_at INTEGER AS Instant,
     user_notes TEXT NOT NULL,

@@ -14,7 +14,7 @@ import eu.kanade.tachiyomi.data.backup.models.LongPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringSetPreferenceValue
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
-import eu.kanade.tachiyomi.source.sourcePreferences
+import eu.kanade.tachiyomi.extension.util.ExtensionSourceContext
 import tachiyomi.core.common.preference.AndroidPreferenceStore
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.preference.plusAssign
@@ -28,6 +28,7 @@ class PreferenceRestorer(
     private val context: Context,
     private val getCategories: GetCategories,
     private val preferenceStore: PreferenceStore,
+    private val extensionSourceContext: ExtensionSourceContext,
 ) {
     suspend fun restoreApp(
         preferences: List<BackupPreference>,
@@ -45,7 +46,7 @@ class PreferenceRestorer(
 
     suspend fun restoreSource(preferences: List<BackupSourcePreferences>) {
         preferences.forEach {
-            val sourcePrefs = AndroidPreferenceStore(sourcePreferences(it.sourceKey))
+            val sourcePrefs = AndroidPreferenceStore(extensionSourceContext.getPreferences(it.sourceKey))
             restorePreferences(it.prefs, sourcePrefs)
         }
     }

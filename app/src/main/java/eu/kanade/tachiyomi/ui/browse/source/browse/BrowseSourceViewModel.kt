@@ -13,6 +13,9 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import androidx.paging.filter
 import androidx.paging.map
+import app.himon.source.Source
+import app.himon.source.model.Filter
+import app.himon.source.model.Listing
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -24,9 +27,8 @@ import eu.kanade.core.preference.asState
 import eu.kanade.domain.manga.interactor.UpdateManga
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.data.cache.CoverCache
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.util.removeCovers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,15 +37,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import logcat.LogPriority
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.mapAsCheckboxState
+import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.interactor.GetCategories
 import tachiyomi.domain.category.interactor.SetMangaCategories
 import tachiyomi.domain.category.model.Category
@@ -54,22 +59,21 @@ import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaUpdate
 import tachiyomi.domain.manga.model.MangaWithChapterCount
-import tachiyomi.domain.source.interactor.GetRemoteManga
+import tachiyomi.domain.source.repository.SourceRepository
 import tachiyomi.domain.source.service.SourceManager
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
-import eu.kanade.tachiyomi.source.model.Filter as SourceModelFilter
 
 @AssistedInject
 class BrowseSourceViewModel(
     @Assisted private val sourceId: Long,
-    @Assisted listingQuery: String?,
+    @Assisted searchQuery: String?,
     @AppCoroutineScope private val appScope: CoroutineScope,
     private val sourceManager: SourceManager,
     sourcePreferences: SourcePreferences,
     private val libraryPreferences: LibraryPreferences,
     private val coverCache: CoverCache,
-    private val getRemoteManga: GetRemoteManga,
+    private val sourceRepository: SourceRepository,
     private val getDuplicateLibraryManga: GetDuplicateLibraryManga,
     private val getCategories: GetCategories,
     private val setMangaCategories: SetMangaCategories,
@@ -79,13 +83,13 @@ class BrowseSourceViewModel(
 ) : ViewModel() {
 
     val state: StateFlow<BrowseSourceViewModel.State>
-        field = MutableStateFlow<BrowseSourceViewModel.State>(State(Listing.valueOf(listingQuery)))
+        field = MutableStateFlow<BrowseSourceViewModel.State>(State())
 
     @AssistedFactory
     @ManualViewModelAssistedFactoryKey
     @ContributesIntoMap(AppScope::class)
     interface Factory : ManualViewModelAssistedFactory {
-        fun create(sourceId: Long, listingQuery: String?): BrowseSourceViewModel
+        fun create(sourceId: Long, searchQuery: String?): BrowseSourceViewModel
     }
 
     var displayMode by sourcePreferences.sourceDisplayMode.asState(viewModelScope)
@@ -96,36 +100,42 @@ class BrowseSourceViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val source = sourceManager.getOrStub(sourceId)
 
-            state.update {
-                var query: String? = null
-                var listing = it.listing
-
-                if (listing is Listing.Search) {
-                    query = listing.query
-                    listing = Listing.Search(query, source.getFilterList())
-                }
-
-                it.copy(
-                    source = source,
-                    listing = listing,
-                    filters = source.getFilterList(),
-                    toolbarQuery = query,
-                )
+            val listing = source.listings.firstOrNull()
+            if (searchQuery == null && listing != null) {
+                state.update { it.copy(source = source, content = Content.Browse(listing)) }
+                state.update { it.copy(filters = loadFilters()) }
+            } else {
+                state.update { it.copy(source = source, toolbarQuery = searchQuery) }
+                val filters = loadFilters()
+                state.update { it.copy(content = Content.Search(searchQuery, filters), filters = filters) }
             }
         }
     }
 
+    /** Asks for new ones each time, as they hold the user's choices. */
+    private suspend fun loadFilters(): List<Filter> = withContext(Dispatchers.IO) {
+        try {
+            source?.getFilters().orEmpty()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to load the filters of ${source?.name}" }
+            emptyList()
+        }
+    }
+
     /**
-     * Flow of Pager flow tied to [State.listing]
+     * Flow of Pager flow tied to [State.content]
      */
     private val hideInLibraryItems = sourcePreferences.hideInLibraryItems.get()
-    val mangaPagerFlowFlow = state.map { it.source to it.listing }
-        .filter { (source, _) -> source != null }
-        .map { (_, listing) -> listing }
+    val mangaPagerFlowFlow = state.mapNotNull { it.content }
         .distinctUntilChanged()
-        .map { listing ->
+        .map { content ->
             Pager(PagingConfig(pageSize = 25)) {
-                getRemoteManga(sourceId, listing.query ?: "", listing.filters)
+                when (content) {
+                    is Content.Browse -> sourceRepository.browse(sourceId, content.listing)
+                    is Content.Search -> sourceRepository.search(sourceId, content.query.orEmpty(), content.filters)
+                }
             }.flow.map { pagingData ->
                 pagingData.map { manga ->
                     getManga.subscribe(manga.url, manga.source)
@@ -149,77 +159,54 @@ class BrowseSourceViewModel(
     }
 
     fun resetFilters() {
-        val source = source ?: return
-        state.update { it.copy(filters = source.getFilterList()) }
-    }
-
-    fun setListing(listing: Listing) {
-        state.update { it.copy(listing = listing, toolbarQuery = null) }
-    }
-
-    fun setFilters(filters: FilterList) {
-        state.update {
-            it.copy(
-                filters = filters,
-            )
+        viewModelScope.launch {
+            val filters = loadFilters()
+            state.update { it.copy(filters = filters) }
         }
     }
 
-    fun search(query: String? = null, filters: FilterList? = null) {
-        val input = state.value.listing as? Listing.Search
-            ?: Listing.Search(query = null, filters = source?.getFilterList() ?: FilterList())
+    fun browse(listing: Listing) {
+        state.update { it.copy(content = Content.Browse(listing), toolbarQuery = null) }
+        resetFilters()
+    }
 
+    fun search(query: String) {
         state.update {
-            it.copy(
-                listing = input.copy(
-                    query = query ?: input.query,
-                    filters = filters ?: input.filters,
-                ),
-                toolbarQuery = query ?: input.query,
-            )
+            it.copy(content = Content.Search(query, it.filters), toolbarQuery = query)
+        }
+    }
+
+    /**
+     * Applies what the user chose in [State.filters].
+     */
+    fun applyFilters() {
+        state.update {
+            it.copy(content = Content.Search((it.content as? Content.Search)?.query, it.filters))
         }
     }
 
     fun searchGenre(genreName: String) {
-        val defaultFilters = source?.getFilterList() ?: return
-        var genreExists = false
-
-        filter@ for (sourceFilter in defaultFilters) {
-            if (sourceFilter is SourceModelFilter.Group<*>) {
-                for (filter in sourceFilter.state) {
-                    if (filter is SourceModelFilter<*> && filter.name.equals(genreName, true)) {
-                        when (filter) {
-                            is SourceModelFilter.TriState -> filter.state = 1
-                            is SourceModelFilter.CheckBox -> filter.state = true
-                            else -> {}
-                        }
-                        genreExists = true
-                        break@filter
-                    }
-                }
-            } else if (sourceFilter is SourceModelFilter.Select<*>) {
-                val index = sourceFilter.values.filterIsInstance<String>()
-                    .indexOfFirst { it.equals(genreName, true) }
-
-                if (index != -1) {
-                    sourceFilter.state = index
-                    genreExists = true
-                    break
-                }
+        viewModelScope.launch {
+            val filters = loadFilters()
+            val query = genreName.takeUnless { filters.selectGenre(genreName) }
+            state.update {
+                it.copy(content = Content.Search(query, filters), filters = filters, toolbarQuery = query)
             }
         }
+    }
 
-        state.update {
-            val listing = if (genreExists) {
-                Listing.Search(query = null, filters = defaultFilters)
-            } else {
-                Listing.Search(query = genreName, filters = defaultFilters)
+    private fun List<Filter>.selectGenre(name: String): Boolean = any { filter ->
+        when (filter) {
+            is Filter.Group -> filter.filters.selectGenre(name)
+            is Filter.TriState -> filter.name.equals(name, ignoreCase = true)
+                .also { if (it) filter.state = Filter.TriState.State.INCLUDED }
+            is Filter.Toggle -> filter.name.equals(name, ignoreCase = true).also { if (it) filter.isOn = true }
+            is Filter.Choice -> {
+                val index = filter.options.indexOfFirst { it.equals(name, ignoreCase = true) }
+                if (index != -1) filter.selected = index
+                index != -1
             }
-            it.copy(
-                filters = defaultFilters,
-                listing = listing,
-                toolbarQuery = listing.query,
-            )
+            is Filter.Text, is Filter.Sort -> false
         }
     }
 
@@ -325,23 +312,10 @@ class BrowseSourceViewModel(
         state.update { it.copy(toolbarQuery = query) }
     }
 
-    sealed class Listing(open val query: String?, open val filters: FilterList) {
-        data object Popular : Listing(query = GetRemoteManga.QUERY_POPULAR, filters = FilterList())
-        data object Latest : Listing(query = GetRemoteManga.QUERY_LATEST, filters = FilterList())
-        data class Search(
-            override val query: String?,
-            override val filters: FilterList,
-        ) : Listing(query = query, filters = filters)
-
-        companion object {
-            fun valueOf(query: String?): Listing {
-                return when (query) {
-                    GetRemoteManga.QUERY_POPULAR -> Popular
-                    GetRemoteManga.QUERY_LATEST -> Latest
-                    else -> Search(query = query, filters = FilterList()) // filters are filled in later
-                }
-            }
-        }
+    /** What the source is asked for. */
+    sealed interface Content {
+        class Browse(val listing: Listing) : Content
+        class Search(val query: String?, val filters: List<Filter>) : Content
     }
 
     sealed interface Dialog {
@@ -357,12 +331,12 @@ class BrowseSourceViewModel(
 
     @Immutable
     data class State(
-        val listing: Listing,
         val source: Source? = null,
-        val filters: FilterList = FilterList(),
+        val content: Content? = null,
+        val filters: List<Filter> = emptyList(),
         val toolbarQuery: String? = null,
         val dialog: Dialog? = null,
     ) {
-        val isUserQuery get() = listing is Listing.Search && !listing.query.isNullOrEmpty()
+        val isUserQuery get() = content is Content.Search && !content.query.isNullOrEmpty()
     }
 }

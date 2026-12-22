@@ -25,8 +25,6 @@ dependencies {
 
     api(libs.logcat)
 
-    api(libs.rxJava)
-
     api(libs.okhttp.core)
     api(libs.okhttp.logging)
     api(libs.okhttp.brotli)
@@ -51,7 +49,6 @@ dependencies {
     implementation(libs.natural.comparator)
 
     // JavaScript engine
-    implementation(libs.quickJs)
 
     testImplementation(libs.bundles.test)
     testImplementation(libs.kotlinx.coroutines.test)

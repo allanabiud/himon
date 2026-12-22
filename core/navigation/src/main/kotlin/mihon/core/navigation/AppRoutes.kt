@@ -7,13 +7,9 @@ import kotlinx.serialization.Serializable
 data object HomeRoute : NavKey
 
 @Serializable
-data class DeepLinkRoute(val query: String) : NavKey
-
-@Serializable
 data class WebViewRoute(
     val url: String,
     val initialTitle: String? = null,
-    val sourceId: Long? = null,
 ) : NavKey
 
 @Serializable
@@ -40,7 +36,7 @@ data object HistoryRoute : NavKey
 @Serializable
 data class BrowseSourceRoute(
     val sourceId: Long,
-    val listingQuery: String?,
+    val searchQuery: String? = null,
 ) : NavKey
 
 @Serializable

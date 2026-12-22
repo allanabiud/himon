@@ -1,19 +1,19 @@
 package eu.kanade.tachiyomi.data.download
 
 import android.content.Context
+import app.himon.source.Source
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.domain.manga.model.getComicInfo
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.data.library.LibraryUpdateNotifier
 import eu.kanade.tachiyomi.data.notification.NotificationHandler
+import eu.kanade.tachiyomi.data.page.Page
 import eu.kanade.tachiyomi.network.HttpException
-import eu.kanade.tachiyomi.source.UnmeteredSource
-import eu.kanade.tachiyomi.source.model.Page
-import eu.kanade.tachiyomi.source.online.HttpSource
+import eu.kanade.tachiyomi.source.fetchImage
+import eu.kanade.tachiyomi.source.isOnline
 import eu.kanade.tachiyomi.util.storage.DiskUtil
 import eu.kanade.tachiyomi.util.storage.DiskUtil.NOMEDIA_FILE
 import eu.kanade.tachiyomi.util.storage.saveTo
@@ -61,6 +61,7 @@ import tachiyomi.domain.category.interactor.GetCategories
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.source.model.toSourceIssue
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.i18n.MR
 import java.util.Locale
@@ -243,7 +244,7 @@ class Downloader(
 
             // Use supervisorScope to cancel child jobs when the downloader job is cancelled
             supervisorScope {
-                val sourceJobs = mutableMapOf<HttpSource, Job>()
+                val sourceJobs = mutableMapOf<Source, Job>()
                 val downloadJobs = ConcurrentHashMap<Download, Job>()
 
                 // A source runs several of its chapters at once, so a removed one is stopped by itself
@@ -276,7 +277,7 @@ class Downloader(
      * pages finish and it's archived.
      */
     private fun CoroutineScope.launchSourceJob(
-        source: HttpSource,
+        source: Source,
         downloadJobs: MutableMap<Download, Job>,
         owner: Job,
     ) = launch(Dispatchers.IO) {
@@ -351,7 +352,7 @@ class Downloader(
     suspend fun queueChapters(manga: Manga, chapters: List<Chapter>, autoStart: Boolean): Boolean {
         if (chapters.isEmpty()) return false
 
-        val source = sourceManager.get(manga.source) as? HttpSource ?: return false
+        val source = sourceManager.get(manga.source) ?.takeIf { it.isOnline() } ?: return false
         val wasEmpty = queueState.value.isEmpty()
         val chaptersToQueue = withContext(Dispatchers.IO) {
             val downloadedChapterIds = provider.findDownloadedChapterIds(chapters, manga, source)
@@ -374,10 +375,10 @@ class Downloader(
 
             // Start downloader if needed
             if (autoStart && wasEmpty) {
-                val queuedDownloads = queueState.value.count { it.source !is UnmeteredSource }
+                val queuedDownloads = queueState.value.count { !it.source.isPersonalServer }
                 val maxDownloadsFromSource = queueState.value
                     .groupBy { it.source }
-                    .filterKeys { it !is UnmeteredSource }
+                    .filterKeys { !it.isPersonalServer }
                     .maxOfOrNull { it.value.size }
                     ?: 0
                 if (
@@ -446,15 +447,12 @@ class Downloader(
             // If the page list already exists, start from the file
             val pageList = download.pages ?: run {
                 // Otherwise, pull page list from network and add them to download object
-                val pages = download.source.getPageList(download.chapter.toSChapter())
+                val pages = download.source.getPages(download.chapter.toSourceIssue())
 
                 if (pages.isEmpty()) {
                     throw Exception(context.stringResource(MR.strings.page_list_empty_error))
                 }
-                // Don't trust index from source
-                val reIndexedPages = pages.mapIndexed { index, page -> Page(index, page.url, page.imageUrl, page.uri) }
-                download.pages = reIndexedPages
-                reIndexedPages
+                pages.mapIndexed { index, page -> Page(index, page.imageUrl) }.also { download.pages = it }
             }
 
             download.status = Download.State.DOWNLOADING
@@ -465,16 +463,6 @@ class Downloader(
                     slots.acquire()
                     // Released on completion, since a page canceled before it starts never runs its body
                     launch(Dispatchers.IO) {
-                        // Fetch image URL if necessary
-                        if (page.imageUrl.isNullOrEmpty()) {
-                            page.status = Page.State.LoadPage
-                            try {
-                                page.imageUrl = download.source.getImageUrl(page)
-                            } catch (e: Throwable) {
-                                page.status = Page.State.Error(e)
-                            }
-                        }
-
                         getOrDownloadImage(page, download, tmpDir)
                         notifier.onProgressChange(download)
                     }.invokeOnCompletion { slots.release() }
@@ -541,7 +529,7 @@ class Downloader(
             // If the image is already downloaded, do nothing. Otherwise download from network
             val file = when {
                 imageFile != null -> imageFile
-                else -> copyImageFromCache(page.imageUrl!!, tmpDir, filename)
+                else -> copyImageFromCache(page.imageUrl, tmpDir, filename)
                     ?: downloadImage(page, download.source, tmpDir, filename)
             }
 
@@ -566,7 +554,7 @@ class Downloader(
      * @param tmpDir the temporary directory of the download.
      * @param filename the filename of the image.
      */
-    private suspend fun downloadImage(page: Page, source: HttpSource, tmpDir: UniFile, filename: String): UniFile {
+    private suspend fun downloadImage(page: Page, source: Source, tmpDir: UniFile, filename: String): UniFile {
         page.status = Page.State.DownloadImage
         page.progress = 0
         return flow {
@@ -574,7 +562,7 @@ class Downloader(
                 ?: tmpDir.createFile("$filename.tmp")!!
 
             try {
-                source.getImage(page, file.length()).use {
+                source.fetchImage(page.imageUrl!!, page, file.length()).use {
                     it.body.source().saveTo(
                         // If the server supports partial downloads (HTTP 206),
                         // append to the existing file.
@@ -708,10 +696,10 @@ class Downloader(
         dir: UniFile,
         manga: Manga,
         chapter: Chapter,
-        source: HttpSource,
+        source: Source,
     ) {
         val categories = getCategories.await(manga.id).map { it.name.trim() }.takeUnless { it.isEmpty() }
-        val urls = listOf(source.getChapterUrl(chapter.toSChapter()).trim())
+        val urls = listOfNotNull(source.getWebUrl(chapter.toSourceIssue()))
 
         val comicInfo = getComicInfo(
             manga,

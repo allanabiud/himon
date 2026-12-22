@@ -65,7 +65,6 @@ class ExtensionStoreRepositoryImpl(
             signingKey = "NO_SIGNING_KEY",
             contactWebsite = indexUrl,
             contactDiscord = null,
-            isLegacy = false,
             extensionListUrl = null,
         )
     }
@@ -106,7 +105,6 @@ class ExtensionStoreRepositoryImpl(
             signingKey = store.signingKey,
             contactWebsite = store.contact.website,
             contactDiscord = store.contact.discord,
-            isLegacy = store.isLegacy,
             extensionListUrl = store.extensionListUrl,
         )
     }
@@ -157,7 +155,6 @@ class ExtensionStoreRepositoryImpl(
         signingKey: String,
         contactWebsite: String,
         contactDiscord: String?,
-        isLegacy: Boolean,
         extensionListUrl: String?,
     ): ExtensionStore = ExtensionStore(
         indexUrl = indexUrl,
@@ -168,7 +165,6 @@ class ExtensionStoreRepositoryImpl(
             website = contactWebsite,
             discord = contactDiscord,
         ),
-        isLegacy = isLegacy,
         extensionListUrl = extensionListUrl,
     )
 }

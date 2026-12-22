@@ -81,7 +81,6 @@ fun WebViewScreenContent(
     onShare: (String) -> Unit,
     onOpenInBrowser: (String) -> Unit,
     onClearCookies: (String) -> Unit,
-    headers: Map<String, String> = emptyMap(),
     onUrlChange: (String) -> Unit = {},
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -89,7 +88,7 @@ fun WebViewScreenContent(
     val windowStack = remember {
         mutableStateListOf(
             WebViewWindow(
-                WebContent.Url(url = url, additionalHttpHeaders = headers),
+                WebContent.Url(url = url),
                 WebViewNavigator(coroutineScope),
             ),
         )
@@ -108,8 +107,6 @@ fun WebViewScreenContent(
     DisposableEffect(Unit) {
         onDispose { isActive = false }
     }
-
-    val headersHost = remember { url.toUri().host }
 
     val webClient = remember {
         object : AccompanistWebViewClient() {
@@ -145,23 +142,8 @@ fun WebViewScreenContent(
                 view: WebView?,
                 request: WebResourceRequest?,
             ): Boolean {
-                val url = request?.url?.toString() ?: return false
-
                 // Ignore intents urls
-                if (url.startsWith("intent://")) return true
-
-                // Only send source headers to the source itself
-                if (request.url.host != headersHost) return false
-
-                // Only open valid web urls
-                if (url.startsWith("http") || url.startsWith("https")) {
-                    if (url != view?.url) {
-                        view?.loadUrl(url, headers)
-                        return true
-                    }
-                }
-
-                return false
+                return request?.url?.scheme == "intent"
             }
 
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
@@ -362,7 +344,7 @@ fun WebViewScreenContent(
                         WebView.setWebContentsDebuggingEnabled(true)
                     }
 
-                    webView.setUserAgent(headers["user-agent"] ?: defaultUserAgentProvider())
+                    webView.setUserAgent(defaultUserAgentProvider())
                 },
                 onDispose = { webView ->
                     val window = windowStack.find { it.webView == webView }

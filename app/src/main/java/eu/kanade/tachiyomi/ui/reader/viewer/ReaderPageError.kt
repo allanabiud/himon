@@ -32,7 +32,7 @@ fun ReaderPageError(
         message = with(context) { error?.formattedMessage },
         onRetry = { page.chapter.pageLoader?.retryPage(page) },
         onOpenInWebView = imageUrl?.let {
-            { context.startActivity(WebViewActivity.newIntent(context, it, sourceId)) }
+            { context.startActivity(WebViewActivity.newIntent(context, it)) }
         },
         modifier = modifier,
         onButtonPressChange = onButtonPressChange,

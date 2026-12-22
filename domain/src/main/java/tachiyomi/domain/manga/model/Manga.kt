@@ -2,7 +2,8 @@ package tachiyomi.domain.manga.model
 
 import android.annotation.SuppressLint
 import androidx.compose.runtime.Immutable
-import eu.kanade.tachiyomi.source.model.UpdateStrategy
+import app.himon.source.model.CreatorRole
+import app.himon.source.model.ReadingDirection
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -27,13 +28,15 @@ data class Manga(
     val coverLastModified: Instant?,
     val url: String,
     val title: String,
-    val artist: String?,
-    val author: String?,
+    val creators: List<Creator>,
+    val publisher: String?,
+    val startYear: Int?,
     val description: String?,
     val genre: List<String>?,
     val status: Long,
     val thumbnailUrl: String?,
-    val updateStrategy: UpdateStrategy,
+    val issueCount: Int?,
+    val readingDirection: ReadingDirection?,
     val initialized: Boolean,
     val notes: String,
     val memo: JsonObject,
@@ -41,6 +44,14 @@ data class Manga(
 
     val favorite: Boolean
         get() = favoriteAt != null
+
+    /** The writers' names. */
+    val author: String?
+        get() = creators.names(CreatorRole.WRITER).joinToString().ifEmpty { null }
+
+    /** The names of everyone who worked on the art. */
+    val artist: String?
+        get() = creators.filter { it.role in ART_ROLES }.map { it.name }.distinct().joinToString().ifEmpty { null }
 
     val sorting: Long
         get() = chapterFlags and CHAPTER_SORTING_MASK
@@ -79,6 +90,14 @@ data class Manga(
     }
 
     companion object {
+        private val ART_ROLES = setOf(
+            CreatorRole.PENCILLER,
+            CreatorRole.INKER,
+            CreatorRole.COLORIST,
+            CreatorRole.LETTERER,
+            CreatorRole.COVER_ARTIST,
+        )
+
         // Generic filter that does not filter anything
         const val SHOW_ALL = 0x00000000L
 
@@ -129,13 +148,15 @@ data class Manga(
             viewerFlags = 0L,
             chapterFlags = 0L,
             coverLastModified = null,
-            artist = null,
-            author = null,
+            creators = emptyList(),
+            publisher = null,
+            startYear = null,
             description = null,
             genre = null,
             status = 0L,
             thumbnailUrl = null,
-            updateStrategy = UpdateStrategy.ALWAYS_UPDATE,
+            issueCount = null,
+            readingDirection = null,
             initialized = false,
             notes = "",
             memo = JsonObject.EMPTY,

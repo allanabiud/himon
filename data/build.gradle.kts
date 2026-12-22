@@ -29,7 +29,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(projects.sourceApi)
+    implementation(projects.extensionApi)
     implementation(projects.domain)
     implementation(projects.core.common)
     implementation(projects.core.metro)

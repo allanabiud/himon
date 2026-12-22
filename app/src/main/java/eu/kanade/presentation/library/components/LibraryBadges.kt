@@ -86,7 +86,7 @@ private fun BadgePreview() {
             DownloadsBadge(count = 10)
             UnreadBadge(count = 10)
             SourceBadge(
-                source = Source(id = 1, lang = "en", name = "Source", supportsLatest = false, isStub = true),
+                source = Source(id = 1, lang = "en", name = "Source", isStub = true),
             )
             LanguageBadge(sourceLanguage = "EN")
         }

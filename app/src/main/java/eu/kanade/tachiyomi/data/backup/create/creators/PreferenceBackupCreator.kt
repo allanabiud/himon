@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.data.backup.create.creators
 
+import app.himon.source.Setting
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.models.BackupPreference
 import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
@@ -9,9 +10,7 @@ import eu.kanade.tachiyomi.data.backup.models.IntPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.LongPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringSetPreferenceValue
-import eu.kanade.tachiyomi.source.ConfigurableSource
-import eu.kanade.tachiyomi.source.preferenceKey
-import eu.kanade.tachiyomi.source.sourcePreferences
+import eu.kanade.tachiyomi.extension.util.ExtensionSourceContext
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.domain.source.service.SourceManager
@@ -20,6 +19,7 @@ import tachiyomi.domain.source.service.SourceManager
 class PreferenceBackupCreator(
     private val sourceManager: SourceManager,
     private val preferenceStore: PreferenceStore,
+    private val extensionSourceContext: ExtensionSourceContext,
 ) {
 
     fun createApp(includePrivatePreferences: Boolean): List<BackupPreference> {
@@ -28,12 +28,14 @@ class PreferenceBackupCreator(
     }
 
     suspend fun createSource(includePrivatePreferences: Boolean): List<BackupSourcePreferences> {
-        return sourceManager.getAll()
-            .filterIsInstance<ConfigurableSource>()
-            .map {
+        return sourceManager.getOnlineSources()
+            .map { source ->
+                val secrets = source.settings.filter { it is Setting.Text && it.isSecret }.map { it.key }
                 BackupSourcePreferences(
-                    it.preferenceKey(),
-                    it.sourcePreferences().all.toBackupPreferences()
+                    extensionSourceContext.getPreferencesName(source.id),
+                    extensionSourceContext.getPreferences(source.id).all
+                        .filterKeys { includePrivatePreferences || it !in secrets }
+                        .toBackupPreferences()
                         .withPrivatePreferences(includePrivatePreferences),
                 )
             }

@@ -1,7 +1,9 @@
 package eu.kanade.domain.manga.model
 
+import app.himon.source.model.CreatorRole
+import app.himon.source.model.IssueFormat
+import app.himon.source.model.ReadingDirection
 import eu.kanade.tachiyomi.data.cache.CoverCache
-import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import kotlinx.datetime.TimeZone
@@ -11,7 +13,10 @@ import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.metadata.comicinfo.ComicInfo
 import tachiyomi.core.metadata.comicinfo.ComicInfoPublishingStatus
 import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.chapter.model.ReleaseDate
 import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.manga.model.names
+import tachiyomi.domain.source.model.toSourceSeries
 
 // TODO: move these into the domain model
 val Manga.readingMode: Long
@@ -35,42 +40,6 @@ fun Manga.chaptersFiltered(downloadedOnly: Boolean): Boolean {
         bookmarkedFilter != TriState.DISABLED
 }
 
-fun Manga.toSManga(): SManga = SManga.create().also {
-    it.url = url
-    it.title = title
-    it.artist = artist
-    it.author = author
-    it.description = description
-    it.genre = genre.orEmpty().joinToString()
-    it.status = status.toInt()
-    it.thumbnail_url = thumbnailUrl
-    it.initialized = initialized
-    it.memo = memo
-}
-
-fun Manga.copyFrom(other: SManga): Manga {
-    val author = other.author ?: author
-    val artist = other.artist ?: artist
-    val description = other.description ?: description
-    val genres = if (other.genre != null) {
-        other.getGenres()
-    } else {
-        genre
-    }
-    val thumbnailUrl = other.thumbnail_url ?: thumbnailUrl
-    return this.copy(
-        author = author,
-        artist = artist,
-        description = description,
-        genre = genres,
-        thumbnailUrl = thumbnailUrl,
-        status = other.status.toLong(),
-        updateStrategy = other.update_strategy,
-        initialized = other.initialized && initialized,
-        memo = other.memo,
-    )
-}
-
 fun Manga.hasCustomCover(coverCache: CoverCache): Boolean {
     return coverCache.hasCustomCover(id)
 }
@@ -85,36 +54,53 @@ fun getComicInfo(
     categories: List<String>?,
     sourceName: String,
 ): ComicInfo {
-    val date = chapter.dateUpload?.toLocalDateTime(TimeZone.currentSystemDefault())
+    val date = chapter.releaseDate ?: chapter.dateUpload?.toLocalDateTime(TimeZone.currentSystemDefault())?.date
+        ?.let { ReleaseDate(it.year, it.month.number, it.day) }
+
+    fun <T> creators(role: CreatorRole, element: (String) -> T): T? =
+        manga.creators.names(role).takeIf { it.isNotEmpty() }?.let { element(it.joinToString()) }
 
     return ComicInfo(
         title = ComicInfo.Title(chapter.name),
         series = ComicInfo.Series(manga.title),
-        number = chapter.chapterNumber.takeIf { it >= 0 }?.let {
-            if ((it.rem(1) == 0.0)) {
-                ComicInfo.Number(it.toInt().toString())
-            } else {
-                ComicInfo.Number(it.toString())
-            }
-        },
-        web = ComicInfo.Web(urls.joinToString(" ")),
+        number = chapter.printedNumber?.let { ComicInfo.Number(it) }
+            ?: chapter.chapterNumber.takeIf { it >= 0 }?.let {
+                if ((it.rem(1) == 0.0)) {
+                    ComicInfo.Number(it.toInt().toString())
+                } else {
+                    ComicInfo.Number(it.toString())
+                }
+            },
+        count = manga.issueCount?.let { ComicInfo.Count(it) },
+        volume = manga.startYear?.let { ComicInfo.Volume(it) },
+        web = urls.takeIf { it.isNotEmpty() }?.let { ComicInfo.Web(it.joinToString(" ")) },
         summary = manga.description?.let { ComicInfo.Summary(it) },
-        writer = manga.author?.let { ComicInfo.Writer(it) },
-        penciller = manga.artist?.let { ComicInfo.Penciller(it) },
+        writer = creators(CreatorRole.WRITER) { ComicInfo.Writer(it) },
+        penciller = creators(CreatorRole.PENCILLER) { ComicInfo.Penciller(it) },
+        inker = creators(CreatorRole.INKER) { ComicInfo.Inker(it) },
+        colorist = creators(CreatorRole.COLORIST) { ComicInfo.Colorist(it) },
+        letterer = creators(CreatorRole.LETTERER) { ComicInfo.Letterer(it) },
+        coverArtist = creators(CreatorRole.COVER_ARTIST) { ComicInfo.CoverArtist(it) },
+        editor = creators(CreatorRole.EDITOR) { ComicInfo.Editor(it) },
         translator = chapter.scanlator?.let { ComicInfo.Translator(it) },
+        publisher = manga.publisher?.let { ComicInfo.Publisher(it) },
         genre = manga.genre?.let { ComicInfo.Genre(it.joinToString()) },
+        format = when (chapter.format) {
+            IssueFormat.ISSUE -> null
+            IssueFormat.ANNUAL -> ComicInfo.Format("Annual")
+            IssueFormat.SPECIAL -> ComicInfo.Format("Special")
+            IssueFormat.COLLECTION -> ComicInfo.Format("Trade Paperback")
+        },
+        manga = ComicInfo.Manga("YesAndRightToLeft").takeIf {
+            manga.readingDirection == ReadingDirection.RIGHT_TO_LEFT
+        },
         publishingStatus = ComicInfo.PublishingStatusTachiyomi(
-            ComicInfoPublishingStatus.toComicInfoValue(manga.status),
+            ComicInfoPublishingStatus.toComicInfoValue(manga.toSourceSeries().status),
         ),
         categories = categories?.let { ComicInfo.CategoriesTachiyomi(it.joinToString()) },
         source = ComicInfo.SourceMihon(sourceName),
-        inker = null,
-        colorist = null,
-        letterer = null,
-        coverArtist = null,
-        tags = null,
-        year = date?.year?.let { ComicInfo.Year(it) },
-        month = date?.month?.number?.let { ComicInfo.Month(it) },
+        year = date?.let { ComicInfo.Year(it.year) },
+        month = date?.month?.let { ComicInfo.Month(it) },
         day = date?.day?.let { ComicInfo.Day(it) },
     )
 }

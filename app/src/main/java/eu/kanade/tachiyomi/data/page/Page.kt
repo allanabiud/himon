@@ -1,27 +1,24 @@
-package eu.kanade.tachiyomi.source.model
+package eu.kanade.tachiyomi.data.page
 
 import android.net.Uri
 import eu.kanade.tachiyomi.network.ProgressListener
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
 
-@Serializable
+/**
+ * A page and how far along loading it is.
+ */
 open class Page(
     val index: Int,
-    val url: String = "",
-    var imageUrl: String? = null,
-    @Transient var uri: Uri? = null, // Deprecated but can't be deleted due to extensions
+    val imageUrl: String? = null,
+    var uri: Uri? = null,
 ) : ProgressListener {
 
     val number: Int
         get() = index + 1
 
-    @Transient
     private val _statusFlow = MutableStateFlow<State>(State.Queue)
 
-    @Transient
     val statusFlow = _statusFlow.asStateFlow()
     var status: State
         get() = _statusFlow.value
@@ -29,10 +26,8 @@ open class Page(
             _statusFlow.value = value
         }
 
-    @Transient
     private val _progressFlow = MutableStateFlow(0)
 
-    @Transient
     val progressFlow = _progressFlow.asStateFlow()
     var progress: Int
         get() = _progressFlow.value
@@ -50,7 +45,6 @@ open class Page(
 
     sealed interface State {
         data object Queue : State
-        data object LoadPage : State
         data object DownloadImage : State
         data object Ready : State
         data class Error(val error: Throwable) : State

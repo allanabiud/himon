@@ -1,48 +1,38 @@
 package tachiyomi.source.local.metadata
 
-import eu.kanade.tachiyomi.source.model.SChapter
-import eu.kanade.tachiyomi.source.model.SManga
+import app.himon.source.model.Creator
+import app.himon.source.model.CreatorRole
+import app.himon.source.model.ReleaseDate
+import app.himon.source.model.SourceIssue
+import app.himon.source.model.SourceSeries
 import mihon.core.archive.EpubReader
-import java.text.ParseException
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 /**
- * Fills manga and chapter metadata using this epub file's metadata.
+ * Fills series and issue metadata using this epub file's metadata.
  */
-fun EpubReader.fillMetadata(manga: SManga, chapter: SChapter) {
+fun EpubReader.fillMetadata(series: SourceSeries, issue: SourceIssue) {
     val ref = getPackageHref()
     val doc = getPackageDocument(ref)
 
     val title = doc.getElementsByTag("dc:title").first()
     val publisher = doc.getElementsByTag("dc:publisher").first()
-    val creator = doc.getElementsByTag("dc:creator").first()
+    val creators = doc.getElementsByTag("dc:creator")
     val description = doc.getElementsByTag("dc:description").first()
-    var date = doc.getElementsByTag("dc:date").first()
-    if (date == null) {
-        date = doc.select("meta[property=dcterms:modified]").first()
+    val date = doc.getElementsByTag("dc:date").first()
+
+    if (creators.isNotEmpty()) {
+        series.creators = creators.map { Creator(it.text(), CreatorRole.WRITER) }.distinctBy { it.name }
     }
+    description?.text()?.let { series.description = it }
+    publisher?.text()?.let { series.publisher = it }
 
-    creator?.text()?.let { manga.author = it }
-    description?.text()?.let { manga.description = it }
+    title?.text()?.let { issue.name = it }
 
-    title?.text()?.let { chapter.name = it }
-
-    if (publisher != null) {
-        chapter.scanlator = publisher.text()
-    } else if (creator != null) {
-        chapter.scanlator = creator.text()
-    }
-
-    if (date != null) {
-        val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.getDefault())
-        try {
-            val parsedDate = dateFormat.parse(date.text())
-            if (parsedDate != null) {
-                chapter.date_upload = parsedDate.time
-            }
-        } catch (e: ParseException) {
-            // Empty
-        }
+    // Starts with a year, and may leave out everything after any part
+    date?.text()?.let(dateRegex::find)?.let { match ->
+        val (year, month, day) = match.destructured
+        issue.releaseDate = ReleaseDate(year.toInt(), month.toIntOrNull(), day.toIntOrNull())
     }
 }
+
+private val dateRegex = Regex("""^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?""")

@@ -1,5 +1,6 @@
 package tachiyomi.domain.chapter.model
 
+import app.himon.source.model.IssueFormat
 import kotlinx.serialization.json.JsonObject
 import mihon.core.common.extensions.EMPTY
 import kotlin.time.Instant
@@ -16,6 +17,11 @@ data class Chapter(
     val name: String,
     val dateUpload: Instant?,
     val chapterNumber: Double,
+    val printedNumber: String?,
+    val format: IssueFormat,
+    val releaseDate: ReleaseDate?,
+    val pageCount: Int?,
+    val coverUrl: String?,
     val scanlator: String?,
     val memo: JsonObject,
 ) {
@@ -28,6 +34,11 @@ data class Chapter(
             url = other.url,
             dateUpload = other.dateUpload,
             chapterNumber = other.chapterNumber,
+            printedNumber = other.printedNumber,
+            format = other.format,
+            releaseDate = other.releaseDate,
+            pageCount = other.pageCount,
+            coverUrl = other.coverUrl,
             scanlator = other.scanlator?.ifBlank { null },
         )
     }
@@ -45,6 +56,11 @@ data class Chapter(
             name = "",
             dateUpload = null,
             chapterNumber = -1.0,
+            printedNumber = null,
+            format = IssueFormat.ISSUE,
+            releaseDate = null,
+            pageCount = null,
+            coverUrl = null,
             scanlator = null,
             memo = JsonObject.EMPTY,
         )

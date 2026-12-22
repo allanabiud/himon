@@ -6,10 +6,9 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
+import app.himon.source.ExtensionApi
 import eu.kanade.domain.extension.interactor.TrustExtension
 import eu.kanade.tachiyomi.extension.model.Extension
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.SourceFactory
 import eu.kanade.tachiyomi.util.lang.Hash
 import eu.kanade.tachiyomi.util.storage.copyAndSetReadOnlyTo
 import kotlinx.coroutines.Dispatchers
@@ -25,12 +24,13 @@ import mihon.domain.extension.model.ExtensionStore
 import tachiyomi.core.common.util.system.logcat
 import java.io.File
 import java.io.IOException
+import app.himon.source.Extension as SourceExtension
 
 /**
  * Class that handles the loading of the extensions. Supports two kinds of extensions:
  *
  * 1. Shared extension: This extension is installed to the system with package
- * installer, so other variants of Tachiyomi and its forks can also use this extension.
+ * installer, so other variants of Himon can also use this extension.
  *
  * 2. Private extension: This extension is put inside private data directory of the
  * running app, so this extension can only be used by the running app and not shared
@@ -42,16 +42,10 @@ import java.io.IOException
  */
 internal object ExtensionLoader {
 
-    private const val EXTENSION_FEATURE = "tachiyomi.extension"
-    private const val METADATA_SOURCE_CLASS = "tachiyomi.extension.class"
-    private const val METADATA_SOURCE_FACTORY = "tachiyomi.extension.factory"
-    private const val METADATA_NSFW = "tachiyomi.extension.nsfw"
-
-    private const val METADATA_NAME = "tachiyomix.name"
-    private const val METADATA_EXTENSION_LIB = "tachiyomix.extensionLib"
-    private const val METADATA_CONTENT_WARNING = "tachiyomix.contentWarning"
-
-    private val SUPPORTED_LIB_VERSIONS = listOf(1.4, 1.6)
+    private const val EXTENSION_FEATURE = "app.himon.extension"
+    private const val METADATA_CLASS = "app.himon.extension.class"
+    private const val METADATA_API_VERSION = "app.himon.extension.apiVersion"
+    private const val METADATA_CONTENT_WARNING = "app.himon.extension.contentWarning"
 
     @Suppress("DEPRECATION")
     private val PACKAGE_FLAGS = PackageManager.GET_CONFIGURATIONS or
@@ -307,29 +301,20 @@ internal object ExtensionLoader {
         val metaData = appInfo?.metaData
         val pkgName = pkgInfo.packageName
 
-        val extName = metaData?.getString(METADATA_NAME)
-            ?: appInfo?.let { pkgManager.getApplicationLabel(it).toString().substringAfter("Tachiyomi: ") }
-            ?: pkgName
+        val extName = appInfo?.let { pkgManager.getApplicationLabel(it).toString() } ?: pkgName
         val versionName = pkgInfo.versionName
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
         val signatures = getSignatures(pkgInfo).orEmpty()
         val store = stores.firstOrNull { it.signingKey in signatures }
-        val contentWarning = when {
-            metaData == null -> ContentWarning.SAFE
-            metaData.containsKey(METADATA_CONTENT_WARNING) -> {
-                when (metaData.getInt(METADATA_CONTENT_WARNING)) {
-                    1 -> ContentWarning.MIXED
-                    2 -> ContentWarning.NSFW
-                    else -> ContentWarning.SAFE
-                }
-            }
-            metaData.getInt(METADATA_NSFW) == 1 -> ContentWarning.NSFW
+        val contentWarning = when (metaData?.getInt(METADATA_CONTENT_WARNING)) {
+            1 -> ContentWarning.MIXED
+            2 -> ContentWarning.NSFW
             else -> ContentWarning.SAFE
         }
 
         fun notLoaded(
             reason: Extension.NotLoaded.Reason,
-            libVersion: Double? = null,
+            apiVersion: Int? = null,
         ) = Extension.NotLoaded(
             name = extName,
             pkgName = pkgName,
@@ -339,7 +324,7 @@ internal object ExtensionLoader {
             contentWarning = contentWarning,
             signatures = signatures,
             store = store,
-            libVersion = libVersion,
+            apiVersion = apiVersion,
             reason = reason,
         )
 
@@ -353,30 +338,29 @@ internal object ExtensionLoader {
             return notLoaded(Extension.NotLoaded.Reason.Malformed)
         }
 
-        // Validate lib version
-        val libVersion = metaData.getFloat(METADATA_EXTENSION_LIB)
-            .takeUnless { it == 0.0f }
-            ?.toString()
-            ?.toDouble()
-            ?: versionName.substringBeforeLast('.').toDoubleOrNull()
-        if (libVersion == null || libVersion !in SUPPORTED_LIB_VERSIONS) {
+        val apiVersion = metaData.getInt(METADATA_API_VERSION)
+        if (apiVersion < 1) {
+            logcat(LogPriority.WARN) { "Missing API version for extension $extName" }
+            return notLoaded(Extension.NotLoaded.Reason.Malformed)
+        }
+        if (apiVersion > ExtensionApi.VERSION) {
             logcat(LogPriority.WARN) {
-                "Lib version is $libVersion, while only version(s) ${SUPPORTED_LIB_VERSIONS.joinToString()} are supported"
+                "API version is $apiVersion, while the newest supported is ${ExtensionApi.VERSION}"
             }
-            return notLoaded(Extension.NotLoaded.Reason.UnsupportedLibVersion, libVersion)
+            return notLoaded(Extension.NotLoaded.Reason.UnsupportedApiVersion, apiVersion)
         }
 
         if (signatures.isEmpty()) {
             logcat(LogPriority.WARN) { "Package $pkgName isn't signed" }
-            return notLoaded(Extension.NotLoaded.Reason.Unsigned, libVersion)
+            return notLoaded(Extension.NotLoaded.Reason.Unsigned, apiVersion)
         } else if (!trustExtension.isTrusted(pkgInfo, signatures, stores)) {
             logcat(LogPriority.WARN) { "Extension $pkgName isn't trusted" }
-            return notLoaded(Extension.NotLoaded.Reason.Untrusted(signatures.last()), libVersion)
+            return notLoaded(Extension.NotLoaded.Reason.Untrusted(signatures.last()), apiVersion)
         }
 
         if (applyContentWarningsToInstalled && contentWarning !in enabledContentWarnings) {
             logcat(LogPriority.WARN) { "Extension $pkgName with $contentWarning not allowed" }
-            return notLoaded(Extension.NotLoaded.Reason.Filtered, libVersion)
+            return notLoaded(Extension.NotLoaded.Reason.Filtered, apiVersion)
         }
 
         // Everything above is cheap to check again, everything below isn't. Nothing about this apk
@@ -392,42 +376,27 @@ internal object ExtensionLoader {
             DelegateLastClassLoaderCompat(appInfo.sourceDir, null, context.classLoader)
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, e) { "Extension load error: $extName ($pkgName)" }
-            return notLoaded(Extension.NotLoaded.Reason.Failed(e.rootMessage, e.stackTraceToString()), libVersion)
+            return notLoaded(Extension.NotLoaded.Reason.Failed(e.rootMessage, e.stackTraceToString()), apiVersion)
         }
 
-        val sourceClasses = metaData.getString(METADATA_SOURCE_CLASS)
-        if (sourceClasses.isNullOrBlank()) {
-            logcat(LogPriority.WARN) { "Missing source class for extension $extName" }
-            return notLoaded(Extension.NotLoaded.Reason.Malformed, libVersion)
+        val className = metaData.getString(METADATA_CLASS)
+        if (className.isNullOrBlank()) {
+            logcat(LogPriority.WARN) { "Missing class for extension $extName" }
+            return notLoaded(Extension.NotLoaded.Reason.Malformed, apiVersion)
         }
 
-        val sources = sourceClasses
-            .split(";")
-            .map {
-                val sourceClass = it.trim()
-                if (sourceClass.startsWith(".")) {
-                    pkgInfo.packageName + sourceClass
-                } else {
-                    sourceClass
-                }
-            }
-            .flatMap {
-                try {
-                    when (val obj = Class.forName(it, false, classLoader).getDeclaredConstructor().newInstance()) {
-                        is Source -> listOf(obj)
-                        is SourceFactory -> obj.createSources()
-                        else -> throw Exception("Unknown source class type: ${obj.javaClass}")
-                    }
-                } catch (e: Throwable) {
-                    logcat(LogPriority.ERROR, e) { "Extension load error: $extName ($it)" }
-                    return notLoaded(
-                        Extension.NotLoaded.Reason.Failed(e.rootMessage, e.stackTraceToString()),
-                        libVersion,
-                    )
-                }
-            }
+        val sources = try {
+            val fullClassName = if (className.startsWith(".")) pkgName + className else className
+            val extension = Class.forName(fullClassName, false, classLoader)
+                .getDeclaredConstructor()
+                .newInstance() as SourceExtension
+            extension.createSources(context.appGraph.extensionSourceContext)
+        } catch (e: Throwable) {
+            logcat(LogPriority.ERROR, e) { "Extension load error: $extName ($className)" }
+            return notLoaded(Extension.NotLoaded.Reason.Failed(e.rootMessage, e.stackTraceToString()), apiVersion)
+        }
 
-        val langs = sources.map { it.lang }.toSet()
+        val langs = sources.map { it.language }.toSet()
         val lang = when (langs.size) {
             0 -> ""
             1 -> langs.first()
@@ -439,11 +408,10 @@ internal object ExtensionLoader {
             pkgName = pkgName,
             versionName = versionName,
             versionCode = versionCode,
-            libVersion = libVersion,
+            apiVersion = apiVersion,
             lang = lang,
             contentWarning = contentWarning,
             sources = sources,
-            pkgFactory = metaData.getString(METADATA_SOURCE_FACTORY),
             isShared = extensionInfo.isShared,
             signatures = signatures,
             store = store,

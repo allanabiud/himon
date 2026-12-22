@@ -3,6 +3,7 @@ package tachiyomi.data.chapter
 import app.cash.sqldelight.async.coroutines.awaitAsList
 import app.cash.sqldelight.async.coroutines.awaitAsOne
 import app.cash.sqldelight.async.coroutines.awaitAsOneOrNull
+import app.himon.source.model.IssueFormat
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -16,6 +17,7 @@ import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.model.ChapterRemoteUpdate
 import tachiyomi.domain.chapter.model.ChapterSummary
 import tachiyomi.domain.chapter.model.ChapterUpdate
+import tachiyomi.domain.chapter.model.ReleaseDate
 import tachiyomi.domain.chapter.repository.ChapterRepository
 import kotlin.time.Instant
 
@@ -66,6 +68,11 @@ class ChapterRepositoryImpl(
                     userBookmark = chapter.bookmark,
                     userLastPageRead = chapter.lastPageRead,
                     remoteChapterNumber = chapter.chapterNumber,
+                    remotePrintedNumber = chapter.printedNumber,
+                    remoteFormat = chapter.format,
+                    remoteReleaseDate = chapter.releaseDate,
+                    remotePageCount = chapter.pageCount,
+                    remoteCover = chapter.coverUrl,
                     remoteOrder = chapter.sourceOrder,
                     stateDateFetch = chapter.dateFetch,
                     remoteDateUpload = chapter.dateUpload,
@@ -79,6 +86,11 @@ class ChapterRepositoryImpl(
                     remoteName = chapterUpdate.name,
                     remoteScanlator = chapterUpdate.scanlator,
                     remoteChapterNumber = chapterUpdate.chapterNumber,
+                    remotePrintedNumber = chapterUpdate.printedNumber,
+                    remoteFormat = chapterUpdate.format,
+                    remoteReleaseDate = chapterUpdate.releaseDate,
+                    remotePageCount = chapterUpdate.pageCount,
+                    remoteCover = chapterUpdate.coverUrl,
                     remoteOrder = chapterUpdate.sourceOrder,
                     remoteDateUpload = chapterUpdate.dateUpload,
                     id = chapterUpdate.id,
@@ -175,6 +187,11 @@ class ChapterRepositoryImpl(
         remoteName: String,
         remoteScanlator: String?,
         remoteChapterNumber: Double,
+        remotePrintedNumber: String?,
+        remoteFormat: IssueFormat,
+        remoteReleaseDate: ReleaseDate?,
+        remotePageCount: Int?,
+        remoteCover: String?,
         remoteDateUpload: Instant?,
         remoteOrder: Long,
         remoteMemo: JsonObject,
@@ -194,6 +211,11 @@ class ChapterRepositoryImpl(
         name = remoteName,
         dateUpload = remoteDateUpload,
         chapterNumber = remoteChapterNumber,
+        printedNumber = remotePrintedNumber,
+        format = remoteFormat,
+        releaseDate = remoteReleaseDate,
+        pageCount = remotePageCount,
+        coverUrl = remoteCover,
         scanlator = remoteScanlator,
         memo = remoteMemo,
     )

@@ -1,7 +1,7 @@
 package eu.kanade.tachiyomi.data.download.model
 
-import eu.kanade.tachiyomi.source.model.Page
-import eu.kanade.tachiyomi.source.online.HttpSource
+import app.himon.source.Source
+import eu.kanade.tachiyomi.data.page.Page
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -14,7 +14,7 @@ import tachiyomi.domain.manga.model.Manga
 import kotlin.time.Duration.Companion.milliseconds
 
 data class Download(
-    val source: HttpSource,
+    val source: Source,
     val manga: Manga,
     val chapter: Chapter,
 ) {

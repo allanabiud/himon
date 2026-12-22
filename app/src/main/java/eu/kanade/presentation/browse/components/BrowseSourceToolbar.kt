@@ -7,14 +7,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import app.himon.source.Source
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.components.AppBarTitle
 import eu.kanade.presentation.components.DropdownMenu
 import eu.kanade.presentation.components.RadioMenuItem
 import eu.kanade.presentation.components.SearchToolbar
-import eu.kanade.tachiyomi.source.ConfigurableSource
-import eu.kanade.tachiyomi.source.Source
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredroundedfilled.ViewList
 import mihon.icons.materialsymbols.roundedfilled.ViewCompact
@@ -41,7 +40,8 @@ fun BrowseSourceToolbar(
     // Avoid capturing unstable source in actions lambda
     val title = source?.name
     val isLocalSource = source is LocalSource
-    val isConfigurableSource = source is ConfigurableSource
+    val hasSettings = source?.settings.orEmpty().isNotEmpty()
+    val hasHomeUrl = source?.homeUrl != null
 
     var selectingDisplayMode by remember { mutableStateOf(false) }
 
@@ -75,7 +75,7 @@ fun BrowseSourceToolbar(
                                 onClick = onHelpClick,
                             ),
                         )
-                    } else {
+                    } else if (hasHomeUrl) {
                         add(
                             AppBar.OverflowAction(
                                 title = stringResource(MR.strings.action_open_in_web_view),
@@ -83,7 +83,7 @@ fun BrowseSourceToolbar(
                             ),
                         )
                     }
-                    if (isConfigurableSource) {
+                    if (hasSettings) {
                         add(
                             AppBar.OverflowAction(
                                 title = stringResource(MR.strings.action_settings),

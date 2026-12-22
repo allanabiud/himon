@@ -5,7 +5,6 @@ import android.text.format.Formatter
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.ui.reader.model.DownloadStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -56,7 +55,10 @@ class ChapterCache(
 
     suspend fun readableSize(): String = Formatter.formatFileSize(context, pageLists.totalSize() + images.totalSize())
 
-    suspend fun getPageList(chapter: Chapter): List<Page>? {
+    /**
+     * The images of the chapter's pages.
+     */
+    suspend fun getPageList(chapter: Chapter): List<String>? {
         val input = pageLists.open(chapter.key) ?: return null
         return try {
             json.decodeFromString(withContext(Dispatchers.IO) { input.bufferedReader().use { it.readText() } })
@@ -68,9 +70,9 @@ class ChapterCache(
         }
     }
 
-    suspend fun putPageList(chapter: Chapter, pages: List<Page>) {
+    suspend fun putPageList(chapter: Chapter, imageUrls: List<String>) {
         try {
-            val value = json.encodeToString(pages).toByteArray()
+            val value = json.encodeToString(imageUrls).toByteArray()
             pageLists.put(chapter.key) { it.write(value) }
         } catch (e: Exception) {
             if (e is CancellationException) throw e

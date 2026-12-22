@@ -129,7 +129,6 @@ android {
                 "libarchive-jni",
                 "libconscrypt_jni",
                 "libimagedecoder",
-                "libquickjs",
                 "libsqlite3x",
             )
                 .map { "**/$it.so" }
@@ -203,7 +202,7 @@ dependencies {
     implementation(projects.core.metro)
     implementation(projects.core.navigation)
     implementation(projects.coreMetadata)
-    implementation(projects.sourceApi)
+    implementation(projects.extensionApi)
     implementation(projects.sourceLocal)
     implementation(projects.data)
     implementation(projects.domain)
@@ -251,7 +250,6 @@ dependencies {
     implementation(libs.androidx.work)
 
     // RxJava
-    implementation(libs.rxJava)
 
     // Networking
     implementation(libs.bundles.okhttp)
@@ -271,7 +269,6 @@ dependencies {
     implementation(libs.androidx.preference)
 
     // Dependency injection
-    implementation(libs.injekt)
     implementation(libs.metro.runtime)
     implementation(libs.metrox.viewmodel)
     implementation(libs.metrox.viewmodel.compose)

@@ -9,16 +9,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.browse.components.BaseSourceItem
 import eu.kanade.tachiyomi.ui.browse.source.SourcesViewModel
-import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Listing
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Keep
 import mihon.icons.materialsymbols.roundedfilled.Keep
@@ -37,7 +34,7 @@ import tachiyomi.source.local.isLocal
 fun SourcesScreen(
     state: SourcesViewModel.State,
     contentPadding: PaddingValues,
-    onClickItem: (Source, Listing) -> Unit,
+    onClickItem: (Source) -> Unit,
     onClickPin: (Source) -> Unit,
     onLongClickItem: (Source) -> Unit,
 ) {
@@ -71,7 +68,7 @@ fun SourcesScreen(
 @Composable
 private fun SourceItem(
     source: Source,
-    onClickItem: (Source, Listing) -> Unit,
+    onClickItem: (Source) -> Unit,
     onLongClickItem: (Source) -> Unit,
     onClickPin: (Source) -> Unit,
     modifier: Modifier = Modifier,
@@ -80,19 +77,9 @@ private fun SourceItem(
         modifier = modifier,
         source = source,
         showLanguageInContent = source.hasLanguage,
-        onClickItem = { onClickItem(source, Listing.Popular) },
+        onClickItem = { onClickItem(source) },
         onLongClickItem = { onLongClickItem(source) },
         action = {
-            if (source.supportsLatest) {
-                TextButton(onClick = { onClickItem(source, Listing.Latest) }) {
-                    Text(
-                        text = stringResource(MR.strings.latest),
-                        style = LocalTextStyle.current.copy(
-                            color = MaterialTheme.colorScheme.primary,
-                        ),
-                    )
-                }
-            }
             SourcePinButton(
                 isPinned = source.isPinned,
                 onClick = { onClickPin(source) },

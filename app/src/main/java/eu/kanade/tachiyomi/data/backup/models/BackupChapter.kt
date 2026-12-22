@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.data.backup.models
 
+import app.himon.source.model.IssueFormat
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
 import mihon.core.common.extensions.JsonObjectEmptyBytes
@@ -8,6 +9,7 @@ import mihon.core.common.extensions.toEpochMillisOrZero
 import mihon.core.common.extensions.toInstantOrNull
 import mihon.core.common.extensions.toJsonObject
 import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.chapter.model.ReleaseDate
 import kotlin.time.Instant
 
 @Serializable
@@ -29,6 +31,12 @@ class BackupChapter(
     // @ProtoNumber(11) var lastModifiedAt: Long, artifact of the abandoned sync attempt
     // @ProtoNumber(12) var version: Long, artifact of the abandoned sync attempt
     @ProtoNumber(13) var memo: ByteArray = JsonObjectEmptyBytes,
+    // Himon values start here
+    @ProtoNumber(500) var printedNumber: String? = null,
+    @ProtoNumber(501) var format: String? = null,
+    @ProtoNumber(502) var releaseDate: String? = null,
+    @ProtoNumber(503) var pageCount: Int? = null,
+    @ProtoNumber(504) var coverUrl: String? = null,
 ) {
     fun toChapterImpl(): Chapter {
         return Chapter.create().copy(
@@ -44,6 +52,11 @@ class BackupChapter(
             dateUpload = this@BackupChapter.dateUpload.toInstantOrNull(),
             sourceOrder = this@BackupChapter.sourceOrder,
             memo = this@BackupChapter.memo.toJsonObject(),
+            printedNumber = this@BackupChapter.printedNumber,
+            format = IssueFormat.entries.find { it.name == this@BackupChapter.format } ?: IssueFormat.ISSUE,
+            releaseDate = this@BackupChapter.releaseDate?.let(ReleaseDate::parse),
+            pageCount = this@BackupChapter.pageCount,
+            coverUrl = this@BackupChapter.coverUrl,
         )
     }
 }
@@ -60,4 +73,9 @@ fun Chapter.toBackupChapter() = BackupChapter(
     dateUpload = dateUpload.toEpochMillisOrZero(),
     sourceOrder = sourceOrder,
     memo = memo.toByteArray(),
+    printedNumber = printedNumber,
+    format = format.name,
+    releaseDate = releaseDate?.toString(),
+    pageCount = pageCount,
+    coverUrl = coverUrl,
 )

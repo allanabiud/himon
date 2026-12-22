@@ -1,12 +1,12 @@
 package tachiyomi.data.source
 
+import app.himon.source.Source
+import app.himon.source.model.Filter
+import app.himon.source.model.Listing
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.model.FilterList
-import eu.kanade.tachiyomi.source.online.HttpSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -31,20 +31,12 @@ class SourceRepositoryImpl(
 
     override fun getSources(): Flow<List<DomainSource>> {
         return sourceManager.sources.map { sources ->
-            sources.map {
-                mapSourceToDomainSource(it).copy(
-                    supportsLatest = it.supportsLatest,
-                )
-            }
+            sources.map(::mapSourceToDomainSource)
         }
     }
 
     override fun getOnlineSources(): Flow<List<DomainSource>> {
-        return sourceManager.sources.map { sources ->
-            sources
-                .filterIsInstance<HttpSource>()
-                .map(::mapSourceToDomainSource)
-        }
+        return sourceManager.sources.map { sourceManager.getOnlineSources().map(::mapSourceToDomainSource) }
     }
 
     override fun getSourcesWithFavoriteCount(): Flow<List<Pair<DomainSource, Long>>> {
@@ -80,32 +72,22 @@ class SourceRepositoryImpl(
             }
     }
 
-    override fun search(
-        sourceId: Long,
-        query: String,
-        filterList: FilterList,
-    ): SourcePagingSource {
-        return SourceSearchPagingSource(
-            { sourceManager.getOrStub(sourceId) },
-            query,
-            filterList,
-            networkToLocalManga,
-        )
+    override fun search(sourceId: Long, query: String, filters: List<Filter>): SourcePagingSource {
+        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga) { source, page ->
+            source.search(query, filters, page)
+        }
     }
 
-    override fun getPopular(sourceId: Long): SourcePagingSource {
-        return SourcePopularPagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga)
-    }
-
-    override fun getLatest(sourceId: Long): SourcePagingSource {
-        return SourceLatestPagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga)
+    override fun browse(sourceId: Long, listing: Listing): SourcePagingSource {
+        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga) { source, page ->
+            source.browse(listing, page)
+        }
     }
 
     private fun mapSourceToDomainSource(source: Source): DomainSource = DomainSource(
         id = source.id,
-        lang = source.lang,
+        lang = source.language,
         name = source.name,
-        supportsLatest = false,
         isStub = false,
     )
 }

@@ -102,10 +102,7 @@ class ErrorPage internal constructor(
             message = with(context) { error?.formattedMessage },
             onRetry = { viewerPage?.let { viewer.retryLoad(it) } },
             onOpenInWebView = imageUrl?.let {
-                {
-                    val sourceId = viewer.activity.viewModel.manga?.source
-                    context.startActivity(WebViewActivity.newIntent(context, it, sourceId))
-                }
+                { context.startActivity(WebViewActivity.newIntent(context, it)) }
             },
         )
     }

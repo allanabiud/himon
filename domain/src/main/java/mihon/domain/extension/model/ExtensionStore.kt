@@ -6,7 +6,6 @@ data class ExtensionStore(
     val badgeLabel: String,
     val signingKey: String,
     val contact: Contact,
-    val isLegacy: Boolean,
     val extensionListUrl: String?,
 ) {
     data class Contact(

@@ -12,7 +12,7 @@ class BackupExtensionStore(
     @ProtoNumber(5) var signingKey: String,
     @ProtoNumber(4) var contactWebsite: String,
     @ProtoNumber(6) var contactDiscord: String?,
-    @ProtoNumber(7) var isLegacy: Boolean?,
+    // @ProtoNumber(7) var isLegacy, for Mihon's older store format
     @ProtoNumber(8) var extensionListUrl: String?,
 )
 
@@ -24,7 +24,6 @@ val backupExtensionStoreMapper = { store: ExtensionStore ->
         signingKey = store.signingKey,
         contactWebsite = store.contact.website,
         contactDiscord = store.contact.discord,
-        isLegacy = store.isLegacy,
         extensionListUrl = store.extensionListUrl,
     )
 }
