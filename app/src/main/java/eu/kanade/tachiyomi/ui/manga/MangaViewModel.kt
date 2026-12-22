@@ -861,6 +861,14 @@ class MangaViewModel(
         }
     }
 
+    fun setIssueLayout(layout: Long) {
+        val manga = successState?.manga ?: return
+
+        appScope.launch {
+            setMangaChapterFlags.awaitSetIssueLayout(manga, layout)
+        }
+    }
+
     /**
      * Sets the sorting method and requests an UI update.
      * @param sort the sorting mode.

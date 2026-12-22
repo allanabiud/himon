@@ -52,12 +52,16 @@ import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.ChapterHeader
 import eu.kanade.presentation.manga.components.ExpandableMangaDescription
 import eu.kanade.presentation.manga.components.IssueCover
+import eu.kanade.presentation.manga.components.IssueGridItem
+import eu.kanade.presentation.manga.components.IssueGridRow
 import eu.kanade.presentation.manga.components.MangaActionRow
 import eu.kanade.presentation.manga.components.MangaBottomActionMenu
 import eu.kanade.presentation.manga.components.MangaChapterListItem
 import eu.kanade.presentation.manga.components.MangaInfoBox
 import eu.kanade.presentation.manga.components.MangaToolbar
 import eu.kanade.presentation.manga.components.MissingChapterCountListItem
+import eu.kanade.presentation.manga.components.issueGridColumns
+import eu.kanade.presentation.manga.components.toIssueGridRows
 import eu.kanade.presentation.util.formatChapterNumber
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.source.getNameForMangaInfo
@@ -260,7 +264,12 @@ private fun MangaScreenSmallImpl(
     onAllChapterSelected: (Boolean) -> Unit,
     onInvertSelection: () -> Unit,
 ) {
+    val density = LocalDensity.current
     val chapterListState = rememberLazyListState()
+    var issueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueRows = remember(state.chapterListItems, issueColumns) {
+        state.chapterListItems.toIssueGridRows(issueColumns)
+    }
 
     val (chapters, listItem, isAnySelected) = remember(state) {
         Triple(
@@ -356,7 +365,9 @@ private fun MangaScreenSmallImpl(
                 endContentPadding = contentPadding.calculateEndPadding(layoutDirection),
             ) {
                 LazyColumn(
-                    modifier = Modifier.fillMaxHeight(),
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .onSizeChanged { issueColumns = issueGridColumns(with(density) { it.width.toDp() }) },
                     state = chapterListState,
                     contentPadding = PaddingValues(
                         start = contentPadding.calculateStartPadding(layoutDirection),
@@ -426,6 +437,8 @@ private fun MangaScreenSmallImpl(
                     sharedChapterItems(
                         manga = state.manga,
                         chapters = listItem,
+                        rows = issueRows,
+                        columns = issueColumns,
                         isAnyChapterSelected = state.selectedChapters.isNotEmpty(),
                         chapterSwipeStartAction = chapterSwipeStartAction,
                         chapterSwipeEndAction = chapterSwipeEndAction,
@@ -505,6 +518,10 @@ fun MangaScreenLargeImpl(
     var topBarHeight by remember { mutableIntStateOf(0) }
 
     val chapterListState = rememberLazyListState()
+    var issueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueRows = remember(state.chapterListItems, issueColumns) {
+        state.chapterListItems.toIssueGridRows(issueColumns)
+    }
 
     BackHandler(enabled = isAnySelected) {
         onAllChapterSelected(false)
@@ -627,7 +644,9 @@ fun MangaScreenLargeImpl(
                         topContentPadding = contentPadding.calculateTopPadding(),
                     ) {
                         LazyColumn(
-                            modifier = Modifier.fillMaxHeight(),
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .onSizeChanged { issueColumns = issueGridColumns(with(density) { it.width.toDp() }) },
                             state = chapterListState,
                             contentPadding = PaddingValues(
                                 top = contentPadding.calculateTopPadding(),
@@ -649,6 +668,8 @@ fun MangaScreenLargeImpl(
                             sharedChapterItems(
                                 manga = state.manga,
                                 chapters = listItem,
+                                rows = issueRows,
+                                columns = issueColumns,
                                 isAnyChapterSelected = state.selectedChapters.isNotEmpty(),
                                 chapterSwipeStartAction = chapterSwipeStartAction,
                                 chapterSwipeEndAction = chapterSwipeEndAction,
@@ -711,6 +732,8 @@ private fun SharedMangaBottomActionMenu(
 private fun LazyListScope.sharedChapterItems(
     manga: Manga,
     chapters: List<ChapterList>,
+    rows: List<List<ChapterList>>,
+    columns: Int,
     isAnyChapterSelected: Boolean,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
     chapterSwipeEndAction: LibraryPreferences.ChapterSwipeAction,
@@ -720,14 +743,23 @@ private fun LazyListScope.sharedChapterItems(
     onChapterSelected: (ChapterList.Item, Boolean, Boolean) -> Unit,
     onChapterSwipe: (ChapterList.Item, LibraryPreferences.ChapterSwipeAction) -> Unit,
 ) {
+    if (manga.issueLayout == Manga.ISSUE_LAYOUT_GRID) {
+        issueGridItems(
+            manga = manga,
+            rows = rows,
+            columns = columns,
+            isAnyChapterSelected = isAnyChapterSelected,
+            onChapterClicked = onChapterClicked,
+            onDownloadChapter = onDownloadChapter,
+            downloadProgressProvider = downloadProgressProvider,
+            onChapterSelected = onChapterSelected,
+        )
+        return
+    }
+
     items(
         items = chapters,
-        key = { item ->
-            when (item) {
-                is ChapterList.MissingCount -> "missing-count-${item.id}"
-                is ChapterList.Item -> "chapter-${item.id}"
-            }
-        },
+        key = { it.key },
         contentType = { MangaScreenItem.CHAPTER },
     ) { item ->
         val haptic = LocalHapticFeedback.current
@@ -745,23 +777,9 @@ private fun LazyListScope.sharedChapterItems(
                             modifier = Modifier.height(64.dp),
                         )
                     },
-                    title = if (manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER) {
-                        stringResource(
-                            MR.strings.display_mode_chapter,
-                            formatChapterNumber(item.chapter.chapterNumber),
-                        )
-                    } else {
-                        item.chapter.name
-                    },
+                    title = issueTitle(manga, item.chapter),
                     date = relativeDateText(item.chapter.dateUpload),
-                    readProgress = item.chapter.lastPageRead
-                        .takeIf { !item.chapter.read && it > 0L }
-                        ?.let {
-                            stringResource(
-                                MR.strings.chapter_progress,
-                                it + 1,
-                            )
-                        },
+                    readProgress = issueReadProgress(item.chapter),
                     scanlator = item.chapter.scanlator.takeIf { !it.isNullOrBlank() },
                     read = item.chapter.read,
                     bookmark = item.chapter.bookmark,
@@ -796,6 +814,87 @@ private fun LazyListScope.sharedChapterItems(
         }
     }
 }
+
+private fun LazyListScope.issueGridItems(
+    manga: Manga,
+    rows: List<List<ChapterList>>,
+    columns: Int,
+    isAnyChapterSelected: Boolean,
+    onChapterClicked: (Chapter) -> Unit,
+    onDownloadChapter: ((List<ChapterList.Item>, ChapterDownloadAction) -> Unit)?,
+    downloadProgressProvider: (chapterId: Long) -> Int,
+    onChapterSelected: (ChapterList.Item, Boolean, Boolean) -> Unit,
+) {
+    items(
+        items = rows,
+        key = { row -> row.first().key },
+        contentType = { row -> row.first()::class },
+    ) { row ->
+        val haptic = LocalHapticFeedback.current
+
+        val missing = row.first() as? ChapterList.MissingCount
+        if (missing != null) {
+            MissingChapterCountListItem(count = missing.count)
+            return@items
+        }
+
+        IssueGridRow(items = row.filterIsInstance<ChapterList.Item>(), columns = columns) { item ->
+            IssueGridItem(
+                cover = { modifier -> IssueCover(manga = manga, chapter = item.chapter, modifier = modifier) },
+                title = issueTitle(manga, item.chapter),
+                readProgress = issueReadProgress(item.chapter),
+                read = item.chapter.read,
+                bookmark = item.chapter.bookmark,
+                selected = item.selected,
+                downloadIndicatorEnabled = !isAnyChapterSelected,
+                downloadStateProvider = { item.downloadState },
+                downloadProgressProvider = { downloadProgressProvider(item.id) },
+                onLongClick = {
+                    onChapterSelected(item, !item.selected, true)
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                },
+                onClick = {
+                    onChapterItemClick(
+                        chapterItem = item,
+                        isAnyChapterSelected = isAnyChapterSelected,
+                        onToggleSelection = { onChapterSelected(item, !item.selected, false) },
+                        onChapterClicked = onChapterClicked,
+                    )
+                },
+                onDownloadClick = if (onDownloadChapter != null && !manga.isLocal()) {
+                    { onDownloadChapter(listOf(item), it) }
+                } else {
+                    null
+                },
+            )
+        }
+    }
+}
+
+private val ChapterList.key: String
+    get() = when (this) {
+        is ChapterList.MissingCount -> "missing-count-$id"
+        is ChapterList.Item -> "chapter-$id"
+    }
+
+@Composable
+private fun issueTitle(manga: Manga, chapter: Chapter): String {
+    return if (manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER) {
+        stringResource(MR.strings.display_mode_chapter, formatChapterNumber(chapter.chapterNumber))
+    } else {
+        chapter.name
+    }
+}
+
+@Composable
+private fun issueReadProgress(chapter: Chapter): String? {
+    return chapter.lastPageRead
+        .takeIf { !chapter.read && it > 0 }
+        ?.let { stringResource(MR.strings.chapter_progress, it + 1) }
+}
+
+// Until the list is measured
+private const val DEFAULT_ISSUE_COLUMNS = 3
 
 private fun onChapterItemClick(
     chapterItem: ChapterList.Item,

@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +35,7 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.LabeledCheckbox
 import tachiyomi.presentation.core.components.RadioItem
+import tachiyomi.presentation.core.components.SettingsChipRow
 import tachiyomi.presentation.core.components.SortItem
 import tachiyomi.presentation.core.components.TriStateItem
 import tachiyomi.presentation.core.i18n.stringResource
@@ -51,6 +53,7 @@ fun ChapterSettingsDialog(
     onScanlatorFilterClicked: (() -> Unit),
     onSortModeChanged: (Long) -> Unit,
     onDisplayModeChanged: (Long) -> Unit,
+    onIssueLayoutChanged: (Long) -> Unit,
     onSetAsDefault: (applyToExistingManga: Boolean) -> Unit,
     onResetToDefault: () -> Unit,
 ) {
@@ -116,6 +119,8 @@ fun ChapterSettingsDialog(
                     DisplayPage(
                         displayMode = manga?.displayMode ?: 0,
                         onItemSelected = onDisplayModeChanged,
+                        issueLayout = manga?.issueLayout ?: Manga.ISSUE_LAYOUT_LIST,
+                        onIssueLayoutSelected = onIssueLayoutChanged,
                     )
                 }
             }
@@ -208,7 +213,21 @@ private fun ColumnScope.SortPage(
 private fun ColumnScope.DisplayPage(
     displayMode: Long,
     onItemSelected: (Long) -> Unit,
+    issueLayout: Long,
+    onIssueLayoutSelected: (Long) -> Unit,
 ) {
+    SettingsChipRow(MR.strings.action_display_mode) {
+        listOf(
+            MR.strings.action_display_list to Manga.ISSUE_LAYOUT_LIST,
+            MR.strings.action_display_issue_grid to Manga.ISSUE_LAYOUT_GRID,
+        ).map { (titleRes, layout) ->
+            FilterChip(
+                selected = issueLayout == layout,
+                onClick = { onIssueLayoutSelected(layout) },
+                label = { Text(stringResource(titleRes)) },
+            )
+        }
+    }
     listOf(
         MR.strings.show_title to Manga.CHAPTER_DISPLAY_NAME,
         MR.strings.show_chapter_number to Manga.CHAPTER_DISPLAY_NUMBER,
