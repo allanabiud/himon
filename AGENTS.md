@@ -1,4 +1,18 @@
-# Mihon
+# Himon
+
+A fork of Mihon (itself a fork of Tachiyomi) reworked for comics rather than manga.
+
+## Direction
+
+- No native trackers, including Komga, Kavita and Suwayomi. Server integrations, reading progress sync included,
+  belong in extensions.
+- Keep existing extensions working: don't rename or break `SManga`, `SChapter` or anything else in `source-api`.
+  New capabilities there are optional for extensions to implement.
+- User-visible English text says "issue" and "series", not "chapter" and "manga". Code identifiers and string keys
+  keep their upstream names.
+- Older Himon and Mihon backups must stay restorable: never reuse or renumber a protobuf field.
+- Database migrations are append-only. Prefer leaving an unused table over adding a migration that could collide
+  with Mihon's next one.
 
 ## Code
 
@@ -20,6 +34,8 @@
 - Don't touch `gradle/` unless asked.
 
 ## Verification
+
+The build needs JDK 21 or newer; point `JAVA_HOME` at one if the default is older.
 
 Run `./gradlew check` before committing and fix what fails; never skip or disable a check. If you can't run it,
 stop and tell the user.
