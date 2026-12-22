@@ -196,8 +196,8 @@ private fun ColumnScope.SortPage(
     onItemSelected: (Long) -> Unit,
 ) {
     listOf(
-        MR.strings.sort_by_source to Manga.CHAPTER_SORTING_SOURCE,
         MR.strings.sort_by_number to Manga.CHAPTER_SORTING_NUMBER,
+        MR.strings.sort_by_source to Manga.CHAPTER_SORTING_SOURCE,
         MR.strings.sort_by_upload_date to Manga.CHAPTER_SORTING_UPLOAD_DATE,
         MR.strings.action_sort_alpha to Manga.CHAPTER_SORTING_ALPHABET,
     ).map { (titleRes, mode) ->
