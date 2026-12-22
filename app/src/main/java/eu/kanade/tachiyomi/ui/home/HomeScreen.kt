@@ -264,7 +264,7 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
         Badge {
             val desc = when (tab) {
                 is TopLevelRoute.More -> pluralStringResource(
-                    MR.plurals.notification_chapters_generic,
+                    MR.plurals.notification_issues_generic,
                     count = count,
                     count,
                 )

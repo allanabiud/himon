@@ -24,9 +24,9 @@ fun DeleteLibrarySeriesDialog(
     var list by remember {
         mutableStateOf(
             buildList<CheckboxState.State<StringResource>> {
-                add(CheckboxState.State.None(MR.strings.manga_from_library))
+                add(CheckboxState.State.None(MR.strings.series_from_library))
                 if (!containsLocalSeries) {
-                    add(CheckboxState.State.None(MR.strings.downloaded_chapters))
+                    add(CheckboxState.State.None(MR.strings.downloaded_issues))
                 }
             },
         )

@@ -12,7 +12,7 @@
         <item quantity="one">%d kategori</item>
         <item quantity="other">%d kategoritë</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Kapitulli tjetër i palexuar</item>
         <item quantity="other">%d kapitujt e ardhshëm të palexuar</item>
     </plurals>
@@ -28,23 +28,23 @@
         <item quantity="one">Ofrohet përditësim i shtesës</item>
         <item quantity="other">Ofrohen %d përditësime shtesë</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Po kalon %d kapitull, ose i mungon burimi ose është filtruar</item>
         <item quantity="other">Po kalon %d kapituj, ose i mungon burimi ose është filtruar</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d kapitull i ri</item>
         <item quantity="other">%1$d kapituj të rinj</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Kapitujt %1$s dhe 1 më shumë</item>
         <item quantity="other">Kapitujt %1$s dhe %2$d të tjerë</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Për %d hyrje</item>
         <item quantity="other">Për %d hyrjet</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s kapitull</item>
         <item quantity="other">%1$s kapituj</item>
     </plurals>

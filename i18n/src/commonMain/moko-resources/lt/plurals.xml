@@ -18,13 +18,13 @@
         <item quantity="many">%d kategorijos</item>
         <item quantity="other">%d kategorijos</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Skyrius %1$s ir 1 daugiau</item>
         <item quantity="few">Skyriai %1$s ir %2$d daugiau</item>
         <item quantity="many">Skyriai %1$s ir %2$d daugiau</item>
         <item quantity="other">Skyriai %1$s ir %2$d daugiau</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d naujas skyrius</item>
         <item quantity="few">%1$d nauji skyriai</item>
         <item quantity="many">%1$d nauji skyriai</item>
@@ -36,7 +36,7 @@
         <item quantity="many">Atlikta %1$s su %2$s klaidomis</item>
         <item quantity="other">Atlikta %1$s su %2$s klaidomis</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d įrašui</item>
         <item quantity="few">%d įrašams</item>
         <item quantity="many">%d įrašų</item>
@@ -48,7 +48,7 @@
         <item quantity="many">%d plėtinių atnaujinimai pasiekiami</item>
         <item quantity="other">%d plėtinių atnaujinimai pasiekiami</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s skyrius</item>
         <item quantity="few">%1$s skyriai</item>
         <item quantity="many">%1$s skyriai</item>
@@ -60,13 +60,13 @@
         <item quantity="many">Liko %1$s</item>
         <item quantity="other">Liko %1$s</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Praleidžiamas %d skyrius, arba jo nėra šaltinyje, arba jis buvo nepasirinktas</item>
         <item quantity="few">Praleidžiami %d skyriai, arba jų nėra šaltinyje, arba jie buvo nepasirinkti</item>
         <item quantity="many">Praleidžiamia %d skyrių, arba jų nėra šaltinyje, arba jie buvo nepasirinkti</item>
         <item quantity="other">Praleidžiamia %d skyrių, arba jų nėra šaltinyje, arba jie buvo nepasirinkti</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Kitas neskaitytas skyrius</item>
         <item quantity="few">Kiti %d neskaityti skyriai</item>
         <item quantity="many">Kiti %d neskaitytų skyrių</item>

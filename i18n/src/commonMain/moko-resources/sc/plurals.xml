@@ -4,15 +4,15 @@
         <item quantity="one">A pustis de %1$s minutu</item>
         <item quantity="other">A pustis de %1$s minutos</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d capìtulu nou</item>
         <item quantity="other">%1$d capìtulos noos</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Capìtulos %1$s e 1 àteru</item>
         <item quantity="other">Capìtulos %1$s e àteros %2$d</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Pro %d elementu</item>
         <item quantity="other">Pro %d elementos</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">Fatu in %1$s cun %2$s errore</item>
         <item quantity="other">Fatu in %1$s cun %2$s errores</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s capìtulu</item>
         <item quantity="other">%1$s capìtulos</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Brinchende %d capìtulu, sa fonte non lu tenet o est istadu bogadu cun unu filtru</item>
         <item quantity="other">Brinchende %d capìtulos, sa fonte non los tenet o sunt istados bogados cun unu filtru</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Eris</item>
         <item quantity="other">%1$d dies a oe</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Su capìtulu non lèghidu imbeniente</item>
         <item quantity="other">Sos %d capìtulos non lèghidos imbenientes</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Su capìtulu imbeniente</item>
         <item quantity="other">Sos %d capìtulos imbenientes</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Mancat %1$s capìtulu</item>
         <item quantity="other">Mancant %1$s capìtulos</item>
     </plurals>

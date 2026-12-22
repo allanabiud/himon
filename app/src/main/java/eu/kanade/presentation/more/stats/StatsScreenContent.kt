@@ -108,15 +108,15 @@ private fun LazyItemScope.TitlesStats(
 private fun LazyItemScope.IssueStats(
     data: StatsData.Issues,
 ) {
-    SectionCard(MR.strings.chapters) {
+    SectionCard(MR.strings.issues) {
         Row {
             StatsItem(
                 data.totalIssueCount.toString(),
-                stringResource(MR.strings.label_total_chapters),
+                stringResource(MR.strings.label_total_issues),
             )
             StatsItem(
                 data.readIssueCount.toString(),
-                stringResource(MR.strings.label_read_chapters),
+                stringResource(MR.strings.label_read_issues),
             )
             StatsItem(
                 data.downloadCount.toString(),

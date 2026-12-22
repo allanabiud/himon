@@ -6,19 +6,19 @@
         <item quantity="many">После %1$s минут</item>
         <item quantity="other">После %1$s минут</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Главы %1$s и ещё одна</item>
         <item quantity="few">Главы %1$s и ещё %2$d</item>
         <item quantity="many">Главы %1$s и ещё %2$d</item>
         <item quantity="other">Главы %1$s и ещё %2$d</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d новая глава</item>
         <item quantity="few">%1$d новые главы</item>
         <item quantity="many">%1$d новых глав</item>
         <item quantity="other">%1$d новых глав</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Для %d серии</item>
         <item quantity="few">Для %d серий</item>
         <item quantity="many">Для %d серий</item>
@@ -48,13 +48,13 @@
         <item quantity="many">Выполнено за %1$s с %2$s ошибками</item>
         <item quantity="other">Выполнено за %1$s с %2$s ошибками</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s глава</item>
         <item quantity="few">%1$s главы</item>
         <item quantity="many">%1$s глав</item>
         <item quantity="other">%1$s глав</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Была пропущена %d глава, поскольку она отсутствует в источнике или была отфильтрована</item>
         <item quantity="few">Были пропущены %d главы, поскольку они отсутствуют в источнике или были отфильтрованы</item>
         <item quantity="many">Было пропущено %d глав, поскольку они отсутствуют в источнике или были отфильтрованы</item>
@@ -66,7 +66,7 @@
         <item quantity="many">%1$d дней назад</item>
         <item quantity="other">%1$d дней назад</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Следующая непрочитанная глава</item>
         <item quantity="few">Следующие %d непрочитанные главы</item>
         <item quantity="many">Следующие %d непрочитанных глав</item>
@@ -78,7 +78,7 @@
         <item quantity="many">Следующие %d глав</item>
         <item quantity="other">Следующие %d глав</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Отсутствует %1$s глава</item>
         <item quantity="few">Отсутствуют %1$s главы</item>
         <item quantity="many">Отсутствуют %1$s глав</item>

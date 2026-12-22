@@ -35,7 +35,7 @@ fun RemoveSeriesDialog(
             Text(text = stringResource(MR.strings.are_you_sure))
         },
         text = {
-            Text(text = stringResource(MR.strings.remove_manga, seriesToRemove.title))
+            Text(text = stringResource(MR.strings.remove_series, seriesToRemove.title))
         },
     )
 }

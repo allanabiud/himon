@@ -337,7 +337,7 @@ private fun SeriesAndSourceTitlesLarge(
                 .data(series)
                 .crossfade(true)
                 .build(),
-            contentDescription = stringResource(MR.strings.manga_cover),
+            contentDescription = stringResource(MR.strings.series_cover),
             onClick = onCoverClick,
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -377,7 +377,7 @@ private fun SeriesAndSourceTitlesSmall(
                 .data(series)
                 .crossfade(true)
                 .build(),
-            contentDescription = stringResource(MR.strings.manga_cover),
+            contentDescription = stringResource(MR.strings.series_cover),
             onClick = onCoverClick,
         )
         Column(
@@ -629,7 +629,7 @@ private fun SeriesSummary(
                     Icon(
                         painter = rememberAnimatedVectorPainter(image, !expanded),
                         contentDescription = stringResource(
-                            if (expanded) MR.strings.manga_info_collapse else MR.strings.manga_info_expand,
+                            if (expanded) MR.strings.series_info_collapse else MR.strings.series_info_expand,
                         ),
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.background(Brush.radialGradient(colors = colors.asReversed())),

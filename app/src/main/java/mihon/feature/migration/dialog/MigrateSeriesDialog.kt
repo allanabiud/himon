@@ -98,7 +98,7 @@ internal fun MigrateSeriesDialog(
                         onClickTitle()
                     },
                 ) {
-                    Text(text = stringResource(MR.strings.action_show_manga))
+                    Text(text = stringResource(MR.strings.action_show_series))
                 }
 
                 Spacer(modifier = Modifier.weight(1f))

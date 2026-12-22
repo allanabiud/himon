@@ -50,7 +50,7 @@ class LibraryPreferences(
         ),
     )
     val autoUpdateSeriesRestrictions: Preference<Set<String>> = preferenceStore.getStringSet(
-        "library_update_manga_restriction",
+        "library_update_series_restriction",
         setOf(
             SERIES_NON_COMPLETED,
         ),
@@ -64,7 +64,7 @@ class LibraryPreferences(
     )
 
     val markDuplicateReadIssueAsRead: Preference<Set<String>> = preferenceStore.getStringSet(
-        "mark_duplicate_read_chapter_read",
+        "mark_duplicate_read_issue_read",
         emptySet(),
     )
 
@@ -139,28 +139,28 @@ class LibraryPreferences(
     // region Issue
 
     val filterIssueByRead: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_filter_by_read",
+        "default_issue_filter_by_read",
         Series.SHOW_ALL,
     )
 
     val filterIssueByDownloaded: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_filter_by_downloaded",
+        "default_issue_filter_by_downloaded",
         Series.SHOW_ALL,
     )
 
     val filterIssueByBookmarked: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_filter_by_bookmarked",
+        "default_issue_filter_by_bookmarked",
         Series.SHOW_ALL,
     )
 
     // and upload date
     val sortIssueBySourceOrNumber: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_sort_by_source_or_number",
+        "default_issue_sort_by_source_or_number",
         Series.ISSUE_SORTING_NUMBER,
     )
 
     val displayIssueByNameOrNumber: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_display_by_name_or_number",
+        "default_issue_display_by_name_or_number",
         Series.ISSUE_DISPLAY_NAME,
     )
 
@@ -173,7 +173,7 @@ class LibraryPreferences(
     val issueGridColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
 
     val sortIssueByAscendingOrDescending: Preference<Long> = preferenceStore.getLong(
-        "default_chapter_sort_by_ascending_or_descending",
+        "default_issue_sort_by_ascending_or_descending",
         Series.ISSUE_SORT_ASC,
     )
 
@@ -189,10 +189,10 @@ class LibraryPreferences(
         )
     }
 
-    val autoClearIssueCache: Preference<Boolean> = preferenceStore.getBoolean("auto_clear_chapter_cache", false)
+    val autoClearIssueCache: Preference<Boolean> = preferenceStore.getBoolean("auto_clear_issue_cache", false)
 
     val hideMissingIssues: Preference<Boolean> = preferenceStore.getBoolean(
-        "pref_hide_missing_chapter_indicators",
+        "pref_hide_missing_issue_indicators",
         false,
     )
 
@@ -205,23 +205,23 @@ class LibraryPreferences(
     // region Swipe Actions
 
     val swipeToStartAction: Preference<IssueSwipeAction> = preferenceStore.getEnum(
-        "pref_chapter_swipe_end_action",
+        "pref_issue_swipe_end_action",
         IssueSwipeAction.ToggleBookmark,
     )
 
     val swipeToEndAction: Preference<IssueSwipeAction> = preferenceStore.getEnum(
-        "pref_chapter_swipe_start_action",
+        "pref_issue_swipe_start_action",
         IssueSwipeAction.ToggleRead,
     )
 
-    val updateSeriesTitles: Preference<Boolean> = preferenceStore.getBoolean("pref_update_library_manga_titles", false)
+    val updateSeriesTitles: Preference<Boolean> = preferenceStore.getBoolean("pref_update_library_series_titles", false)
 
     val disallowNonAsciiFilenames: Preference<Boolean> = preferenceStore.getBoolean(
         "disallow_non_ascii_filenames",
         false,
     )
     val enableIssueNameHash: Preference<Boolean> = preferenceStore.getBoolean(
-        "pref_enable_chapter_name_hash",
+        "pref_enable_issue_name_hash",
         false,
     )
 
@@ -239,9 +239,9 @@ class LibraryPreferences(
         const val DEVICE_NETWORK_NOT_METERED = "network_not_metered"
         const val DEVICE_CHARGING = "ac"
 
-        const val SERIES_NON_COMPLETED = "manga_ongoing"
-        const val SERIES_HAS_UNREAD = "manga_fully_read"
-        const val SERIES_NON_READ = "manga_started"
+        const val SERIES_NON_COMPLETED = "series_ongoing"
+        const val SERIES_HAS_UNREAD = "series_fully_read"
+        const val SERIES_NON_READ = "series_started"
 
         const val MARK_DUPLICATE_ISSUE_READ_NEW = "new"
         const val MARK_DUPLICATE_ISSUE_READ_EXISTING = "existing"

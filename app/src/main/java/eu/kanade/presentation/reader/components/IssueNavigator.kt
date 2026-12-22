@@ -188,7 +188,7 @@ fun HorizontalIssueNavigator(
                 Icon(
                     imageVector = MaterialSymbols.Rounded.SkipPrevious,
                     contentDescription = stringResource(
-                        if (isRtl) MR.strings.action_next_chapter else MR.strings.action_previous_chapter,
+                        if (isRtl) MR.strings.action_next_issue else MR.strings.action_previous_issue,
                     ),
                 )
             }
@@ -234,7 +234,7 @@ fun HorizontalIssueNavigator(
                 Icon(
                     imageVector = MaterialSymbols.Rounded.SkipNext,
                     contentDescription = stringResource(
-                        if (isRtl) MR.strings.action_previous_chapter else MR.strings.action_next_chapter,
+                        if (isRtl) MR.strings.action_previous_issue else MR.strings.action_next_issue,
                     ),
                 )
             }
@@ -272,7 +272,7 @@ fun VerticalIssueNavigator(
         ) {
             Icon(
                 imageVector = MaterialSymbols.Rounded.SkipPrevious,
-                contentDescription = stringResource(MR.strings.action_previous_chapter),
+                contentDescription = stringResource(MR.strings.action_previous_issue),
                 modifier = Modifier.rotate(90f),
             )
         }
@@ -311,7 +311,7 @@ fun VerticalIssueNavigator(
         ) {
             Icon(
                 imageVector = MaterialSymbols.Rounded.SkipNext,
-                contentDescription = stringResource(MR.strings.action_next_chapter),
+                contentDescription = stringResource(MR.strings.action_next_issue),
                 modifier = Modifier.rotate(90f),
             )
         }

@@ -99,11 +99,11 @@ data class LibrarySort(
                 val type = when (values[0]) {
                     "ALPHABETICAL" -> Type.Alphabetical
                     "LAST_READ" -> Type.LastRead
-                    "LAST_MANGA_UPDATE" -> Type.LastUpdate
+                    "LAST_SERIES_UPDATE" -> Type.LastUpdate
                     "UNREAD_COUNT" -> Type.UnreadCount
-                    "TOTAL_CHAPTERS" -> Type.TotalIssues
-                    "LATEST_CHAPTER" -> Type.LatestIssue
-                    "CHAPTER_FETCH_DATE" -> Type.IssueFetchDate
+                    "TOTAL_ISSUES" -> Type.TotalIssues
+                    "LATEST_ISSUE" -> Type.LatestIssue
+                    "ISSUE_FETCH_DATE" -> Type.IssueFetchDate
                     "DATE_ADDED" -> Type.DateAdded
                     "RANDOM" -> Type.Random
                     else -> Type.Alphabetical
@@ -120,11 +120,11 @@ data class LibrarySort(
         val type = when (type) {
             Type.Alphabetical -> "ALPHABETICAL"
             Type.LastRead -> "LAST_READ"
-            Type.LastUpdate -> "LAST_MANGA_UPDATE"
+            Type.LastUpdate -> "LAST_SERIES_UPDATE"
             Type.UnreadCount -> "UNREAD_COUNT"
-            Type.TotalIssues -> "TOTAL_CHAPTERS"
-            Type.LatestIssue -> "LATEST_CHAPTER"
-            Type.IssueFetchDate -> "CHAPTER_FETCH_DATE"
+            Type.TotalIssues -> "TOTAL_ISSUES"
+            Type.LatestIssue -> "LATEST_ISSUE"
+            Type.IssueFetchDate -> "ISSUE_FETCH_DATE"
             Type.DateAdded -> "DATE_ADDED"
             Type.Random -> "RANDOM"
         }

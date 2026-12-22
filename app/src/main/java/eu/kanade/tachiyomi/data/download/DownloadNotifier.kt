@@ -96,13 +96,13 @@ class DownloadNotifier(
                 )
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
-                    context.stringResource(MR.strings.action_show_manga),
+                    context.stringResource(MR.strings.action_show_series),
                     NotificationReceiver.openEntryPendingActivity(context, download.series.id),
                 )
             }
 
             val downloadingProgressText = context.stringResource(
-                MR.strings.chapter_downloading_progress,
+                MR.strings.issue_downloading_progress,
                 download.downloadedImages,
                 download.pages!!.size,
             )
@@ -138,7 +138,7 @@ class DownloadNotifier(
             Notifications.ID_DOWNLOAD_ISSUE_PAUSED,
             Notifications.CHANNEL_DOWNLOADER_PROGRESS,
         ) {
-            setContentTitle(context.stringResource(MR.strings.chapter_paused))
+            setContentTitle(context.stringResource(MR.strings.issue_paused))
             setContentText(context.stringResource(MR.strings.download_notifier_download_paused))
             setSmallIcon(MaterialSymbolsR.drawable.rounded_filled_pause)
             setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
@@ -195,7 +195,7 @@ class DownloadNotifier(
             if (seriesId != null) {
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
-                    context.stringResource(MR.strings.action_show_manga),
+                    context.stringResource(MR.strings.action_show_series),
                     NotificationReceiver.openEntryPendingActivity(context, seriesId),
                 )
             }
@@ -230,7 +230,7 @@ class DownloadNotifier(
             if (seriesId != null) {
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
-                    context.stringResource(MR.strings.action_show_manga),
+                    context.stringResource(MR.strings.action_show_series),
                     NotificationReceiver.openEntryPendingActivity(context, seriesId),
                 )
             }

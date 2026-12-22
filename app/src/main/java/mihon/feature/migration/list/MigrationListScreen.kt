@@ -36,7 +36,7 @@ fun MigrationListScreen(
             current = it.current,
             target = it.target,
             onMissingIssues = {
-                context.toast(MR.strings.migrationListScreen_matchWithoutChapterToast, Toast.LENGTH_LONG)
+                context.toast(MR.strings.migrationListScreen_matchWithoutIssueToast, Toast.LENGTH_LONG)
             },
         )
     }

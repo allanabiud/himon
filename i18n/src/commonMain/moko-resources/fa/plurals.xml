@@ -4,15 +4,15 @@
         <item quantity="one">به‌روزرسانی برای افزونه‌ موجود است</item>
         <item quantity="other">%d به‌روزرسانی برای افزونه‌ موجود است</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">قسمت های %1$s و 1 قسمت دیگر</item>
         <item quantity="other">‬قسمت های %1$s و %2$d قسمت دیگر‬</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">1 قسمت جدید</item>
         <item quantity="other">%1$d قسمت جدید</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">برای ۱ مانگا</item>
         <item quantity="other">برای %d مانگا</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">در %1$s با %2$s خطا انجام شد</item>
         <item quantity="other">در %1$s با %2$s خطا انجام شد</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">1 قسمت</item>
         <item quantity="other">%1$s قسمت</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">1 قسمت جا افتاده است</item>
         <item quantity="other">%d قسمت جا افتاده است</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">دیروز</item>
         <item quantity="other">%1$d روز پیش</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">قسمت خوانده نشده بعدی</item>
         <item quantity="other">%d قسمت خوانده نشده بعدی</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">قسمت بعدی</item>
         <item quantity="other">%d قسمت بعدی</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s قسمت گم شده</item>
         <item quantity="other">%1$s قسمت گم شده</item>
     </plurals>

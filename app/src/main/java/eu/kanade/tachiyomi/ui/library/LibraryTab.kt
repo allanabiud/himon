@@ -172,7 +172,7 @@ fun LibraryTab() {
                                     ReaderActivity.newIntent(context, issue.seriesId, issue.id),
                                 )
                             } else {
-                                snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))
+                                snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_issue))
                             }
                         }
                         Unit

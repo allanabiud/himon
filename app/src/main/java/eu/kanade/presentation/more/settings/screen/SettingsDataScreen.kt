@@ -307,7 +307,7 @@ data object SettingsDataScreen : SearchableSettings {
                 },
 
                 Preference.PreferenceItem.TextPreference(
-                    title = stringResource(MR.strings.pref_clear_chapter_cache),
+                    title = stringResource(MR.strings.pref_clear_issue_cache),
                     subtitle = stringResource(MR.strings.used_cache, cacheReadableSize),
                     onClick = {
                         scope.launch {
@@ -325,7 +325,7 @@ data object SettingsDataScreen : SearchableSettings {
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = libraryPreferences.autoClearIssueCache,
-                    title = stringResource(MR.strings.pref_auto_clear_chapter_cache),
+                    title = stringResource(MR.strings.pref_auto_clear_issue_cache),
                 ),
             ),
         )

@@ -5,17 +5,17 @@
         <item quantity="few">După %1$s minute</item>
         <item quantity="other">După %1$s de minute</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d capitol nou</item>
         <item quantity="few">%1$d capitole noi</item>
         <item quantity="other">%1$d capitole noi</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Capitolele %1$s și încă unul</item>
         <item quantity="few">Capitolele %1$s și încă %2$d în plus</item>
         <item quantity="other">Capitolele %1$s și încă %2$d mai multe</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Pentru %d intrare</item>
         <item quantity="few">Pentru %d intrări</item>
         <item quantity="other">Pentru %d intrări</item>
@@ -40,12 +40,12 @@
         <item quantity="few">Gata în %1$s cu %2$s erori</item>
         <item quantity="other">Gata în %1$s cu %2$s erori</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s capitol</item>
         <item quantity="few">%1$s capitole</item>
         <item quantity="other">%1$s de capitole</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Omiterea %d capitol, fie că sursa lipsește, fie că a fost filtrată</item>
         <item quantity="few">Omiterea a %d capitole, fie că sursa nu le are, fie că au fost filtrate</item>
         <item quantity="other">Omiterea a %d capitole, fie că sursa nu le are, fie că au fost filtrate</item>
@@ -55,7 +55,7 @@
         <item quantity="few">Acum %1$d zile</item>
         <item quantity="other">Acum %1$d de zile</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Următorul capitol necitit</item>
         <item quantity="few">Următoarele %d capitole necitite</item>
         <item quantity="other">Următoarele %d de capitole necitite</item>
@@ -65,7 +65,7 @@
         <item quantity="few">Următoarele %d capitole</item>
         <item quantity="other">Următoarele %d capitole</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Lipsește %1$s capitol</item>
         <item quantity="few">Lipsesc %1$s capitole</item>
         <item quantity="other">Lipsesc %1$s capitole</item>

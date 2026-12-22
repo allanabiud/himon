@@ -16,7 +16,7 @@
         <item quantity="one">%2$s त्रुटिको साथ %1$s मा सम्पन्न भयो</item>
         <item quantity="other">%2$s त्रुटिहरूसँग %1$s मा सम्पन्न भयो</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d नयाँ अध्याय</item>
         <item quantity="other">%1$d नयाँ अध्यायहरू</item>
     </plurals>
@@ -24,11 +24,11 @@
         <item quantity="one">एक्सटेन्शन अपडेट उपलब्ध छ</item>
         <item quantity="other">%d एक्सटेन्शन अपडेटहरू उपलब्ध छन्</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">अध्याय %1$s र 1 थप</item>
         <item quantity="other">अध्याय %1$s र %2$d थप</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d इन्ट्रीको लागि</item>
         <item quantity="other">%d इन्ट्रीहरूको लागि</item>
     </plurals>
@@ -36,15 +36,15 @@
         <item quantity="one">%1$s बाँकी</item>
         <item quantity="other">%1$s बाँकी</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s अध्याय</item>
         <item quantity="other">%1$s अध्यायहरू</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d अध्याय छोड्दै, या त स्रोत सँग छैन वा यसलाई फिल्टर गरिएको छ</item>
         <item quantity="other">%d अध्यायहरू छोड्दै, या त स्रोत सँग छैन वा यसलाई फिल्टर गरिएको छ</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">अर्को नपढिएको अध्याय</item>
         <item quantity="other">अर्को %d नपढिएका अध्यायहरू</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">अर्को अध्याय</item>
         <item quantity="other">अर्को %d अध्यायहरू</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s अध्याय छुटेको छ</item>
         <item quantity="other">%1$s अध्यायहरू छुटेका छन्</item>
     </plurals>

@@ -6,19 +6,19 @@
         <item quantity="many">Після %1$s хвилин</item>
         <item quantity="other">Після %1$s хвилин</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d новий розділ</item>
         <item quantity="few">%1$d нових розділів</item>
         <item quantity="many">%1$d нових розділів</item>
         <item quantity="other">%1$d нових розділів</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Розділи %1$s та ще 1 розділ</item>
         <item quantity="few">Розділи %1$s та ще %2$d розділи</item>
         <item quantity="many">Розділи %1$s та ще %2$d розділів</item>
         <item quantity="other">Розділи %1$s та ще %2$d розділів</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Для %d запису</item>
         <item quantity="few">Для %d записів</item>
         <item quantity="many">Для %d записів</item>
@@ -48,13 +48,13 @@
         <item quantity="many">Зроблено за %1$s з %2$s помилками</item>
         <item quantity="other">Зроблено за %1$s з %2$s помилками</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s розділ</item>
         <item quantity="few">%1$s розділів</item>
         <item quantity="many">%1$s розділів</item>
         <item quantity="other">%1$s розділів</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Пропускається %d розділ, тому що джерело не має його, або він був відфільтрований</item>
         <item quantity="few">Пропускаються %d розділи, тому що джерело не має їх, або вони були відфільтровані</item>
         <item quantity="many">Пропускаються %d розділів, тому що джерело не має їх, або вони були відфільтровані</item>
@@ -66,7 +66,7 @@
         <item quantity="many">%1$d днів тому</item>
         <item quantity="other">%1$d днів тому</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Наступний непрочитаний розділ</item>
         <item quantity="few">Наступні %d непрочитані розділи</item>
         <item quantity="many">Наступні %d непрочитаних розділів</item>
@@ -78,7 +78,7 @@
         <item quantity="many">Наступних %d розділів</item>
         <item quantity="other">Наступних %d розділів</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Відсутній %1$s розділ</item>
         <item quantity="few">Відсутні %1$s розділи</item>
         <item quantity="many">Відсутні %1$s розділів</item>

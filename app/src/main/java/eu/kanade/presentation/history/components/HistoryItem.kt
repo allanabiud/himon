@@ -77,7 +77,7 @@ fun HistoryItem(
             Text(
                 text = if (history.issueNumber > -1) {
                     stringResource(
-                        MR.strings.recent_manga_time,
+                        MR.strings.recent_series_time,
                         formatIssueNumber(history.issueNumber),
                         readAt,
                     )

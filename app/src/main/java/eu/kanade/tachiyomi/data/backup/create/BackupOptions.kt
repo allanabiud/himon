@@ -32,12 +32,12 @@ data class BackupOptions(
     companion object {
         val libraryOptions = listOf(
             Entry(
-                label = MR.strings.manga,
+                label = MR.strings.series,
                 getter = BackupOptions::libraryEntries,
                 setter = { options, enabled -> options.copy(libraryEntries = enabled) },
             ),
             Entry(
-                label = MR.strings.chapters,
+                label = MR.strings.issues,
                 getter = BackupOptions::issues,
                 setter = { options, enabled -> options.copy(issues = enabled) },
                 enabled = { it.libraryEntries },

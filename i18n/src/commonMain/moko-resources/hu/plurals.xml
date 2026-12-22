@@ -12,11 +12,11 @@
         <item quantity="one">%d kategória</item>
         <item quantity="other">%d kategória</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s fejezet</item>
         <item quantity="other">%1$s fejezet</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">1 új fejezet</item>
         <item quantity="other">%1$d új fejezet</item>
     </plurals>
@@ -24,11 +24,11 @@
         <item quantity="one">Tegnap</item>
         <item quantity="other">%1$d napja</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d elemnek</item>
         <item quantity="other">%d elemnek</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d fejezet kihagyása, hiányzik a forrás, vagy ki lett szűrve</item>
         <item quantity="other">%d fejezet kihagyása, hiányoznak a források, vagy ki lettek szűrve</item>
     </plurals>
@@ -40,11 +40,11 @@
         <item quantity="one">Befejezve %1$s alatt, %2$s hibával</item>
         <item quantity="other">Befejezve %1$s alatt, %2$s hibával</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s fejezet és még 1</item>
         <item quantity="other">%1$s fejezet és még %2$d</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Következő olvasatlan fejezet</item>
         <item quantity="other">Következő %d olvasatlan fejezet</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Következő fejezet</item>
         <item quantity="other">Következő %d fejezet</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s fejezet hiányzik</item>
         <item quantity="other">%1$s fejezet hiányzik</item>
     </plurals>

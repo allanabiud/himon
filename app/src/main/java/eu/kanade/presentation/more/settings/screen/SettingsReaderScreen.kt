@@ -169,19 +169,19 @@ data object SettingsReaderScreen : SearchableSettings {
             preferenceItems = listOf(
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.skipRead,
-                    title = stringResource(MR.strings.pref_skip_read_chapters),
+                    title = stringResource(MR.strings.pref_skip_read_issues),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.skipFiltered,
-                    title = stringResource(MR.strings.pref_skip_filtered_chapters),
+                    title = stringResource(MR.strings.pref_skip_filtered_issues),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.skipDupe,
-                    title = stringResource(MR.strings.pref_skip_dupe_chapters),
+                    title = stringResource(MR.strings.pref_skip_dupe_issues),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.alwaysShowIssueTransition,
-                    title = stringResource(MR.strings.pref_always_show_chapter_transition),
+                    title = stringResource(MR.strings.pref_always_show_issue_transition),
                 ),
             ),
         )
@@ -427,8 +427,8 @@ data object SettingsReaderScreen : SearchableSettings {
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.folderPerSeries,
-                    title = stringResource(MR.strings.pref_create_folder_per_manga),
-                    subtitle = stringResource(MR.strings.pref_create_folder_per_manga_summary),
+                    title = stringResource(MR.strings.pref_create_folder_per_series),
+                    subtitle = stringResource(MR.strings.pref_create_folder_per_series_summary),
                 ),
             ),
         )

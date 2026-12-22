@@ -34,7 +34,7 @@ fun MissingIssueCountListItem(
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f))
         Text(
-            text = pluralStringResource(MR.plurals.missing_chapters, count = count, count),
+            text = pluralStringResource(MR.plurals.missing_issues, count = count, count),
             style = MaterialTheme.typography.labelMedium,
         )
         HorizontalDivider(modifier = Modifier.weight(1f))

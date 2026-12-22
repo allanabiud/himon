@@ -115,7 +115,7 @@ internal fun LazyListScope.updatesUiItems(
                         .takeIf { !updatesItem.update.read && it > 0L }
                         ?.let {
                             stringResource(
-                                MR.strings.chapter_progress,
+                                MR.strings.issue_progress,
                                 it + 1,
                             )
                         },

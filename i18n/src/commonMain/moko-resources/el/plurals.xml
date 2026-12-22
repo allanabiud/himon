@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d νέο κεφάλαιο</item>
         <item quantity="other">%1$d νέα κεφάλαια</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Για %d καταχώριση</item>
         <item quantity="other">Για %d καταχωρίσεις</item>
     </plurals>
@@ -16,7 +16,7 @@
         <item quantity="one">Μετά από %1$s λεπτό</item>
         <item quantity="other">Μετά από %1$s λεπτά</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Κεφάλαια %1$s και 1 ακόμη</item>
         <item quantity="other">Κεφάλαια %1$s και %2$d ακόμη</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">Έγινε σε %1$s με %2$s σφάλμα</item>
         <item quantity="other">Έγινε σε %1$s με %2$s σφάλματα</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s κεφάλαιο</item>
         <item quantity="other">%1$s κεφάλαια</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Παραλείπεται %d κεφάλαιο, είτε λείπει από την πηγή είτε έχει φιλτραριστεί</item>
         <item quantity="other">Παραλείπονται %d κεφάλαια, είτε λείπουν από την πηγή είτε έχουν φιλτραριστεί</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Εχθές</item>
         <item quantity="other">%1$d μέρες πριν</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Επόμενο αδιάβαστο κεφάλαιο</item>
         <item quantity="other">Επόμενα %d αδιάβαστα κεφάλαια</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Επόμενο κεφάλαιο</item>
         <item quantity="other">Επόμενα %d κεφάλαια</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Λείπει %1$s κεφάλαιο</item>
         <item quantity="other">Λείπουν %1$s κεφάλαια</item>
     </plurals>

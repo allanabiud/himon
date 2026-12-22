@@ -3,13 +3,13 @@
     <plurals name="lock_after_mins">
         <item quantity="other">%1$s 分钟后</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="other">%1$d 个新章节</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="other">第 %1$s 章及另外 %2$d 章</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="other">共 %d 部作品</item>
     </plurals>
     <plurals name="update_check_notification_ext_updates">
@@ -24,22 +24,22 @@
     <plurals name="restore_completed_message">
         <item quantity="other">耗时 %1$s，出现 %2$s 个错误</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="other">共 %1$s 章</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="other">跳过了 %d 章，可能是图源没有这些章节，或者被筛选规则排除了</item>
     </plurals>
     <plurals name="relative_time">
         <item quantity="other">%1$d 天前</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="other">后续 %d 个未读章节</item>
     </plurals>
     <plurals name="download_amount">
         <item quantity="other">后续 %d 章</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="other">缺少 %1$s 章</item>
     </plurals>
     <plurals name="num_repos">

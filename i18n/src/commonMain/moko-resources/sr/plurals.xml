@@ -5,12 +5,12 @@
         <item quantity="few">Након %1$s минута</item>
         <item quantity="other">Након %1$s минута</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d ново поглавље</item>
         <item quantity="few">%1$d нова поглавља</item>
         <item quantity="other">%1$d нових поглавља</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">За %d наслов</item>
         <item quantity="few">За %d наслова</item>
         <item quantity="other">За %d наслова</item>
@@ -30,7 +30,7 @@
         <item quantity="few">Пре %1$d дана</item>
         <item quantity="other">Пре %1$d дана</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Прескаче се %d поглавље, или не постоји у извору или је филтером издвојено</item>
         <item quantity="few">Прескаче се %d поглавља, или не постоји у извору или је филтером издвојено</item>
         <item quantity="other">Прескаче се %d поглавља, или не постоји у извору или је филтером издвојено</item>
@@ -40,12 +40,12 @@
         <item quantity="few">Завршено у %1$s са %2$s грешке</item>
         <item quantity="other">Завршено у %1$s са %2$s грешака</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s поглавље</item>
         <item quantity="few">%1$s поглавља</item>
         <item quantity="other">%1$s поглавља</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Поглавља %1$s и још једно</item>
         <item quantity="few">Поглавља %1$s и још %2$d</item>
         <item quantity="other">Поглавља %1$s и још %2$d</item>
@@ -55,7 +55,7 @@
         <item quantity="few">%1$s преостала</item>
         <item quantity="other">%1$s преосталих</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Следеће непрочитано поглавље</item>
         <item quantity="few">Следећа %d непрочитана поглавља</item>
         <item quantity="other">Следећих %d непрочитаних поглавља</item>
@@ -65,7 +65,7 @@
         <item quantity="few">Следећа %d поглавља</item>
         <item quantity="other">Следећих %d поглавља</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Недостаје %1$s поглавље</item>
         <item quantity="few">Недостају %1$s поглавља</item>
         <item quantity="other">Недостаје %1$s поглавља</item>

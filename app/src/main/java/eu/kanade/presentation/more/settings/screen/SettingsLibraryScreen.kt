@@ -226,7 +226,7 @@ data object SettingsLibraryScreen : SearchableSettings {
                         LibraryPreferences.IssueSwipeAction.Download to
                             stringResource(MR.strings.action_download),
                     ),
-                    title = stringResource(MR.strings.pref_chapter_swipe_start),
+                    title = stringResource(MR.strings.pref_issue_swipe_start),
                 ),
                 Preference.PreferenceItem.ListPreference(
                     preference = libraryPreferences.swipeToEndAction,
@@ -240,21 +240,21 @@ data object SettingsLibraryScreen : SearchableSettings {
                         LibraryPreferences.IssueSwipeAction.Download to
                             stringResource(MR.strings.action_download),
                     ),
-                    title = stringResource(MR.strings.pref_chapter_swipe_end),
+                    title = stringResource(MR.strings.pref_issue_swipe_end),
                 ),
                 Preference.PreferenceItem.MultiSelectListPreference(
                     preference = libraryPreferences.markDuplicateReadIssueAsRead,
                     entries = mapOf(
                         MARK_DUPLICATE_ISSUE_READ_EXISTING to
-                            stringResource(MR.strings.pref_mark_duplicate_read_chapter_read_existing),
+                            stringResource(MR.strings.pref_mark_duplicate_read_issue_read_existing),
                         MARK_DUPLICATE_ISSUE_READ_NEW to
-                            stringResource(MR.strings.pref_mark_duplicate_read_chapter_read_new),
+                            stringResource(MR.strings.pref_mark_duplicate_read_issue_read_new),
                     ),
-                    title = stringResource(MR.strings.pref_mark_duplicate_read_chapter_read),
+                    title = stringResource(MR.strings.pref_mark_duplicate_read_issue_read),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = libraryPreferences.hideMissingIssues,
-                    title = stringResource(MR.strings.pref_hide_missing_chapter_indicators),
+                    title = stringResource(MR.strings.pref_hide_missing_issue_indicators),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = libraryPreferences.loadIssueCoversOnlyOverWifi,

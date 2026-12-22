@@ -4,15 +4,15 @@
         <item quantity="one">Nach %1$s Minute</item>
         <item quantity="other">Nach %1$s Minuten</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d neues Kapitel</item>
         <item quantity="other">%1$d neue Kapitel</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Kapitel %1$s und 1 weiteres</item>
         <item quantity="other">Kapitel %1$s und %2$d weitere</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Für %d Eintrag</item>
         <item quantity="other">Für %d Einträge</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">Erledigt in %1$s mit einem Fehler</item>
         <item quantity="other">Erledigt in %1$s mit %2$s Fehlern</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s Kapitel</item>
         <item quantity="other">%1$s Kapitel</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d Kapitel wird übersprungen, da die Quelle dieses entweder nicht besitzt, oder weil es rausgefiltert wurde</item>
         <item quantity="other">%d Kapitel werden übersprungen, da die Quelle diese entweder nicht besitzt, oder weil sie rausgefiltert wurden</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Gestern</item>
         <item quantity="other">Vor %1$d Tagen</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Nächstes ungelesenes Kapitel</item>
         <item quantity="other">Nächste %d ungelesene Kapitel</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Nächstes Kapitel</item>
         <item quantity="other">Nächste %d Kapitel</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s Kapitel fehlt</item>
         <item quantity="other">%1$s Kapitel fehlen</item>
     </plurals>

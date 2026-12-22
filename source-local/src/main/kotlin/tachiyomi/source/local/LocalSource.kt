@@ -236,7 +236,7 @@ class LocalSource(
                 ?.findFile(seriesDirName)
                 ?.findFile(issueName)
                 ?.let(Format.Companion::valueOf)
-                ?: throw Exception(context.stringResource(MR.strings.chapter_not_found))
+                ?: throw Exception(context.stringResource(MR.strings.issue_not_found))
         } catch (e: Format.UnknownFormatException) {
             throw Exception(context.stringResource(MR.strings.local_invalid_format))
         } catch (e: Exception) {

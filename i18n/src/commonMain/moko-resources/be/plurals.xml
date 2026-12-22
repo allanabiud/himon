@@ -18,7 +18,7 @@
         <item quantity="many">%1$d дзён таму</item>
         <item quantity="other">%1$d дзён таму</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Наступны непрачытаная раздзел</item>
         <item quantity="few">Наступныя %d непрачытаныя раздзелы</item>
         <item quantity="many">Наступныя %d непрачытаных раздзелаў</item>
@@ -48,13 +48,13 @@
         <item quantity="many">%1$s старонак</item>
         <item quantity="other">%1$s старонак</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Адсутнічае %1$s раздзел</item>
         <item quantity="few">Адсутнічаюць %1$s раздзелы</item>
         <item quantity="many">Адсутнічаюць %1$s раздзелаў</item>
         <item quantity="other">Адсутнічаюць %1$s раздзелаў</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s раздзел</item>
         <item quantity="few">%1$s раздзелы</item>
         <item quantity="many">%1$s раздзелаў</item>
@@ -66,19 +66,19 @@
         <item quantity="many">Наступныя %d раздзелаў</item>
         <item quantity="other">Наступныя %d раздзелаў</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Прапускаецца %d раздзел: адсутнічае ў крыніцы або адфільтраваны</item>
         <item quantity="few">Прапускаюцца %d раздзелы: адсутнічаюць у крыніцы або адфільтраваныя</item>
         <item quantity="many">Прапускаецца %d раздзелаў: адсутнічаюць у крыніцы або адфільтраваныя</item>
         <item quantity="other">Прапускаецца %d раздзелаў: адсутнічаюць у крыніцы або адфільтраваныя</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Для %d твора</item>
         <item quantity="few">Для %d твораў</item>
         <item quantity="many">Для %d твораў</item>
         <item quantity="other">Для %d твораў</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d новы раздзел</item>
         <item quantity="few">%1$d новыя раздзелы</item>
         <item quantity="many">%1$d новых раздзелаў</item>
@@ -90,7 +90,7 @@
         <item quantity="many">%1$d твораў было прапушчана</item>
         <item quantity="other">%1$d твораў было прапушчана</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Раздзелы %1$s і яшчэ адзін</item>
         <item quantity="few">Раздзелы %1$s і яшчэ %2$d</item>
         <item quantity="many">Раздзелы %1$s і яшчэ %2$d</item>

@@ -12,11 +12,11 @@
         <item quantity="one">Minutu baten ostean</item>
         <item quantity="other">%1$s minuturen ostean</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Kapitulu bat saltatzen, iturria falta da edo iragazia izan da</item>
         <item quantity="other">%d kapitulu saltatzen, iturria falta da edo iragaziak izan dira</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Titulu baterako</item>
         <item quantity="other">%d titulurako</item>
     </plurals>
@@ -28,11 +28,11 @@
         <item quantity="one">kategoria %d</item>
         <item quantity="other">%d kategoria</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">kapitulu 1</item>
         <item quantity="other">%1$s kapitulu</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">Kapitulu berri bat</item>
         <item quantity="other">%1$d kapitulu berri</item>
     </plurals>
@@ -40,7 +40,7 @@
         <item quantity="one">Luzapen baten eguneraketa eskuragarri</item>
         <item quantity="other">%d luzapenen eguneraketak eskuragarri</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s kapituluak eta bat gehiago</item>
         <item quantity="other">%1$s kapituluak eta %2$d gehiago</item>
     </plurals>
@@ -48,7 +48,7 @@
         <item quantity="one">Bihar</item>
         <item quantity="other">%1$d egunetan</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Irakurri gabeko hurrengo kapitulua</item>
         <item quantity="other">Irakurri gabeko hurrengo %d kapituluak</item>
     </plurals>

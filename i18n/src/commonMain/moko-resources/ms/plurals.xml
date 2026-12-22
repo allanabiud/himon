@@ -3,13 +3,13 @@
     <plurals name="lock_after_mins">
         <item quantity="other">Selepas %1$s minit</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="other">%1$d bab baharu</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="other">Bab %1$s dan %2$d lagi</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="other">Untuk entri %d</item>
     </plurals>
     <plurals name="update_check_notification_ext_updates">
@@ -24,22 +24,22 @@
     <plurals name="restore_completed_message">
         <item quantity="other">Selesai dalam %1$s dengan %2$s ralat</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="other">Jumlah bab: %1$s</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="other">Melangkau %d bab, sama ada sumber tidak mempunyai bab tersebut, atau ia ditapis keluar</item>
     </plurals>
     <plurals name="relative_time">
         <item quantity="other">%1$d hari lalu</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="other">%d bab tidak dibaca seterusnya</item>
     </plurals>
     <plurals name="download_amount">
         <item quantity="other">%d bab seterusnya</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="other">Hilang %1$s bab</item>
     </plurals>
     <plurals name="num_repos">

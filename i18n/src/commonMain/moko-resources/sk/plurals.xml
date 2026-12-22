@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Pre %d titul</item>
         <item quantity="few">Pre %d tituly</item>
         <item quantity="many">Pre %d titulov</item>
@@ -12,7 +12,7 @@
         <item quantity="many">%d dostupné aktualizácie rozšírenia</item>
         <item quantity="other">%d dostupné aktualizácie rozšírenia</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d nová kapitola</item>
         <item quantity="few">%1$d nové kapitoly</item>
         <item quantity="many">%1$d nových kapitol</item>
@@ -30,7 +30,7 @@
         <item quantity="many">Pred %1$d dňami</item>
         <item quantity="other">Pred %1$d dňami</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Ďalšia neprečítaná kapitola</item>
         <item quantity="few">Ďalšie %d neprečítané kapitoly</item>
         <item quantity="many">Ďalších %d neprečítaných kapitol</item>
@@ -42,19 +42,19 @@
         <item quantity="many">%1$s zostávajúcich</item>
         <item quantity="other">%1$s zostávajúcich</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Kapitoly %1$s a 1 ďalšia</item>
         <item quantity="few">Kapitoly %1$s a %2$d ďalšie</item>
         <item quantity="many">Kapitoly %1$s a %2$d ďalších</item>
         <item quantity="other">Kapitoly %1$s a %2$d ďalších</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s kapitola</item>
         <item quantity="few">%1$s kapitoly</item>
         <item quantity="many">%1$s kapitol</item>
         <item quantity="other">%1$s kapitol</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Preskočenie %d kapitoly, buď zdroj chýba, alebo bol odfiltrovaný</item>
         <item quantity="few">Preskočenie %d kapitol, buď zdroj chýba, alebo bol odfiltrovaný</item>
         <item quantity="many">Zložky %d kapitoly, buď zdroj chýba, alebo boli filtrované</item>

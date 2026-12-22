@@ -8,7 +8,7 @@
         <item quantity="one">Despois de 1 minuto</item>
         <item quantity="other">Despois de %1$s minutos</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Seguinte capítulo sen ler</item>
         <item quantity="other">Seguintes %d capítulos sen ler</item>
     </plurals>
@@ -28,23 +28,23 @@
         <item quantity="one">Hai unha actualización dunha extensión</item>
         <item quantity="other">Hai actualizacións de %d extensións</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s capítulo</item>
         <item quantity="other">%1$s capítulos</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Capítulos %1$s e 1 máis</item>
         <item quantity="other">Capítulos %1$s e %2$d máis</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Saltouse %d capítulo: falta na fonte ou ignorouse</item>
         <item quantity="other">Saltáronse %d capítulos: faltan na fonte ou ignoráronse</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Por %d elemento</item>
         <item quantity="other">Por %d elementos</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d capítulo novo</item>
         <item quantity="other">%1$d capítulos novos</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">O seguinte capítulo</item>
         <item quantity="other">Os seguintes %d capítulos</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Falta %1$s capítulo</item>
         <item quantity="other">Faltan %1$s capítulos</item>
     </plurals>

@@ -13,8 +13,8 @@
     <!-- Models -->
     <string name="name">Name</string>
     <string name="categories">Categories</string>
-    <string name="manga">Library entries</string>
-    <string name="chapters">Issues</string>
+    <string name="series">Library entries</string>
+    <string name="issues">Issues</string>
     <string name="delete_downloaded">Delete downloaded</string>
     <string name="history">History</string>
     <string name="scanlator">Scanlator</string>
@@ -25,7 +25,7 @@
     <string name="label_download_queue">Download queue</string>
     <string name="label_library">Library</string>
     <string name="label_recent_updates">Updates</string>
-    <string name="label_recent_manga">History</string>
+    <string name="label_recent_series">History</string>
     <string name="label_sources">Sources</string>
     <string name="label_backup">Backup and restore</string>
     <string name="label_data_storage">Data and storage</string>
@@ -57,10 +57,10 @@
     <string name="action_sort_count">Total entries</string>
     <string name="action_sort_total">Total issues</string>
     <string name="action_sort_last_read">Last read</string>
-    <string name="action_sort_last_manga_update">Last update check</string>
+    <string name="action_sort_last_series_update">Last update check</string>
     <string name="action_sort_unread_count">Unread count</string>
-    <string name="action_sort_latest_chapter">Latest issue</string>
-    <string name="action_sort_chapter_fetch_date">Issue fetch date</string>
+    <string name="action_sort_latest_issue">Latest issue</string>
+    <string name="action_sort_issue_fetch_date">Issue fetch date</string>
     <string name="action_sort_date_added">Date added</string>
     <string name="action_sort_random">Random</string>
     <string name="sort_order_a_to_z">A to Z</string>
@@ -92,7 +92,7 @@
     <string name="action_edit">Edit</string>
     <string name="action_add">Add</string>
     <string name="action_update_category">Update category</string>
-    <string name="action_open_random_manga">Open random entry</string>
+    <string name="action_open_random_series">Open random entry</string>
     <string name="action_add_category">Add category</string>
     <string name="action_edit_categories">Edit categories</string>
     <string name="action_rename_category">Rename category</string>
@@ -100,17 +100,17 @@
     <string name="delete_category_confirmation">Do you wish to delete the category \"%s\"?</string>
     <string name="delete_category">Delete category</string>
     <string name="action_edit_cover">Edit cover</string>
-    <string name="action_view_chapters">View issues</string>
+    <string name="action_view_issues">View issues</string>
     <string name="action_pause">Pause</string>
-    <string name="action_previous_chapter">Previous issue</string>
-    <string name="action_next_chapter">Next issue</string>
+    <string name="action_previous_issue">Previous issue</string>
+    <string name="action_next_issue">Next issue</string>
     <string name="action_retry">Retry</string>
     <string name="action_remove">Remove</string>
     <string name="action_remove_everything">Remove everything</string>
     <string name="action_start">Start</string>
     <string name="action_resume">Resume</string>
     <string name="action_open_in_browser">Open in browser</string>
-    <string name="action_show_manga">Show entry</string>
+    <string name="action_show_series">Show entry</string>
     <string name="action_copy_to_clipboard">Copy to clipboard</string>
     <!-- Do not translate "WebView" -->
     <string name="action_open_in_web_view">Open in WebView</string>
@@ -140,7 +140,7 @@
     <string name="cancel_all_for_series">Cancel all for this series</string>
     <string name="action_sort">Sort</string>
     <string name="action_order_by_upload_date">By upload date</string>
-    <string name="action_order_by_chapter_number">By issue number</string>
+    <string name="action_order_by_issue_number">By issue number</string>
     <string name="action_newest">Newest</string>
     <string name="action_oldest">Oldest</string>
     <string name="action_asc">Ascending</string>
@@ -318,20 +318,20 @@
 
     <string name="pref_behavior">Behavior</string>
     <!-- This should be to the left for RTL locales -->
-    <string name="pref_chapter_swipe_end">Issue on swipe to right</string>
+    <string name="pref_issue_swipe_end">Issue on swipe to right</string>
     <!-- This should be to the right for RTL locales -->
-    <string name="pref_chapter_swipe_start">Issue on swipe to left</string>
-    <string name="pref_mark_duplicate_read_chapter_read">Mark duplicate read issue as read</string>
-    <string name="pref_mark_duplicate_read_chapter_read_existing">After reading an issue</string>
-    <string name="pref_mark_duplicate_read_chapter_read_new">After fetching new issue</string>
+    <string name="pref_issue_swipe_start">Issue on swipe to left</string>
+    <string name="pref_mark_duplicate_read_issue_read">Mark duplicate read issue as read</string>
+    <string name="pref_mark_duplicate_read_issue_read_existing">After reading an issue</string>
+    <string name="pref_mark_duplicate_read_issue_read_new">After fetching new issue</string>
 
-    <string name="pref_hide_missing_chapter_indicators">Hide missing issue indicators</string>
+    <string name="pref_hide_missing_issue_indicators">Hide missing issue indicators</string>
     <string name="pref_load_issue_covers_only_over_wifi">Load issue covers only on Wi-Fi</string>
     <string name="pref_load_issue_covers_only_over_wifi_summary">Saves mobile data by showing the series cover for online issues whose cover hasn\'t been loaded yet</string>
     <string name="pref_disallow_non_ascii_filenames">Disallow non-ASCII filenames</string>
     <string name="pref_disallow_non_ascii_filenames_details">Ensures compatibility with certain storage media that don't support Unicode. When this is enabled, you'll need to manually rename source and series folders by replacing non-ASCII characters with their lowercase UTF-8 hexadecimal representations. Issue files don't need to be renamed.</string>
-    <string name="pref_enable_chapter_name_hash">Enable issue name hash suffix</string>
-    <string name="pref_enable_chapter_name_hash_details">Ensures a unique hash suffix is added to issue names to prevent naming conflicts. If disabled, issues with identical names cannot be downloaded.</string>
+    <string name="pref_enable_issue_name_hash">Enable issue name hash suffix</string>
+    <string name="pref_enable_issue_name_hash_details">Ensures a unique hash suffix is added to issue names to prevent naming conflicts. If disabled, issues with identical names cannot be downloaded.</string>
 
       <!-- Extension section -->
     <string name="multi_lang">Multi</string>
@@ -443,9 +443,9 @@
     <string name="filter_mode_lighten">Dodge / Lighten</string>
     <string name="filter_mode_darken">Burn / Darken</string>
     <string name="pref_keep_screen_on">Keep screen on</string>
-    <string name="pref_skip_read_chapters">Skip issues marked read</string>
-    <string name="pref_skip_filtered_chapters">Skip filtered issues</string>
-    <string name="pref_skip_dupe_chapters">Skip duplicate issues</string>
+    <string name="pref_skip_read_issues">Skip issues marked read</string>
+    <string name="pref_skip_filtered_issues">Skip filtered issues</string>
+    <string name="pref_skip_dupe_issues">Skip duplicate issues</string>
     <string name="pref_reader_navigation">Navigation</string>
     <string name="pref_read_with_volume_keys">Volume keys</string>
     <string name="pref_read_with_volume_keys_inverted">Invert volume keys</string>
@@ -456,8 +456,8 @@
     <string name="tapping_inverted_both">Both</string>
     <string name="pref_reader_actions">Actions</string>
     <string name="pref_read_with_long_tap">Show actions on long tap</string>
-    <string name="pref_create_folder_per_manga">Save pages into separate folders</string>
-    <string name="pref_create_folder_per_manga_summary">Creates folders according to entries\' title</string>
+    <string name="pref_create_folder_per_series">Save pages into separate folders</string>
+    <string name="pref_create_folder_per_series_summary">Creates folders according to entries\' title</string>
     <string name="pref_reader_theme">Background color</string>
     <string name="white_background">White</string>
     <string name="gray_background">Gray</string>
@@ -509,7 +509,7 @@
     <string name="color_filter_g_value">Green</string>
     <string name="color_filter_b_value">Blue</string>
     <string name="color_filter_a_value">Alpha</string>
-    <string name="pref_always_show_chapter_transition">Always show issue transition</string>
+    <string name="pref_always_show_issue_transition">Always show issue transition</string>
     <string name="pref_category_reading_mode">Reading mode</string>
     <string name="pref_category_reading">Reading</string>
     <string name="pref_webtoon_side_padding">Side padding</string>
@@ -560,29 +560,29 @@
     <string name="shader_param_default">Default %1$s</string>
 
       <!-- Downloads section -->
-    <string name="pref_category_delete_chapters">Delete issues</string>
+    <string name="pref_category_delete_issues">Delete issues</string>
     <string name="pref_remove_after_marked_as_read">After manually marked as read</string>
     <string name="pref_remove_after_read">After reading automatically delete</string>
-    <string name="pref_remove_bookmarked_chapters">Allow deleting bookmarked issues</string>
+    <string name="pref_remove_bookmarked_issues">Allow deleting bookmarked issues</string>
     <string name="pref_remove_exclude_categories">Excluded categories</string>
     <string name="no_location_set">No storage location set</string>
     <string name="invalid_location">Invalid location: %s</string>
     <string name="storage_failed_to_create_download_directory">Failed to create download directory</string>
     <string name="storage_failed_to_create_directory">Failed to create directory: %s</string>
     <string name="disabled">Disabled</string>
-    <string name="last_read_chapter">Last read issue</string>
+    <string name="last_read_issue">Last read issue</string>
     <string name="second_to_last">Second to last read issue</string>
     <string name="third_to_last">Third to last read issue</string>
     <string name="fourth_to_last">Fourth to last read issue</string>
     <string name="fifth_to_last">Fifth to last read issue</string>
     <string name="pref_category_auto_download">Auto-download</string>
     <string name="pref_download_new">Download new issues</string>
-    <string name="pref_download_new_unread_chapters_only">Skip downloading duplicate read issues</string>
+    <string name="pref_download_new_unread_issues_only">Skip downloading duplicate read issues</string>
     <string name="pref_download_new_categories_details">Entries in excluded categories will not be downloaded even if they are also in included categories.</string>
     <string name="download_ahead">Download ahead</string>
     <string name="auto_download_while_reading">Auto download while reading</string>
     <string name="download_ahead_info">Only works if the current issue + the next one are already downloaded.</string>
-    <string name="save_chapter_as_cbz">Save as CBZ archive</string>
+    <string name="save_issue_as_cbz">Save as CBZ archive</string>
     <string name="pref_download_concurrent_sources">Concurrent source downloads</string>
     <string name="pref_download_concurrent_pages">Concurrent page downloads</string>
     <string name="pref_download_concurrent_pages_summary">Pages downloaded simultaneously per source</string>
@@ -628,11 +628,11 @@
     <string name="label_data">Data</string>
     <string name="pref_storage_usage">Storage usage</string>
     <string name="available_disk_space_info">Available: %1$s / Total: %2$s</string>
-    <string name="pref_clear_chapter_cache">Clear issue cache</string>
+    <string name="pref_clear_issue_cache">Clear issue cache</string>
     <string name="used_cache">Used: %1$s</string>
     <string name="cache_deleted">Cache cleared, %1$d files deleted</string>
     <string name="cache_delete_error">Error occurred while clearing</string>
-    <string name="pref_auto_clear_chapter_cache">Clear issue cache on app launch</string>
+    <string name="pref_auto_clear_issue_cache">Clear issue cache on app launch</string>
     <string name="export">Export</string>
     <string name="library_list">Library List</string>
     <string name="library_exported">Library Exported</string>
@@ -682,8 +682,8 @@
     <string name="pref_redact_sensitive_headers">Redact sensitive headers</string>
     <string name="pref_redact_sensitive_headers_summary">Redacts certain sensitive values in the logs. Keep enabled for your security when sharing logs with other people.</string>
     <string name="pref_debug_info">Debug info</string>
-    <string name="pref_update_library_manga_titles">Update library series titles to match source</string>
-    <string name="pref_update_library_manga_titles_summary">Warning: if a series is renamed, it will be removed from the download queue (if present).</string>
+    <string name="pref_update_library_series_titles">Update library series titles to match source</string>
+    <string name="pref_update_library_series_titles_summary">Warning: if a series is renamed, it will be removed from the download queue (if present).</string>
 
       <!-- About section -->
     <string name="version">Version</string>
@@ -706,8 +706,8 @@
 
     <!-- Library -->
     <string name="updating_category">Updating category</string>
-    <string name="manga_from_library">From library</string>
-    <string name="downloaded_chapters">Downloaded issues</string>
+    <string name="series_from_library">From library</string>
+    <string name="downloaded_issues">Downloaded issues</string>
     <!-- For badges/buttons on library covers. -->
     <string name="overlay_header">Overlay</string>
     <string name="tabs_header">Tabs</string>
@@ -729,7 +729,7 @@
     <string name="browse">Browse</string>
     <string name="has_results">Has results</string>
     <string name="local_source_help_guide">Local source guide</string>
-    <string name="chapter_not_found">Issue not found</string>
+    <string name="issue_not_found">Issue not found</string>
     <string name="local_invalid_format">Invalid issue format</string>
     <string name="local_filter_order_by">Order by</string>
     <string name="date">Date</string>
@@ -764,9 +764,9 @@
     <string name="unknown_title">Unknown title</string>
     <string name="possible_duplicates_title">Possible duplicates</string>
     <string name="possible_duplicates_summary">You have entries in your library with a similar name.\n\nSelect an entry to migrate or add anyway.</string>
-    <string name="manga_info_expand">More</string>
-    <string name="manga_info_collapse">Less</string>
-    <string name="delete_downloads_for_manga">Delete downloaded issues?</string>
+    <string name="series_info_expand">More</string>
+    <string name="series_info_collapse">Less</string>
+    <string name="delete_downloads_for_series">Delete downloaded issues?</string>
     <string name="copied_to_clipboard">Copied to clipboard:\n%1$s</string>
     <string name="clipboard_copy_error">Failed to copy to clipboard</string>
     <string name="source_not_installed">Source not installed: %1$s</string>
@@ -774,30 +774,30 @@
     <string name="description_placeholder">No description</string>
 
     <!-- Issues -->
-    <string name="display_mode_chapter">Issue %1$s</string>
+    <string name="display_mode_issue">Issue %1$s</string>
     <!-- "... around 2 days" -->
-    <string name="chapter_downloading_progress">Downloading (%1$d/%2$d)</string>
-    <string name="chapter_error">Error</string>
-    <string name="chapter_paused">Paused</string>
+    <string name="issue_downloading_progress">Downloading (%1$d/%2$d)</string>
+    <string name="issue_error">Error</string>
+    <string name="issue_paused">Paused</string>
     <string name="show_title">Source title</string>
-    <string name="show_chapter_number">Issue number</string>
+    <string name="show_issue_number">Issue number</string>
     <string name="sort_by_source">By source</string>
     <string name="sort_by_number">By issue number</string>
     <string name="sort_by_upload_date">By upload date</string>
-    <string name="manga_download">Download</string>
+    <string name="series_download">Download</string>
     <string name="download_unread">Unread</string>
     <string name="download_bookmarked">Bookmarked</string>
     <string name="custom_cover">Custom cover</string>
-    <string name="manga_cover">Cover</string>
+    <string name="series_cover">Cover</string>
     <string name="cover_saved">Cover saved</string>
     <string name="error_saving_cover">Error saving cover</string>
     <string name="error_sharing_cover">Error sharing cover</string>
-    <string name="confirm_delete_chapters">Are you sure you want to delete the selected issues?</string>
-    <string name="chapter_settings">Issue settings</string>
-    <string name="confirm_set_chapter_settings">Are you sure you want to save these settings as default?</string>
-    <string name="also_set_chapter_settings_for_library">Also apply to all entries in my library</string>
-    <string name="set_chapter_settings_as_default">Set as default</string>
-    <string name="no_chapters_error">No issues found</string>
+    <string name="confirm_delete_issues">Are you sure you want to delete the selected issues?</string>
+    <string name="issue_settings">Issue settings</string>
+    <string name="confirm_set_issue_settings">Are you sure you want to save these settings as default?</string>
+    <string name="also_set_issue_settings_for_library">Also apply to all entries in my library</string>
+    <string name="set_issue_settings_as_default">Set as default</string>
+    <string name="no_issues_error">No issues found</string>
     <string name="are_you_sure">Are you sure?</string>
     <string name="exclude_scanlators">Exclude scanlators</string>
     <string name="no_scanlators_found">No scanlators found</string>
@@ -827,8 +827,8 @@
     <string name="set_as_cover">Set as cover</string>
     <string name="cover_updated">Cover updated</string>
     <string name="share_page_info">%1$s: %2$s, page %3$d</string>
-    <string name="chapter_progress">Page: %1$d</string>
-    <string name="no_next_chapter">Next issue not found</string>
+    <string name="issue_progress">Page: %1$d</string>
+    <string name="no_next_issue">Next issue not found</string>
     <string name="decode_image_error">The image couldn\'t be loaded</string>
     <string name="confirm_set_image_as_cover">Use this image as cover art?</string>
     <string name="pref_category_for_this_series">For this series</string>
@@ -856,7 +856,7 @@
     <!-- Upcoming -->
 
     <!-- History -->
-    <string name="recent_manga_time">Iss. %1$s - %2$s</string>
+    <string name="recent_series_time">Iss. %1$s - %2$s</string>
     <string name="pref_clear_history">Clear history</string>
     <string name="clear_history_completed">History deleted</string>
     <string name="clear_history_confirmation">Are you sure? All history will be lost.</string>
@@ -888,8 +888,8 @@
     <string name="label_read_duration">Read duration</string>
     <string name="label_titles_section">Entries</string>
     <string name="label_titles_in_global_update">In global update</string>
-    <string name="label_total_chapters">Total</string>
-    <string name="label_read_chapters">Read</string>
+    <string name="label_total_issues">Total</string>
+    <string name="label_read_issues">Read</string>
     <string name="not_applicable">N/A</string>
     <string name="day_short">%dd</string>
     <string name="hour_short">%dh</string>
@@ -903,10 +903,10 @@
     <!-- Library update service notifications -->
     <string name="notification_updating_progress">Updating library… (%s)</string>
     <string name="notification_size_warning">Large updates harm sources and may lead to slower updates and also increased battery usage. Tap to learn more.</string>
-    <string name="notification_new_chapters">New issues found</string>
-    <string name="notification_chapters_single">Issue %1$s</string>
-    <string name="notification_chapters_single_and_more">Issue %1$s and %2$d more</string>
-    <string name="notification_chapters_multiple">Issues %1$s</string>
+    <string name="notification_new_issues">New issues found</string>
+    <string name="notification_issues_single">Issue %1$s</string>
+    <string name="notification_issues_single_and_more">Issue %1$s and %2$d more</string>
+    <string name="notification_issues_multiple">Issues %1$s</string>
     <string name="notification_cover_update_failed">Failed to update cover</string>
     <string name="notification_first_add_to_library">Please add the entry to your library before doing this</string>
     <string name="library_errors_help">For help on how to fix library update errors, see %1$s</string>
@@ -936,9 +936,9 @@
     <!-- Information Text -->
     <string name="information_no_downloads">No downloads</string>
     <string name="information_no_recent">No recent updates</string>
-    <string name="information_no_recent_manga">Nothing read recently</string>
+    <string name="information_no_recent_series">Nothing read recently</string>
     <string name="information_empty_library">Your library is empty</string>
-    <string name="information_no_manga_category">Category is empty</string>
+    <string name="information_no_series_category">Category is empty</string>
     <string name="information_no_entries_found">No entries found in this category</string>
     <string name="getting_started_guide">Getting started guide</string>
     <string name="information_empty_category">You have no categories. Tap the plus button to create one for organizing your library.</string>
@@ -952,7 +952,7 @@
     <string name="information_webview_outdated">Please update the WebView app for better compatibility</string>
     <!-- Do not translate "WebView" -->
     <string name="information_webview_crashed">WebView stopped working and the page was closed</string>
-    <string name="chapter_settings_updated">Updated default issue settings</string>
+    <string name="issue_settings_updated">Updated default issue settings</string>
 
     <!-- Download Notification -->
     <string name="download_notifier_downloader_title">Downloader</string>
@@ -968,7 +968,7 @@
     <string name="channel_progress">Progress</string>
     <string name="channel_complete">Complete</string>
     <string name="channel_errors">Errors</string>
-    <string name="channel_new_chapters">Issue updates</string>
+    <string name="channel_new_issues">Issue updates</string>
     <string name="channel_ext_updates">Extension updates</string>
 
     <!-- S Pen actions -->
@@ -978,7 +978,7 @@
     <!-- App widget -->
     <string name="appwidget_updates_description">See your recently updated library entries</string>
     <string name="appwidget_unavailable_locked">Widget not available when app lock is enabled</string>
-    <string name="remove_manga">You are about to remove \"%s\" from your library</string>
+    <string name="remove_series">You are about to remove \"%s\" from your library</string>
 
     <!-- Common exceptions -->
     <!-- Do not translate "WebView" -->
@@ -1006,15 +1006,15 @@
     <string name="migrationConfigScreen.enhancedOptionsWarning">These options are slow and dangerous and may lead to restrictions from sources</string>
     <string name="migrationConfigScreen.deepSearchModeTitle">Advanced search mode</string>
     <string name="migrationConfigScreen.deepSearchModeSubtitle">Breaks down the title into keywords for a wider search</string>
-    <string name="migrationConfigScreen.prioritizeByChaptersTitle">Match based on issue number</string>
-    <string name="migrationConfigScreen.prioritizeByChaptersSubtitle">If enabled, chooses the match furthest ahead. Otherwise, picks the first match by source priority.</string>
+    <string name="migrationConfigScreen.prioritizeByIssuesTitle">Match based on issue number</string>
+    <string name="migrationConfigScreen.prioritizeByIssuesSubtitle">If enabled, chooses the match furthest ahead. Otherwise, picks the first match by source priority.</string>
     <string name="migrationListScreenTitle">Migration</string>
     <string name="migrationListScreenTitleWithProgress">Migration (%1$d/%2$d)</string>
     <string name="migrationListScreen.copyActionLabel">Copy</string>
     <string name="migrationListScreen.migrateActionLabel">Migrate</string>
     <string name="migrationListScreen.noMatchFoundText">No alternatives found</string>
-    <string name="migrationListScreen.latestChapterLabel">Latest: %1$s</string>
-    <string name="migrationListScreen.unknownLatestChapter">Unknown</string>
+    <string name="migrationListScreen.latestIssueLabel">Latest: %1$s</string>
+    <string name="migrationListScreen.unknownLatestIssue">Unknown</string>
     <string name="migrationListScreen.searchManuallyActionLabel">Search manually</string>
     <string name="migrationListScreen.skipActionLabel">Don\'t migrate</string>
     <string name="migrationListScreen.migrateNowActionLabel">Migrate now</string>
@@ -1026,5 +1026,5 @@
     <string name="migrationListScreen.migrateDialog.migrateLabel">Migrate</string>
     <string name="migrationListScreen.migrateDialog.cancelLabel">Cancel</string>
     <string name="migrationListScreen.progressDialog.cancelLabel">Cancel</string>
-    <string name="migrationListScreen.matchWithoutChapterToast">No issues found, this entry cannot be used for migration</string>
+    <string name="migrationListScreen.matchWithoutIssueToast">No issues found, this entry cannot be used for migration</string>
 </resources>

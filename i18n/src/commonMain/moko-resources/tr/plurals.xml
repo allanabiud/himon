@@ -4,15 +4,15 @@
         <item quantity="one">%1$s dakika sonra</item>
         <item quantity="other">%1$s dakika sonra</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d yeni bölüm</item>
         <item quantity="other">%1$d yeni bölüm</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Bölüm %1$s ve 1 daha</item>
         <item quantity="other">Bölüm %1$s ve %2$d daha</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d girdi için</item>
         <item quantity="other">%d girdi için</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">%1$s içinde %2$s hatayla tamamlandı</item>
         <item quantity="other">%1$s içinde %2$s hatayla tamamlandı</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s bölüm</item>
         <item quantity="other">%1$s bölüm</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d bölüm atlandı, kaynak mevcut değil ya da bölüm filtrelendi</item>
         <item quantity="other">%d bölüm atlandı, kaynak mevcut değil ya da bölümler filtrelendi</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Dün</item>
         <item quantity="other">%1$d gün önce</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Sonraki okunmayan bölüm</item>
         <item quantity="other">Sonraki %d okunmayan bölüm</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Sonraki bölüm</item>
         <item quantity="other">Sonraki %d bölüm</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s bölüm eksik</item>
         <item quantity="other">%1$s bölüm eksik</item>
     </plurals>

@@ -20,7 +20,7 @@
         <item quantity="other">%d categories</item>
     </plurals>
 
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Next unread issue</item>
         <item quantity="other">Next %d unread issues</item>
     </plurals>
@@ -41,7 +41,7 @@
     </plurals>
 
     <!-- Series info -->
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Missing %1$s issue</item>
         <item quantity="other">Missing %1$s issues</item>
     </plurals>
@@ -50,7 +50,7 @@
         <item quantity="one">%1$d of %2$d issue</item>
         <item quantity="other">%1$d of %2$d issues</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s issue</item>
         <item quantity="other">%1$s issues</item>
     </plurals>
@@ -61,21 +61,21 @@
     </plurals>
 
 
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Skipping %d issue, either the source is missing it or it has been filtered out</item>
         <item quantity="other">Skipping %d issues, either the source is missing them or they have been filtered out</item>
     </plurals>
 
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">For %d entry</item>
         <item quantity="other">For %d entries</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d new issue</item>
         <item quantity="other">%1$d new issues</item>
     </plurals>
 
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Issues %1$s and 1 more</item>
         <item quantity="other">Issues %1$s and %2$d more</item>
     </plurals>

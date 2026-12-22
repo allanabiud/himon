@@ -2,13 +2,13 @@
 <resources>
     <string name="label_download_queue">កំពុងទាញយក</string>
     <string name="action_search_settings">ស្វែងរកក្នុងការកំណត់</string>
-    <string name="chapters">ភាគ</string>
+    <string name="issues">ភាគ</string>
     <string name="label_warning">បំរាម</string>
     <string name="action_filter_unread">មិនទាន់អាន</string>
     <string name="action_sort_last_read">អានចុងក្រោយគេ</string>
-    <string name="action_previous_chapter">ភាគមុន</string>
+    <string name="action_previous_issue">ភាគមុន</string>
     <string name="label_sources">ប្រភព</string>
-    <string name="label_recent_manga">ប្រវត្តិ</string>
+    <string name="label_recent_series">ប្រវត្តិ</string>
     <string name="action_sort_alpha">តម្រៀបតាមអក្ខរក្រម</string>
     <string name="name">ឈ្មោះ</string>
     <string name="categories">ការតម្រៀបថ្នាក់</string>
@@ -25,7 +25,7 @@
     <string name="action_filter_bookmarked">បានចំណាំ</string>
     <string name="action_sort_count">ចំនួនត្លុកសរុប</string>
     <string name="action_sort_total">ចំនួនភាគសរុប</string>
-    <string name="action_sort_chapter_fetch_date">ថ្ងៃខែដែលបានឆែកមើល</string>
+    <string name="action_sort_issue_fetch_date">ថ្ងៃខែដែលបានឆែកមើល</string>
     <string name="action_sort_date_added">តាមកាលបរិច្ឆេទដែលបានបញ្ចូល</string>
     <string name="action_global_search">ស្វែងរកជាសកល</string>
     <string name="action_select_inverse">ជ្រើសរើសផ្ទុយ</string>
@@ -35,7 +35,7 @@
     <string name="action_rename_category">ប្ដូរឈ្មោះថ្នាក់ក្រម</string>
     <string name="action_move_category">កំណត់</string>
     <string name="action_edit_cover">ផ្លាស់ប្ដូរកម្របត្លុក</string>
-    <string name="action_view_chapters">មើលភាគ</string>
+    <string name="action_view_issues">មើលភាគ</string>
     <string name="action_pause">ផ្អាក</string>
     <string name="action_retry">ព្យាយាមម្ដងទៀត</string>
     <string name="action_remove">ដកចេញ</string>
@@ -58,24 +58,24 @@
     <string name="cancel_all_for_series">Cancelទាំងអស់ចំពោះម៊េងហ្គាមួយនេះ</string>
     <string name="action_sort">តម្រៀប</string>
     <string name="action_order_by_upload_date">តម្រៀបតាមកាលបរិច្ឆេទ</string>
-    <string name="action_order_by_chapter_number">តម្រៀបតាមភាគ</string>
+    <string name="action_order_by_issue_number">តម្រៀបតាមភាគ</string>
     <string name="action_newest">ថ្មីបំផុត</string>
     <string name="action_oldest">ចាស់បំផុត</string>
     <string name="action_asc">ឡើង</string>
     <string name="action_desc">ចុះ</string>
     <string name="information_no_downloads">មិនមានការទាញយក</string>
     <string name="information_no_recent">មិនមានបច្ចុប្បន្នភាពថ្មីៗ</string>
-    <string name="information_no_recent_manga">អ្នកពុំបានអានអ្វីថ្មីឡើយ</string>
+    <string name="information_no_recent_series">អ្នកពុំបានអានអ្វីថ្មីឡើយ</string>
     <string name="label_extension_info">អំពីប្រភពម៊េងហ្គា</string>
     <string name="information_empty_library">បណ្ណាល័យរបស់អ្នកទទេស្អាត</string>
     <string name="information_empty_category">អ្នកពុំមានការទម្រៀបម៊េងហ្គាឡើយ។ ចុចប៊ូតុងសញ្ញាបូកដើម្បីទម្រៀបម៊េងហ្គាសម្រាប់បណ្ណាល័យរបស់អ្នក។</string>
-    <string name="manga">បណ្តុំក្នុងបណ្ណាល័យ</string>
+    <string name="series">បណ្តុំក្នុងបណ្ណាល័យ</string>
     <string name="confirm_lock_change">ផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវដើម្បីបញ្ជាក់ការផ្លាស់ប្តូរ</string>
     <string name="action_settings">ការកំណត់</string>
     <string name="action_menu">មនុយ</string>
     <string name="action_mark_previous_as_read">បញ្ចាក់ភាគមុនថាបានអាន</string>
     <string name="action_delete">លុប</string>
-    <string name="action_sort_latest_chapter">ភាគថ្មីបំផុត</string>
+    <string name="action_sort_latest_issue">ភាគថ្មីបំផុត</string>
     <string name="action_search">ស្វែងរក</string>
     <string name="action_select_all">ជ្រើសទាំងអស់</string>
     <string name="action_remove_bookmark">លែងចំណាំភាគនេះ</string>
@@ -87,9 +87,9 @@
     <string name="action_edit">ផ្លាស់ប្ដូរ</string>
     <string name="action_add">បញ្ចូល</string>
     <string name="action_edit_categories">កែប្រែ</string>
-    <string name="action_next_chapter">ភាគបន្ទាប់</string>
+    <string name="action_next_issue">ភាគបន្ទាប់</string>
     <string name="action_open_in_browser">បើកនៅក្នុងកម្មវិធីរុករក</string>
-    <string name="action_show_manga">បង្ហាញត្លុក</string>
+    <string name="action_show_series">បង្ហាញត្លុក</string>
     <string name="action_open_in_web_view">បើកនៅក្នុងWebView</string>
     <string name="action_migrate">ប្ដូរ</string>
     <string name="action_display_show_number_of_items">បង្ហាញចំនួនលេខនៃធាតុ</string>
@@ -160,8 +160,8 @@
     <string name="on_hiatus">ត្រូវបានផ្អាកការចេញផ្សាយ</string>
     <string name="unknown">មិនច្បាស់</string>
     <string name="local_invalid_format">ទម្រង់ភាគមិនត្រឹមត្រួវ</string>
-    <string name="chapter_not_found">គ្មានភាគ</string>
-    <string name="no_chapters_error">គ្មានភាគ</string>
+    <string name="issue_not_found">គ្មានភាគ</string>
+    <string name="no_issues_error">គ្មានភាគ</string>
     <string name="cancelled">ត្រូវបានបញ្ឈប់ការចេញផ្សាយ</string>
     <string name="publishing_finished">ចេញផ្សាយចប់ហើយ</string>
     <string name="updating_library">កំពុងតែធ្វើបច្ចុប្បន្នភាពបណ្ណាល័យ</string>
@@ -173,7 +173,7 @@
     <string name="label_downloaded">បានទាញយក</string>
     <string name="information_cloudflare_bypass_failure">បរាជ័យក្នុងការឆ្លងកាត់Cloudflare</string>
     <string name="action_search_hint">ស្វែងរក…</string>
-    <string name="notification_new_chapters">មានភាគថ្មី</string>
+    <string name="notification_new_issues">មានភាគថ្មី</string>
     <string name="action_copy_to_clipboard">ចម្លងទៅក្ដារតម្បៀតខ្ទាស់</string>
     <string name="label_backup">បម្រុងទុក និងស្ដារឡើងវិញ</string>
     <string name="delete_downloaded">លុបអ្វីដែលបានទាញហើយ</string>
@@ -189,9 +189,9 @@
     <string name="action_bar_up_description">រុករកទៅលើ</string>
     <string name="label_data_storage">ទិន្នន័យ និងអង្គផ្ទុក</string>
     <string name="action_remove_everything">ដកអ្វីៗទាំងអស់ចេញ</string>
-    <string name="action_open_random_manga">បើកត្លុកដោយចៃដន្យ</string>
+    <string name="action_open_random_series">បើកត្លុកដោយចៃដន្យ</string>
     <string name="label_started">បានចាប់ផ្តើមហើយ</string>
     <string name="action_sort_unread_count">ចំនួនមិនទាន់អាន</string>
-    <string name="action_sort_last_manga_update">ពិនិត្យបច្ចុប្បន្នភាពចុងក្រោយ</string>
+    <string name="action_sort_last_series_update">ពិនិត្យបច្ចុប្បន្នភាពចុងក្រោយ</string>
     <string name="delete_category">លុបថ្នាក់ក្រម</string>
 </resources>

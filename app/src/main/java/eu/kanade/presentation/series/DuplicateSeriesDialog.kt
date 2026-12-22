@@ -210,7 +210,7 @@ private fun DuplicateSeriesListItem(
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
                     text = pluralStringResource(
-                        MR.plurals.manga_num_chapters,
+                        MR.plurals.series_num_issues,
                         duplicate.issueCount.toInt(),
                         duplicate.issueCount,
                     ),

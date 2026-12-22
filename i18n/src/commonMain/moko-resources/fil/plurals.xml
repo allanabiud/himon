@@ -12,19 +12,19 @@
         <item quantity="one">Ang extension ay maaari nang i-update</item>
         <item quantity="other">Ang mga %d na mga extension ay maaari nang i-update</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Mga kabanata %1$s at isa pa</item>
         <item quantity="other">Mga kabanata %1$s at %2$d pa</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d bagong kabanata</item>
         <item quantity="other">%1$d na mga bagong kabanata</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Para sa %d na entry</item>
         <item quantity="other">Para sa %d na mga entry</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s kabanata</item>
         <item quantity="other">%1$s na mga kabanata</item>
     </plurals>
@@ -36,7 +36,7 @@
         <item quantity="one">Na-restore sa loob ng %1$s na may %2$s error</item>
         <item quantity="other">Na-restore sa loob ng %1$s na may %2$s na mga error</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Nilaktawan ang %d na kabanata, maaaring ito ay wala sa source o na-filter ang mga ito</item>
         <item quantity="other">Nilaktawan ang %d na mga kabanata, maaaring wala sa source o na-filter ang mga ito</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Kahapon</item>
         <item quantity="other">%1$d na araw ang nakakalipas</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Susunod na hindi pa nababasang kabanata</item>
         <item quantity="other">Susunod na %d hindi pa nababasang kabanata</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Sunod %d na kabanata</item>
         <item quantity="other">Susunod na %d mga kabanata</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Nawawalang %1$s na kabanata</item>
         <item quantity="other">Nawawalang %1$s na mga kabanata</item>
     </plurals>

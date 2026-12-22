@@ -4,15 +4,15 @@
         <item quantity="one">%1$s मिनट के बाद</item>
         <item quantity="other">%1$s मिनटों के बाद</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d नया अध्याय</item>
         <item quantity="other">%1$d नए अध्याय</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">अध्याय %1$s और 1 और</item>
         <item quantity="other">अध्याय %1$s और %2$d और</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d प्रविष्टि के लिए</item>
         <item quantity="other">%d प्रविष्टियों के लिए</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">%1$s में पूर्ण, %2$s त्रुटि सहित</item>
         <item quantity="other">%1$s में पूर्ण, %2$s त्रुटियों सहित</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s अध्याय</item>
         <item quantity="other">%1$s अध्याय</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d अध्याय छोड़ रहे हैं, या तो स्रोत में यह गायब है या इसे फ़िल्टर कर दिया गया है</item>
         <item quantity="other">%d अध्याय छोड़ रहे हैं, या तो स्रोत में वे गायब हैं या उन्हें फ़िल्टर कर दिया गया है</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">कल</item>
         <item quantity="other">%1$d दिन पहले</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">अगला अपठित अध्याय</item>
         <item quantity="other">अगले %d अपठित अध्याय</item>
     </plurals>
@@ -64,7 +64,7 @@
         <item quantity="one">कल</item>
         <item quantity="other">%1$d दिनों में</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s अध्याय गायब है</item>
         <item quantity="other">%1$s अध्याय गायब हैं</item>
     </plurals>

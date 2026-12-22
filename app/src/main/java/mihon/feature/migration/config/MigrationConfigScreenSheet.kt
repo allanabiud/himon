@@ -155,8 +155,8 @@ fun MigrationConfigScreenSheet(
                     preference = preferences.migrationDeepSearchMode,
                 )
                 MigrationSheetSwitchItem(
-                    title = stringResource(MR.strings.migrationConfigScreen_prioritizeByChaptersTitle),
-                    subtitle = stringResource(MR.strings.migrationConfigScreen_prioritizeByChaptersSubtitle),
+                    title = stringResource(MR.strings.migrationConfigScreen_prioritizeByIssuesTitle),
+                    subtitle = stringResource(MR.strings.migrationConfigScreen_prioritizeByIssuesSubtitle),
                     preference = preferences.migrationPrioritizeByIssues,
                 )
             }

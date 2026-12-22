@@ -16,19 +16,19 @@
         <item quantity="one">Хушма валли ҫӗнетӳ пур</item>
         <item quantity="other">%d хушма валли ҫӗнетӳ пур</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s сыпӑкӗсем тата тепӗр 1</item>
         <item quantity="other">%1$s сыпӑкӗсем тата тепӗр %2$d</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d ҫӗнӗ сыпӑк</item>
         <item quantity="other">%1$d ҫӗнӗ сыпӑк</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d хайлав валли</item>
         <item quantity="other">%d хайлав валли</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s сыпӑк</item>
         <item quantity="other">%1$s сыпӑк</item>
     </plurals>
@@ -36,7 +36,7 @@
         <item quantity="one">%1$s йулчӗ</item>
         <item quantity="other">%1$s йулчӗ</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d сыпӑк ҫук</item>
         <item quantity="other">%d сыпӑк ҫук</item>
     </plurals>
@@ -44,11 +44,11 @@
         <item quantity="one">Ӗнер</item>
         <item quantity="other">%1$d кун кайалла</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Тепӗр вуламан сыпӑк</item>
         <item quantity="other">Тепӗр %d вуламан сыпӑк</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s сыпӑк ҫук</item>
         <item quantity="other">%1$s сыпӑк ҫук</item>
     </plurals>

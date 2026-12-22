@@ -12,7 +12,7 @@
         <item quantity="one">%2$s പിശകോടെ %1$s-നുള്ളിൽ ചെയ്തു</item>
         <item quantity="other">%2$s പിശകുകളോടെ %1$s-നുള്ളിൽ ചെയ്തു</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d അധ്യായം ഒഴിവാക്കുന്നു, ഒന്നുകിൽ ഉറവിടം അത് കാണുന്നില്ല അല്ലെങ്കിൽ അത് ഫിൽട്ടർ ചെയ്തിരിക്കുന്നു</item>
         <item quantity="other">%d അധ്യായങ്ങൾ ഒഴിവാക്കുന്നു, ഒന്നുകിൽ ഉറവിടം കാണുന്നില്ല അല്ലെങ്കിൽ അവ ഫിൽട്ടർ ചെയ്തിരിക്കുന്നു</item>
     </plurals>
@@ -32,7 +32,7 @@
         <item quantity="one">%d വിഭാഗം</item>
         <item quantity="other">%d വിഭാഗങ്ങൾ</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">അടുത്ത വായിക്കാത്ത അധ്യായം</item>
         <item quantity="other">അടുത്ത %d വായിക്കാത്ത അധ്യായങ്ങൾ</item>
     </plurals>
@@ -40,19 +40,19 @@
         <item quantity="one">%1$s ശേഷിക്കുന്നു</item>
         <item quantity="other">%1$s ശേഷിക്കുന്നു</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s അധ്യായം കാണുന്നില്ല</item>
         <item quantity="other">%1$s അധ്യായങ്ങൾ കാണുന്നില്ല</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s അധ്യായം</item>
         <item quantity="other">%1$s അധ്യായങ്ങൾ</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d പുതിയ അധ്യായം</item>
         <item quantity="other">%1$d പുതിയ അധ്യായങ്ങൾ</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">അധ്യായങ്ങൾ %1$s-ഉം പിന്നെ 1-ഉം</item>
         <item quantity="other">%1$s അധ്യായങ്ങളും പിന്നെ %2$d-ഉം</item>
     </plurals>
@@ -64,7 +64,7 @@
         <item quantity="one">1 പേജ്</item>
         <item quantity="other">%1$s പേജ്</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d എൻട്രിക്ക്</item>
         <item quantity="other">%d എൻട്രികൾക്കായി</item>
     </plurals>

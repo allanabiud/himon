@@ -185,13 +185,13 @@ class LibraryUpdateNotifier(
             Notifications.ID_NEW_ISSUES,
             Notifications.CHANNEL_NEW_ISSUES,
         ) {
-            setContentTitle(context.stringResource(MR.strings.notification_new_chapters))
+            setContentTitle(context.stringResource(MR.strings.notification_new_issues))
             if (updates.size == 1 && !securityPreferences.hideNotificationContent.get()) {
                 setContentText(updates.first().first.title.chop(NOTIF_TITLE_MAX_LEN))
             } else {
                 setContentText(
                     context.pluralStringResource(
-                        MR.plurals.notification_new_chapters_summary,
+                        MR.plurals.notification_new_issues_summary,
                         updates.size,
                         updates.size,
                     ),
@@ -270,7 +270,7 @@ class LibraryUpdateNotifier(
             // View issues action
             addAction(
                 MaterialSymbolsR.drawable.rounded_book,
-                context.stringResource(MR.strings.action_view_chapters),
+                context.stringResource(MR.strings.action_view_issues),
                 NotificationReceiver.openIssuePendingActivity(
                     context,
                     series,
@@ -323,7 +323,7 @@ class LibraryUpdateNotifier(
             0 -> {
                 // "1 new issue" or "5 new issues"
                 context.pluralStringResource(
-                    MR.plurals.notification_chapters_generic,
+                    MR.plurals.notification_issues_generic,
                     issues.size,
                     issues.size,
                 )
@@ -334,13 +334,13 @@ class LibraryUpdateNotifier(
                 if (remaining == 0) {
                     // "Issue 2.5"
                     context.stringResource(
-                        MR.strings.notification_chapters_single,
+                        MR.strings.notification_issues_single,
                         displayableIssueNumbers.first(),
                     )
                 } else {
                     // "Issue 2.5 and 10 more"
                     context.stringResource(
-                        MR.strings.notification_chapters_single_and_more,
+                        MR.strings.notification_issues_single_and_more,
                         displayableIssueNumbers.first(),
                         remaining,
                     )
@@ -356,7 +356,7 @@ class LibraryUpdateNotifier(
                         .take(NOTIF_MAX_ISSUES)
                         .joinToString(", ")
                     context.pluralStringResource(
-                        MR.plurals.notification_chapters_multiple_and_more,
+                        MR.plurals.notification_issues_multiple_and_more,
                         remaining,
                         joinedIssueNumbers,
                         remaining,
@@ -364,7 +364,7 @@ class LibraryUpdateNotifier(
                 } else {
                     // "Issues 1, 2.5, 3"
                     context.stringResource(
-                        MR.strings.notification_chapters_multiple,
+                        MR.strings.notification_issues_multiple,
                         displayableIssueNumbers.joinToString(", "),
                     )
                 }

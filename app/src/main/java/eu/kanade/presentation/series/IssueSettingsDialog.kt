@@ -78,7 +78,7 @@ fun IssueSettingsDialog(
         ),
         tabOverflowMenuContent = { closeMenu ->
             DropdownMenuItem(
-                text = { Text(stringResource(MR.strings.set_chapter_settings_as_default)) },
+                text = { Text(stringResource(MR.strings.set_issue_settings_as_default)) },
                 onClick = {
                     showSetAsDefaultDialog = true
                     closeMenu()
@@ -266,7 +266,7 @@ private fun ColumnScope.DisplayPage(
     }
     listOf(
         MR.strings.show_title to Series.ISSUE_DISPLAY_NAME,
-        MR.strings.show_chapter_number to Series.ISSUE_DISPLAY_NUMBER,
+        MR.strings.show_issue_number to Series.ISSUE_DISPLAY_NUMBER,
     ).map { (titleRes, mode) ->
         RadioItem(
             label = stringResource(titleRes),
@@ -285,15 +285,15 @@ private fun SetAsDefaultDialog(
 
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text(text = stringResource(MR.strings.chapter_settings)) },
+        title = { Text(text = stringResource(MR.strings.issue_settings)) },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(text = stringResource(MR.strings.confirm_set_chapter_settings))
+                Text(text = stringResource(MR.strings.confirm_set_issue_settings))
 
                 LabeledCheckbox(
-                    label = stringResource(MR.strings.also_set_chapter_settings_for_library),
+                    label = stringResource(MR.strings.also_set_issue_settings_for_library),
                     checked = optionalChecked,
                     onCheckedChange = { optionalChecked = it },
                 )

@@ -4,15 +4,15 @@
         <item quantity="one">Minuutin jälkeen</item>
         <item quantity="other">%1$s minuutin jälkeen</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">1 uusi luku</item>
         <item quantity="other">%1$d uutta lukua</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Luku %1$s ja 1 lisää</item>
         <item quantity="other">Luvut %1$s ja %2$d lisää</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Yhdelle sarjalle</item>
         <item quantity="other">%d sarjalle</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">Valmistui %1$s virheitä löytyi %2$s</item>
         <item quantity="other">Valmistui %1$s virheitä löytyi %2$s</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">1 luku</item>
         <item quantity="other">%1$s lukua</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">1 puuttuva luku</item>
         <item quantity="other">%d puuttuvaa lukua</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Eilen</item>
         <item quantity="other">%1$d päivää sitten</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Seuraava lukematon luku</item>
         <item quantity="other">Seuraavat %d lukematonta lukua</item>
     </plurals>

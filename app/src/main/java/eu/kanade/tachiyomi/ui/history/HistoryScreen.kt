@@ -120,6 +120,6 @@ private suspend fun openIssue(context: Context, snackbarHostState: SnackbarHostS
         val intent = ReaderActivity.newIntent(context, issue.seriesId, issue.id)
         context.startActivity(intent)
     } else {
-        snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))
+        snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_issue))
     }
 }

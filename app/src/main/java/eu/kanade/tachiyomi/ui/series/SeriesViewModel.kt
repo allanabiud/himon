@@ -342,7 +342,7 @@ class SeriesViewModel(
             // ignore
         } catch (e: Exception) {
             val message = if (e is NoIssuesException) {
-                context.stringResource(MR.strings.no_chapters_error)
+                context.stringResource(MR.strings.no_issues_error)
             } else {
                 logcat(LogPriority.ERROR, e)
                 with(context) { e.formattedMessage }
@@ -362,7 +362,7 @@ class SeriesViewModel(
                 viewModelScope.launch {
                     if (!hasDownloads()) return@launch
                     val result = snackbarHostState.showSnackbar(
-                        message = context.stringResource(MR.strings.delete_downloads_for_manga),
+                        message = context.stringResource(MR.strings.delete_downloads_for_series),
                         actionLabel = context.stringResource(MR.strings.action_delete),
                         withDismissAction = true,
                     )
@@ -881,7 +881,7 @@ class SeriesViewModel(
                     setSeriesDefaultIssueFlags.awaitAll()
                 }
             }.join()
-            snackbarHostState.showSnackbar(message = context.stringResource(MR.strings.chapter_settings_updated))
+            snackbarHostState.showSnackbar(message = context.stringResource(MR.strings.issue_settings_updated))
         }
     }
 

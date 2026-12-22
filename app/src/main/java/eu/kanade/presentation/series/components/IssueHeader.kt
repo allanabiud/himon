@@ -38,14 +38,14 @@ fun IssueHeader(
     ) {
         Text(
             text = when {
-                issueCount == null -> stringResource(MR.strings.chapters)
+                issueCount == null -> stringResource(MR.strings.issues)
                 publishedCount != null -> pluralStringResource(
                     MR.plurals.issues_of_published,
                     count = publishedCount,
                     issueCount,
                     publishedCount,
                 )
-                else -> pluralStringResource(MR.plurals.manga_num_chapters, count = issueCount, issueCount)
+                else -> pluralStringResource(MR.plurals.series_num_issues, count = issueCount, issueCount)
             },
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
@@ -62,7 +62,7 @@ private fun MissingIssuesWarning(count: Int) {
     }
 
     Text(
-        text = pluralStringResource(MR.plurals.missing_chapters, count = count, count),
+        text = pluralStringResource(MR.plurals.missing_issues, count = count, count),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         style = MaterialTheme.typography.bodySmall,

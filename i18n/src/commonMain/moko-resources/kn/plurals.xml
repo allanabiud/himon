@@ -16,15 +16,15 @@
         <item quantity="one">ವಿಸ್ತರಣೆ ನವೀಕರಣ ಲಭ್ಯವಿದೆ</item>
         <item quantity="other">%d ವಿಸ್ತರಣೆ ನವೀಕರಣಗಳು ಲಭ್ಯವಿದೆ</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">ಅಧ್ಯಾಯಗಳು %1$s ಮತ್ತು 1 ಹೆಚ್ಚು</item>
         <item quantity="other">ಅಧ್ಯಾಯಗಳು %1$s ಮತ್ತು %2$d ಹೆಚ್ಚು</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">1 ಹೊಸ ಅಧ್ಯಾಯ</item>
         <item quantity="other">%1$d ಹೊಸ ಅಧ್ಯಾಯಗಳು</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">1 ಶೀರ್ಷಿಕೆಗಾಗಿ</item>
         <item quantity="other">%d ಶೀರ್ಷಿಕೆಗಳಿಗಾಗಿ</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">1 ಉಳಿದಿದೆ</item>
         <item quantity="other">%1$s ಉಳಿದಿದೆ</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">1 ಚಾಪ್ಟರ್</item>
         <item quantity="other">%1$s ಚಾಪ್ಟರಗಳು</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">1 ಅಧ್ಯಾಯ ಕಾಣೆಯಾಗಿದೆ</item>
         <item quantity="other">%d ಅಧ್ಯಾಯ ಕಾಣೆಯಾಗಿವೆ</item>
     </plurals>

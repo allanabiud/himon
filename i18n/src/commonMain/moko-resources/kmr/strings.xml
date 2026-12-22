@@ -8,8 +8,8 @@
     <string name="action_bar_up_description">Here jor</string>
     <string name="name">Nav</string>
     <string name="categories">Kom</string>
-    <string name="manga">Babetên pirtûkxaneyê</string>
-    <string name="chapters">Beş</string>
+    <string name="series">Babetên pirtûkxaneyê</string>
+    <string name="issues">Beş</string>
     <string name="delete_downloaded">Daxistiyan rake</string>
     <string name="history">Dîrok</string>
     <string name="scanlator">Wergêr</string>
@@ -17,7 +17,7 @@
     <string name="label_settings">Miheng</string>
     <string name="label_download_queue">Rêza daxistinê</string>
     <string name="label_library">Pirtûkxane</string>
-    <string name="label_recent_manga">Dîrok</string>
+    <string name="label_recent_series">Dîrok</string>
     <string name="label_sources">Çavkanî</string>
     <string name="label_backup">Yedekkirin û vegerandin</string>
     <string name="label_data_storage">Dane û Depo</string>
@@ -45,8 +45,8 @@
     <string name="action_sort_total">Beşên giştî</string>
     <string name="action_sort_last_read">Xwendina dawî</string>
     <string name="action_sort_unread_count">Beşên nexwendî</string>
-    <string name="action_sort_latest_chapter">Beşa dawî</string>
-    <string name="action_sort_chapter_fetch_date">Dîroka girtina beşê</string>
+    <string name="action_sort_latest_issue">Beşa dawî</string>
+    <string name="action_sort_issue_fetch_date">Dîroka girtina beşê</string>
     <string name="action_sort_random">Ketober</string>
     <string name="action_search">Bigere</string>
     <string name="action_search_hint">Bigere…</string>
@@ -72,17 +72,17 @@
     <string name="delete_category_confirmation">Hûn dixwazin koma \"%s\" rakin?</string>
     <string name="delete_category">Komê rake</string>
     <string name="action_edit_cover">Bergê biguherîne</string>
-    <string name="action_view_chapters">Beşan bibîne</string>
+    <string name="action_view_issues">Beşan bibîne</string>
     <string name="action_pause">Bisekine</string>
-    <string name="action_previous_chapter">Beşa berê</string>
-    <string name="action_next_chapter">Beşa werê</string>
+    <string name="action_previous_issue">Beşa berê</string>
+    <string name="action_next_issue">Beşa werê</string>
     <string name="action_retry">Dîsa biceribîne</string>
     <string name="action_remove">Rake</string>
     <string name="action_remove_everything">Her tiştî rake</string>
     <string name="action_start">Destpê bike</string>
     <string name="action_resume">Bidomîne</string>
     <string name="action_open_in_browser">Di gerokê de veke</string>
-    <string name="action_show_manga">Babetê bide xuyandin</string>
+    <string name="action_show_series">Babetê bide xuyandin</string>
     <string name="action_copy_to_clipboard">Kopî bike panoyê</string>
     <string name="loading">Tê daxistin…</string>
     <string name="internal_error">Şaştiya Navxweyî: Ji bo agahiyên zêdetir li rojaneyên têkçûnê binerin</string>
@@ -109,7 +109,7 @@
     <string name="cancel_all_for_series">Hemûyên vê berhemê betal bike</string>
     <string name="action_sort">Rêz bike</string>
     <string name="action_order_by_upload_date">Li gorî dîroka barkirinê</string>
-    <string name="action_order_by_chapter_number">Li gorî jimara beşê</string>
+    <string name="action_order_by_issue_number">Li gorî jimara beşê</string>
     <string name="action_newest">Herî nû</string>
     <string name="action_oldest">Herî kevn</string>
     <string name="action_asc">Zêdebarî</string>
@@ -189,7 +189,7 @@
     <string name="pref_relative_format">Demnîşanên rêjeyî</string>
     <string name="relative_time_today">Îro</string>
     <string name="pref_relative_format_summary">\"%1$s\" ji dêvla \"%2$s\"</string>
-    <string name="action_sort_last_manga_update">Nûkirina dawî</string>
+    <string name="action_sort_last_series_update">Nûkirina dawî</string>
     <string name="action_sort_date_added">Dîroka texistinê</string>
     <string name="add_to_library">Têxa pirtûkxaneyê</string>
     <string name="snack_add_to_library">Têxa pirtûkxaneyê?</string>
@@ -205,12 +205,12 @@
     <string name="lock_when_idle">Dema bêkar e kilît bikê</string>
     <string name="lock_always">Herdem</string>
     <string name="lock_never">Tu carî</string>
-    <string name="action_open_random_manga">Babeta ketober veke</string>
+    <string name="action_open_random_series">Babeta ketober veke</string>
     <string name="pref_update_only_completely_read">Babetê bi beşê nexwendi derbas bike</string>
     <string name="pref_update_only_non_completed">Babetên bi rewşa \"Qedîyayî\" derbas bike</string>
     <string name="pref_update_only_started">Babetên nedestpêkirî derbas bike</string>
     <string name="pref_library_update_categories_details">Babetên di polên derxistî de nayên nûkirin, her çend di polên tevlêkirî de bin jî.</string>
-    <string name="pref_create_folder_per_manga_summary">Li gorî sernavê babeta peldanka çedikê</string>
+    <string name="pref_create_folder_per_series_summary">Li gorî sernavê babeta peldanka çedikê</string>
     <string name="pref_download_new_categories_details">Babetên di polên daxistî de nayên daxistin, her çend di polên tevlêkirî de bin jî.</string>
     <string name="action_open_in_web_view">Bi WebView veke</string>
     <string name="action_migrate">Veguhezîne</string>
@@ -244,7 +244,7 @@
     <string name="all">Hemû</string>
     <string name="none">Tu</string>
     <string name="pref_behavior">Tevger</string>
-    <string name="pref_chapter_swipe_end">Kişandina beşê ber bi rastê</string>
-    <string name="pref_chapter_swipe_start">Kişandina beşê ber bi çepê</string>
-    <string name="pref_mark_duplicate_read_chapter_read">Beşên dubare yên xwendî wekî xwendî nîşan bide</string>
+    <string name="pref_issue_swipe_end">Kişandina beşê ber bi rastê</string>
+    <string name="pref_issue_swipe_start">Kişandina beşê ber bi çepê</string>
+    <string name="pref_mark_duplicate_read_issue_read">Beşên dubare yên xwendî wekî xwendî nîşan bide</string>
 </resources>

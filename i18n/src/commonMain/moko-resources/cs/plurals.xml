@@ -6,7 +6,7 @@
         <item quantity="many">Po %1$s minutách</item>
         <item quantity="other">Po %1$s minutách</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s kapitola</item>
         <item quantity="few">%1$s kapitoly</item>
         <item quantity="many">%1$s kapitol</item>
@@ -36,25 +36,25 @@
         <item quantity="many">Je dostupných %d aktualizací rozšíření</item>
         <item quantity="other">Je dostupných %d aktualizací rozšíření</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Kapitoly %1$s a 1 další</item>
         <item quantity="few">Kapitoly %1$s a %2$d další</item>
         <item quantity="many">Kapitoly %1$s a %2$d dalších</item>
         <item quantity="other">Kapitoly %1$s a %2$d dalších</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d nová kapitola</item>
         <item quantity="few">%1$d nové kapitoly</item>
         <item quantity="many">%1$d nových kapitol</item>
         <item quantity="other">%1$d nových kapitol</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Pro %d položku</item>
         <item quantity="few">Pro %d položky</item>
         <item quantity="many">Pro %d položek</item>
         <item quantity="other">Pro %d položek</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Přeskočena %d kapitola, buď chybí ve zdroji nebo byla vyfiltrována</item>
         <item quantity="few">Přeskočeny %d kapitoly, buď chybí ve zdroji nebo byly vyfiltrovány</item>
         <item quantity="many">Přeskočeno %d kapitol, buď chybí ve zdroji nebo byly vyfiltrovány</item>
@@ -66,7 +66,7 @@
         <item quantity="many">Před %1$d dny</item>
         <item quantity="other">Před %1$d dny</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Další nepřečtená kapitola</item>
         <item quantity="few">Další %d nepřečtené kapitoly</item>
         <item quantity="many">Dalších %d nepřečtených kapitol</item>
@@ -78,7 +78,7 @@
         <item quantity="many">Dalších %d kapitol</item>
         <item quantity="other">Dalších %d kapitol</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Chybí %1$s kapitola</item>
         <item quantity="few">Chybí %1$s kapitoly</item>
         <item quantity="many">Chybí %1$s kapitol</item>

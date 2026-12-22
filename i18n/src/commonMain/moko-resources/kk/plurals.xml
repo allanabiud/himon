@@ -16,7 +16,7 @@
         <item quantity="one">%1$s дегеннен кейін %2$s қателікпен орындалды</item>
         <item quantity="other">%1$s дегеннен кейін %2$s қателікпен орындалды</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Келесі оқылмаған тарау</item>
         <item quantity="other">Келесі %d оқылмаған тарау</item>
     </plurals>
@@ -24,19 +24,19 @@
         <item quantity="one">%1$s тарау қалды</item>
         <item quantity="other">%1$s тарау қалды</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s тарау</item>
         <item quantity="other">%1$s тарау</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s тарау және біреу</item>
         <item quantity="other">%1$s тарау мен %2$d</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Дереккөзі жоқ немесе сүзілген %d тарау өткізіліп жіберілді</item>
         <item quantity="other">Дереккөзі жоқ немесе сүзілген %d тарау өткізіліп жіберілді</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d жаңа тарау</item>
         <item quantity="other">%1$d жаңа тарау</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Кеңейту үшін жаңарту бар</item>
         <item quantity="other">%d кеңейту үшін жаңарту бар</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d жазбасы үшін</item>
         <item quantity="other">%d жазбасы үшін</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Келесі тарау</item>
         <item quantity="other">Келесі %d тарау</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="other">Жоқ %1$s тараулары</item>
     </plurals>
     <plurals name="upcoming_relative_time">

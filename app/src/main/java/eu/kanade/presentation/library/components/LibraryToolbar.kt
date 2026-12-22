@@ -120,7 +120,7 @@ private fun LibraryRegularToolbar(
                         onClick = onClickRefresh,
                     ),
                     AppBar.OverflowAction(
-                        title = stringResource(MR.strings.action_open_random_manga),
+                        title = stringResource(MR.strings.action_open_random_series),
                         onClick = onClickOpenRandomSeries,
                     ),
                 ),

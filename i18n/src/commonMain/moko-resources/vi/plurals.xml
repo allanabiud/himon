@@ -3,10 +3,10 @@
     <plurals name="update_check_notification_ext_updates">
         <item quantity="other">Có %d bản cập nhật cho phần mở rộng sẵn sàng</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="other">%1$d chương mới có</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="other">Cho %d chương</item>
     </plurals>
     <plurals name="lock_after_mins">
@@ -15,13 +15,13 @@
     <plurals name="num_categories">
         <item quantity="other">%d danh mục</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="other">Chương %1$s và %2$d</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="other">Đã bỏ qua %d chương, vì nguồn đang bị thiếu hoặc đã bị lọc ra</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="other">%1$s chương</item>
     </plurals>
     <plurals name="download_queue_summary">
@@ -33,13 +33,13 @@
     <plurals name="relative_time">
         <item quantity="other">%1$d ngày trước</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="other">%d chương chưa đọc tiếp</item>
     </plurals>
     <plurals name="download_amount">
         <item quantity="other">%d Chương tiếp theo</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="other">Đang thiếu %1$s chương</item>
     </plurals>
     <plurals name="num_repos">

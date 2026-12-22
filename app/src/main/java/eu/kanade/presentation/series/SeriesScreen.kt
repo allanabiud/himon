@@ -881,7 +881,7 @@ private val IssueList.key: String
 private fun issueTitle(series: Series, issue: Issue): String {
     val showNumber = series.displayMode == Series.ISSUE_DISPLAY_NUMBER && issue.format == IssueFormat.ISSUE
     return if (showNumber) {
-        stringResource(MR.strings.display_mode_chapter, formatIssueNumber(issue))
+        stringResource(MR.strings.display_mode_issue, formatIssueNumber(issue))
     } else {
         issue.name
     }
@@ -895,7 +895,7 @@ private fun issueDate(issue: Issue): String =
 private fun issueReadProgress(issue: Issue): String? {
     return issue.lastPageRead
         .takeIf { !issue.read && it > 0 }
-        ?.let { stringResource(MR.strings.chapter_progress, it + 1) }
+        ?.let { stringResource(MR.strings.issue_progress, it + 1) }
 }
 
 // Until the list is measured

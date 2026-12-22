@@ -245,8 +245,8 @@ fun MigrationListItem(
             }
             Text(
                 text = stringResource(
-                    MR.strings.migrationListScreen_latestChapterLabel,
-                    formattedLatestIssues ?: stringResource(MR.strings.migrationListScreen_unknownLatestChapter),
+                    MR.strings.migrationListScreen_latestIssueLabel,
+                    formattedLatestIssues ?: stringResource(MR.strings.migrationListScreen_unknownLatestIssue),
                 ),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,

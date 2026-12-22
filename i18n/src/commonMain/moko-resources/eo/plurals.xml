@@ -8,23 +8,23 @@
         <item quantity="one">%d kategorio</item>
         <item quantity="other">%d kategorioj</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s ĉapitro</item>
         <item quantity="other">%1$s ĉapitroj</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Ĉapitroj %1$s kaj 1 pli</item>
         <item quantity="other">Ĉapitroj %1$s kaj %2$d pli</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d nova ĉapitro</item>
         <item quantity="other">%1$d novaj ĉapitroj</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Por 1 elemento</item>
         <item quantity="other">Por %d elementoj</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">Preterpasas %d ĉapitron, aŭ ĝi mankas ĉe la fonto aŭ ĝi estis elfiltrita</item>
         <item quantity="other">Preterpasas %d ĉapitrojn, aŭ ili mankas ĉe la fonto aŭ ili estis elfiltritaj</item>
     </plurals>
@@ -44,11 +44,11 @@
         <item quantity="one">Sekva ĉapitro</item>
         <item quantity="other">Sekvaj %d ĉapitroj</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">Mankas %1$s ĉapitro</item>
         <item quantity="other">Mankas %1$s ĉapitroj</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Sekva nelegita ĉapitro</item>
         <item quantity="other">Sekvaj %d nelegitaj ĉapitroj</item>
     </plurals>

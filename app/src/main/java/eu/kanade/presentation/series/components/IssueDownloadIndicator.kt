@@ -102,7 +102,7 @@ private fun NotDownloadedIndicator(
     ) {
         Icon(
             imageVector = CustomMaterialSymbols.Rounded.DownloadCircle,
-            contentDescription = stringResource(MR.strings.manga_download),
+            contentDescription = stringResource(MR.strings.series_download),
             modifier = Modifier.size(IndicatorSize),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -243,7 +243,7 @@ private fun ErrorIndicator(
     ) {
         Icon(
             imageVector = MaterialSymbols.Rounded.Error,
-            contentDescription = stringResource(MR.strings.chapter_error),
+            contentDescription = stringResource(MR.strings.issue_error),
             modifier = Modifier.size(IndicatorSize),
             tint = MaterialTheme.colorScheme.error,
         )

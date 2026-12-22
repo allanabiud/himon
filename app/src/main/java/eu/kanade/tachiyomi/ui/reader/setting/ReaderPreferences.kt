@@ -86,7 +86,7 @@ class ReaderPreferences(
     val readerTheme: Preference<Int> = preferenceStore.getInt("pref_reader_theme_key", 1)
 
     val alwaysShowIssueTransition: Preference<Boolean> = preferenceStore.getBoolean(
-        "always_show_chapter_transition",
+        "always_show_issue_transition",
         true,
     )
 
@@ -105,7 +105,7 @@ class ReaderPreferences(
         ReaderHideThreshold.LOW,
     )
 
-    val folderPerSeries: Preference<Boolean> = preferenceStore.getBoolean("create_folder_per_manga", false)
+    val folderPerSeries: Preference<Boolean> = preferenceStore.getBoolean("create_folder_per_series", false)
 
     val skipRead: Preference<Boolean> = preferenceStore.getBoolean("skip_read", false)
 

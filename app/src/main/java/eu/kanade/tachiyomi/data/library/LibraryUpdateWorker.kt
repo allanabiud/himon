@@ -272,7 +272,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
                                     } catch (e: Throwable) {
                                         val errorMessage = when (e) {
                                             is NoIssuesException -> context.stringResource(
-                                                MR.strings.no_chapters_error,
+                                                MR.strings.no_issues_error,
                                             )
                                             // failedUpdates will already have the source, don't need to copy it into the message
                                             is SourceNotInstalledException -> context.stringResource(

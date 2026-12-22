@@ -8,15 +8,15 @@
         <item quantity="one">Extensie-update beschikbaar</item>
         <item quantity="other">%d extensie-updates beschikbaar</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Hoofdstukken %1$s en 1 meer</item>
         <item quantity="other">Hoofdstukken %1$s en %2$d meer</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">%1$d nieuw hoofdstuk</item>
         <item quantity="other">%1$d nieuwe hoofdstukken</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">Voor %d titel</item>
         <item quantity="other">Voor %d titels</item>
     </plurals>
@@ -32,11 +32,11 @@
         <item quantity="one">%d categorie</item>
         <item quantity="other">%d categorieën</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">%1$s hoofdstuk</item>
         <item quantity="other">%1$s hoofdstukken</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">%d hoofdstuk is overgeslagen, de bron mist of het is uitgefilterd</item>
         <item quantity="other">%d hoofdstukken zijn overgeslagen, de bron mist ze of ze zijn uitgefilterd</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">Gisteren</item>
         <item quantity="other">%1$d dagen geleden</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">Volgend ongelezen hoofdstuk</item>
         <item quantity="other">Volgende %d ongelezen hoofdstukken</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">Volgend hoofdstuk</item>
         <item quantity="other">Volgende %d hoofdstukken</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">%1$s hoofdstuk mist</item>
         <item quantity="other">%1$s hoofdstukken missen</item>
     </plurals>

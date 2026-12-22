@@ -80,7 +80,7 @@ fun HistoryScreen(
                 val msg = if (!state.searchQuery.isNullOrEmpty()) {
                     MR.strings.no_results_found
                 } else {
-                    MR.strings.information_no_recent_manga
+                    MR.strings.information_no_recent_series
                 }
                 EmptyScreen(
                     stringRes = msg,

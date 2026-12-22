@@ -73,7 +73,7 @@ fun MoreScreen(
                     title = stringResource(MR.strings.label_recent_updates),
                     subtitle = if (newUpdatesCount > 0) {
                         pluralStringResource(
-                            MR.plurals.notification_chapters_generic,
+                            MR.plurals.notification_issues_generic,
                             count = newUpdatesCount,
                             newUpdatesCount,
                         )

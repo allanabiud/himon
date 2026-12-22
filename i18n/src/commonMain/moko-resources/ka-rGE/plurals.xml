@@ -4,19 +4,19 @@
         <item quantity="one">ნაპოვნია გაფართოების განახლება</item>
         <item quantity="other">ნაპოვნია %d გაფართოების განახლება</item>
     </plurals>
-    <plurals name="notification_chapters_multiple_and_more">
+    <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">თავები %1$s და კიდევ 1</item>
         <item quantity="other">თავები %1$s და კიდევ %2$d</item>
     </plurals>
-    <plurals name="notification_chapters_generic">
+    <plurals name="notification_issues_generic">
         <item quantity="one">ნაპოვნია ახალი თავი</item>
         <item quantity="other">ნაპოვნია %1$d ახალი თავი</item>
     </plurals>
-    <plurals name="notification_new_chapters_summary">
+    <plurals name="notification_new_issues_summary">
         <item quantity="one">%d ჩანაწერისთვის</item>
         <item quantity="other">%d ჩანაწერისთვის</item>
     </plurals>
-    <plurals name="manga_num_chapters">
+    <plurals name="series_num_issues">
         <item quantity="one">1 თავი</item>
         <item quantity="other">%1$s თავი</item>
     </plurals>
@@ -44,7 +44,7 @@
         <item quantity="one">ხვალ</item>
         <item quantity="other">%1$d დღეში</item>
     </plurals>
-    <plurals name="next_unread_chapters">
+    <plurals name="next_unread_issues">
         <item quantity="one">შემდეგი წაუკითხავი თავი</item>
         <item quantity="other">შემდეგი %d წაუკითხავი თავი</item>
     </plurals>
@@ -52,7 +52,7 @@
         <item quantity="one">1 გვერდი</item>
         <item quantity="other">%1$s გვერდი</item>
     </plurals>
-    <plurals name="missing_chapters">
+    <plurals name="missing_issues">
         <item quantity="one">აკლია %1$s თავი</item>
         <item quantity="other">აკლია %1$s თავი</item>
     </plurals>
@@ -60,7 +60,7 @@
         <item quantity="one">შემდეგი თავი</item>
         <item quantity="other">შემდეგი %d თავი</item>
     </plurals>
-    <plurals name="missing_chapters_warning">
+    <plurals name="missing_issues_warning">
         <item quantity="one">გამოტოვებულია %d ტავი. ან წყარო აღმოჩენილი არაა, ან ფილტრში მოჰყვა</item>
         <item quantity="other">გამოტოვებულია %d ტავი. ან წყარო აღმოჩენილი არაა, ან ფილტრში მოჰყვა</item>
     </plurals>

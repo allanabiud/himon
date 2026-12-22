@@ -43,7 +43,7 @@ data object SettingsDownloadScreen : SearchableSettings {
             ),
             Preference.PreferenceItem.SwitchPreference(
                 preference = downloadPreferences.saveIssuesAsCBZ,
-                title = stringResource(MR.strings.save_chapter_as_cbz),
+                title = stringResource(MR.strings.save_issue_as_cbz),
             ),
             Preference.PreferenceItem.SliderPreference(
                 preference = downloadPreferences.parallelSourceLimit,
@@ -74,7 +74,7 @@ data object SettingsDownloadScreen : SearchableSettings {
         categories: List<Category>,
     ): Preference.PreferenceGroup {
         return Preference.PreferenceGroup(
-            title = stringResource(MR.strings.pref_category_delete_chapters),
+            title = stringResource(MR.strings.pref_category_delete_issues),
             preferenceItems = listOf(
                 Preference.PreferenceItem.SwitchPreference(
                     preference = downloadPreferences.removeAfterMarkedAsRead,
@@ -84,7 +84,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                     preference = downloadPreferences.removeAfterReadSlots,
                     entries = mapOf(
                         -1 to stringResource(MR.strings.disabled),
-                        0 to stringResource(MR.strings.last_read_chapter),
+                        0 to stringResource(MR.strings.last_read_issue),
                         1 to stringResource(MR.strings.second_to_last),
                         2 to stringResource(MR.strings.third_to_last),
                         3 to stringResource(MR.strings.fourth_to_last),
@@ -94,7 +94,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = downloadPreferences.removeBookmarkedIssues,
-                    title = stringResource(MR.strings.pref_remove_bookmarked_chapters),
+                    title = stringResource(MR.strings.pref_remove_bookmarked_issues),
                 ),
                 getExcludedCategoriesPreference(
                     downloadPreferences = downloadPreferences,
@@ -158,7 +158,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = downloadNewUnreadIssuesOnlyPref,
-                    title = stringResource(MR.strings.pref_download_new_unread_chapters_only),
+                    title = stringResource(MR.strings.pref_download_new_unread_issues_only),
                     visible = downloadNewIssues,
                 ),
                 Preference.PreferenceItem.TextPreference(
@@ -189,7 +189,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                             if (it == 0) {
                                 stringResource(MR.strings.disabled)
                             } else {
-                                pluralStringResource(MR.plurals.next_unread_chapters, count = it, it)
+                                pluralStringResource(MR.plurals.next_unread_issues, count = it, it)
                             }
                         },
                     title = stringResource(MR.strings.auto_download_while_reading),

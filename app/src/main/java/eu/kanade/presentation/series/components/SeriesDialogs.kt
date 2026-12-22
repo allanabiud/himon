@@ -35,7 +35,7 @@ fun DeleteIssuesDialog(
             Text(text = stringResource(MR.strings.are_you_sure))
         },
         text = {
-            Text(text = stringResource(MR.strings.confirm_delete_chapters))
+            Text(text = stringResource(MR.strings.confirm_delete_issues))
         },
     )
 }

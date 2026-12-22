@@ -17,7 +17,7 @@ class DownloadPreferences(
         true,
     )
 
-    val saveIssuesAsCBZ: Preference<Boolean> = preferenceStore.getBoolean("save_chapter_as_cbz", true)
+    val saveIssuesAsCBZ: Preference<Boolean> = preferenceStore.getBoolean("save_issue_as_cbz", true)
 
     val autoDownloadWhileReading: Preference<Int> = preferenceStore.getInt("auto_download_while_reading", 0)
 
@@ -48,7 +48,7 @@ class DownloadPreferences(
     )
 
     val downloadNewUnreadIssuesOnly: Preference<Boolean> = preferenceStore.getBoolean(
-        "download_new_unread_chapters_only",
+        "download_new_unread_issues_only",
         false,
     )
 
