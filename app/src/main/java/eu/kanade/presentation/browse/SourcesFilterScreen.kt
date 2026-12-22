@@ -77,7 +77,7 @@ private fun SourcesFilterContent(
             if (enabled) {
                 items(
                     items = sources,
-                    key = { "source-filter-${it.key()}" },
+                    key = { "source-filter-${it.id}" },
                     contentType = { "source-filter-item" },
                 ) { source ->
                     SourcesFilterItem(

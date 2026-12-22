@@ -348,7 +348,6 @@
     <string name="action_migrate">Мігрувати</string>
     <string name="sort_by_upload_date">За датою завантаження</string>
     <string name="local_source_help_guide">Посібник місцевого джерела</string>
-    <string name="last_used_source">Останній використаний</string>
     <string name="tabs_header">Вкладки</string>
     <string name="downloaded_only_summary">Фільтрувати усі записи в вашій бібліотеці</string>
     <string name="check_for_updates">Перевірити оновлення</string>

@@ -349,7 +349,6 @@
     <string name="restore_in_progress">Geri yükleme zaten devam ediyor</string>
     <string name="backup_in_progress">Yedekleme zaten devam ediyor</string>
     <string name="check_for_updates">Güncellemeleri kontrol et</string>
-    <string name="last_used_source">Son kullanılan</string>
     <string name="local_source_help_guide">Yerel kaynak kılavuzu</string>
     <string name="restore_duration">%1$02d dk, %2$02d sn</string>
     <string name="downloaded_only_summary">Kitaplığınızdaki tüm girdileri filtreler</string>

@@ -340,7 +340,6 @@
     <string name="action_global_search_query">Hinanap ang \"%1$s\" sa lahat</string>
     <string name="action_global_search_hint">Panlahatang paghahanap…</string>
     <string name="pinned_sources">Naka-pin</string>
-    <string name="last_used_source">Huling ginamit</string>
     <string name="other_source">Iba pa</string>
     <string name="local_source">Lokal na source</string>
     <string name="no_results_found">Walang nakitang resulta</string>

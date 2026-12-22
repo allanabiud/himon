@@ -579,7 +579,6 @@
     <string name="no_results_found">முடிவுகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="local_source">உள்ளக மூல</string>
     <string name="other_source">மற்றொன்று</string>
-    <string name="last_used_source">கடைசியாக பயன்படுத்தப்பட்டது</string>
     <string name="pinned_sources">பின்</string>
     <string name="has_results">முடிவுகள் உள்ளன</string>
     <string name="local_source_help_guide">உள்ளக மூல வழிகாட்டி</string>

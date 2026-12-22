@@ -571,7 +571,6 @@
     <string name="local_filter_order_by">Zoradiť podľa</string>
     <string name="local_invalid_format">Neplatný formát kapitoly</string>
     <string name="exclude">Vylúčiť: %s</string>
-    <string name="last_used_source">Naposledy použité</string>
     <string name="pinned_sources">Pripnuté</string>
     <string name="chapter_not_found">Kapitola sa nenašla</string>
     <string name="on">Zap.</string>

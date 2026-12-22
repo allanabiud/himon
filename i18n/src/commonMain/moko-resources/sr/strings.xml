@@ -311,7 +311,6 @@
     <string name="add_to_library">Додати у колекцију</string>
     <string name="local_source_help_guide">Водич за локалне изворе</string>
     <string name="pinned_sources">Закачено</string>
-    <string name="last_used_source">Последње коришћено</string>
     <string name="downloaded_only_summary">Филтрира све наслове у колекцији</string>
     <string name="check_for_updates">Провери ажурирања</string>
     <string name="website">Вебсајт</string>

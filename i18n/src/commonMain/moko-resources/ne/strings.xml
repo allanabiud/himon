@@ -420,7 +420,6 @@
     <string name="logout">लग-आउट</string>
     <string name="logout_success">तपाई अब लग-आउट हुनुभएको छ</string>
     <string name="updating_category">वर्ग अपडेट गर्दै</string>
-    <string name="last_used_source">पछिल्लो पटक प्रयोग गरिएको</string>
     <string name="action_global_search_hint">ग्लोबल खोज…</string>
     <string name="local_source_help_guide">लोकल स्रोत गाइड</string>
     <string name="ongoing">जारी छ</string>

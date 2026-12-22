@@ -331,7 +331,6 @@
     <string name="add_to_library">Toevoegen aan bibliotheek</string>
     <string name="local_source_help_guide">Hulp bij lokale bronnen</string>
     <string name="pinned_sources">Vastgepind</string>
-    <string name="last_used_source">Laatst gebruikt</string>
     <string name="email">E-mailadres</string>
     <string name="downloaded_only_summary">Filtert alle items in de bibliotheek</string>
     <string name="label_downloaded_only">Alleen gedownloade</string>

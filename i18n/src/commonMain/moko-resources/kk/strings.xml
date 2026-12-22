@@ -439,7 +439,6 @@
     <string name="manga_from_library">Кітапханадан</string>
     <string name="no_results_found">Нәтиже жоқ</string>
     <string name="local_source">Локал дереккөз</string>
-    <string name="last_used_source">Ақырғы қолданылған</string>
     <string name="unknown">Белгісіз</string>
     <string name="unknown_author">Белгісіз автор</string>
     <string name="unknown_status">Белгісіз күй</string>

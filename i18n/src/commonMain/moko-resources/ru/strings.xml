@@ -344,7 +344,6 @@
     <string name="website">Сайт</string>
     <string name="recent_manga_time">Гл. %1$s - %2$s</string>
     <string name="local_source_help_guide">Руководство по источнику на устройстве</string>
-    <string name="last_used_source">Последний использованный источник</string>
     <string name="downloaded_only_summary">Включает фильтр «Загружено» для всей библиотеки</string>
     <string name="check_for_updates">Проверить обновления</string>
     <string name="restoring_backup_canceled">Восстановление отменено</string>

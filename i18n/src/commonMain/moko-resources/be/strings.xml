@@ -590,7 +590,6 @@
     <string name="no_results_found">Нічога не знойдзена</string>
     <string name="local_source">Лакальная крыніца</string>
     <string name="other_source">Іншае</string>
-    <string name="last_used_source">Апошнія выкарыстаныя</string>
     <string name="pinned_sources">Замацавана</string>
     <string name="action_global_search_hint">Глабальны пошук…</string>
     <string name="action_global_search_query">Шукаць «%1$s» глабальна</string>

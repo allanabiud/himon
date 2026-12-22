@@ -305,7 +305,6 @@
     <string name="add_to_library">Добави към библиотеката</string>
     <string name="local_source_help_guide">Помощ за локални източници</string>
     <string name="pinned_sources">Закачени</string>
-    <string name="last_used_source">Последно използвани</string>
     <string name="email">Имейл адрес</string>
     <string name="downloaded_only_summary">Филтрира мангата в цялата Ви библиотека</string>
     <string name="label_downloaded_only">Само изтеглени</string>

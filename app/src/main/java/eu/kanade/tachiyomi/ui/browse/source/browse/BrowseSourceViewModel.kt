@@ -22,7 +22,6 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.core.preference.asState
 import eu.kanade.domain.manga.interactor.UpdateManga
-import eu.kanade.domain.source.interactor.GetIncognitoState
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.source.Source
@@ -77,7 +76,6 @@ class BrowseSourceViewModel(
     private val setMangaDefaultChapterFlags: SetMangaDefaultChapterFlags,
     private val getManga: GetManga,
     private val updateManga: UpdateManga,
-    getIncognitoState: GetIncognitoState,
 ) : ViewModel() {
 
     val state: StateFlow<BrowseSourceViewModel.State>
@@ -113,10 +111,6 @@ class BrowseSourceViewModel(
                     filters = source.getFilterList(),
                     toolbarQuery = query,
                 )
-            }
-
-            if (!getIncognitoState.await(source.id)) {
-                sourcePreferences.lastUsedSource.set(source.id)
             }
         }
     }

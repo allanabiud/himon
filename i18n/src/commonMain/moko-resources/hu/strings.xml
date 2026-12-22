@@ -247,7 +247,6 @@
     <string name="snack_add_to_library">Manga könyvtárhoz adása?</string>
     <string name="source_not_installed">Forrás nincs telepítve: %1$s</string>
     <string name="ongoing">Folyamatban van</string>
-    <string name="last_used_source">Utoljára használt</string>
     <string name="downloaded_chapters">Letöltött fejezetek</string>
     <string name="updating_category">Kategóriák frissítése</string>
     <string name="unknown_error">Ismeretlen hiba</string>

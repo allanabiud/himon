@@ -136,7 +136,6 @@
     <string name="pref_incognito_mode">Ezkutuko modua</string>
     <string name="pref_incognito_mode_summary">Irakurketa historia gelditu egiten du</string>
     <string name="downloaded_chapters">Deskargatutako kapituluak</string>
-    <string name="last_used_source">Azken erabilera</string>
     <string name="pinned_sources">Ainguratua</string>
     <string name="no_pinned_sources">Ez duzu iturri ainguraturik</string>
     <string name="local_invalid_format">Kapituluaren formatu baliogabea</string>

@@ -300,7 +300,6 @@
     <string name="latest">Najnoviji</string>
     <string name="action_global_search_hint">Globalna pretraga …</string>
     <string name="pinned_sources">Označeni</string>
-    <string name="last_used_source">Zadnji korišteni</string>
     <string name="other_source">Drugi</string>
     <string name="local_source">Lokalni izvor</string>
     <string name="no_results_found">Nema rezultata</string>

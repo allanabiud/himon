@@ -347,7 +347,6 @@
     <string name="add_to_library">إضافة إلى المكتبة</string>
     <string name="local_source_help_guide">دليل استخدام المصادر المحلية</string>
     <string name="pinned_sources">المثبتة</string>
-    <string name="last_used_source">آخر مصدر مُستخدم</string>
     <string name="logout_success">تم تسجيل الخروج</string>
     <string name="logout">تسجيل الخروج</string>
     <string name="logout_title">تسجيل الخروج من %1$s؟</string>

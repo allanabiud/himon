@@ -630,7 +630,6 @@
     <string name="invalid_location">מיקום לא תקין: %s</string>
     <string name="syncing_library">מסנכרן ספריה</string>
     <string name="error_user_agent_string_blank">מחרזות משתמש לא יכולה להיות ריקה</string>
-    <string name="last_used_source">שומש לאחרונה</string>
     <string name="myanimelist_relogin">בבקשה התחבר ל-MAL שוב</string>
     <string name="label_completed_titles">פריטים שהושלמו</string>
     <string name="crash_screen_description">%s נתקל בשגיאה בלתי צפויה. אנו ממליצים שתשתף את דוחות השגיאה שלך בערוץ התמיכה שלנו בדיסקורד.</string>

@@ -349,7 +349,6 @@
     <string name="restore_in_progress">Restaurarea este deja în curs de desfășurare</string>
     <string name="backup_in_progress">Crearea copiei de rezervă este deja în curs de desfășurare</string>
     <string name="local_source_help_guide">Ghid sursă locală</string>
-    <string name="last_used_source">Data ultimei utilizări</string>
     <string name="check_for_updates">Verifică pentru actualizări</string>
     <string name="restore_duration">%1$02d minute, %2$02d secunde</string>
     <string name="downloaded_only_summary">Filtrează toate intrările din bibliotecă</string>

@@ -277,7 +277,6 @@
     <string name="action_global_search_query">Serĉi \"%1$s\" ĉie</string>
     <string name="action_global_search_hint">Ĉiea serĉo…</string>
     <string name="pinned_sources">Alpinglitaj</string>
-    <string name="last_used_source">Laste uzitaj</string>
     <string name="other_source">Aliaj</string>
     <string name="no_results_found">Neniu rezulto trovita</string>
     <string name="no_more_results">Sen pliaj rezultoj</string>

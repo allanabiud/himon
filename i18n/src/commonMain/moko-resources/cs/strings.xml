@@ -318,7 +318,6 @@
     <string name="local_source_help_guide">Návod pro lokální zdroj</string>
     <string name="action_global_search_query">Hledat \"%1$s\" globálně</string>
     <string name="pinned_sources">Připnuté</string>
-    <string name="last_used_source">Naposledy použitý</string>
     <string name="tabs_header">Karty</string>
     <string name="downloaded_chapters">Stažené kapitoly</string>
     <string name="manga_from_library">Z knihovny</string>

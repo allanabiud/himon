@@ -213,7 +213,6 @@
     <string name="tabs_header">Faner</string>
     <string name="local_source">Lokal kjelde</string>
     <string name="other_source">Andre</string>
-    <string name="last_used_source">Sist brukt</string>
     <string name="action_global_search_hint">Globalt søk…</string>
     <string name="action_global_search_query">Søk etter «%1$s» globalt</string>
     <string name="browse">Utforsk</string>

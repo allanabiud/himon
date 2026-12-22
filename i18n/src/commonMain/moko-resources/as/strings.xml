@@ -551,7 +551,6 @@
     <string name="no_results_found">কোনো ফলাফল পোৱা নগ\'ল</string>
     <string name="local_source">স্থানীয় উৎস</string>
     <string name="other_source">অন্যান্য</string>
-    <string name="last_used_source">শেষ ব্যৱহৃত</string>
     <string name="pinned_sources">পিন কৰা</string>
     <string name="action_global_search_hint">বৈশ্বিক সন্ধান…</string>
     <string name="action_global_search_query">\"%1$s\" ৰ বাবে বৈশ্বিকভাৱে সন্ধান কৰক</string>

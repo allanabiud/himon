@@ -6,8 +6,7 @@ data class Source(
     val name: String,
     val supportsLatest: Boolean,
     val isStub: Boolean,
-    val pin: Pins = Pins.unpinned,
-    val isUsedLast: Boolean = false,
+    val isPinned: Boolean = false,
 ) {
 
     val visualName: String
@@ -15,11 +14,4 @@ data class Source(
             lang.isEmpty() -> name
             else -> "$name (${lang.uppercase()})"
         }
-
-    val key: () -> String = {
-        when {
-            isUsedLast -> "$id-lastused"
-            else -> "$id"
-        }
-    }
 }

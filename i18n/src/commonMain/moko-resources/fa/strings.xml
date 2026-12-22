@@ -109,7 +109,6 @@
     <string name="latest">جدیدترین</string>
     <string name="action_global_search_hint">جست و جو در تمام منابع…</string>
     <string name="pinned_sources">منابع پین شده</string>
-    <string name="last_used_source">آخرین استفاده</string>
     <string name="other_source">دیگر</string>
     <string name="local_source">منبع محلی</string>
     <string name="no_results_found">هیچ نتیجه ای یافت نشد</string>

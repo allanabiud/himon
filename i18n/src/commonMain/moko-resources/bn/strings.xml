@@ -392,7 +392,6 @@
     <string name="no_pinned_sources">আপনার কোন পিন করা উৎস নেই</string>
     <string name="local_source_help_guide">লোকাল সোর্স গাইড</string>
     <string name="action_global_search_query">\"%1$s\" সার্বজনীনভাবে খুঁজুন</string>
-    <string name="last_used_source">সর্বশেষ ব্যবহৃত</string>
     <string name="tabs_header">ট্যাব গুলি</string>
     <string name="downloaded_chapters">ডাউনলোড করা অধ্যায়</string>
     <string name="manga_from_library">লাইব্রেরীর মাঙ্গা</string>

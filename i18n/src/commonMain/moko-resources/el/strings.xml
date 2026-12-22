@@ -282,7 +282,6 @@
     <string name="ext_obsolete">Ορφανό</string>
     <string name="obsolete_extension_message">Αυτή η επέκταση δεν σχετίζεται με κανένα κατάστημα. Δεν θα λαμβάνει ενημερώσεις, ενδέχεται να μην λειτουργεί σωστά και μπορεί να προκαλέσει προβλήματα με την εφαρμογή. Συνιστάται η απεγκατάστασή της.</string>
     <string name="label_more">Περισσότερα</string>
-    <string name="last_used_source">Χρησιμοποιήθηκε τελευταία</string>
     <string name="add_tracking">Προσθήκη tracking</string>
     <string name="pinned_sources">Καρφιτσωμένα</string>
     <string name="restore_duration">%1$02d λεπτά, %2$02d δευτερόλεπτα</string>

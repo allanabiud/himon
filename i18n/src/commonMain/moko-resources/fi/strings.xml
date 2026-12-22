@@ -349,7 +349,6 @@
     <string name="pinned_sources">Kiinnitetyt</string>
     <string name="pref_category_reading">Luettavana</string>
     <string name="check_for_updates">Tarkista päivitykset</string>
-    <string name="last_used_source">Viimeksi käytetty</string>
     <string name="local_source_help_guide">Paikallinen lähdeopas</string>
     <string name="restore_duration">%1$02d min, %2$02d sek</string>
     <string name="downloaded_only_summary">Suodattaa kaikki sarjat kirjastossasi</string>
