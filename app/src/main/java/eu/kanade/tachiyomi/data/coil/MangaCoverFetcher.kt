@@ -307,7 +307,7 @@ class MangaCoverFetcher(
                 coverFileLazy = lazy { coverCache.getCoverFile(data.thumbnailUrl) },
                 customCoverFileLazy = lazy { coverCache.getCustomCoverFile(data.id) },
                 diskCacheKeyLazy = lazy { imageLoader.components.key(data, options)!! },
-                getSource = { sourceManager.get(data.source) ?.takeIf { it.isOnline() } },
+                getSource = { sourceManager.get(data.source)?.takeIf { it.isOnline() } },
                 callFactoryLazy = callFactoryLazy,
                 imageLoader = imageLoader,
             )
@@ -328,7 +328,7 @@ class MangaCoverFetcher(
                 coverFileLazy = lazy { coverCache.getCoverFile(data.url) },
                 customCoverFileLazy = lazy { coverCache.getCustomCoverFile(data.mangaId) },
                 diskCacheKeyLazy = lazy { imageLoader.components.key(data, options)!! },
-                getSource = { sourceManager.get(data.sourceId) ?.takeIf { it.isOnline() } },
+                getSource = { sourceManager.get(data.sourceId)?.takeIf { it.isOnline() } },
                 callFactoryLazy = callFactoryLazy,
                 imageLoader = imageLoader,
             )
