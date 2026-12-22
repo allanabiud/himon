@@ -281,6 +281,23 @@ class ChapterRecognitionTest {
     }
 
     @Test
+    fun `Years are not taken as the chapter number`() {
+        assertNumbers(
+            "Green Lantern Corps",
+            "Green Lantern Corps v03 Guy Gardener - Born Again TPB 2026" to ChapterNumbering("3", null),
+        )
+        assertNumbers("Batman", "Batman (2025) 001" to ChapterNumbering(null, "1"))
+        assertNumbers("Batman", "Batman 001 (2025)" to ChapterNumbering(null, "1"))
+    }
+
+    @Test
+    fun `Numbers that look like a year are kept after a chapter prefix`() {
+        assertNumbers("2000 AD", "2000 AD #1950" to ChapterNumbering(null, "1950"))
+        assertNumbers("2000 AD", "2000 AD Issue 2001 (2016)" to ChapterNumbering(null, "2001"))
+        assertNumbers("Detective Conan", "Detective Conan Chapter 1999.5" to ChapterNumbering(null, "1999.5"))
+    }
+
+    @Test
     fun `Numbers every similar name shares are ignored`() {
         assertNumbers(
             "Group 2 Chapter 387" to ChapterNumbering(null, "387"),

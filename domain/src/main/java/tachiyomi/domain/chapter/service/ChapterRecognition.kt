@@ -65,7 +65,12 @@ object ChapterRecognition {
      * A number after this is the chapter number, even when every similar name has the same one.
      * Example: Oshi no Ko Chapter 5 Part 1 -R> 5a
      */
-    private val chapterPrefix = Regex("""(?:\b(?:ch|chap|chapter|ep|episode)\.? *|#)$""")
+    private val chapterPrefix = Regex("""(?:\b(?:ch|chap|chapter|ep|episode|issue)\.? *|#)$""")
+
+    /**
+     * Example: Born Again TPB 2026 -R> Born Again TPB
+     */
+    private val year = Regex("""\b(?:19|20)[0-9]{2}\b(?!\.[0-9])""")
 
     /**
      * Example: Bonus Chapter: Beach Episode
@@ -283,7 +288,7 @@ object ChapterRecognition {
      */
     private fun parseName(name: String): RecognizedNumber? {
         // The volume can't also be the chapter number
-        val withoutVolume = volume.replace(name, " ")
+        val withoutVolume = removeYears(volume.replace(name, " "))
         val partMatch = part.find(withoutVolume)
         val partLetter = partMatch?.groupValues?.get(1)?.let(::parsePart)?.takeIf { it in 1..26 }?.let { 'a' + it - 1 }
         if (partMatch != null && partLetter != null) {
@@ -294,6 +299,15 @@ object ChapterRecognition {
         }
         // Without another number, e.g. "Part 3", the part is the chapter number
         return parseNumber(withoutVolume)
+    }
+
+    /**
+     * Removes the years from [name], keeping numbers that look like one but are marked as the chapter's.
+     */
+    private fun removeYears(name: String): String {
+        val years = year.findAll(name).map { it.range }
+            .filterNot { chapterPrefix.containsMatchIn(name.substring(0, it.first)) }
+        return name.removeRanges(years.toList())
     }
 
     private fun parsePart(part: String): Int = part.toIntOrNull() ?: (romanNumerals.indexOf(part) + 1)
