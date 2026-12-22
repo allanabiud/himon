@@ -2,6 +2,7 @@ package mihon.domain.source.interactor
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.domain.chapter.interactor.SyncChaptersWithSource
+import eu.kanade.domain.chapter.interactor.SyncReadingProgress
 import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.domain.manga.model.hasCustomCover
 import eu.kanade.domain.manga.model.toSManga
@@ -31,6 +32,7 @@ class UpdateMangaFromRemote(
     private val chapterRepository: ChapterRepository,
     private val mangaRepository: MangaRepository,
     private val syncChaptersWithSource: SyncChaptersWithSource,
+    private val syncReadingProgress: SyncReadingProgress,
     private val coverCache: CoverCache,
     private val libraryPreferences: LibraryPreferences,
     private val downloadManager: DownloadManager,
@@ -77,6 +79,7 @@ class UpdateMangaFromRemote(
                 manualFetch = manualFetch,
                 fetchWindow = fetchWindow,
             )
+            if (fetchChapters) syncReadingProgress.pull(manga)
             val updatedManga = mangaRepository.getMangaById(manga.id)
 
             Result.success(RemoteMangaUpdate(manga = updatedManga, newChapters = newChapters))

@@ -16,6 +16,7 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import eu.kanade.domain.base.BasePreferences
+import eu.kanade.domain.chapter.interactor.SyncReadingProgress
 import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.domain.manga.interactor.SetMangaViewerFlags
 import eu.kanade.domain.manga.interactor.UpdateManga
@@ -71,6 +72,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import logcat.LogPriority
 import mihon.core.metro.AppCoroutineScope
 import mihon.data.cache.ChapterCache
@@ -115,6 +117,7 @@ class ReaderViewModel(
     private val getNextChapters: GetNextChapters,
     private val upsertHistory: UpsertHistory,
     private val updateChapter: UpdateChapter,
+    private val syncReadingProgress: SyncReadingProgress,
     private val setMangaViewerFlags: SetMangaViewerFlags,
     private val getIncognitoState: GetIncognitoState,
     private val libraryPreferences: LibraryPreferences,
@@ -358,6 +361,9 @@ class ReaderViewModel(
                     source,
                 )
 
+                if (!incognitoMode) {
+                    withTimeoutOrNull(PROGRESS_PULL_TIMEOUT) { syncReadingProgress.pull(manga) }
+                }
                 chapterList = loadChapterList()
                 loadChapter(loader!!, chapterList.first { chapterId == it.chapter.id })
             } catch (e: Throwable) {
@@ -690,6 +696,8 @@ class ReaderViewModel(
                         lastPageRead = chapter.lastPageRead
                     },
                 )
+                // Just opening a chapter would otherwise reset the progress its source has
+                if (chapter.read || chapter.lastPageRead > 0) syncReadingProgress.queue(listOf(chapter))
             }
         }
     }
@@ -702,18 +710,13 @@ class ReaderViewModel(
         if (!markDuplicateAsRead) return
 
         val duplicateUnreadChapters = getUnfilteredChapterList()
-            .mapNotNull { chapter ->
-                if (
-                    !chapter.read &&
+            .filter { chapter ->
+                !chapter.read &&
                     chapter.isRecognizedNumber &&
                     chapter.chapterNumber == readerChapter.chapter.chapterNumber
-                ) {
-                    ChapterUpdate(chapter.id) { read = true }
-                } else {
-                    null
-                }
             }
-        updateChapter.awaitAll(duplicateUnreadChapters)
+        updateChapter.awaitAll(duplicateUnreadChapters.map { ChapterUpdate(it.id) { read = true } })
+        syncReadingProgress.queue(duplicateUnreadChapters)
     }
 
     fun restartReadTimer() {
@@ -1103,3 +1106,6 @@ class ReaderViewModel(
 }
 
 private val PROGRESS_SAVE_DELAY = 2.seconds
+
+// Short, as the server may be out of reach and the issue downloaded
+private val PROGRESS_PULL_TIMEOUT = 2.seconds

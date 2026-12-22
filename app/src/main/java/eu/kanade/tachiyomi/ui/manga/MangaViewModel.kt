@@ -24,6 +24,7 @@ import eu.kanade.core.util.insertSeparators
 import eu.kanade.domain.base.BasePreferences
 import eu.kanade.domain.chapter.interactor.GetAvailableScanlators
 import eu.kanade.domain.chapter.interactor.SetReadStatus
+import eu.kanade.domain.chapter.interactor.SyncReadingProgress
 import eu.kanade.domain.manga.interactor.GetExcludedScanlators
 import eu.kanade.domain.manga.interactor.SetExcludedScanlators
 import eu.kanade.domain.manga.interactor.UpdateManga
@@ -123,6 +124,7 @@ class MangaViewModel(
     private val setMangaCategories: SetMangaCategories,
     private val filterChaptersForDownload: FilterChaptersForDownload,
     private val updateMangaFromRemote: UpdateMangaFromRemote,
+    private val syncReadingProgress: SyncReadingProgress,
     private val sourceManager: SourceManager,
     private val coverCache: CoverCache,
 ) : ViewModel() {
@@ -298,6 +300,8 @@ class MangaViewModel(
                 )
                 isRefreshingData.value = false
             }
+            // Fetching the chapters gets their progress too
+            if (!needRefreshChapter) syncReadingProgress.pull(manga)
         }
     }
 

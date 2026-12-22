@@ -17,6 +17,7 @@ class SetReadStatus(
     private val deleteDownload: DeleteDownload,
     private val mangaRepository: MangaRepository,
     private val chapterRepository: ChapterRepository,
+    private val syncReadingProgress: SyncReadingProgress,
 ) {
 
     private val mapper = { chapter: Chapter, read: Boolean ->
@@ -45,6 +46,7 @@ class SetReadStatus(
             logcat(LogPriority.ERROR, e)
             return Result.InternalError(e)
         }
+        syncReadingProgress.queue(chaptersToUpdate)
 
         if (read && downloadPreferences.removeAfterMarkedAsRead.get()) {
             chaptersToUpdate
