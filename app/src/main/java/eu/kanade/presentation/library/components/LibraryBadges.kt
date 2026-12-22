@@ -7,11 +7,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import eu.kanade.presentation.browse.components.SourceIcon
+import coil3.compose.AsyncImage
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
+import eu.kanade.tachiyomi.R
+import eu.kanade.tachiyomi.data.coil.InstalledSourceSymbol
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Folder
 import mihon.icons.materialsymbols.roundedfilled.Warning
@@ -51,11 +55,13 @@ internal fun SourceBadge(source: Source?) {
             color = MaterialTheme.colorScheme.tertiary,
             iconColor = MaterialTheme.colorScheme.onTertiary,
         )
-        else -> SourceIcon(
-            source = source,
+        else -> AsyncImage(
+            model = InstalledSourceSymbol(source.id, MaterialTheme.colorScheme.onTertiary.toArgb()),
+            contentDescription = null,
+            error = painterResource(R.mipmap.ic_default_source),
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.tertiary)
-                .padding(horizontal = 3.dp, vertical = 1.dp)
+                .padding(1.dp)
                 // As tall as the text of the other badges
                 .size(with(LocalDensity.current) { MaterialTheme.typography.bodySmall.lineHeight.toDp() }),
         )

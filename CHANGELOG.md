@@ -25,7 +25,8 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Show issues in a cover grid, sorted by issue number from the first, by default
 - Read from left to right by default
 - Update every series that isn't completed by default
-- Show the icon of each series' source on its cover in the library, instead of only marking local ones
+- Show the icon of each series' source on its cover in the library, instead of only marking local ones, in one color if
+  the extension has a themed icon
 - List each source once, pinned ones first, instead of in sections
 - Move History to the library toolbar and Updates to More
 - Keep Data and storage and About only in Settings

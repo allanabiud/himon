@@ -36,6 +36,7 @@ import eu.kanade.tachiyomi.data.coil.ExtensionIconFetcher
 import eu.kanade.tachiyomi.data.coil.ImageDecoder
 import eu.kanade.tachiyomi.data.coil.InstalledExtensionIconKeyer
 import eu.kanade.tachiyomi.data.coil.InstalledSourceIconKeyer
+import eu.kanade.tachiyomi.data.coil.InstalledSourceSymbolKeyer
 import eu.kanade.tachiyomi.data.coil.IssueThumbnailFetcher
 import eu.kanade.tachiyomi.data.coil.IssueThumbnailKeyer
 import eu.kanade.tachiyomi.data.coil.MangaCoverFetcher
@@ -250,12 +251,14 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                 )
                 add(ExtensionIconFetcher.ExtensionFactory(context))
                 add(ExtensionIconFetcher.SourceFactory(context, extensionManager))
+                add(ExtensionIconFetcher.SymbolFactory(context, extensionManager))
                 // Keyer
                 add(MangaCoverKeyer(coverCache))
                 add(MangaKeyer(coverCache))
                 add(IssueThumbnailKeyer())
                 add(InstalledExtensionIconKeyer())
                 add(InstalledSourceIconKeyer())
+                add(InstalledSourceSymbolKeyer())
                 // Interceptor
                 add(CoverRequestInterceptor())
             }
