@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: ❌ Help with Extensions
-    url: https://mihon.app/docs/faq/browse/extensions
-    about: For extension-related questions/issues
-  - name: 🖥️ Mihon guides
-    url: https://mihon.app/
-    about: Most guides for Mihon, which Himon is based on, also apply to Himon
+  - name: Getting started
+    url: https://github.com/allanabiud/himon/blob/main/docs/getting-started.md
+    about: Add comics from your device or with extensions
+  - name: Help
+    url: https://github.com/allanabiud/himon/blob/main/docs/help.md
+    about: Solutions to common problems

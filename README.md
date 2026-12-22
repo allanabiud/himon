@@ -26,6 +26,8 @@ A fork of [Mihon](https://github.com/mihonapp/mihon) reworked for comics rather 
 
 There are no built-in trackers. Connecting to servers, reading progress included, is left to extensions.
 
+See [Getting started](./docs/getting-started.md) and [Help](./docs/help.md).
+
 </div>
 
 ## Contributing
