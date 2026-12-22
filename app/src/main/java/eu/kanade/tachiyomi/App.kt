@@ -240,7 +240,14 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                 add(BufferedSourceFetcher.Factory())
                 add(MangaCoverFetcher.MangaCoverFactory(callFactoryLazy, coverCache, sourceManager))
                 add(MangaCoverFetcher.MangaFactory(callFactoryLazy, coverCache, sourceManager))
-                add(IssueThumbnailFetcher.Factory(sourceManager, downloadProvider, chapterCache))
+                add(
+                    IssueThumbnailFetcher.Factory(
+                        sourceManager,
+                        downloadProvider,
+                        chapterCache,
+                        graph.libraryPreferences,
+                    ),
+                )
                 add(ExtensionIconFetcher.ExtensionFactory(context))
                 add(ExtensionIconFetcher.SourceFactory(context, extensionManager))
                 // Keyer

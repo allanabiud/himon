@@ -326,6 +326,8 @@
     <string name="pref_mark_duplicate_read_chapter_read_new">After fetching new issue</string>
 
     <string name="pref_hide_missing_chapter_indicators">Hide missing issue indicators</string>
+    <string name="pref_load_issue_covers_only_over_wifi">Load issue covers only on Wi-Fi</string>
+    <string name="pref_load_issue_covers_only_over_wifi_summary">Saves mobile data by showing the series cover for online issues whose cover hasn\'t been loaded yet</string>
     <string name="pref_disallow_non_ascii_filenames">Disallow non-ASCII filenames</string>
     <string name="pref_disallow_non_ascii_filenames_details">Ensures compatibility with certain storage media that don't support Unicode. When this is enabled, you'll need to manually rename source and series folders by replacing non-ASCII characters with their lowercase UTF-8 hexadecimal representations. Issue files don't need to be renamed.</string>
     <string name="pref_enable_chapter_name_hash">Enable issue name hash suffix</string>

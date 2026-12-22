@@ -258,6 +258,11 @@ data object SettingsLibraryScreen : SearchableSettings {
                     preference = libraryPreferences.hideMissingChapters,
                     title = stringResource(MR.strings.pref_hide_missing_chapter_indicators),
                 ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = libraryPreferences.loadIssueCoversOnlyOverWifi,
+                    title = stringResource(MR.strings.pref_load_issue_covers_only_over_wifi),
+                    subtitle = stringResource(MR.strings.pref_load_issue_covers_only_over_wifi_summary),
+                ),
             ),
         )
     }

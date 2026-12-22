@@ -200,6 +200,11 @@ class LibraryPreferences(
         "pref_hide_missing_chapter_indicators",
         false,
     )
+
+    val loadIssueCoversOnlyOverWifi: Preference<Boolean> = preferenceStore.getBoolean(
+        "pref_load_issue_covers_only_over_wifi",
+        true,
+    )
     // endregion
 
     // region Swipe Actions

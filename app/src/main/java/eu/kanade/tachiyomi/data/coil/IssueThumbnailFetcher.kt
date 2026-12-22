@@ -21,6 +21,7 @@ import eu.kanade.tachiyomi.ui.reader.loader.ArchivePageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.DirectoryPageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.EpubPageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.PageLoader
+import eu.kanade.tachiyomi.util.system.activeNetworkState
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import mihon.core.archive.archiveReader
@@ -29,6 +30,7 @@ import mihon.data.cache.ChapterCache
 import okio.Buffer
 import okio.FileSystem
 import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
 import tachiyomi.source.local.io.Format
@@ -61,6 +63,7 @@ class IssueThumbnailFetcher(
     private val sourceManager: SourceManager,
     private val downloadProvider: DownloadProvider,
     private val chapterCache: ChapterCache,
+    private val libraryPreferences: LibraryPreferences,
 ) : Fetcher {
 
     private val context: Context
@@ -88,6 +91,7 @@ class IssueThumbnailFetcher(
             } finally {
                 loader.recycle()
             }
+            source is HttpSource && !canLoadOnline() -> error("Not connected to Wi-Fi")
             source is HttpSource -> onlineRequests.withPermit { createThumbnail(openOnlinePage(source)) }
             else -> error("No pages available")
         }
@@ -99,6 +103,9 @@ class IssueThumbnailFetcher(
             dataSource = if (loader != null) DataSource.DISK else DataSource.NETWORK,
         )
     }
+
+    private fun canLoadOnline(): Boolean =
+        !libraryPreferences.loadIssueCoversOnlyOverWifi.get() || context.activeNetworkState().isWifi
 
     private suspend fun getLocalPageLoader(source: Source): PageLoader? {
         val chapter = data.chapter
@@ -163,6 +170,7 @@ class IssueThumbnailFetcher(
         private val sourceManager: SourceManager,
         private val downloadProviderLazy: Lazy<DownloadProvider>,
         private val chapterCacheLazy: Lazy<ChapterCache>,
+        private val libraryPreferences: LibraryPreferences,
     ) : Fetcher.Factory<IssueThumbnail> {
 
         override fun create(data: IssueThumbnail, options: Options, imageLoader: ImageLoader): Fetcher {
@@ -174,6 +182,7 @@ class IssueThumbnailFetcher(
                 sourceManager = sourceManager,
                 downloadProvider = downloadProviderLazy.value,
                 chapterCache = chapterCacheLazy.value,
+                libraryPreferences = libraryPreferences,
             )
         }
     }
