@@ -12,7 +12,7 @@ class LibraryFlagsTest {
     @Test
     fun `Check the amount of flags`() {
         LibraryDisplayMode.values.size shouldBe 4
-        LibrarySort.types.size shouldBe 10
+        LibrarySort.types.size shouldBe 9
         LibrarySort.directions.size shouldBe 2
     }
 
@@ -53,5 +53,11 @@ class LibraryFlagsTest {
         val flag = sort.type + sort.direction
 
         flag shouldBe 0b01000000
+    }
+
+    @Test
+    fun `Removed tracker score sort falls back to alphabetical`() {
+        LibrarySort.valueOf(0b01100000) shouldBe LibrarySort.default
+        LibrarySort.deserialize("TRACKER_MEAN,ASCENDING") shouldBe LibrarySort.default
     }
 }

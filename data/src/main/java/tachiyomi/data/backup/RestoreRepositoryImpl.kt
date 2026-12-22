@@ -19,8 +19,6 @@ import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaUpdate
 import tachiyomi.domain.manga.repository.MangaRepository
-import tachiyomi.domain.track.model.Track
-import tachiyomi.domain.track.repository.TrackRepository
 import kotlin.math.max
 import kotlin.time.Instant
 
@@ -31,7 +29,6 @@ class RestoreRepositoryImpl(
     private val database: Database,
     private val mangaRepository: MangaRepository,
     private val chapterRepository: ChapterRepository,
-    private val trackRepository: TrackRepository,
 ) : RestoreRepository {
 
     override suspend fun restoreManga(entries: List<RestoredManga>, update: suspend (Manga) -> MangaUpdate) {
@@ -56,7 +53,6 @@ class RestoreRepositoryImpl(
             mangaRepository.setMangaCategories(manga.id, entry.categoryIds)
         }
         restoreChapters(manga, entry.chapters)
-        restoreTracking(manga, entry.tracks)
         restoreHistory(manga, entry.history)
         restoreExcludedScanlators(manga, entry.excludedScanlators)
         return manga
@@ -241,49 +237,6 @@ class RestoreRepositoryImpl(
 
         toUpdate.forEach { (chapterId, readAt, readDuration) ->
             database.historyQueries.upsert(chapterId = chapterId, readAt = readAt, readDuration = readDuration)
-        }
-    }
-
-    private suspend fun restoreTracking(manga: Manga, restoredTracks: List<Track>) {
-        val dbTrackByTrackerId = trackRepository.getTracksByMangaId(manga.id).associateBy { it.trackerId }
-
-        val (existingTracks, newTracks) = restoredTracks
-            .mapNotNull { track ->
-                val dbTrack = dbTrackByTrackerId[track.trackerId]
-                    ?: // New track
-                    return@mapNotNull track.copy(
-                        id = 0, // Let DB assign new ID
-                        mangaId = manga.id,
-                    )
-
-                if (track.lastChapterRead <= dbTrack.lastChapterRead) return@mapNotNull null
-
-                // Update to an existing track
-                dbTrack.copy(lastChapterRead = track.lastChapterRead)
-            }
-            .partition { it.id > 0 }
-
-        if (newTracks.isNotEmpty()) {
-            trackRepository.upsertAll(newTracks)
-        }
-
-        existingTracks.forEach { track ->
-            database.manga_trackQueries.update(
-                mangaId = track.mangaId,
-                trackerId = track.trackerId,
-                remoteId = track.remoteId,
-                libraryId = track.libraryId,
-                title = track.title,
-                lastChapterRead = track.lastChapterRead,
-                totalChapters = track.totalChapters,
-                status = track.status,
-                score = track.score,
-                remoteUrl = track.remoteUrl,
-                startDate = track.startDate,
-                finishDate = track.finishDate,
-                `private` = track.private,
-                id = track.id,
-            )
         }
     }
 

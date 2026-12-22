@@ -9,7 +9,6 @@ import eu.kanade.tachiyomi.data.backup.models.BackupManga
 import eu.kanade.tachiyomi.data.backup.models.BackupPreference
 import eu.kanade.tachiyomi.data.backup.models.BackupSource
 import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
-import eu.kanade.tachiyomi.data.backup.models.BackupTracking
 import eu.kanade.tachiyomi.data.backup.models.BooleanPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringPreferenceValue
 import eu.kanade.tachiyomi.data.backup.models.StringSetPreferenceValue
@@ -73,10 +72,26 @@ class BackupStreamTest {
             while (reader.nextEntry()) add(reader.readEntry(PartialManga.serializer()))
         }
 
-        entries.map { Triple(it.source, it.url, it.tracking.map(::encode)) } shouldBe backup.backupManga.map {
-            Triple(it.source, it.url, it.tracking.map(::encode))
+        entries.map { Triple(it.source, it.url, it.chapters.map(::encode)) } shouldBe backup.backupManga.map {
+            Triple(it.source, it.url, it.chapters.map(::encode))
         }
         encode(reader.readMetadata()) shouldBe encode(backup.copy(backupManga = emptyList()))
+    }
+
+    @Test
+    fun `reader skips tracking from backups that still have it`() {
+        val manga = BackupManga(source = 1L, url = "/manga/1", title = "First", notes = "Note")
+        val tracking = byteArrayOf(0x08, 0x02, 0x10, 0x03)
+        val entry = Buffer()
+            .write(encode(manga))
+            // Field 18, length-delimited
+            .writeByte(0x92).writeByte(0x01).writeByte(tracking.size).write(tracking)
+            .readByteArray()
+        val input = Buffer().writeByte(0x0A).writeByte(entry.size).write(entry).readByteArray()
+
+        val (entries, _) = read(input)
+
+        entries.map(::encode) shouldBe listOf(encode(manga))
     }
 
     @Test
@@ -166,13 +181,13 @@ class BackupStreamTest {
 
     private fun encode(manga: BackupManga) = parser.encodeToByteArray(BackupManga.serializer(), manga)
 
-    private fun encode(tracking: BackupTracking) = parser.encodeToByteArray(BackupTracking.serializer(), tracking)
+    private fun encode(chapter: BackupChapter) = parser.encodeToByteArray(BackupChapter.serializer(), chapter)
 
     @Serializable
     private class PartialManga(
         @ProtoNumber(1) val source: Long,
         @ProtoNumber(2) val url: String,
-        @ProtoNumber(18) val tracking: List<BackupTracking> = emptyList(),
+        @ProtoNumber(16) val chapters: List<BackupChapter> = emptyList(),
     )
 
     private fun backup() = Backup(
@@ -187,7 +202,6 @@ class BackupStreamTest {
                     BackupChapter(url = "/chapter/2", name = "Chapter 2", bookmark = true, lastPageRead = 4),
                 ),
                 categories = listOf(0L, 1L),
-                tracking = listOf(BackupTracking(syncId = 2, libraryId = 3L, title = "First", mediaId = 7L)),
                 history = listOf(BackupHistory(url = "/chapter/1", lastRead = 1_700_000_000_000L, readDuration = 60)),
                 excludedScanlators = listOf("Group"),
             ),

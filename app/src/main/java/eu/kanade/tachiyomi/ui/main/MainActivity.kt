@@ -124,7 +124,6 @@ import mihon.core.navigation.NewUpdateRoute
 import mihon.core.navigation.OnboardingRoute
 import mihon.core.navigation.RestoreBackupRoute
 import mihon.core.navigation.SupportUsRoute
-import mihon.core.navigation.TrackInfoDialogRoute
 import mihon.core.navigation.appEntries
 import mihon.core.navigation.rememberNavigator
 import mihon.core.navigation.rememberOverlaySheetSceneStrategy
@@ -379,7 +378,7 @@ class MainActivity : BaseActivity() {
     override fun onProvideAssistContent(outContent: AssistContent) {
         super.onProvideAssistContent(outContent)
         val navigator = navigator ?: return
-        val route = navigator.routes.lastOrNull { it !is TrackInfoDialogRoute } ?: return
+        val route = navigator.routes.lastOrNull() ?: return
         assistContentManager.urlFor(route, navigator.routes)?.let { outContent.webUri = it.toUri() }
     }
 

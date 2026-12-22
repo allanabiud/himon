@@ -7,7 +7,6 @@ import eu.kanade.tachiyomi.data.backup.models.Backup
 import eu.kanade.tachiyomi.data.backup.models.BackupManga
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.protobuf.ProtoBuf
 import okio.BufferedSource
 import okio.buffer
@@ -35,21 +34,6 @@ class BackupDecoder(
                 }
                 Metadata(entryCount, reader.readMetadata())
             }
-        }
-    }
-
-    /**
-     * Like [decodeMetadata], but hands each entry to [onEntry] decoded as [entry], which can declare only the fields
-     * it needs so the rest are skipped.
-     */
-    fun <T> decodeMetadata(uri: Uri, entry: DeserializationStrategy<T>, onEntry: (T) -> Unit): Metadata {
-        return read(uri) { reader ->
-            var entryCount = 0
-            while (orInvalid { reader.nextEntry() }) {
-                onEntry(orInvalid { reader.readEntry(entry) })
-                entryCount++
-            }
-            Metadata(entryCount, orInvalid { reader.readMetadata() })
         }
     }
 

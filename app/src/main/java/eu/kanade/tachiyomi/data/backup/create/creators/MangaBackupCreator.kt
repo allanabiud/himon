@@ -5,7 +5,6 @@ import eu.kanade.tachiyomi.data.backup.create.BackupOptions
 import eu.kanade.tachiyomi.data.backup.models.BackupHistory
 import eu.kanade.tachiyomi.data.backup.models.BackupManga
 import eu.kanade.tachiyomi.data.backup.models.toBackupChapter
-import eu.kanade.tachiyomi.data.backup.models.toBackupTracking
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -16,7 +15,6 @@ import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.history.repository.HistoryRepository
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.repository.MangaRepository
-import tachiyomi.domain.track.repository.TrackRepository
 
 @Inject
 class MangaBackupCreator(
@@ -24,7 +22,6 @@ class MangaBackupCreator(
     private val chapterRepository: ChapterRepository,
     private val categoryRepository: CategoryRepository,
     private val historyRepository: HistoryRepository,
-    private val trackRepository: TrackRepository,
 ) {
 
     /**
@@ -51,7 +48,6 @@ class MangaBackupCreator(
         } else {
             emptyMap()
         }
-        val tracksByMangaId = if (options.tracking) trackRepository.getTracksByMangaIds(mangaIds) else emptyMap()
         val historyByMangaId = if (options.history) historyRepository.getHistoryByMangaIds(mangaIds) else emptyMap()
 
         return mangas.map { manga ->
@@ -66,10 +62,6 @@ class MangaBackupCreator(
 
             if (options.categories) {
                 mangaObject.categories = categoriesByMangaId[manga.id].orEmpty().map { it.order }
-            }
-
-            if (options.tracking) {
-                mangaObject.tracking = tracksByMangaId[manga.id].orEmpty().map { it.toBackupTracking() }
             }
 
             if (options.history) {

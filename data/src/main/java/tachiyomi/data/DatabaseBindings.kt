@@ -84,10 +84,6 @@ object DatabaseBindings {
                 user_last_page_readAdapter = IntColumnAdapter,
                 state_date_fetchAdapter = InstantColumnAdapter,
             ),
-            manga_trackAdapter = Manga_track.Adapter(
-                start_dateAdapter = InstantColumnAdapter,
-                finish_dateAdapter = InstantColumnAdapter,
-            ),
         )
     }
 }

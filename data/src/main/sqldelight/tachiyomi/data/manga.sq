@@ -97,17 +97,6 @@ WHERE user_favorite_at IS NOT NULL
 AND source_id = :sourceId;
 
 getDuplicateLibraryManga:
-WITH
-track_dupes AS (
-    SELECT DISTINCT T2.manga_id
-    FROM manga_track T1
-    JOIN manga_track T2
-    ON T1.tracker_id = T2.tracker_id
-    AND T1.remote_id = T2.remote_id
-    AND T1.remote_id != 0
-    AND T1.manga_id != T2.manga_id
-    WHERE T1.manga_id = :id
-)
 SELECT
     M.id, M.source_id, M.remote_url, M.remote_title, M.remote_author, M.remote_artist,
     M.remote_description, M.remote_genre, M.remote_status, M.remote_cover,
@@ -128,10 +117,8 @@ FROM manga M
 WHERE M.user_favorite_at IS NOT NULL
 AND M.id != :id
 -- A blank title would match every title
-AND (
-    (trim(:remoteTitle) != '' AND lower(M.remote_title) LIKE '%' || lower(:remoteTitle) || '%')
-    OR M.id IN (SELECT manga_id FROM track_dupes)
-);
+AND trim(:remoteTitle) != ''
+AND lower(M.remote_title) LIKE '%' || lower(:remoteTitle) || '%';
 
 getUpcomingManga:
 SELECT

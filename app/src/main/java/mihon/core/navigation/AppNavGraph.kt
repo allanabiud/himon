@@ -12,7 +12,6 @@ import eu.kanade.presentation.more.settings.screen.SettingsMainScreen
 import eu.kanade.presentation.more.settings.screen.SettingsReaderScreen
 import eu.kanade.presentation.more.settings.screen.SettingsSearchScreen
 import eu.kanade.presentation.more.settings.screen.SettingsSecurityScreen
-import eu.kanade.presentation.more.settings.screen.SettingsTrackingScreen
 import eu.kanade.presentation.more.settings.screen.about.AboutScreen
 import eu.kanade.presentation.more.settings.screen.about.OpenSourceLicensesScreen
 import eu.kanade.presentation.more.settings.screen.advanced.ClearDatabaseScreen
@@ -38,7 +37,6 @@ import eu.kanade.tachiyomi.ui.download.DownloadQueueScreen
 import eu.kanade.tachiyomi.ui.home.HomeScreen
 import eu.kanade.tachiyomi.ui.manga.MangaScreen
 import eu.kanade.tachiyomi.ui.manga.notes.MangaNotesScreen
-import eu.kanade.tachiyomi.ui.manga.track.TrackInfoDialog
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.OnboardingScreen
 import eu.kanade.tachiyomi.ui.stats.StatsScreen
@@ -69,15 +67,6 @@ fun EntryProviderScope<NavKey>.appEntries() {
         LocalAssistContentManager.current.Provide(route) {
             MangaScreen(route.mangaId, route.fromSource)
         }
-    }
-    entry<TrackInfoDialogRoute>(metadata = OverlaySheetScene.overlaySheet()) { route ->
-        val navigator = LocalNavigator.current
-        TrackInfoDialog(
-            mangaId = route.mangaId,
-            mangaTitle = route.mangaTitle,
-            sourceId = route.sourceId,
-            onDismissRequest = { navigator.pop() },
-        )
     }
 
     entry<GlobalSearchRoute> { route ->
@@ -205,8 +194,5 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<SettingsSecurityScreen> {
         SettingsSecurityScreen.Content()
-    }
-    entry<SettingsTrackingScreen> {
-        SettingsTrackingScreen.Content()
     }
 }
