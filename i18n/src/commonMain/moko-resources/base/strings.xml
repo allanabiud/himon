@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Mihon</string>
+    <string name="app_name" translatable="false">Himon</string>
 
     <!-- Generic strings -->
     <string name="on">On</string>
@@ -697,11 +697,9 @@
     <string name="pref_update_library_manga_titles_summary">Warning: if a series is renamed, it will be removed from the download queue (if present).</string>
 
       <!-- About section -->
-    <string name="website">Website</string>
     <string name="version">Version</string>
     <string name="whats_new">What\'s new</string>
     <string name="licenses">Open source licenses</string>
-    <string name="privacy_policy">Privacy policy</string>
     <string name="check_for_updates">Check for updates</string>
 
     <!-- ACRA -->
