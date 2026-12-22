@@ -36,10 +36,6 @@
         <item quantity="one">%1$s capìtulu</item>
         <item quantity="other">%1$s capìtulos</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d arrastadore</item>
-        <item quantity="other">%d arrastadores</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">Brinchende %d capìtulu, sa fonte non lu tenet o est istadu bogadu cun unu filtru</item>
         <item quantity="other">Brinchende %d capìtulos, sa fonte non los tenet o sunt istados bogados cun unu filtru</item>
@@ -59,10 +55,6 @@
     <plurals name="missing_chapters">
         <item quantity="one">Mancat %1$s capìtulu</item>
         <item quantity="other">Mancant %1$s capìtulos</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">1 die</item>
-        <item quantity="other">%d dies</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">Cras</item>

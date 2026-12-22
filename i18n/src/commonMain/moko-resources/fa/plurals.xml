@@ -32,10 +32,6 @@
         <item quantity="one">در %1$s با %2$s خطا انجام شد</item>
         <item quantity="other">در %1$s با %2$s خطا انجام شد</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">۱ ردیاب</item>
-        <item quantity="other">%d ردیاب</item>
-    </plurals>
     <plurals name="manga_num_chapters">
         <item quantity="one">1 قسمت</item>
         <item quantity="other">%1$s قسمت</item>
@@ -59,10 +55,6 @@
     <plurals name="missing_chapters">
         <item quantity="one">%1$s قسمت گم شده</item>
         <item quantity="other">%1$s قسمت گم شده</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">1 روز</item>
-        <item quantity="other">%d روز</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">۱ صفحه</item>

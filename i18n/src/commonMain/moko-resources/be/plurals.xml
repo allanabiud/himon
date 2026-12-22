@@ -42,12 +42,6 @@
         <item quantity="many">Засталося %1$s</item>
         <item quantity="other">Засталося %1$s</item>
     </plurals>
-    <plurals name="day">
-        <item quantity="one">%d дзень</item>
-        <item quantity="few">%d дні</item>
-        <item quantity="many">%d дзён</item>
-        <item quantity="other">%d дзён</item>
-    </plurals>
     <plurals name="pref_pages">
         <item quantity="one">%1$s старонка</item>
         <item quantity="few">%1$s старонкі</item>
@@ -71,12 +65,6 @@
         <item quantity="few">Наступныя %d раздзелы</item>
         <item quantity="many">Наступныя %d раздзелаў</item>
         <item quantity="other">Наступныя %d раздзелаў</item>
-    </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d трэкер</item>
-        <item quantity="few">%d трэкеры</item>
-        <item quantity="many">%d трэкераў</item>
-        <item quantity="other">%d трэкераў</item>
     </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">Прапускаецца %d раздзел: адсутнічае ў крыніцы або адфільтраваны</item>

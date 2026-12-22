@@ -25,11 +25,6 @@
         <item quantity="one">%1$s atlikusi</item>
         <item quantity="other">%1$s atlikušas</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="zero">%d izsekotāju</item>
-        <item quantity="one">%d izsekotājs</item>
-        <item quantity="other">%d izsekotāji</item>
-    </plurals>
     <plurals name="notification_new_chapters_summary">
         <item quantity="zero">Priekš %d ierakstiem</item>
         <item quantity="one">Priekš %d ieraksta</item>
@@ -74,10 +69,5 @@
         <item quantity="zero">Nākamā nelasītā nodaļa</item>
         <item quantity="one">Nākamā nelasītā nodaļa</item>
         <item quantity="other">Nākamās %d nelasītas nodaļas</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="zero">%d dienas</item>
-        <item quantity="one">%d diena</item>
-        <item quantity="other">%d dienas</item>
     </plurals>
 </resources>

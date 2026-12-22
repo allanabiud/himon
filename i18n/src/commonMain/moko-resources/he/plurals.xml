@@ -60,20 +60,10 @@
         <item quantity="two">%d הפרקים הבאים</item>
         <item quantity="other">%d הפרקים הבאים</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">שירות מעקב אחד</item>
-        <item quantity="two">%d שירותי מעקב</item>
-        <item quantity="other">%d שירותי מעקב</item>
-    </plurals>
     <plurals name="next_unread_chapters">
         <item quantity="one">הפרק הבא שלא נקרא</item>
         <item quantity="two">%d הפרקים הבאים שלא נקראו</item>
         <item quantity="other">%d הפרקים הבאים שלא נקראו</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">יום אחד</item>
-        <item quantity="two">יומיים</item>
-        <item quantity="other">%d ימים</item>
     </plurals>
     <plurals name="missing_chapters">
         <item quantity="one">חסר פרק אחד</item>

@@ -36,10 +36,6 @@
         <item quantity="one">%1$s Kapitel</item>
         <item quantity="other">%1$s Kapitel</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d Tracker</item>
-        <item quantity="other">%d Tracker</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">%d Kapitel wird übersprungen, da die Quelle dieses entweder nicht besitzt, oder weil es rausgefiltert wurde</item>
         <item quantity="other">%d Kapitel werden übersprungen, da die Quelle diese entweder nicht besitzt, oder weil sie rausgefiltert wurden</item>
@@ -59,10 +55,6 @@
     <plurals name="missing_chapters">
         <item quantity="one">%1$s Kapitel fehlt</item>
         <item quantity="other">%1$s Kapitel fehlen</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">1 Tag</item>
-        <item quantity="other">%d Tage</item>
     </plurals>
     <plurals name="num_repos">
         <item quantity="one">%d Depot</item>

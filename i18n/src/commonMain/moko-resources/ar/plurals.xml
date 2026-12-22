@@ -64,14 +64,6 @@
         <item quantity="many">تمَّ في %1$s وبه %2$s خطأً</item>
         <item quantity="other">تمَّ في %1$s وبه %2$s خطأ</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="zero">لا متتبّع</item>
-        <item quantity="one">متتبّع واحد</item>
-        <item quantity="two">متتبعان</item>
-        <item quantity="few">بضعة متتبّعين (%d)</item>
-        <item quantity="many">عدّة متتبّعين (%d)</item>
-        <item quantity="other">%d متتبّعاً</item>
-    </plurals>
     <plurals name="manga_num_chapters">
         <item quantity="zero">لا فصول</item>
         <item quantity="one">فصل واحد</item>
@@ -119,14 +111,6 @@
         <item quantity="few">%1$s فصول مفقودة</item>
         <item quantity="many">%1$s فصلًا مفقودًا</item>
         <item quantity="other">%1$s فصل مفقود</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="zero">أقل من يوم</item>
-        <item quantity="one">يوم واحد</item>
-        <item quantity="two">يومان</item>
-        <item quantity="few">%d أيام</item>
-        <item quantity="many">%d يومًا</item>
-        <item quantity="other">%d يوم</item>
     </plurals>
     <plurals name="num_repos">
         <item quantity="zero">لا مستودعات</item>

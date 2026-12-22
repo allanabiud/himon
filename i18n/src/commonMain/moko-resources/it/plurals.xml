@@ -45,11 +45,6 @@
         <item quantity="many">%1$s capitoli</item>
         <item quantity="other">%1$s capitoli</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d tracker</item>
-        <item quantity="many">%d trackers</item>
-        <item quantity="other">%d trackers</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">%d capitolo saltato, la fonte non ce l\'ha o è stato filtrato</item>
         <item quantity="many">%d capitoli saltati, la fonte non li ha o sono stati filtrati</item>
@@ -74,11 +69,6 @@
         <item quantity="one">Manca %1$s capitolo</item>
         <item quantity="many">Mancano %1$s capitoli</item>
         <item quantity="other">Mancano %1$s capitoli</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">Un giorno</item>
-        <item quantity="many">%d giorni</item>
-        <item quantity="other">%d giorni</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">Domani</item>

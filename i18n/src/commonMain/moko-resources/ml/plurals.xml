@@ -40,10 +40,6 @@
         <item quantity="one">%1$s ശേഷിക്കുന്നു</item>
         <item quantity="other">%1$s ശേഷിക്കുന്നു</item>
     </plurals>
-    <plurals name="day">
-        <item quantity="one">1 ദിവസം</item>
-        <item quantity="other">%d ദിവസം</item>
-    </plurals>
     <plurals name="missing_chapters">
         <item quantity="one">%1$s അധ്യായം കാണുന്നില്ല</item>
         <item quantity="other">%1$s അധ്യായങ്ങൾ കാണുന്നില്ല</item>
@@ -51,10 +47,6 @@
     <plurals name="manga_num_chapters">
         <item quantity="one">%1$s അധ്യായം</item>
         <item quantity="other">%1$s അധ്യായങ്ങൾ</item>
-    </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d ട്രാക്കർ</item>
-        <item quantity="other">%d ട്രാക്കറുകൾ</item>
     </plurals>
     <plurals name="notification_chapters_generic">
         <item quantity="one">%1$d പുതിയ അധ്യായം</item>

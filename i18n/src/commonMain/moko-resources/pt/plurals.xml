@@ -45,11 +45,6 @@
         <item quantity="many">%1$s capítulos</item>
         <item quantity="other">%1$s capítulos</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d rastreador</item>
-        <item quantity="many">%d rastreadores</item>
-        <item quantity="other">%d rastreadores</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">Ignorando %d capítulo, ou a fonte está em falta ou foi filtrado</item>
         <item quantity="many">Ignorando %d capítulos, ou a fonte está em falta ou foi filtrado</item>
@@ -74,11 +69,6 @@
         <item quantity="one">Falta %1$s capítulo</item>
         <item quantity="many">Faltam %1$s capítulos</item>
         <item quantity="other">Faltam %1$s capítulos</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">Um dia</item>
-        <item quantity="many">%d dias</item>
-        <item quantity="other">%d dias</item>
     </plurals>
     <plurals name="num_repos">
         <item quantity="one">%d repositório</item>

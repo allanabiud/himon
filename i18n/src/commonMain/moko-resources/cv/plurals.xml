@@ -36,10 +36,6 @@
         <item quantity="one">%1$s йулчӗ</item>
         <item quantity="other">%1$s йулчӗ</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d йӗрлев</item>
-        <item quantity="other">%d йӗрлев</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">%d сыпӑк ҫук</item>
         <item quantity="other">%d сыпӑк ҫук</item>
@@ -51,10 +47,6 @@
     <plurals name="next_unread_chapters">
         <item quantity="one">Тепӗр вуламан сыпӑк</item>
         <item quantity="other">Тепӗр %d вуламан сыпӑк</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">1 кун</item>
-        <item quantity="other">%d кун</item>
     </plurals>
     <plurals name="missing_chapters">
         <item quantity="one">%1$s сыпӑк ҫук</item>

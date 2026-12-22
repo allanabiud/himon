@@ -27,9 +27,6 @@
     <plurals name="manga_num_chapters">
         <item quantity="other">%1$s bab</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="other">%d pelacak</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="other">Melewati %d bab, entah sumbernya hilang atau telah difilter</item>
     </plurals>
@@ -44,9 +41,6 @@
     </plurals>
     <plurals name="missing_chapters">
         <item quantity="other">%1$s bab hilang</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="other">%d hari</item>
     </plurals>
     <plurals name="num_repos">
         <item quantity="other">%d Tempat</item>

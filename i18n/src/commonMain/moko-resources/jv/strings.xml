@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_check_confirm">Donlot</string>
-    <string name="track_type">Jinis</string>
     <string name="title">Judhul</string>
     <string name="no_chapters_error">Ora ditemokake bab</string>
     <string name="manga_download">Donlot</string>
     <string name="display_mode_chapter">bab %1$s</string>
     <string name="other_source">Liyane</string>
-    <string name="password">Sandhi</string>
-    <string name="username">Jeneng pangguna</string>
     <string name="version">Versi</string>
     <string name="pref_dns_over_https">DNS liwat HTTPS</string>
     <string name="disabled">Dipateni</string>
@@ -35,7 +32,6 @@
     <string name="update_12hour">Saben 12 jam</string>
     <string name="update_6hour">Saben 6 jam</string>
     <string name="landscape">Lansekap</string>
-    <string name="portrait">Potret</string>
     <string name="pref_category_display">Tampilan</string>
     <string name="pref_date_format">Format tanggal</string>
     <string name="theme_dark">Murup</string>
@@ -43,7 +39,6 @@
     <string name="pref_category_theme">Tema</string>
     <string name="pref_category_downloads">Donlot</string>
     <string name="action_webview_back">Bali</string>
-    <string name="action_open_log">Mbukak log</string>
     <string name="action_save">Simpen</string>
     <string name="action_move_to_bottom">Pindhah paling ngisor</string>
     <string name="action_move_to_top">Pindhah paling ndhuwur</string>
@@ -111,17 +106,13 @@
     <string name="action_global_search">Penggolekan global</string>
     <string name="action_sort_chapter_fetch_date">Tanggal njupuk chapter</string>
     <string name="action_sort_last_read">Terakhir di waca</string>
-    <string name="action_filter_empty">Ngilangno saringan</string>
-    <string name="action_filter_tracked">Kelacak</string>
     <string name="action_filter_bookmarked">Diwenehi tandha</string>
     <string name="action_menu">Menu</string>
-    <string name="track">Ngelacak</string>
     <string name="chapters">Bab</string>
     <string name="information_empty_category">Sampeyan ora duwe kategori. Dhemok tombol tambah kanggo nggawe siji kategori kanggo ngatur perpustakaane sampeyan.</string>
     <string name="information_empty_library">Koleksine sampeyan kosong</string>
     <string name="pref_category_about">Babagan</string>
     <string name="pref_category_advanced">Majeng</string>
-    <string name="pref_category_tracking">Ngelacak</string>
     <string name="pref_category_reader">Pamaca</string>
     <string name="pref_category_library">Koleksi</string>
     <string name="pref_category_appearance">Tampilan</string>
@@ -133,7 +124,6 @@
     <string name="action_webview_forward">Maju</string>
     <string name="action_restore">Pulihke</string>
     <string name="action_show_errors">Klik gae Inpo luwih lanjut</string>
-    <string name="action_undo">Baleni</string>
     <string name="action_reset">Balekke</string>
     <string name="action_share">Bagi</string>
     <string name="action_install">Pasang</string>
@@ -297,21 +287,15 @@
     <string name="not_selected">Mboten dipunpilih</string>
     <string name="action_menu_overflow_description">Pilihan liane</string>
     <string name="label_data_storage">Data lan penyimpanan</string>
-    <string name="label_upcoming">Bakal muncul</string>
     <string name="action_bar_up_description">navigasi mendhuwur</string>
     <string name="scanlator">Diluru</string>
     <string name="label_auto">Otomatis</string>
     <string name="unlock_app_title">Bikak kunci %s</string>
-    <string name="action_set_interval">Trapake jeda wayah</string>
-    <string name="action_filter_interval_custom">Nganyari panyaris frekuensi</string>
-    <string name="action_sort_next_updated">nganyari kang diarep-arep sabanjure</string>
-    <string name="action_sort_tracker_score">Skor pelacak</string>
     <string name="action_sort_random">mawut</string>
     <string name="action_update_category">Mbaharui kategori</string>
     <string name="action_open_random_manga">Bikak entri acak</string>
     <string name="action_remove_everything">Busek sedaya</string>
     <string name="action_copy_to_clipboard">Santun dhateng blabak klip</string>
-    <string name="action_copy_link">Santun link</string>
     <string name="action_display_unread_badge">Bab durung diwaca</string>
     <string name="action_display_show_continue_reading_button">Tombol lajengaken maos</string>
     <string name="action_apply">Terapaken</string>
@@ -327,6 +311,5 @@
     <string name="onboarding_description">Ayo awakdewe atur sawetara perkara ndhisik. Sampeyan uga mesthi isa ngowahi ing menu setelan mengko.</string>
     <string name="onboarding_action_next">Terusane</string>
     <string name="onboarding_action_finish">Rampung</string>
-    <string name="onboarding_action_skip">Nglangkungi</string>
     <string name="onboarding_storage_info">Milih direktori kanggo nyimpen isi saka %1$s, kalebu unduhan bab, data backup, lan liya-liyane. \n \nApike kudu nganggo direktori kapisah. \n \ndirektori ingkang dipunpilih: %2$s</string>
 </resources>

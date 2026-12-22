@@ -56,10 +56,6 @@
         <item quantity="other">Next %d issues</item>
     </plurals>
 
-    <plurals name="num_trackers">
-        <item quantity="one">%d tracker</item>
-        <item quantity="other">%d trackers</item>
-    </plurals>
 
     <plurals name="missing_chapters_warning">
         <item quantity="one">Skipping %d issue, either the source is missing it or it has been filtered out</item>

@@ -54,12 +54,6 @@
         <item quantity="many">%1$s глав</item>
         <item quantity="other">%1$s глав</item>
     </plurals>
-    <plurals name="num_trackers">
-        <item quantity="one">%d сервис отслеживания</item>
-        <item quantity="few">%d сервиса отслеживания</item>
-        <item quantity="many">%d сервисов отслеживания</item>
-        <item quantity="other">%d сервисов отслеживания</item>
-    </plurals>
     <plurals name="missing_chapters_warning">
         <item quantity="one">Была пропущена %d глава, поскольку она отсутствует в источнике или была отфильтрована</item>
         <item quantity="few">Были пропущены %d главы, поскольку они отсутствуют в источнике или были отфильтрованы</item>
@@ -89,12 +83,6 @@
         <item quantity="few">Отсутствуют %1$s главы</item>
         <item quantity="many">Отсутствуют %1$s глав</item>
         <item quantity="other">Отсутствуют %1$s глав</item>
-    </plurals>
-    <plurals name="day">
-        <item quantity="one">1 день</item>
-        <item quantity="few">%d дня</item>
-        <item quantity="many">%d дней</item>
-        <item quantity="other">%d дней</item>
     </plurals>
     <plurals name="num_repos">
         <item quantity="one">%d хранилище</item>
