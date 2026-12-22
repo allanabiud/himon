@@ -77,7 +77,7 @@ data object SettingsDataScreen : SearchableSettings {
 
     val restorePreferenceKeyString = MR.strings.label_backup
 
-    const val HELP_URL = "https://mihon.app/docs/faq/storage"
+    const val HELP_URL = "https://github.com/allanabiud/himon/wiki/Getting-started#choose-a-storage-folder"
 
     @ReadOnlyComposable
     @Composable
