@@ -57,18 +57,6 @@ class ExtensionStoreRepositoryImpl(
         return service.fetch(indexUrl).mapCatching { upsert(it) }
     }
 
-    override suspend fun insertFromPreference(indexUrl: String, name: String) {
-        database.extension_storeQueries.upsert(
-            indexUrl = indexUrl,
-            name = name,
-            badgeLabel = name,
-            signingKey = "NO_SIGNING_KEY",
-            contactWebsite = indexUrl,
-            contactDiscord = null,
-            extensionListUrl = null,
-        )
-    }
-
     override suspend fun refreshAll() {
         try {
             val refreshed = stores.first().mapNotNull { store ->

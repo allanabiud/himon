@@ -45,7 +45,7 @@ object DatabaseBindings {
                     }
                 }
             },
-            databaseType = AndroidxSqliteDatabaseType.FileProvider(context, "tachiyomi.db"),
+            databaseType = AndroidxSqliteDatabaseType.FileProvider(context, "himon.db"),
             schema = Database.Schema,
             configuration = AndroidxSqliteConfiguration(
                 isForeignKeyConstraintsEnabled = true,

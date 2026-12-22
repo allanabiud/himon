@@ -12,9 +12,14 @@ CREATE TABLE manga(
     source_id INTEGER NOT NULL,
     remote_url TEXT NOT NULL,
     remote_title TEXT NOT NULL,
+    remote_creators TEXT AS List<Creator> NOT NULL,
+    remote_publisher TEXT,
+    remote_start_year INTEGER AS Int,
     remote_description TEXT,
     remote_genre TEXT AS List<String>,
     remote_status INTEGER NOT NULL,
+    remote_issue_count INTEGER AS Int,
+    remote_reading_direction TEXT AS ReadingDirection,
     remote_cover TEXT,
     remote_memo BLOB AS JsonObject NOT NULL,
     user_favorite_at INTEGER AS Instant,
@@ -26,11 +31,6 @@ CREATE TABLE manga(
     state_chapter_fetch_interval INTEGER NOT NULL,
     state_cover_last_modified INTEGER AS Instant,
     state_initialized INTEGER AS Boolean NOT NULL,
-    remote_creators TEXT AS List<Creator> NOT NULL DEFAULT '',
-    remote_publisher TEXT,
-    remote_start_year INTEGER AS Int,
-    remote_issue_count INTEGER AS Int,
-    remote_reading_direction TEXT AS ReadingDirection,
     UNIQUE(source_id, remote_url)
 );
 
