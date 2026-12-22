@@ -32,6 +32,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Keep Data and storage and About only in Settings
 - Move Categories and Notes on the series page from the menu to the row of buttons
 - Search for each creator of a series on their own
+- Hide the status of a series when its source doesn't give one
 - Say which order the selected sort option gives, like "First to last"
 
 ### Removed
