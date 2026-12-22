@@ -21,9 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import app.himon.source.model.CreatorRole
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.components.AdaptiveSheet
 import eu.kanade.tachiyomi.util.system.copyToClipboard
+import tachiyomi.domain.manga.model.Creator
+import tachiyomi.domain.manga.model.names
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ListGroupHeader
 import tachiyomi.presentation.core.components.material.padding
@@ -32,44 +35,30 @@ import tachiyomi.presentation.core.util.clickableNoIndication
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
 /**
- * Sources give all names as one text, which finds nothing when searched as a whole.
- */
-internal fun String?.toCreators(): List<String> =
-    orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
-
-/**
- * Names only the first writer and artist, as some series have dozens. The others are in a sheet.
+ * Names only the first writer and penciller, as some series have dozens. Everyone else is in a sheet.
  */
 @Composable
 internal fun SeriesCredits(
-    author: String?,
-    artist: String?,
+    creators: List<Creator>,
     onClick: (String) -> Unit,
     textAlign: TextAlign?,
 ) {
-    val writers = remember(author) { author.toCreators() }
-    val artists = remember(artist) { artist.toCreators() }
+    val lines = remember(creators) { getCreditLines(creators) }
     var isListShown by rememberSaveable { mutableStateOf(false) }
-    val showList = { isListShown = true }
 
-    when {
-        writers.isEmpty() && artists.isEmpty() -> Text(
+    if (lines.isEmpty()) {
+        Text(
             text = stringResource(MR.strings.unknown_author),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.secondaryItemAlpha(),
             textAlign = textAlign,
         )
-        writers == artists -> CreditLine(MR.strings.creators_written_and_drawn_by, writers, onClick, showList)
-        else -> {
-            CreditLine(MR.strings.creators_written_by, writers, onClick, showList)
-            CreditLine(MR.strings.creators_drawn_by, artists, onClick, showList)
-        }
     }
+    lines.forEach { CreditLine(it, onClick, onShowList = { isListShown = true }) }
 
     if (isListShown) {
         CreatorsSheet(
-            writers = writers,
-            artists = artists,
+            creators = creators,
             onClick = {
                 isListShown = false
                 onClick(it)
@@ -79,20 +68,42 @@ internal fun SeriesCredits(
     }
 }
 
+/**
+ * @property others how many more names there are to see.
+ */
+internal data class CreditLine(val label: StringResource, val name: String, val others: Int)
+
+internal fun getCreditLines(creators: List<Creator>): List<CreditLine> {
+    val writers = creators.names(CreatorRole.WRITER)
+    // Not every source tells who did what
+    val artists = creators.names(CreatorRole.PENCILLER).ifEmpty { creators.names(CreatorRole.INKER) }
+    val lines = when {
+        writers.isNotEmpty() && writers == artists -> listOf(MR.strings.creators_written_and_drawn_by to writers)
+        else -> listOf(MR.strings.creators_written_by to writers, MR.strings.creators_drawn_by to artists)
+    }
+        .filter { (_, names) -> names.isNotEmpty() }
+        .map { (label, names) -> CreditLine(label, names.first(), names.size - 1) }
+    if (lines.isEmpty() || lines.any { it.others > 0 }) return lines
+
+    // The other roles need a way to be seen too
+    val named = lines.map { it.name }
+    return lines.dropLast(1) +
+        lines.last().copy(others = creators.map { it.name }.distinct().count { it !in named })
+}
+
 @Composable
 private fun CreditLine(
-    label: StringResource,
-    names: List<String>,
+    line: CreditLine,
     onClick: (String) -> Unit,
     onShowList: () -> Unit,
 ) {
-    val name = names.firstOrNull() ?: return
+    val name = line.name
     val context = LocalContext.current
     Row(
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
     ) {
         Text(
-            text = stringResource(label),
+            text = stringResource(line.label),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
                 .alignByBaseline()
@@ -112,9 +123,9 @@ private fun CreditLine(
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
         )
-        if (names.size > 1) {
+        if (line.others > 0) {
             Text(
-                text = stringResource(MR.strings.creators_more, names.size - 1),
+                text = stringResource(MR.strings.creators_more, line.others),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
@@ -129,15 +140,13 @@ private fun CreditLine(
 
 @Composable
 private fun CreatorsSheet(
-    writers: List<String>,
-    artists: List<String>,
+    creators: List<Creator>,
     onClick: (String) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
         LazyColumn(contentPadding = PaddingValues(vertical = MaterialTheme.padding.small)) {
-            creatorGroup(MR.strings.creators_writers, writers, onClick)
-            creatorGroup(MR.strings.creators_artists, artists, onClick)
+            CreatorRole.entries.forEach { creatorGroup(it.groupTitle, creators.names(it), onClick) }
         }
     }
 }
@@ -160,3 +169,16 @@ private fun LazyListScope.creatorGroup(title: StringResource, names: List<String
         )
     }
 }
+
+private val CreatorRole.groupTitle: StringResource
+    get() = when (this) {
+        CreatorRole.WRITER -> MR.strings.creators_writers
+        CreatorRole.PENCILLER -> MR.strings.creators_pencillers
+        CreatorRole.INKER -> MR.strings.creators_inkers
+        CreatorRole.COLORIST -> MR.strings.creators_colorists
+        CreatorRole.LETTERER -> MR.strings.creators_letterers
+        CreatorRole.COVER_ARTIST -> MR.strings.creators_cover_artists
+        CreatorRole.EDITOR -> MR.strings.creators_editors
+        CreatorRole.TRANSLATOR -> MR.strings.creators_translators
+        CreatorRole.OTHER -> MR.strings.creators_others
+    }

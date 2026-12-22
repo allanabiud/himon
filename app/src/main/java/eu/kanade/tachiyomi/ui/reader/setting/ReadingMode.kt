@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.ui.reader.setting
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import app.himon.source.model.ReadingDirection
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
@@ -65,6 +66,15 @@ enum class ReadingMode(
         ViewerType.Webtoon,
     ),
     ;
+
+    /** The default mode for a series that is meant to be read in [direction], if its source says so. */
+    fun adaptTo(direction: ReadingDirection?): ReadingMode = when (direction) {
+        ReadingDirection.RIGHT_TO_LEFT -> RIGHT_TO_LEFT
+        ReadingDirection.LONG_STRIP -> if (type is ViewerType.Webtoon) this else WEBTOON
+        // Any other mode suits these too
+        ReadingDirection.LEFT_TO_RIGHT -> if (this == RIGHT_TO_LEFT) LEFT_TO_RIGHT else this
+        null -> this
+    }
 
     companion object {
         const val MASK = 0x00000007

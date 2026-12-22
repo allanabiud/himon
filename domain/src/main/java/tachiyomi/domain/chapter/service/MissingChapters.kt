@@ -1,9 +1,14 @@
 package tachiyomi.domain.chapter.service
 
+import app.himon.source.model.IssueFormat
 import tachiyomi.domain.chapter.model.Chapter
 import kotlin.math.floor
 
-fun List<Double>.missingChaptersCount(): Int {
+/** Annuals, collections and the like are numbered on their own, so they say nothing about missing issues. */
+fun List<Chapter>.missingChaptersCount(): Int =
+    filter { it.format == IssueFormat.ISSUE }.map { it.chapterNumber }.countMissing()
+
+private fun List<Double>.countMissing(): Int {
     if (this.isEmpty()) {
         return 0
     }
@@ -40,6 +45,7 @@ fun List<Double>.missingChaptersCount(): Int {
 fun calculateChapterGap(higherChapter: Chapter?, lowerChapter: Chapter?): Int {
     if (higherChapter == null || lowerChapter == null) return 0
     if (!higherChapter.isRecognizedNumber || !lowerChapter.isRecognizedNumber) return 0
+    if (higherChapter.format != IssueFormat.ISSUE || lowerChapter.format != IssueFormat.ISSUE) return 0
     return calculateChapterGap(higherChapter.chapterNumber, lowerChapter.chapterNumber)
 }
 

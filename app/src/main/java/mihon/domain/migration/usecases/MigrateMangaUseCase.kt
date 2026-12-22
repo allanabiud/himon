@@ -1,5 +1,6 @@
 package mihon.domain.migration.usecases
 
+import app.himon.source.model.IssueFormat
 import dev.zacsweers.metro.Inject
 import eu.kanade.domain.manga.interactor.UpdateManga
 import eu.kanade.domain.manga.model.hasCustomCover
@@ -50,14 +51,14 @@ class MigrateMangaUseCase(
                 val mangaChapters = getChaptersByMangaId.await(target.id)
 
                 val maxChapterRead = prevMangaChapters
-                    .filter { it.read }
+                    .filter { it.read && it.format == IssueFormat.ISSUE }
                     .maxOfOrNull { it.chapterNumber }
 
                 val chapterUpdates = mangaChapters
                     .filter { it.isRecognizedNumber }
                     .map { mangaChapter ->
                         val prevChapter = prevMangaChapters
-                            .find { it.isRecognizedNumber && it.chapterNumber == mangaChapter.chapterNumber }
+                            .find { it.isRecognizedNumber && it.duplicateKey == mangaChapter.duplicateKey }
 
                         ChapterUpdate(mangaChapter.id) {
                             if (prevChapter != null) {
@@ -65,9 +66,10 @@ class MigrateMangaUseCase(
                                 bookmark = prevChapter.bookmark
                             }
 
-                            if (maxChapterRead != null && mangaChapter.chapterNumber <= maxChapterRead) {
-                                read = true
-                            }
+                            val isBeforeLastRead = maxChapterRead != null &&
+                                mangaChapter.format == IssueFormat.ISSUE &&
+                                mangaChapter.chapterNumber <= maxChapterRead
+                            if (isBeforeLastRead || prevChapter?.read == true) read = true
                         }
                     }
                 updateChapter.awaitAll(chapterUpdates)

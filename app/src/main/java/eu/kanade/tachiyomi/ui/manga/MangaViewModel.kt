@@ -6,12 +6,14 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastFilter
 import androidx.compose.ui.util.fastMap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.himon.source.Source
+import app.himon.source.model.IssueFormat
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -1046,7 +1048,14 @@ class MangaViewModel(
 
             val missingChapterCount by lazy {
                 if (hideMissingChapters) return@lazy 0
-                processedChapters.fastMap { it.chapter.chapterNumber }.missingChaptersCount()
+                processedChapters.fastMap { it.chapter }.missingChaptersCount()
+            }
+
+            /** How many issues were published, if the source knows and not all of them are here. */
+            val publishedCount by lazy {
+                manga.issueCount?.takeIf { count ->
+                    count > chapters.size && chapters.fastAll { it.chapter.format == IssueFormat.ISSUE }
+                }
             }
 
             val chapterListItems by lazy {
@@ -1061,6 +1070,8 @@ class MangaViewModel(
                         before to after
                     }
                     if (higherChapter == null) return@insertSeparators null
+
+                    if (higherChapter.chapter.format != IssueFormat.ISSUE) return@insertSeparators null
 
                     if (lowerChapter == null) {
                         floor(higherChapter.chapter.chapterNumber)

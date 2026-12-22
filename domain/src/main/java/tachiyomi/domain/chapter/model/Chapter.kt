@@ -25,6 +25,10 @@ data class Chapter(
     val scanlator: String?,
     val memo: JsonObject,
 ) {
+    /** What duplicates of an issue share, like two translations of it. Annuals have their own numbers. */
+    val duplicateKey: Pair<IssueFormat, Double>
+        get() = format to chapterNumber
+
     val isRecognizedNumber: Boolean
         get() = chapterNumber >= 0f
 

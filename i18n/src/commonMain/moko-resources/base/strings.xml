@@ -745,7 +745,14 @@
     <string name="creators_written_and_drawn_by">Written and drawn by</string>
     <string name="creators_more">+%1$d</string>
     <string name="creators_writers">Writers</string>
-    <string name="creators_artists">Artists</string>
+    <string name="creators_pencillers">Pencillers</string>
+    <string name="creators_inkers">Inkers</string>
+    <string name="creators_colorists">Colorists</string>
+    <string name="creators_letterers">Letterers</string>
+    <string name="creators_cover_artists">Cover artists</string>
+    <string name="creators_editors">Editors</string>
+    <string name="creators_translators">Translators</string>
+    <string name="creators_others">Others</string>
     <!-- reserved for #6163 -->
     <string name="licensed">Licensed</string>
     <string name="publishing_finished">Publishing finished</string>

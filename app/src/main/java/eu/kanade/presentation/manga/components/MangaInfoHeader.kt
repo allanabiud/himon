@@ -342,10 +342,7 @@ private fun MangaAndSourceTitlesLarge(
         )
         Spacer(modifier = Modifier.height(16.dp))
         MangaContentInfo(
-            title = manga.title,
-            author = manga.author,
-            artist = manga.artist,
-            status = manga.status,
+            manga = manga,
             source = source,
             sourceName = sourceName,
             isStubSource = isStubSource,
@@ -387,10 +384,7 @@ private fun MangaAndSourceTitlesSmall(
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             MangaContentInfo(
-                title = manga.title,
-                author = manga.author,
-                artist = manga.artist,
-                status = manga.status,
+                manga = manga,
                 source = source,
                 sourceName = sourceName,
                 isStubSource = isStubSource,
@@ -402,10 +396,7 @@ private fun MangaAndSourceTitlesSmall(
 
 @Composable
 private fun ColumnScope.MangaContentInfo(
-    title: String,
-    author: String?,
-    artist: String?,
-    status: Long,
+    manga: Manga,
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
@@ -413,6 +404,7 @@ private fun ColumnScope.MangaContentInfo(
     textAlign: TextAlign? = LocalTextStyle.current.textAlign,
 ) {
     val context = LocalContext.current
+    val title = manga.title
     Text(
         text = title.ifBlank { stringResource(MR.strings.unknown_title) },
         style = MaterialTheme.typography.titleLarge,
@@ -432,7 +424,19 @@ private fun ColumnScope.MangaContentInfo(
 
     Spacer(modifier = Modifier.height(2.dp))
 
-    SeriesCredits(author = author, artist = artist, onClick = { doSearch(it, true) }, textAlign = textAlign)
+    val published = listOfNotNull(manga.publisher, manga.startYear?.toString()).joinToString(" • ")
+    if (published.isNotEmpty()) {
+        Text(
+            text = published,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.secondaryItemAlpha(),
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            textAlign = textAlign,
+        )
+    }
+
+    SeriesCredits(creators = manga.creators, onClick = { doSearch(it, true) }, textAlign = textAlign)
 
     Spacer(modifier = Modifier.height(2.dp))
 
@@ -440,7 +444,7 @@ private fun ColumnScope.MangaContentInfo(
         modifier = Modifier.secondaryItemAlpha(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val statusIcon = when (status) {
+        val statusIcon = when (manga.status) {
             MangaStatus.ONGOING -> MaterialSymbols.Rounded.Schedule
             MangaStatus.COMPLETED -> MaterialSymbols.Rounded.DoneAll
             MangaStatus.LICENSED -> MaterialSymbols.Rounded.AttachMoney
@@ -459,7 +463,7 @@ private fun ColumnScope.MangaContentInfo(
             )
         }
         ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
-            val statusText = when (status) {
+            val statusText = when (manga.status) {
                 MangaStatus.ONGOING -> stringResource(MR.strings.ongoing)
                 MangaStatus.COMPLETED -> stringResource(MR.strings.completed)
                 MangaStatus.LICENSED -> stringResource(MR.strings.licensed)

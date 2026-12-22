@@ -47,7 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
+import app.himon.source.model.IssueFormat
 import eu.kanade.presentation.components.relativeDateText
+import eu.kanade.presentation.components.releaseDateText
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
 import eu.kanade.presentation.manga.components.ChapterHeader
 import eu.kanade.presentation.manga.components.ExpandableMangaDescription
@@ -63,7 +65,7 @@ import eu.kanade.presentation.manga.components.MissingChapterCountListItem
 import eu.kanade.presentation.manga.components.issueGridColumnChoices
 import eu.kanade.presentation.manga.components.issueGridColumns
 import eu.kanade.presentation.manga.components.toIssueGridRows
-import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.util.formatIssueNumber
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.source.getNameForMangaInfo
 import eu.kanade.tachiyomi.ui.manga.ChapterList
@@ -427,6 +429,7 @@ private fun MangaScreenSmallImpl(
                         ChapterHeader(
                             enabled = !isAnySelected,
                             chapterCount = chapters.size,
+                            publishedCount = state.publishedCount,
                             missingChapterCount = state.missingChapterCount,
                             onClick = onFilterClicked,
                         )
@@ -656,6 +659,7 @@ fun MangaScreenLargeImpl(
                                 ChapterHeader(
                                     enabled = !isAnySelected,
                                     chapterCount = chapters.size,
+                                    publishedCount = state.publishedCount,
                                     missingChapterCount = state.missingChapterCount,
                                     onClick = onFilterButtonClicked,
                                 )
@@ -774,7 +778,7 @@ private fun LazyListScope.sharedChapterItems(
                         )
                     },
                     title = issueTitle(manga, item.chapter),
-                    date = relativeDateText(item.chapter.dateUpload),
+                    date = issueDate(item.chapter),
                     readProgress = issueReadProgress(item.chapter),
                     scanlator = item.chapter.scanlator.takeIf { !it.isNullOrBlank() },
                     read = item.chapter.read,
@@ -875,12 +879,17 @@ private val ChapterList.key: String
 
 @Composable
 private fun issueTitle(manga: Manga, chapter: Chapter): String {
-    return if (manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER) {
-        stringResource(MR.strings.display_mode_chapter, formatChapterNumber(chapter.chapterNumber))
+    val showNumber = manga.displayMode == Manga.CHAPTER_DISPLAY_NUMBER && chapter.format == IssueFormat.ISSUE
+    return if (showNumber) {
+        stringResource(MR.strings.display_mode_chapter, formatIssueNumber(chapter))
     } else {
         chapter.name
     }
 }
+
+@Composable
+private fun issueDate(chapter: Chapter): String =
+    chapter.releaseDate?.let { releaseDateText(it) } ?: relativeDateText(chapter.dateUpload)
 
 @Composable
 private fun issueReadProgress(chapter: Chapter): String? {

@@ -46,6 +46,10 @@
         <item quantity="other">Missing %1$s issues</item>
     </plurals>
 
+    <plurals name="issues_of_published">
+        <item quantity="one">%1$d of %2$d issue</item>
+        <item quantity="other">%1$d of %2$d issues</item>
+    </plurals>
     <plurals name="manga_num_chapters">
         <item quantity="one">%1$s issue</item>
         <item quantity="other">%1$s issues</item>

@@ -21,6 +21,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 fun ChapterHeader(
     enabled: Boolean,
     chapterCount: Int?,
+    publishedCount: Int?,
     missingChapterCount: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -36,10 +37,15 @@ fun ChapterHeader(
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
     ) {
         Text(
-            text = if (chapterCount == null) {
-                stringResource(MR.strings.chapters)
-            } else {
-                pluralStringResource(MR.plurals.manga_num_chapters, count = chapterCount, chapterCount)
+            text = when {
+                chapterCount == null -> stringResource(MR.strings.chapters)
+                publishedCount != null -> pluralStringResource(
+                    MR.plurals.issues_of_published,
+                    count = publishedCount,
+                    chapterCount,
+                    publishedCount,
+                )
+                else -> pluralStringResource(MR.plurals.manga_num_chapters, count = chapterCount, chapterCount)
             },
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,

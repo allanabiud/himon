@@ -1,6 +1,7 @@
 package eu.kanade.domain.chapter.interactor
 
 import app.himon.source.Source
+import app.himon.source.model.IssueFormat
 import app.himon.source.model.SourceIssue
 import dev.zacsweers.metro.Inject
 import eu.kanade.domain.manga.interactor.GetExcludedScanlators
@@ -19,7 +20,6 @@ import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.source.model.toChapter
 import tachiyomi.source.local.isLocal
 import java.lang.Long.max
-import java.util.TreeSet
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
@@ -145,24 +145,24 @@ class SyncChaptersWithSource(
 
         val changedOrDuplicateReadUrls = mutableSetOf<String>()
 
-        val deletedChapterNumbers = TreeSet<Double>()
-        val deletedReadChapterNumbers = TreeSet<Double>()
-        val deletedBookmarkedChapterNumbers = TreeSet<Double>()
+        val deletedChapterNumbers = mutableSetOf<Pair<IssueFormat, Double>>()
+        val deletedReadChapterNumbers = mutableSetOf<Pair<IssueFormat, Double>>()
+        val deletedBookmarkedChapterNumbers = mutableSetOf<Pair<IssueFormat, Double>>()
 
         val readChapterNumbers = dbChapters
             .asSequence()
             .filter { it.read && it.isRecognizedNumber }
-            .map { it.chapterNumber }
+            .map { it.duplicateKey }
             .toSet()
 
         removedChapters.forEach { chapter ->
-            if (chapter.read) deletedReadChapterNumbers.add(chapter.chapterNumber)
-            if (chapter.bookmark) deletedBookmarkedChapterNumbers.add(chapter.chapterNumber)
-            deletedChapterNumbers.add(chapter.chapterNumber)
+            if (chapter.read) deletedReadChapterNumbers.add(chapter.duplicateKey)
+            if (chapter.bookmark) deletedBookmarkedChapterNumbers.add(chapter.duplicateKey)
+            deletedChapterNumbers.add(chapter.duplicateKey)
         }
 
         val deletedChapterNumberDateFetchMap = removedChapters.sortedByDescending { it.dateFetch }
-            .associate { it.chapterNumber to it.dateFetch }
+            .associate { it.duplicateKey to it.dateFetch }
 
         val markDuplicateAsRead = libraryPreferences.markDuplicateReadChapterAsRead.get()
             .contains(LibraryPreferences.MARK_DUPLICATE_CHAPTER_READ_NEW)
@@ -172,20 +172,20 @@ class SyncChaptersWithSource(
         val toAdd = newChapters.map { toAddItem ->
             var chapter = toAddItem.copy(dateFetch = now + (itemCount--).milliseconds)
 
-            if (chapter.chapterNumber in readChapterNumbers && markDuplicateAsRead) {
+            if (chapter.duplicateKey in readChapterNumbers && markDuplicateAsRead) {
                 changedOrDuplicateReadUrls.add(chapter.url)
                 chapter = chapter.copy(read = true)
             }
 
-            if (!chapter.isRecognizedNumber || chapter.chapterNumber !in deletedChapterNumbers) return@map chapter
+            if (!chapter.isRecognizedNumber || chapter.duplicateKey !in deletedChapterNumbers) return@map chapter
 
             chapter = chapter.copy(
-                read = chapter.chapterNumber in deletedReadChapterNumbers,
-                bookmark = chapter.chapterNumber in deletedBookmarkedChapterNumbers,
+                read = chapter.duplicateKey in deletedReadChapterNumbers,
+                bookmark = chapter.duplicateKey in deletedBookmarkedChapterNumbers,
             )
 
             // Try to to use the fetch date of the original entry to not pollute 'Updates' tab
-            deletedChapterNumberDateFetchMap[chapter.chapterNumber]?.let {
+            deletedChapterNumberDateFetchMap[chapter.duplicateKey]?.let {
                 chapter = chapter.copy(dateFetch = it)
             }
 

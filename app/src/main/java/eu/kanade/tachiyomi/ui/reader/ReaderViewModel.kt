@@ -624,7 +624,7 @@ class ReaderViewModel(
                 .filter {
                     it.id != chapterToDelete.chapter.id &&
                         it.isRecognizedNumber &&
-                        it.chapterNumber == chapterToDelete.chapter.chapterNumber
+                        it.duplicateKey == chapterToDelete.chapter.duplicateKey
                 }
                 // The list is loaded once, before these were marked read along with chapterToDelete
                 .map { it.copy(read = true) }
@@ -712,7 +712,7 @@ class ReaderViewModel(
             .filter { chapter ->
                 !chapter.read &&
                     chapter.isRecognizedNumber &&
-                    chapter.chapterNumber == readerChapter.chapter.chapterNumber
+                    chapter.duplicateKey == readerChapter.chapter.duplicateKey
             }
         updateChapter.awaitAll(duplicateUnreadChapters.map { ChapterUpdate(it.id) { read = true } })
         syncReadingProgress.queue(duplicateUnreadChapters)
@@ -813,7 +813,8 @@ class ReaderViewModel(
         val default = readerPreferences.defaultReadingMode.get()
         val readingMode = ReadingMode.fromPreference(manga?.readingMode?.toInt())
         return when {
-            resolveDefault && readingMode == ReadingMode.DEFAULT -> default
+            resolveDefault && readingMode == ReadingMode.DEFAULT ->
+                ReadingMode.fromPreference(default).adaptTo(manga?.readingDirection).flagValue
             else -> manga?.readingMode?.toInt() ?: default
         }
     }
