@@ -15,6 +15,8 @@ import coil3.key.Keyer
 import coil3.request.Options
 import eu.kanade.domain.chapter.model.toSChapter
 import eu.kanade.tachiyomi.data.download.DownloadProvider
+import eu.kanade.tachiyomi.network.GET
+import eu.kanade.tachiyomi.network.awaitSuccess
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.reader.loader.ArchivePageLoader
@@ -24,6 +26,8 @@ import eu.kanade.tachiyomi.ui.reader.loader.PageLoader
 import eu.kanade.tachiyomi.util.system.activeNetworkState
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
 import mihon.data.cache.ChapterCache
@@ -130,6 +134,12 @@ class IssueThumbnailFetcher(
     // Goes through the reader's cache, so opening the issue afterwards doesn't download the page again
     private suspend fun openOnlinePage(source: HttpSource): InputStream {
         val chapter = data.chapter
+        val coverUrl = (chapter.memo[COVER_URL_KEY] as? JsonPrimitive)?.contentOrNull
+        if (coverUrl != null) {
+            val url = if (coverUrl.startsWith("/")) source.baseUrl + coverUrl else coverUrl
+            return source.client.newCall(GET(url, source.headers)).awaitSuccess().body.byteStream()
+        }
+
         val pages = chapterCache.getPageList(chapter)
             ?: source.getPageList(chapter.toSChapter()).also { chapterCache.putPageList(chapter, it) }
         val page = pages.first()
@@ -188,6 +198,7 @@ class IssueThumbnailFetcher(
     }
 
     private companion object {
+        const val COVER_URL_KEY = "himon.cover_url"
         const val MIME_TYPE = "image/jpeg"
         const val THUMBNAIL_WIDTH = 400
         const val MAX_HEIGHT_RATIO = 2

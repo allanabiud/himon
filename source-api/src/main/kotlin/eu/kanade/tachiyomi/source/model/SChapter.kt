@@ -26,6 +26,10 @@ interface SChapter : Serializable {
      * This allows apps to attach and ask for custom information without affecting the visible
      * chapter data.
      *
+     * Himon reads `"himon.cover_url"`, a link to the chapter's cover. Without it, showing the cover of an online
+     * chapter takes loading its page list and first page. A link starting with `/` is relative to the source's
+     * base url.
+     *
      * @since tachiyomix 1.6
      */
     var memo: JsonObject
