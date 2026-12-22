@@ -442,24 +442,15 @@ private fun ColumnScope.MangaContentInfo(
             contentDescription = null,
             modifier = Modifier.size(16.dp),
         )
-        Text(
-            text = author?.takeIf { it.isNotBlank() }
-                ?: stringResource(MR.strings.unknown_author),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier
-                .clickableNoIndication(
-                    onLongClick = {
-                        if (!author.isNullOrBlank()) {
-                            context.copyToClipboard(
-                                author,
-                                author,
-                            )
-                        }
-                    },
-                    onClick = { if (!author.isNullOrBlank()) doSearch(author, true) },
-                ),
-            textAlign = textAlign,
-        )
+        if (author.isNullOrBlank()) {
+            Text(
+                text = stringResource(MR.strings.unknown_author),
+                style = MaterialTheme.typography.titleSmall,
+                textAlign = textAlign,
+            )
+        } else {
+            CreatorNames(names = author, doSearch = doSearch, textAlign = textAlign)
+        }
     }
 
     if (!artist.isNullOrBlank() && author != artist) {
@@ -473,16 +464,7 @@ private fun ColumnScope.MangaContentInfo(
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
             )
-            Text(
-                text = artist,
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier
-                    .clickableNoIndication(
-                        onLongClick = { context.copyToClipboard(artist, artist) },
-                        onClick = { doSearch(artist, true) },
-                    ),
-                textAlign = textAlign,
-            )
+            CreatorNames(names = artist, doSearch = doSearch, textAlign = textAlign)
         }
     }
 
@@ -539,6 +521,37 @@ private fun ColumnScope.MangaContentInfo(
                 },
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * Sources give all names as one text, which finds nothing when searched as a whole.
+ */
+@Composable
+private fun CreatorNames(
+    names: String,
+    doSearch: (query: String, global: Boolean) -> Unit,
+    textAlign: TextAlign?,
+) {
+    val context = LocalContext.current
+    val creators = remember(names) { names.split(',').map { it.trim() }.filter { it.isNotEmpty() } }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(
+            space = MaterialTheme.padding.extraSmall,
+            alignment = if (textAlign == TextAlign.Center) Alignment.CenterHorizontally else Alignment.Start,
+        ),
+    ) {
+        creators.forEachIndexed { index, creator ->
+            Text(
+                text = if (index < creators.lastIndex) "$creator," else creator,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.clickableNoIndication(
+                    onLongClick = { context.copyToClipboard(creator, creator) },
+                    onClick = { doSearch(creator, true) },
+                ),
+                textAlign = textAlign,
             )
         }
     }

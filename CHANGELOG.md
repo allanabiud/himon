@@ -31,6 +31,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Move History to the library toolbar and Updates to More
 - Keep Data and storage and About only in Settings
 - Move Categories and Notes on the series page from the menu to the row of buttons
+- Search for each creator of a series on their own
 - Say which order the selected sort option gives, like "First to last"
 
 ### Removed
