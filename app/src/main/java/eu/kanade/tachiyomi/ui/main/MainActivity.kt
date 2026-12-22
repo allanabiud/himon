@@ -576,8 +576,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun Intent.isAddExtensionStoreIntent(): Boolean {
-        return (scheme == "tachiyomi" && data?.host == "add-repo") ||
-            (scheme == "mihon" && data?.host == "extension-store")
+        return scheme == "himon" && data?.host == "extension-store"
     }
 
     companion object {
