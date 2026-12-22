@@ -792,6 +792,7 @@
     <string name="no_scanlators_found">No scanlators found</string>
 
     <!-- Tracking Screen -->
+    <string name="read">Read</string>
     <string name="unread">Unread</string>
     <string name="completed">Completed</string>
     <string name="paused">Paused</string>

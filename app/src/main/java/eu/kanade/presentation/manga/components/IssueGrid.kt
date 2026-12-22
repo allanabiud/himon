@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.ui.manga.ChapterList
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Check
 import mihon.icons.materialsymbols.roundedfilled.Bookmark
 import mihon.icons.materialsymbols.roundedfilled.Circle
 import tachiyomi.i18n.MR
@@ -118,6 +119,23 @@ fun IssueGridItem(
                     .fillMaxWidth()
                     .alpha(if (read) READ_COVER_ALPHA else 1f),
             )
+            if (read) {
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(4.dp),
+                    shape = MaterialTheme.shapes.extraSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                ) {
+                    Icon(
+                        imageVector = MaterialSymbols.Rounded.Check,
+                        contentDescription = stringResource(MR.strings.read),
+                        modifier = Modifier
+                            .padding(2.dp)
+                            .size(16.dp),
+                    )
+                }
+            }
             if (bookmark) {
                 Surface(
                     modifier = Modifier
