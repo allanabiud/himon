@@ -66,6 +66,8 @@ import tachiyomi.domain.manga.interactor.GetLibraryManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.model.MangaUpdate
 import tachiyomi.domain.manga.model.applyFilter
+import tachiyomi.domain.source.model.Source
+import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.isLocal
 import kotlin.random.Random
@@ -320,7 +322,7 @@ class LibraryViewModel(
         return combine(
             libraryPreferences.downloadBadge.changes(),
             libraryPreferences.unreadBadge.changes(),
-            libraryPreferences.localBadge.changes(),
+            libraryPreferences.sourceBadge.changes(),
             libraryPreferences.languageBadge.changes(),
             libraryPreferences.autoUpdateMangaRestrictions.changes(),
 
@@ -335,7 +337,7 @@ class LibraryViewModel(
             ItemPreferences(
                 downloadBadge = it[0] as Boolean,
                 unreadBadge = it[1] as Boolean,
-                localBadge = it[2] as Boolean,
+                sourceBadge = it[2] as Boolean,
                 languageBadge = it[3] as Boolean,
                 skipOutsideReleasePeriod = LibraryPreferences.MANGA_OUTSIDE_RELEASE_PERIOD in (it[4] as Set<*>),
                 globalFilterDownloaded = it[5] as Boolean,
@@ -357,7 +359,16 @@ class LibraryViewModel(
         ) { libraryManga, preferences, _ ->
             val sources = libraryManga
                 .mapTo(mutableSetOf()) { it.manga.source }
-                .associateWith { sourceManager.getOrStub(it) }
+                .associateWith {
+                    val source = sourceManager.getOrStub(it)
+                    Source(
+                        id = source.id,
+                        lang = source.lang,
+                        name = source.name,
+                        supportsLatest = false,
+                        isStub = source is StubSource,
+                    )
+                }
             val downloadCounts = downloadManager.getDownloadCounts(libraryManga.map { it.manga })
             libraryManga.map { manga ->
                 val source = sources.getValue(manga.manga.source)
@@ -380,12 +391,8 @@ class LibraryViewModel(
                         } else {
                             0
                         },
-                        isLocal = if (preferences.localBadge) {
-                            manga.manga.isLocal()
-                        } else {
-                            false
-                        },
-                        sourceLanguage = if (preferences.languageBadge) {
+                        source = source.takeIf { preferences.sourceBadge },
+                        sourceLanguage = if (preferences.languageBadge && source.hasLanguage) {
                             source.lang
                         } else {
                             ""
@@ -681,7 +688,7 @@ class LibraryViewModel(
     private data class ItemPreferences(
         val downloadBadge: Boolean,
         val unreadBadge: Boolean,
-        val localBadge: Boolean,
+        val sourceBadge: Boolean,
         val languageBadge: Boolean,
         val skipOutsideReleasePeriod: Boolean,
 

@@ -33,9 +33,6 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.plus
 import tachiyomi.source.local.isLocal
 
-/** Values of [Source.lang] that don't name a language. */
-private val NON_LANGUAGES = setOf("", "all", "other")
-
 @Composable
 fun SourcesScreen(
     state: SourcesViewModel.State,
@@ -82,7 +79,7 @@ private fun SourceItem(
     BaseSourceItem(
         modifier = modifier,
         source = source,
-        showLanguageInContent = source.lang !in NON_LANGUAGES,
+        showLanguageInContent = source.hasLanguage,
         onClickItem = { onClickItem(source, Listing.Popular) },
         onLongClickItem = { onLongClickItem(source) },
         action = {

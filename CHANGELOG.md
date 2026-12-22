@@ -25,6 +25,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Read from left to right by default
 - Update every series that isn't completed by default, without waiting for its predicted release
 - Show the predicted release time only when predicting it is enabled
+- Show the icon of each series' source on its cover in the library, instead of only marking local ones
 - List each source once, pinned ones first, instead of in sections
 - Move History to the library toolbar and Updates to More
 - Keep Data and storage and About only in Settings

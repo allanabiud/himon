@@ -1,6 +1,7 @@
 package eu.kanade.tachiyomi.ui.library
 
 import tachiyomi.domain.library.model.LibraryManga
+import tachiyomi.domain.source.model.Source
 
 data class LibraryItem(
     val libraryManga: LibraryManga,
@@ -16,7 +17,7 @@ data class LibraryItem(
     data class Badges(
         val downloadCount: Int,
         val unreadCount: Long,
-        val isLocal: Boolean,
+        val source: Source?,
         val sourceLanguage: String,
     )
 }

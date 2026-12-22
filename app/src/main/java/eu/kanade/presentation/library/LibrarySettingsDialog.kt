@@ -261,8 +261,8 @@ private fun ColumnScope.DisplayPage(
         pref = viewModel.libraryPreferences.unreadBadge,
     )
     CheckboxItem(
-        label = stringResource(MR.strings.action_display_local_badge),
-        pref = viewModel.libraryPreferences.localBadge,
+        label = stringResource(MR.strings.action_display_source_badge),
+        pref = viewModel.libraryPreferences.sourceBadge,
     )
     CheckboxItem(
         label = stringResource(MR.strings.action_display_language_badge),

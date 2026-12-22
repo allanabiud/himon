@@ -481,7 +481,6 @@
     <string name="tracking_guide">تعليمات التعقب</string>
     <string name="categorized_display_settings">إعدادات فرز كل صنف</string>
     <string name="cancel_all_for_series">إلغاء الكل لهذه السلسلة</string>
-    <string name="action_display_local_badge">مصدر محلّي</string>
     <string name="information_empty_category_dialog">ليس لديك اي قوائم بعد.</string>
     <string name="action_start_downloading_now">ابدأ التحميل الآن</string>
     <string name="theme_strawberrydaiquiri">أحمر</string>

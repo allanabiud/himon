@@ -14,4 +14,8 @@ data class Source(
             lang.isEmpty() -> name
             else -> "$name (${lang.uppercase()})"
         }
+
+    /** Whether [lang] names a language, rather than standing for several or none. */
+    val hasLanguage: Boolean
+        get() = lang !in setOf("", "all", "other")
 }
