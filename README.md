@@ -18,13 +18,16 @@ Made for comics first, and works with manga too. Based on [Mihon](https://github
 * Issues shown with their own covers, in a list or a cover grid.
 * Local reading of content.
 * A configurable reader with multiple viewers, reading directions and other settings.
-* Works with existing Mihon extensions and backups.
+* Publishers, creators, release dates and missing issues, from `ComicInfo.xml` files or your server.
+* Restores Himon and Mihon backups.
 * Categories to organize your library.
 * Light and dark themes.
 * Schedule updating your library for new issues.
 * Create backups locally to read offline or to your desired cloud service.
 
-There are no built-in trackers. Connecting to servers, reading progress included, is left to extensions.
+There are no built-in trackers. Connecting to servers, reading progress included, is left to extensions. They're made for Himon,
+and Mihon's don't work: see [himon-extensions](https://github.com/allanabiud/himon-extensions) for the ones there are
+and how to write one.
 
 See [Getting started](https://github.com/allanabiud/himon/wiki/Getting-started) and [Help](https://github.com/allanabiud/himon/wiki/Help).
 

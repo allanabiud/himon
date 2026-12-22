@@ -7,8 +7,10 @@ standalone app that doesn't follow Mihon's changes.
 
 - No native trackers, including Komga, Kavita and Suwayomi. Server integrations, reading progress sync included,
   belong in extensions.
-- Keep existing extensions working: don't rename or break `SManga`, `SChapter` or anything else in `source-api`.
-  New capabilities there are optional for extensions to implement.
+- Extensions use the `extension-api` module and nothing else from the app. Only add to it, and raise
+  `ExtensionApi.VERSION` when you do: extensions built for an older version have to keep working. Publish it to the
+  `himon-extensions` repo with `./gradlew :extension-api:publishReleasePublicationToExtensionsRepository`.
+- Extensions of Mihon and other apps aren't supported.
 - In the code, `Manga` means any series and `Chapter` any issue, whether it's a comic or a manga. User-visible English
   text says "series" and "issue".
 - Older Himon and Mihon backups must stay restorable: never reuse or renumber a protobuf field.
@@ -17,7 +19,7 @@ standalone app that doesn't follow Mihon's changes.
 ## Code
 
 - Android app in Kotlin and Jetpack Compose, split into Gradle modules (`app`, `domain`, `data`,
-  `presentation-core`, `source-api`, ...).
+  `presentation-core`, `extension-api`, ...).
 - Comment only a non-obvious why: a constraint, a workaround or a decision the code can't show, as short as it can
   be. Short KDoc is fine on any declaration whose purpose its name doesn't make clear. No comments that restate the
   code, no section banners, no TODOs without an issue.
