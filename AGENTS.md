@@ -40,6 +40,22 @@ The build needs JDK 21 or newer; point `JAVA_HOME` at one if the default is olde
 Run `./gradlew check` before committing and fix what fails; never skip or disable a check. If you can't run it,
 stop and tell the user.
 
+### Memory
+
+Builds can use all the memory on a small machine and freeze it, which has happened on this project's 8 GB laptop.
+On Linux, run Gradle under a hard cap, so the build is killed instead of the system:
+
+```bash
+systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=1G nice -n 15 ./gradlew check
+```
+
+- Check `free -m` first, and run one heavy task at a time.
+- The cap only covers a daemon started inside it, so make sure `pgrep -af GradleDaemon` finds none from an
+  earlier uncapped build.
+- The daemons exit after a minute idle. Confirm it with `pgrep -af GradleDaemon`, and `kill` the one your build
+  started if it stays.
+- Don't raise the heap or worker limits in `gradle.properties` to fix a slow build.
+
 ## Commits
 
 - One concern per commit; each compiles on its own.
