@@ -36,7 +36,7 @@ android {
     defaultConfig {
         applicationId = "app.himon"
 
-        versionCode = 41
+        versionCode = 42
         versionName = "0.2.0"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")

@@ -27,6 +27,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Mark read issues with a tick
 - Show the source's icon on the series page
 - Use an app icon without the bubble
+- Start with an empty library and default settings: restore a backup to bring back your series and progress
 
 ### Removed
 - Remove support for Mihon extensions and for `details.json` files of local series
