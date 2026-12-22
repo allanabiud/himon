@@ -71,6 +71,7 @@ import com.mikepenz.markdown.model.markdownAnnotator
 import com.mikepenz.markdown.model.markdownAnnotatorConfig
 import com.mikepenz.markdown.utils.getUnescapedTextInNode
 import eu.kanade.presentation.components.DropdownMenu
+import eu.kanade.presentation.components.SourceSymbol
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.SManga
@@ -84,6 +85,7 @@ import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.EditNote
 import mihon.icons.materialsymbols.rounded.Favorite
+import mihon.icons.materialsymbols.rounded.Folder
 import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.materialsymbols.rounded.Schedule
 import mihon.icons.materialsymbols.roundedfilled.Favorite
@@ -100,6 +102,7 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clickableNoIndication
 import tachiyomi.presentation.core.util.secondaryItemAlpha
+import tachiyomi.source.local.isLocal
 import kotlin.math.roundToInt
 
 @Composable
@@ -482,6 +485,8 @@ private fun ColumnScope.MangaContentInfo(
                         .size(16.dp),
                     tint = MaterialTheme.colorScheme.error,
                 )
+            } else {
+                SourceIcon(source)
             }
             Text(
                 text = sourceName,
@@ -494,6 +499,26 @@ private fun ColumnScope.MangaContentInfo(
         }
     }
 }
+
+@Composable
+private fun SourceIcon(source: Source) {
+    val modifier = Modifier
+        .padding(end = 4.dp)
+        .size(16.dp)
+    if (source.isLocal()) {
+        Icon(imageVector = MaterialSymbols.Rounded.Folder, contentDescription = null, modifier = modifier)
+    } else {
+        SourceSymbol(
+            sourceId = source.id,
+            color = LocalContentColor.current,
+            fill = SOURCE_ICON_FILL,
+            modifier = modifier,
+        )
+    }
+}
+
+/** As much as Material symbols fill of their own size. */
+private const val SOURCE_ICON_FILL = 20 / 24f
 
 private fun Source.query(): String = """src:"$name" lang:$lang""".takeIf { name.isNotBlank() } ?: "srcid:$id"
 

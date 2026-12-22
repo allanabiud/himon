@@ -7,21 +7,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
+import eu.kanade.presentation.components.SourceSymbol
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
-import eu.kanade.tachiyomi.R
-import eu.kanade.tachiyomi.data.coil.InstalledSourceSymbol
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Folder
 import mihon.icons.materialsymbols.roundedfilled.Warning
 import tachiyomi.domain.source.model.Source
 import tachiyomi.presentation.core.components.Badge
 import tachiyomi.source.local.isLocal
+
+/** The part of a badge's height that Material symbols fill. */
+private const val SYMBOL_FILL = 0.65f
 
 @Composable
 internal fun DownloadsBadge(count: Int) {
@@ -55,10 +54,10 @@ internal fun SourceBadge(source: Source?) {
             color = MaterialTheme.colorScheme.tertiary,
             iconColor = MaterialTheme.colorScheme.onTertiary,
         )
-        else -> AsyncImage(
-            model = InstalledSourceSymbol(source.id, MaterialTheme.colorScheme.onTertiary.toArgb()),
-            contentDescription = null,
-            error = painterResource(R.mipmap.ic_default_source),
+        else -> SourceSymbol(
+            sourceId = source.id,
+            color = MaterialTheme.colorScheme.onTertiary,
+            fill = SYMBOL_FILL,
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.tertiary)
                 .padding(1.dp)

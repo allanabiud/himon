@@ -39,17 +39,20 @@ data class InstalledSourceIcon(val sourceId: Long)
 /**
  * The themed icon of the installed extension that provides the source with [sourceId], drawn in [color]. It's the normal
  * icon if the extension has no themed one, or on Android versions without them.
+ *
+ * @param fill the part of the image's height that the themed icon fills.
  */
 data class InstalledSourceSymbol(
     val sourceId: Long,
     @ColorInt val color: Int,
+    val fill: Float,
 )
 
 class ExtensionIconFetcher(
     private val context: Context,
     private val getPkgName: suspend () -> String?,
     private val density: Int?,
-    @ColorInt private val symbolColor: Int? = null,
+    private val symbol: InstalledSourceSymbol? = null,
 ) : Fetcher {
 
     override suspend fun fetch(): FetchResult {
@@ -63,9 +66,10 @@ class ExtensionIconFetcher(
                 .getDrawableForDensity(appInfo.icon, density, null)
                 ?: error("Extension $pkgName has no icon")
         }
+        val symbolBitmap = symbol?.let { drawable.toSymbolBitmap(it.color, it.fill) }
         // Adaptive icons aren't bitmaps, and only bitmaps are kept in the memory cache
         return ImageFetchResult(
-            image = (symbolColor?.let(drawable::toSymbolBitmap) ?: drawable.toBitmap()).asImage(),
+            image = (symbolBitmap ?: drawable.toBitmap()).asImage(),
             isSampled = false,
             dataSource = DataSource.DISK,
         )
@@ -99,7 +103,7 @@ class ExtensionIconFetcher(
                 context = context,
                 getPkgName = { extensionManager.value.getExtensionPackage(data.sourceId) },
                 density = null,
-                symbolColor = data.color,
+                symbol = data,
             )
         }
     }
@@ -107,13 +111,10 @@ class ExtensionIconFetcher(
 
 private const val SYMBOL_LAYER_SIZE = 256
 
-/** The part of a badge's height that Material symbols fill. */
-private const val SYMBOL_SCALE = 0.65f
-
 /**
  * The themed layer of an adaptive icon without the wide margins launchers need, or null if there is none.
  */
-private fun Drawable.toSymbolBitmap(@ColorInt color: Int): Bitmap? {
+private fun Drawable.toSymbolBitmap(@ColorInt color: Int, fill: Float): Bitmap? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
     val layer = (this as? AdaptiveIconDrawable)?.monochrome?.mutate() ?: return null
     layer.setTint(color)
@@ -128,7 +129,7 @@ private fun Drawable.toSymbolBitmap(@ColorInt color: Int): Bitmap? {
     val top = drawn.first() / SYMBOL_LAYER_SIZE
     val bottom = drawn.last() / SYMBOL_LAYER_SIZE + 1
 
-    val size = (max(right - left, bottom - top) / SYMBOL_SCALE).roundToInt()
+    val size = (max(right - left, bottom - top) / fill).roundToInt()
     return createBitmap(size, size).applyCanvas {
         drawBitmap(bitmap, (size - left - right) / 2f, (size - top - bottom) / 2f, null)
     }
@@ -148,6 +149,6 @@ class InstalledSourceIconKeyer : Keyer<InstalledSourceIcon> {
 
 class InstalledSourceSymbolKeyer : Keyer<InstalledSourceSymbol> {
     override fun key(data: InstalledSourceSymbol, options: Options): String {
-        return "source-symbol;${data.sourceId};${data.color}"
+        return "source-symbol;${data.sourceId};${data.color};${data.fill}"
     }
 }
