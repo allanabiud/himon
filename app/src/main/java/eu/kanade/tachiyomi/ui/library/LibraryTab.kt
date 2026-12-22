@@ -36,6 +36,7 @@ import eu.kanade.tachiyomi.util.system.workManager
 import kotlinx.coroutines.launch
 import mihon.core.navigation.CategoryRoute
 import mihon.core.navigation.GlobalSearchRoute
+import mihon.core.navigation.HistoryRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrationConfigRoute
@@ -94,6 +95,7 @@ fun LibraryTab() {
                 onClickUnselectAll = viewModel::clearSelection,
                 onClickSelectAll = viewModel::selectAll,
                 onClickInvertSelection = viewModel::invertSelection,
+                onClickHistory = { navigator.push(HistoryRoute) },
                 onClickFilter = viewModel::showSettingsDialog,
                 onClickRefresh = { scope.launch { onClickRefresh(state.activeCategory) } },
                 onClickGlobalUpdate = { scope.launch { onClickRefresh(null) } },

@@ -15,6 +15,7 @@ import mihon.icons.materialsymbols.rounded.CloudOff
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Eyeglasses2
 import mihon.icons.materialsymbols.rounded.Info
+import mihon.icons.materialsymbols.rounded.NewReleases
 import mihon.icons.materialsymbols.rounded.QueryStats
 import mihon.icons.materialsymbols.rounded.Settings
 import mihon.icons.materialsymbols.rounded.Storage
@@ -32,6 +33,8 @@ fun MoreScreen(
     onDownloadedOnlyChange: (Boolean) -> Unit,
     incognitoMode: Boolean,
     onIncognitoModeChange: (Boolean) -> Unit,
+    newUpdatesCount: Int,
+    onClickUpdates: () -> Unit,
     onClickDownloadQueue: () -> Unit,
     onClickCategories: () -> Unit,
     onClickStats: () -> Unit,
@@ -69,6 +72,22 @@ fun MoreScreen(
 
             item { HorizontalDivider() }
 
+            item {
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.label_recent_updates),
+                    subtitle = if (newUpdatesCount > 0) {
+                        pluralStringResource(
+                            MR.plurals.notification_chapters_generic,
+                            count = newUpdatesCount,
+                            newUpdatesCount,
+                        )
+                    } else {
+                        null
+                    },
+                    icon = MaterialSymbols.Rounded.NewReleases,
+                    onPreferenceClick = onClickUpdates,
+                )
+            }
             item {
                 val downloadQueueState = downloadQueueStateProvider()
                 TextPreferenceWidget(

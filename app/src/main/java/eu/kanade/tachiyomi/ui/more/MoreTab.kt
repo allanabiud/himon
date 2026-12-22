@@ -30,7 +30,9 @@ import mihon.core.navigation.CategoryRoute
 import mihon.core.navigation.DownloadQueueRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.StatsRoute
+import mihon.core.navigation.UpdatesRoute
 import mihon.presentation.core.util.isTabletUi
+import tachiyomi.domain.library.service.LibraryPreferences
 
 @Composable
 fun MoreTab() {
@@ -44,6 +46,8 @@ fun MoreTab() {
         onDownloadedOnlyChange = { viewModel.downloadedOnly = it },
         incognitoMode = viewModel.incognitoMode,
         onIncognitoModeChange = { viewModel.incognitoMode = it },
+        newUpdatesCount = viewModel.newUpdatesCount,
+        onClickUpdates = { navigator.push(UpdatesRoute) },
         onClickDownloadQueue = { navigator.push(DownloadQueueRoute) },
         onClickCategories = { navigator.push(CategoryRoute) },
         onClickStats = { navigator.push(StatsRoute) },
@@ -65,10 +69,12 @@ fun MoreTab() {
 class MoreViewModel(
     private val downloadManager: DownloadManager,
     preferences: BasePreferences,
+    libraryPreferences: LibraryPreferences,
 ) : ViewModel() {
 
     var downloadedOnly by preferences.downloadedOnly.asState(viewModelScope)
     var incognitoMode by preferences.incognitoMode.asState(viewModelScope)
+    val newUpdatesCount by libraryPreferences.newUpdatesCount.asState(viewModelScope)
 
     private var _downloadQueueState: MutableStateFlow<DownloadQueueState> = MutableStateFlow(DownloadQueueState.Stopped)
     val downloadQueueState: StateFlow<DownloadQueueState> = _downloadQueueState.asStateFlow()

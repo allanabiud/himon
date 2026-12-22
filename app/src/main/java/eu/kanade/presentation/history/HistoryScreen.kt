@@ -41,6 +41,7 @@ import tachiyomi.presentation.core.util.collectAsState
 fun HistoryScreen(
     state: HistoryViewModel.State,
     snackbarHostState: SnackbarHostState,
+    navigateUp: () -> Unit,
     onSearchQueryChange: (String?) -> Unit,
     onClickCover: (mangaId: Long) -> Unit,
     onClickResume: (mangaId: Long, chapterId: Long) -> Unit,
@@ -51,6 +52,7 @@ fun HistoryScreen(
         topBar = { scrollBehavior ->
             SearchToolbar(
                 titleContent = { AppBarTitle(stringResource(MR.strings.history)) },
+                navigateUp = navigateUp,
                 searchQuery = state.searchQuery,
                 onChangeSearchQuery = onSearchQueryChange,
                 actions = {
@@ -167,6 +169,7 @@ internal fun HistoryScreenPreviews(
         HistoryScreen(
             state = historyState,
             snackbarHostState = SnackbarHostState(),
+            navigateUp = {},
             onSearchQueryChange = {},
             onClickCover = {},
             onClickResume = { _, _ -> run {} },

@@ -99,6 +99,7 @@ import mihon.core.navigation.BrowseSourceRoute
 import mihon.core.navigation.DeepLinkRoute
 import mihon.core.navigation.ExtensionStoresRoute
 import mihon.core.navigation.GlobalSearchRoute
+import mihon.core.navigation.HistoryRoute
 import mihon.core.navigation.HomeRoute
 import mihon.core.navigation.LocalAssistContentManager
 import mihon.core.navigation.LocalNavigator
@@ -108,6 +109,7 @@ import mihon.core.navigation.NavigatorDisplay
 import mihon.core.navigation.NewUpdateRoute
 import mihon.core.navigation.OnboardingRoute
 import mihon.core.navigation.RestoreBackupRoute
+import mihon.core.navigation.UpdatesRoute
 import mihon.core.navigation.appEntries
 import mihon.core.navigation.rememberNavigator
 import mihon.core.navigation.rememberOverlaySheetSceneStrategy
@@ -511,8 +513,14 @@ class MainActivity : BaseActivity() {
                 navigator.popToRoot()
                 TabEvent.Library(idToOpen)
             }
-            Constants.SHORTCUT_UPDATES -> TabEvent.Updates
-            Constants.SHORTCUT_HISTORY -> TabEvent.History
+            Constants.SHORTCUT_UPDATES -> {
+                navigator.replaceAll(UpdatesRoute)
+                null
+            }
+            Constants.SHORTCUT_HISTORY -> {
+                navigator.replaceAll(HistoryRoute)
+                null
+            }
             Constants.SHORTCUT_SOURCES -> TabEvent.Browse(false)
             Constants.SHORTCUT_EXTENSIONS -> TabEvent.Browse(true)
             Constants.SHORTCUT_DOWNLOADS -> {

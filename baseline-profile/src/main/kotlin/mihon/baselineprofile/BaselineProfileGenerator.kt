@@ -24,11 +24,9 @@ class BaselineProfileGenerator {
             pressHome()
             startActivityAndWait()
 
-            device.waitAndClick(By.text("Updates"))
+            device.waitAndClick(By.desc("History"))
             device.waitForIdle()
-
-            device.waitAndClick(By.text("History"))
-            device.waitForIdle()
+            device.pressBack()
 
             device.waitAndClick(By.text("Browse"))
             device.waitForIdle()
@@ -36,6 +34,8 @@ class BaselineProfileGenerator {
             device.waitForIdle()
 
             device.waitAndClick(By.text("More"))
+            device.waitForIdle()
+            device.waitAndClick(By.text("Updates"))
             device.waitForIdle()
         }
     }

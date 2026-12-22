@@ -32,6 +32,12 @@ data class GlobalSearchRoute(
 ) : NavKey
 
 @Serializable
+data object UpdatesRoute : NavKey
+
+@Serializable
+data object HistoryRoute : NavKey
+
+@Serializable
 data object UpcomingRoute : NavKey
 
 @Serializable
