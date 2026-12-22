@@ -29,7 +29,7 @@ class SourceConversionsTest {
             extra = mapOf("library" to "2")
         }
 
-        val restored = series.toManga(sourceId = 1).toSourceSeries()
+        val restored = series.toSeries(sourceId = 1).toSourceSeries()
 
         restored.key shouldBe "series/1"
         restored.title shouldBe "Saga"
@@ -55,7 +55,7 @@ class SourceConversionsTest {
             extra = mapOf("hash" to "abc")
         }
 
-        val restored = issue.toChapter().toSourceIssue()
+        val restored = issue.toIssue().toSourceIssue()
 
         restored.key shouldBe "issue/1"
         restored.number shouldBe "Annual 1"
@@ -69,6 +69,6 @@ class SourceConversionsTest {
     @ParameterizedTest
     @CsvSource("1, 1.0", "#7, 7.0", "½, 0.5", "10½, 10.5", "2.1, 2.1", "Annual 2, -1.0", "-1, -1.0")
     fun `issues are sorted by their printed number`(number: String, expected: Double) {
-        SourceIssue("issue", "").also { it.number = number }.toChapter().chapterNumber shouldBe expected
+        SourceIssue("issue", "").also { it.number = number }.toIssue().issueNumber shouldBe expected
     }
 }

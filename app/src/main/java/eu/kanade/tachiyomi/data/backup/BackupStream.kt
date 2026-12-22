@@ -1,7 +1,7 @@
 package eu.kanade.tachiyomi.data.backup
 
 import eu.kanade.tachiyomi.data.backup.models.Backup
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
+import eu.kanade.tachiyomi.data.backup.models.BackupSeries
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.protobuf.ProtoBuf
@@ -20,8 +20,8 @@ class BackupWriter(
     var isEmpty = true
         private set
 
-    fun writeEntry(entry: BackupManga) {
-        val bytes = parser.encodeToByteArray(BackupManga.serializer(), entry)
+    fun writeEntry(entry: BackupSeries) {
+        val bytes = parser.encodeToByteArray(BackupSeries.serializer(), entry)
         sink.writeVarint(ENTRY_TAG)
         sink.writeVarint(bytes.size.toLong())
         sink.write(bytes)
@@ -85,7 +85,7 @@ class BackupReader(
         return false
     }
 
-    fun readEntry(): BackupManga = readEntry(BackupManga.serializer())
+    fun readEntry(): BackupSeries = readEntry(BackupSeries.serializer())
 
     /**
      * Decodes the entry as [deserializer], which can declare only the fields it needs so the rest are skipped.
@@ -152,7 +152,7 @@ private const val WIRE_TYPE_FIXED64 = 1
 private const val WIRE_TYPE_LENGTH_DELIMITED = 2
 private const val WIRE_TYPE_FIXED32 = 5
 
-// Backup.backupManga is field 1, and each entry is length-delimited
+// Backup.backupSeries is field 1, and each entry is length-delimited
 private const val ENTRY_TAG = 1L shl 3 or WIRE_TYPE_LENGTH_DELIMITED.toLong()
 
 private const val NO_ENTRY = -1L

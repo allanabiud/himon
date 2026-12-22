@@ -2,40 +2,40 @@ import kotlin.Int;
 
 CREATE VIEW updatesView AS
 SELECT
-    manga.id AS mangaId,
-    manga.remote_title AS mangaTitle,
-    chapter.id AS chapterId,
-    chapter.remote_name AS chapterName,
-    chapter.remote_scanlator AS scanlator,
-    chapter.remote_url AS chapterUrl,
-    chapter.user_read AS read,
-    chapter.user_bookmark AS bookmark,
-    chapter.user_last_page_read AS lastPageRead,
-    manga.source_id AS sourceId,
-    manga.user_favorite_at IS NOT NULL AS favorite,
-    manga.remote_cover AS thumbnailUrl,
-    manga.state_cover_last_modified AS coverLastModified,
-    chapter.remote_date_upload AS dateUpload,
-    chapter.state_date_fetch AS dateFetch,
+    series.id AS seriesId,
+    series.remote_title AS seriesTitle,
+    issue.id AS issueId,
+    issue.remote_name AS issueName,
+    issue.remote_scanlator AS scanlator,
+    issue.remote_url AS issueUrl,
+    issue.user_read AS read,
+    issue.user_bookmark AS bookmark,
+    issue.user_last_page_read AS lastPageRead,
+    series.source_id AS sourceId,
+    series.user_favorite_at IS NOT NULL AS favorite,
+    series.remote_cover AS thumbnailUrl,
+    series.state_cover_last_modified AS coverLastModified,
+    issue.remote_date_upload AS dateUpload,
+    issue.state_date_fetch AS dateFetch,
     excluded_scanlator.scanlator AS excludedScanlator
-FROM manga JOIN chapter
-ON manga.id = chapter.manga_id
+FROM series JOIN issue
+ON series.id = issue.series_id
 LEFT JOIN excluded_scanlator
-ON manga.id = excluded_scanlator.manga_id
-AND chapter.remote_scanlator = excluded_scanlator.scanlator
+ON series.id = excluded_scanlator.series_id
+AND issue.remote_scanlator = excluded_scanlator.scanlator
 WHERE user_favorite_at IS NOT NULL
 AND state_date_fetch > user_favorite_at
 ORDER BY state_date_fetch DESC;
 
 getRecentUpdatesWithFilters:
 SELECT
-    mangaId, mangaTitle, chapterId, chapterName, scanlator, chapterUrl, read, bookmark,
+    seriesId, seriesTitle, issueId, issueName, scanlator, issueUrl, read, bookmark,
     lastPageRead, sourceId, favorite, thumbnailUrl, coverLastModified, dateUpload, dateFetch,
     excludedScanlator
 FROM updatesView
 WHERE dateUpload > :after
 AND (:read IS NULL OR read = :read)
--- Started means some progress but not finished, Read means finished chapter, thus:
+-- Started means some progress but not finished, Read means finished issue, thus:
 AND (
     :started IS NULL
     OR (:started = 1 AND lastPageRead > 0 AND read = 0)
@@ -47,12 +47,12 @@ AND (
     -- includedEmpty being true expresses "don't care" state and bypasses the membership filter
     :includedEmpty
     OR EXISTS (
-        SELECT 1 FROM manga_category
-        WHERE manga_category.manga_id = mangaId
-        AND manga_category.category_id IN :includedCategories
+        SELECT 1 FROM series_category
+        WHERE series_category.series_id = seriesId
+        AND series_category.category_id IN :includedCategories
     )
     OR (0 IN :includedCategories AND NOT EXISTS (
-        SELECT 1 FROM manga_category WHERE manga_category.manga_id = mangaId)
+        SELECT 1 FROM series_category WHERE series_category.series_id = seriesId)
     )
 )
 AND (
@@ -60,13 +60,13 @@ AND (
     :excludedEmpty
     OR (
         NOT EXISTS (
-            SELECT 1 FROM manga_category
-            WHERE manga_category.manga_id = mangaId
-            AND manga_category.category_id IN :excludedCategories
+            SELECT 1 FROM series_category
+            WHERE series_category.series_id = seriesId
+            AND series_category.category_id IN :excludedCategories
         )
         AND (
             0 NOT IN :excludedCategories
-            OR EXISTS (SELECT 1 FROM manga_category WHERE manga_category.manga_id = mangaId)
+            OR EXISTS (SELECT 1 FROM series_category WHERE series_category.series_id = seriesId)
         )
     )
 )
@@ -75,7 +75,7 @@ LIMIT :limit;
 
 getReadUpdates:
 SELECT
-    mangaId, mangaTitle, chapterId, chapterName, scanlator, chapterUrl, read, bookmark,
+    seriesId, seriesTitle, issueId, issueName, scanlator, issueUrl, read, bookmark,
     lastPageRead, sourceId, favorite, thumbnailUrl, coverLastModified, dateUpload, dateFetch,
     excludedScanlator
 FROM updatesView
@@ -86,7 +86,7 @@ LIMIT :limit;
 
 getUnreadUpdates:
 SELECT
-    mangaId, mangaTitle, chapterId, chapterName, scanlator, chapterUrl, read, bookmark,
+    seriesId, seriesTitle, issueId, issueName, scanlator, issueUrl, read, bookmark,
     lastPageRead, sourceId, favorite, thumbnailUrl, coverLastModified, dateUpload, dateFetch,
     excludedScanlator
 FROM updatesView

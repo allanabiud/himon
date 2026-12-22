@@ -6,8 +6,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import eu.kanade.tachiyomi.ui.library.LibraryItem
-import tachiyomi.domain.library.model.LibraryManga
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.library.model.LibrarySeries
+import tachiyomi.domain.series.model.SeriesCover
 
 @Composable
 internal fun LibraryComfortableGrid(
@@ -15,9 +15,9 @@ internal fun LibraryComfortableGrid(
     columns: Int,
     contentPadding: PaddingValues,
     selection: Set<Long>,
-    onClick: (LibraryManga) -> Unit,
-    onLongClick: (LibraryManga) -> Unit,
-    onClickContinueReading: ((LibraryManga) -> Unit)?,
+    onClick: (LibrarySeries) -> Unit,
+    onLongClick: (LibrarySeries) -> Unit,
+    onClickContinueReading: ((LibrarySeries) -> Unit)?,
     searchQuery: String?,
     onGlobalSearchClicked: () -> Unit,
 ) {
@@ -32,16 +32,16 @@ internal fun LibraryComfortableGrid(
             items = items,
             contentType = { "library_comfortable_grid_item" },
         ) { libraryItem ->
-            val manga = libraryItem.libraryManga.manga
-            MangaComfortableGridItem(
-                isSelected = manga.id in selection,
-                title = manga.title,
-                coverData = MangaCover(
-                    mangaId = manga.id,
-                    sourceId = manga.source,
-                    isMangaFavorite = manga.favorite,
-                    url = manga.thumbnailUrl,
-                    lastModified = manga.coverLastModified,
+            val series = libraryItem.librarySeries.series
+            SeriesComfortableGridItem(
+                isSelected = series.id in selection,
+                title = series.title,
+                coverData = SeriesCover(
+                    seriesId = series.id,
+                    sourceId = series.source,
+                    isSeriesFavorite = series.favorite,
+                    url = series.thumbnailUrl,
+                    lastModified = series.coverLastModified,
                 ),
                 coverBadgeStart = {
                     DownloadsBadge(count = libraryItem.badges.downloadCount)
@@ -51,10 +51,10 @@ internal fun LibraryComfortableGrid(
                     SourceBadge(source = libraryItem.badges.source)
                     LanguageBadge(sourceLanguage = libraryItem.badges.sourceLanguage)
                 },
-                onLongClick = { onLongClick(libraryItem.libraryManga) },
-                onClick = { onClick(libraryItem.libraryManga) },
+                onLongClick = { onLongClick(libraryItem.librarySeries) },
+                onClick = { onClick(libraryItem.librarySeries) },
                 onClickContinueReading = if (onClickContinueReading != null && libraryItem.unreadCount > 0) {
-                    { onClickContinueReading(libraryItem.libraryManga) }
+                    { onClickContinueReading(libraryItem.librarySeries) }
                 } else {
                     null
                 },

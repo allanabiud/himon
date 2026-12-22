@@ -127,12 +127,12 @@ private fun ColumnScope.SortPage(
     val options = remember {
         listOf(
             MR.strings.action_sort_alpha to LibrarySort.Type.Alphabetical,
-            MR.strings.action_sort_total to LibrarySort.Type.TotalChapters,
+            MR.strings.action_sort_total to LibrarySort.Type.TotalIssues,
             MR.strings.action_sort_last_read to LibrarySort.Type.LastRead,
             MR.strings.action_sort_last_manga_update to LibrarySort.Type.LastUpdate,
             MR.strings.action_sort_unread_count to LibrarySort.Type.UnreadCount,
-            MR.strings.action_sort_latest_chapter to LibrarySort.Type.LatestChapter,
-            MR.strings.action_sort_chapter_fetch_date to LibrarySort.Type.ChapterFetchDate,
+            MR.strings.action_sort_latest_chapter to LibrarySort.Type.LatestIssue,
+            MR.strings.action_sort_chapter_fetch_date to LibrarySort.Type.IssueFetchDate,
             MR.strings.action_sort_date_added to LibrarySort.Type.DateAdded,
             MR.strings.action_sort_random to LibrarySort.Type.Random,
         )
@@ -179,14 +179,14 @@ private fun ColumnScope.SortPage(
 private fun LibrarySort.Type.orderDescription(descending: Boolean): StringResource? = when (this) {
     LibrarySort.Type.Alphabetical ->
         if (descending) MR.strings.sort_order_z_to_a else MR.strings.sort_order_a_to_z
-    LibrarySort.Type.TotalChapters,
+    LibrarySort.Type.TotalIssues,
     LibrarySort.Type.UnreadCount,
     ->
         if (descending) MR.strings.sort_order_most_first else MR.strings.sort_order_fewest_first
     LibrarySort.Type.LastRead,
     LibrarySort.Type.LastUpdate,
-    LibrarySort.Type.LatestChapter,
-    LibrarySort.Type.ChapterFetchDate,
+    LibrarySort.Type.LatestIssue,
+    LibrarySort.Type.IssueFetchDate,
     LibrarySort.Type.DateAdded,
     ->
         if (descending) MR.strings.sort_order_newest_first else MR.strings.sort_order_oldest_first

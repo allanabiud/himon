@@ -52,8 +52,8 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FlipToBack
 import mihon.icons.materialsymbols.rounded.SelectAll
 import tachiyomi.domain.history.repository.HistoryRepository
-import tachiyomi.domain.manga.repository.MangaRepository
-import tachiyomi.domain.source.interactor.GetSourcesWithNonLibraryManga
+import tachiyomi.domain.series.repository.SeriesRepository
+import tachiyomi.domain.source.interactor.GetSourcesWithNonLibrarySeries
 import tachiyomi.domain.source.model.Source
 import tachiyomi.domain.source.model.SourceWithCount
 import tachiyomi.i18n.MR
@@ -77,7 +77,7 @@ fun ClearDatabaseScreen() {
         is ClearDatabaseViewModel.State.Loading -> LoadingScreen()
         is ClearDatabaseViewModel.State.Ready -> {
             if (s.showConfirmation) {
-                var keepReadManga by remember { mutableStateOf(true) }
+                var keepReadSeries by remember { mutableStateOf(true) }
                 AlertDialog(
                     title = {
                         Text(text = stringResource(MR.strings.are_you_sure))
@@ -97,11 +97,11 @@ fun ClearDatabaseScreen() {
                                     modifier = Modifier.weight(1f),
                                 )
                                 Switch(
-                                    checked = keepReadManga,
-                                    onCheckedChange = { keepReadManga = it },
+                                    checked = keepReadSeries,
+                                    onCheckedChange = { keepReadSeries = it },
                                 )
                             }
-                            if (!keepReadManga) {
+                            if (!keepReadSeries) {
                                 Text(
                                     text = stringResource(MR.strings.clear_database_history_warning),
                                     style = MaterialTheme.typography.bodySmall,
@@ -115,7 +115,7 @@ fun ClearDatabaseScreen() {
                         TextButton(
                             onClick = {
                                 scope.launch(Dispatchers.Main) {
-                                    viewModel.removeMangaBySourceId(keepReadManga)
+                                    viewModel.removeSeriesBySourceId(keepReadSeries)
                                     viewModel.clearSelection()
                                     viewModel.hideConfirmation()
                                     context.toast(MR.strings.clear_database_completed)
@@ -226,9 +226,9 @@ private fun ClearDatabaseItem(
 @ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
 class ClearDatabaseViewModel(
     @AppCoroutineScope private val appScope: CoroutineScope,
-    private val mangaRepository: MangaRepository,
+    private val seriesRepository: SeriesRepository,
     private val historyRepository: HistoryRepository,
-    private val getSourcesWithNonLibraryManga: GetSourcesWithNonLibraryManga,
+    private val getSourcesWithNonLibrarySeries: GetSourcesWithNonLibrarySeries,
 ) : ViewModel() {
 
     val state: StateFlow<ClearDatabaseViewModel.State>
@@ -236,7 +236,7 @@ class ClearDatabaseViewModel(
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
-            getSourcesWithNonLibraryManga.subscribe()
+            getSourcesWithNonLibrarySeries.subscribe()
                 .collectLatest { list ->
                     state.update { old ->
                         val items = list.sortedBy { it.name }
@@ -249,11 +249,11 @@ class ClearDatabaseViewModel(
         }
     }
 
-    suspend fun removeMangaBySourceId(keepReadManga: Boolean) {
+    suspend fun removeSeriesBySourceId(keepReadSeries: Boolean) {
         val state = state.value as? State.Ready ?: return
         // Finishes even if the screen is left while it runs
         appScope.launch {
-            mangaRepository.deleteNonLibraryManga(state.selection, keepReadManga)
+            seriesRepository.deleteNonLibrarySeries(state.selection, keepReadSeries)
             historyRepository.deleteResetHistory()
         }.join()
     }

@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import tachiyomi.core.common.util.lang.toLong
 import tachiyomi.data.Database
 import tachiyomi.data.subscribeToList
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.SeriesCover
 import tachiyomi.domain.updates.model.UpdatesWithRelations
 import tachiyomi.domain.updates.repository.UpdatesRepository
 import kotlin.time.Instant
@@ -83,12 +83,12 @@ class UpdatesRepositoryImpl(
 
     @Suppress("UNUSED_PARAMETER")
     private fun mapUpdatesWithRelations(
-        mangaId: Long,
-        mangaTitle: String,
-        chapterId: Long,
-        chapterName: String,
+        seriesId: Long,
+        seriesTitle: String,
+        issueId: Long,
+        issueName: String,
         scanlator: String?,
-        chapterUrl: String,
+        issueUrl: String,
         read: Boolean,
         bookmark: Boolean,
         lastPageRead: Int,
@@ -100,21 +100,21 @@ class UpdatesRepositoryImpl(
         dateFetch: Instant,
         excludedScanlator: String?,
     ): UpdatesWithRelations = UpdatesWithRelations(
-        mangaId = mangaId,
-        mangaTitle = mangaTitle,
-        chapterId = chapterId,
-        chapterName = chapterName,
+        seriesId = seriesId,
+        seriesTitle = seriesTitle,
+        issueId = issueId,
+        issueName = issueName,
         scanlator = scanlator,
-        chapterUrl = chapterUrl,
+        issueUrl = issueUrl,
         read = read,
         bookmark = bookmark,
         lastPageRead = lastPageRead,
         sourceId = sourceId,
         dateFetch = dateFetch,
-        coverData = MangaCover(
-            mangaId = mangaId,
+        coverData = SeriesCover(
+            seriesId = seriesId,
             sourceId = sourceId,
-            isMangaFavorite = favorite,
+            isSeriesFavorite = favorite,
             url = thumbnailUrl,
             lastModified = coverLastModified,
         ),

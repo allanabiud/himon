@@ -21,10 +21,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import tachiyomi.core.common.preference.toggle
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.interactor.NetworkToLocalManga
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.source.model.toManga
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.interactor.NetworkToLocalSeries
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.source.model.toSeries
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.isLocal
 
@@ -33,8 +33,8 @@ abstract class SearchViewModel(
     sourcePreferences: SourcePreferences,
     private val sourceManager: SourceManager,
     private val extensionManager: ExtensionManager,
-    private val networkToLocalManga: NetworkToLocalManga,
-    private val getManga: GetManga,
+    private val networkToLocalSeries: NetworkToLocalSeries,
+    private val getSeries: GetSeries,
     private val preferences: SourcePreferences,
 ) : ViewModel() {
 
@@ -76,12 +76,12 @@ abstract class SearchViewModel(
     }
 
     @Composable
-    fun getManga(initialManga: Manga): androidx.compose.runtime.State<Manga> {
-        return produceState(initialValue = initialManga) {
-            getManga.subscribe(initialManga.url, initialManga.source)
+    fun getSeries(initialSeries: Series): androidx.compose.runtime.State<Series> {
+        return produceState(initialValue = initialSeries) {
+            getSeries.subscribe(initialSeries.url, initialSeries.source)
                 .filterNotNull()
-                .collectLatest { manga ->
-                    value = manga
+                .collectLatest { series ->
+                    value = series
                 }
         }
     }
@@ -167,9 +167,9 @@ abstract class SearchViewModel(
                         }
 
                         val titles = page.series
-                            .map { it.toManga(source.id) }
+                            .map { it.toSeries(source.id) }
                             .distinctBy { it.url }
-                            .let { networkToLocalManga(it) }
+                            .let { networkToLocalSeries(it) }
 
                         if (isActive) {
                             updateItem(source, SearchItemResult.Success(titles))
@@ -203,9 +203,9 @@ abstract class SearchViewModel(
         }
     }
 
-    fun setMigrateDialog(currentId: Long, target: Manga) {
+    fun setMigrateDialog(currentId: Long, target: Series) {
         viewModelScope.launch(Dispatchers.IO) {
-            val current = getManga.await(currentId) ?: return@launch
+            val current = getSeries.await(currentId) ?: return@launch
             state.update { it.copy(dialog = Dialog.Migrate(target, current)) }
         }
     }
@@ -216,7 +216,7 @@ abstract class SearchViewModel(
 
     @Immutable
     data class State(
-        val from: Manga? = null,
+        val from: Series? = null,
         val searchQuery: String? = null,
         val sourceFilter: SourceFilter = SourceFilter.PinnedOnly,
         val onlyShowHasResults: Boolean = false,
@@ -229,7 +229,7 @@ abstract class SearchViewModel(
     }
 
     sealed interface Dialog {
-        data class Migrate(val target: Manga, val current: Manga) : Dialog
+        data class Migrate(val target: Series, val current: Series) : Dialog
     }
 }
 
@@ -246,7 +246,7 @@ sealed interface SearchItemResult {
     ) : SearchItemResult
 
     data class Success(
-        val result: List<Manga>,
+        val result: List<Series>,
     ) : SearchItemResult {
         val isEmpty: Boolean
             get() = result.isEmpty()

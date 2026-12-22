@@ -12,12 +12,12 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.json.JsonObject
 import tachiyomi.data.Database
 import tachiyomi.domain.backup.model.RestoredHistory
-import tachiyomi.domain.backup.model.RestoredManga
+import tachiyomi.domain.backup.model.RestoredSeries
 import tachiyomi.domain.backup.repository.RestoreRepository
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.chapter.repository.ChapterRepository
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.repository.MangaRepository
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.issue.repository.IssueRepository
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.repository.SeriesRepository
 import kotlin.math.max
 import kotlin.time.Instant
 
@@ -26,11 +26,11 @@ import kotlin.time.Instant
 @ContributesBinding(AppScope::class)
 class RestoreRepositoryImpl(
     private val database: Database,
-    private val mangaRepository: MangaRepository,
-    private val chapterRepository: ChapterRepository,
+    private val seriesRepository: SeriesRepository,
+    private val issueRepository: IssueRepository,
 ) : RestoreRepository {
 
-    override suspend fun restoreManga(entries: List<RestoredManga>) {
+    override suspend fun restoreSeries(entries: List<RestoredSeries>) {
         database.transaction {
             entries.forEach { entry ->
                 // A cancelled restore stops between entries and rolls the whole batch back
@@ -40,30 +40,30 @@ class RestoreRepositoryImpl(
         }
     }
 
-    private suspend fun restore(entry: RestoredManga) {
-        val dbManga = mangaRepository.getMangaByUrlAndSourceId(entry.manga.url, entry.manga.source)
-        val manga = if (dbManga == null) {
-            entry.manga.copy(id = insertManga(entry.manga))
+    private suspend fun restore(entry: RestoredSeries) {
+        val dbSeries = seriesRepository.getSeriesByUrlAndSourceId(entry.series.url, entry.series.source)
+        val series = if (dbSeries == null) {
+            entry.series.copy(id = insertSeries(entry.series))
         } else {
-            updateManga(mergeManga(entry.manga, dbManga))
+            updateSeries(mergeSeries(entry.series, dbSeries))
         }
 
         if (entry.categoryIds.isNotEmpty()) {
-            mangaRepository.setMangaCategories(manga.id, entry.categoryIds)
+            seriesRepository.setSeriesCategories(series.id, entry.categoryIds)
         }
-        restoreChapters(manga, entry.chapters)
-        restoreHistory(manga, entry.history)
-        restoreExcludedScanlators(manga, entry.excludedScanlators)
+        restoreIssues(series, entry.issues)
+        restoreHistory(series, entry.history)
+        restoreExcludedScanlators(series, entry.excludedScanlators)
     }
 
-    private fun mergeManga(manga: Manga, dbManga: Manga): Manga {
-        val details = if (dbManga.initialized || !manga.initialized) dbManga else manga
-        return dbManga.copy(
-            favoriteAt = if (dbManga.favorite || manga.favorite) {
-                listOfNotNull(dbManga.favoriteAt, manga.favoriteAt)
-                    .filter { it > Manga.UNKNOWN_FAVORITE_AT }
+    private fun mergeSeries(series: Series, dbSeries: Series): Series {
+        val details = if (dbSeries.initialized || !series.initialized) dbSeries else series
+        return dbSeries.copy(
+            favoriteAt = if (dbSeries.favorite || series.favorite) {
+                listOfNotNull(dbSeries.favoriteAt, series.favoriteAt)
+                    .filter { it > Series.UNKNOWN_FAVORITE_AT }
                     .minOrNull()
-                    ?: Manga.UNKNOWN_FAVORITE_AT
+                    ?: Series.UNKNOWN_FAVORITE_AT
             } else {
                 null
             },
@@ -77,70 +77,70 @@ class RestoreRepositoryImpl(
             thumbnailUrl = details.thumbnailUrl,
             issueCount = details.issueCount,
             readingDirection = details.readingDirection,
-            initialized = dbManga.initialized || manga.initialized,
+            initialized = dbSeries.initialized || series.initialized,
             // Merge both backup and local data with local winning
-            memo = JsonObject(manga.memo + dbManga.memo),
+            memo = JsonObject(series.memo + dbSeries.memo),
         )
     }
 
-    private suspend fun updateManga(manga: Manga): Manga {
-        database.mangaQueries.updateFromBackup(
-            userFavoriteAt = manga.favoriteAt,
-            remoteCreators = manga.creators,
-            remotePublisher = manga.publisher,
-            remoteStartYear = manga.startYear,
-            remoteDescription = manga.description,
-            remoteGenre = manga.genre,
-            remoteTitle = manga.title,
-            remoteStatus = manga.status,
-            remoteCover = manga.thumbnailUrl,
-            stateChapterLastUpdate = manga.lastUpdate,
-            stateInitialized = manga.initialized,
-            userReaderFlags = manga.viewerFlags,
-            userChapterFlags = manga.chapterFlags,
-            stateCoverLastModified = manga.coverLastModified,
-            id = manga.id,
-            remoteIssueCount = manga.issueCount,
-            remoteReadingDirection = manga.readingDirection,
-            userNotes = manga.notes,
-            remoteMemo = manga.memo,
+    private suspend fun updateSeries(series: Series): Series {
+        database.seriesQueries.updateFromBackup(
+            userFavoriteAt = series.favoriteAt,
+            remoteCreators = series.creators,
+            remotePublisher = series.publisher,
+            remoteStartYear = series.startYear,
+            remoteDescription = series.description,
+            remoteGenre = series.genre,
+            remoteTitle = series.title,
+            remoteStatus = series.status,
+            remoteCover = series.thumbnailUrl,
+            stateIssueLastUpdate = series.lastUpdate,
+            stateInitialized = series.initialized,
+            userReaderFlags = series.viewerFlags,
+            userIssueFlags = series.issueFlags,
+            stateCoverLastModified = series.coverLastModified,
+            id = series.id,
+            remoteIssueCount = series.issueCount,
+            remoteReadingDirection = series.readingDirection,
+            userNotes = series.notes,
+            remoteMemo = series.memo,
         )
-        return manga
+        return series
     }
 
-    private suspend fun insertManga(manga: Manga): Long {
-        return database.mangaQueries.insertReturningId(
-            userFavoriteAt = manga.favoriteAt,
-            sourceId = manga.source,
-            remoteUrl = manga.url,
-            remoteCreators = manga.creators,
-            remotePublisher = manga.publisher,
-            remoteStartYear = manga.startYear,
-            remoteDescription = manga.description,
-            remoteGenre = manga.genre,
-            remoteTitle = manga.title,
-            remoteStatus = manga.status,
-            remoteCover = manga.thumbnailUrl,
-            stateChapterLastUpdate = manga.lastUpdate,
-            stateChapterNextUpdate = null,
-            stateChapterFetchInterval = 0L,
-            stateInitialized = manga.initialized,
-            userReaderFlags = manga.viewerFlags,
-            userChapterFlags = manga.chapterFlags,
-            stateCoverLastModified = manga.coverLastModified,
-            remoteIssueCount = manga.issueCount,
-            remoteReadingDirection = manga.readingDirection,
-            userNotes = manga.notes,
-            remoteMemo = manga.memo,
+    private suspend fun insertSeries(series: Series): Long {
+        return database.seriesQueries.insertReturningId(
+            userFavoriteAt = series.favoriteAt,
+            sourceId = series.source,
+            remoteUrl = series.url,
+            remoteCreators = series.creators,
+            remotePublisher = series.publisher,
+            remoteStartYear = series.startYear,
+            remoteDescription = series.description,
+            remoteGenre = series.genre,
+            remoteTitle = series.title,
+            remoteStatus = series.status,
+            remoteCover = series.thumbnailUrl,
+            stateIssueLastUpdate = series.lastUpdate,
+            stateIssueNextUpdate = null,
+            stateIssueFetchInterval = 0L,
+            stateInitialized = series.initialized,
+            userReaderFlags = series.viewerFlags,
+            userIssueFlags = series.issueFlags,
+            stateCoverLastModified = series.coverLastModified,
+            remoteIssueCount = series.issueCount,
+            remoteReadingDirection = series.readingDirection,
+            userNotes = series.notes,
+            remoteMemo = series.memo,
         )
             .awaitAsOne()
     }
 
-    private suspend fun restoreChapters(manga: Manga, restoredChapters: List<Chapter>) {
-        val dbChaptersByUrl = chapterRepository.getChapterByMangaId(manga.id)
+    private suspend fun restoreIssues(series: Series, restoredIssues: List<Issue>) {
+        val dbIssuesByUrl = issueRepository.getIssueBySeriesId(series.id)
             .associateBy { it.url }
 
-        val (existingChapters, newChapters) = restoredChapters
+        val (existingIssues, newIssues) = restoredIssues
             .groupBy { it.url }
             .map { (_, copies) ->
                 copies.reduce { kept, other ->
@@ -152,103 +152,103 @@ class RestoreRepositoryImpl(
                 }
             }
             .mapNotNull {
-                val chapter = it.copy(mangaId = manga.id)
+                val issue = it.copy(seriesId = series.id)
 
-                val dbChapter = dbChaptersByUrl[chapter.url]
-                    ?: // New chapter
-                    return@mapNotNull chapter
+                val dbIssue = dbIssuesByUrl[issue.url]
+                    ?: // New issue
+                    return@mapNotNull issue
 
-                if (chapter.forComparison() == dbChapter.forComparison()) {
+                if (issue.forComparison() == dbIssue.forComparison()) {
                     // Same state; skip
                     return@mapNotNull null
                 }
 
-                chapter
-                    .copyFrom(dbChapter)
+                issue
+                    .copyFrom(dbIssue)
                     .copy(
-                        id = dbChapter.id,
-                        read = chapter.read || dbChapter.read,
-                        bookmark = chapter.bookmark || dbChapter.bookmark,
-                        lastPageRead = max(chapter.lastPageRead, dbChapter.lastPageRead),
-                        dateFetch = dbChapter.dateFetch,
-                        sourceOrder = dbChapter.sourceOrder,
+                        id = dbIssue.id,
+                        read = issue.read || dbIssue.read,
+                        bookmark = issue.bookmark || dbIssue.bookmark,
+                        lastPageRead = max(issue.lastPageRead, dbIssue.lastPageRead),
+                        dateFetch = dbIssue.dateFetch,
+                        sourceOrder = dbIssue.sourceOrder,
                         // Merge both backup and local data with local winning
-                        memo = JsonObject(chapter.memo + dbChapter.memo),
+                        memo = JsonObject(issue.memo + dbIssue.memo),
                     )
             }
             .partition { it.id > 0 }
 
-        newChapters.forEach { chapter ->
-            database.chapterQueries.insertReturningId(
-                mangaId = chapter.mangaId,
-                remoteUrl = chapter.url,
-                remoteName = chapter.name,
-                remoteScanlator = chapter.scanlator,
-                userRead = chapter.read,
-                userBookmark = chapter.bookmark,
-                userLastPageRead = chapter.lastPageRead,
-                remoteChapterNumber = chapter.chapterNumber,
-                remotePrintedNumber = chapter.printedNumber,
-                remoteFormat = chapter.format,
-                remoteReleaseDate = chapter.releaseDate,
-                remotePageCount = chapter.pageCount,
-                remoteCover = chapter.coverUrl,
-                remoteOrder = chapter.sourceOrder,
-                stateDateFetch = chapter.dateFetch,
-                remoteDateUpload = chapter.dateUpload,
-                remoteMemo = chapter.memo,
+        newIssues.forEach { issue ->
+            database.issueQueries.insertReturningId(
+                seriesId = issue.seriesId,
+                remoteUrl = issue.url,
+                remoteName = issue.name,
+                remoteScanlator = issue.scanlator,
+                userRead = issue.read,
+                userBookmark = issue.bookmark,
+                userLastPageRead = issue.lastPageRead,
+                remoteIssueNumber = issue.issueNumber,
+                remotePrintedNumber = issue.printedNumber,
+                remoteFormat = issue.format,
+                remoteReleaseDate = issue.releaseDate,
+                remotePageCount = issue.pageCount,
+                remoteCover = issue.coverUrl,
+                remoteOrder = issue.sourceOrder,
+                stateDateFetch = issue.dateFetch,
+                remoteDateUpload = issue.dateUpload,
+                remoteMemo = issue.memo,
             )
                 .awaitAsOneOrNull()
         }
-        existingChapters.forEach { chapter ->
-            database.chapterQueries.updateFromBackup(
-                userRead = chapter.read,
-                userBookmark = chapter.bookmark,
-                userLastPageRead = chapter.lastPageRead,
-                id = chapter.id,
-                remoteMemo = chapter.memo,
+        existingIssues.forEach { issue ->
+            database.issueQueries.updateFromBackup(
+                userRead = issue.read,
+                userBookmark = issue.bookmark,
+                userLastPageRead = issue.lastPageRead,
+                id = issue.id,
+                remoteMemo = issue.memo,
             )
         }
     }
 
-    private fun Chapter.forComparison() =
-        this.copy(id = 0L, mangaId = 0L, dateFetch = Instant.DISTANT_PAST, dateUpload = null)
+    private fun Issue.forComparison() =
+        this.copy(id = 0L, seriesId = 0L, dateFetch = Instant.DISTANT_PAST, dateUpload = null)
 
-    private suspend fun restoreHistory(manga: Manga, restoredHistory: List<RestoredHistory>) {
+    private suspend fun restoreHistory(series: Series, restoredHistory: List<RestoredHistory>) {
         if (restoredHistory.isEmpty()) return
-        val chapterIdsByUrl = chapterRepository.getChapterByMangaId(manga.id).associate { it.url to it.id }
-        val dbHistoryByChapterId = database.historyQueries
-            .getHistoryByMangaId(manga.id)
+        val issueIdsByUrl = issueRepository.getIssueBySeriesId(series.id).associate { it.url to it.id }
+        val dbHistoryByIssueId = database.historyQueries
+            .getHistoryBySeriesId(series.id)
             .awaitAsList()
-            .associateBy { it.chapter_id }
+            .associateBy { it.issue_id }
 
         val toUpdate = restoredHistory
-            // Chapter doesn't exist; skip
-            .filter { it.chapterUrl in chapterIdsByUrl }
-            // A backup of a library that still had duplicate chapters carries a history entry for
-            // each copy; they are one chapter now, read as late as any copy and for as long as all
-            .groupBy { chapterIdsByUrl.getValue(it.chapterUrl) }
-            .map { (chapterId, copies) ->
+            // Issue doesn't exist; skip
+            .filter { it.issueUrl in issueIdsByUrl }
+            // A backup of a library that still had duplicate issues carries a history entry for
+            // each copy; they are one issue now, read as late as any copy and for as long as all
+            .groupBy { issueIdsByUrl.getValue(it.issueUrl) }
+            .map { (issueId, copies) ->
                 val readAt = copies.mapNotNull { it.readAt }.maxOrNull()
                 val readDuration = copies.sumOf { it.readDuration }
-                val dbHistory = dbHistoryByChapterId[chapterId]
+                val dbHistory = dbHistoryByIssueId[issueId]
                     // New history entry
-                    ?: return@map Triple(chapterId, readAt, readDuration)
+                    ?: return@map Triple(issueId, readAt, readDuration)
 
                 // Update history entry
                 Triple(
-                    chapterId,
+                    issueId,
                     listOfNotNull(readAt, dbHistory.read_at).maxOrNull(),
                     max(readDuration, dbHistory.read_duration) - dbHistory.read_duration,
                 )
             }
 
-        toUpdate.forEach { (chapterId, readAt, readDuration) ->
-            database.historyQueries.upsert(chapterId = chapterId, readAt = readAt, readDuration = readDuration)
+        toUpdate.forEach { (issueId, readAt, readDuration) ->
+            database.historyQueries.upsert(issueId = issueId, readAt = readAt, readDuration = readDuration)
         }
     }
 
-    private suspend fun restoreExcludedScanlators(manga: Manga, excludedScanlators: List<String>) {
-        excludedScanlators.forEach { database.excluded_scanlatorQueries.insert(manga.id, it) }
+    private suspend fun restoreExcludedScanlators(series: Series, excludedScanlators: List<String>) {
+        excludedScanlators.forEach { database.excluded_scanlatorQueries.insert(series.id, it) }
     }
 }

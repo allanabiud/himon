@@ -25,9 +25,9 @@ import eu.kanade.presentation.more.settings.screen.debug.WorkerInfoScreen
 import eu.kanade.tachiyomi.ui.browse.extension.ExtensionFilterScreen
 import eu.kanade.tachiyomi.ui.browse.extension.details.ExtensionDetailsScreen
 import eu.kanade.tachiyomi.ui.browse.extension.details.SourcePreferencesScreen
-import eu.kanade.tachiyomi.ui.browse.migration.manga.MigrateMangaScreen
 import eu.kanade.tachiyomi.ui.browse.migration.search.MigrateSearchScreen
 import eu.kanade.tachiyomi.ui.browse.migration.search.MigrateSourceSearchScreen
+import eu.kanade.tachiyomi.ui.browse.migration.series.MigrateSeriesScreen
 import eu.kanade.tachiyomi.ui.browse.source.SourcesFilterScreen
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceScreen
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.GlobalSearchScreen
@@ -35,10 +35,10 @@ import eu.kanade.tachiyomi.ui.category.CategoryScreen
 import eu.kanade.tachiyomi.ui.download.DownloadQueueScreen
 import eu.kanade.tachiyomi.ui.history.HistoryScreen
 import eu.kanade.tachiyomi.ui.home.HomeScreen
-import eu.kanade.tachiyomi.ui.manga.MangaScreen
-import eu.kanade.tachiyomi.ui.manga.notes.MangaNotesScreen
 import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.OnboardingScreen
+import eu.kanade.tachiyomi.ui.series.SeriesScreen
+import eu.kanade.tachiyomi.ui.series.notes.SeriesNotesScreen
 import eu.kanade.tachiyomi.ui.stats.StatsScreen
 import eu.kanade.tachiyomi.ui.updates.UpdatesScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
@@ -56,12 +56,12 @@ fun EntryProviderScope<NavKey>.appEntries() {
         }
     }
 
-    entry<MangaNotesRoute> { route ->
-        MangaNotesScreen(route.mangaId)
+    entry<SeriesNotesRoute> { route ->
+        SeriesNotesScreen(route.seriesId)
     }
-    entry<MangaRoute> { route ->
+    entry<SeriesRoute> { route ->
         LocalAssistContentManager.current.Provide(route) {
-            MangaScreen(route.mangaId, route.fromSource)
+            SeriesScreen(route.seriesId, route.fromSource)
         }
     }
 
@@ -87,20 +87,20 @@ fun EntryProviderScope<NavKey>.appEntries() {
     entry<ExtensionFilterRoute> {
         ExtensionFilterScreen()
     }
-    entry<MigrateMangaRoute> { route ->
-        MigrateMangaScreen(route.sourceId)
+    entry<MigrateSeriesRoute> { route ->
+        MigrateSeriesScreen(route.sourceId)
     }
     entry<MigrateSearchRoute> { route ->
-        MigrateSearchScreen(route.mangaId)
+        MigrateSearchScreen(route.seriesId)
     }
     entry<MigrateSourceSearchRoute> { route ->
-        MigrateSourceSearchScreen(route.currentMangaId, route.sourceId, route.query)
+        MigrateSourceSearchScreen(route.currentSeriesId, route.sourceId, route.query)
     }
     entry<MigrationConfigRoute> { route ->
-        MigrationConfigScreen(route.mangaIds)
+        MigrationConfigScreen(route.seriesIds)
     }
     entry<MigrationListRoute> { route ->
-        MigrationListScreen(route.mangaIds, route.extraSearchQuery)
+        MigrationListScreen(route.seriesIds, route.extraSearchQuery)
     }
     entry<SourcesFilterRoute> {
         SourcesFilterScreen()

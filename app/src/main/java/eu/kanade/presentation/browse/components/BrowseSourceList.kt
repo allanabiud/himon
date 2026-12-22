@@ -8,40 +8,40 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
-import eu.kanade.presentation.library.components.CommonMangaItemDefaults
-import eu.kanade.presentation.library.components.MangaListItem
+import eu.kanade.presentation.library.components.CommonSeriesItemDefaults
+import eu.kanade.presentation.library.components.SeriesListItem
 import kotlinx.coroutines.flow.StateFlow
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesCover
 import tachiyomi.presentation.core.util.plus
 
 @Composable
 fun BrowseSourceList(
-    mangaList: LazyPagingItems<StateFlow<Manga>>,
+    seriesList: LazyPagingItems<StateFlow<Series>>,
     contentPadding: PaddingValues,
-    onMangaClick: (Manga) -> Unit,
-    onMangaLongClick: (Manga) -> Unit,
+    onSeriesClick: (Series) -> Unit,
+    onSeriesLongClick: (Series) -> Unit,
 ) {
     LazyColumn(
         contentPadding = contentPadding + PaddingValues(vertical = 8.dp),
     ) {
         item {
-            if (mangaList.loadState.prepend is LoadState.Loading) {
+            if (seriesList.loadState.prepend is LoadState.Loading) {
                 BrowseSourceLoadingItem()
             }
         }
 
-        items(count = mangaList.itemCount) { index ->
-            val manga by mangaList[index]?.collectAsState() ?: return@items
+        items(count = seriesList.itemCount) { index ->
+            val series by seriesList[index]?.collectAsState() ?: return@items
             BrowseSourceListItem(
-                manga = manga,
-                onClick = { onMangaClick(manga) },
-                onLongClick = { onMangaLongClick(manga) },
+                series = series,
+                onClick = { onSeriesClick(series) },
+                onLongClick = { onSeriesLongClick(series) },
             )
         }
 
         item {
-            if (mangaList.loadState.refresh is LoadState.Loading || mangaList.loadState.append is LoadState.Loading) {
+            if (seriesList.loadState.refresh is LoadState.Loading || seriesList.loadState.append is LoadState.Loading) {
                 BrowseSourceLoadingItem()
             }
         }
@@ -50,22 +50,22 @@ fun BrowseSourceList(
 
 @Composable
 private fun BrowseSourceListItem(
-    manga: Manga,
+    series: Series,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
-    MangaListItem(
-        title = manga.title,
-        coverData = MangaCover(
-            mangaId = manga.id,
-            sourceId = manga.source,
-            isMangaFavorite = manga.favorite,
-            url = manga.thumbnailUrl,
-            lastModified = manga.coverLastModified,
+    SeriesListItem(
+        title = series.title,
+        coverData = SeriesCover(
+            seriesId = series.id,
+            sourceId = series.source,
+            isSeriesFavorite = series.favorite,
+            url = series.thumbnailUrl,
+            lastModified = series.coverLastModified,
         ),
-        coverAlpha = if (manga.favorite) CommonMangaItemDefaults.BrowseFavoriteCoverAlpha else 1f,
+        coverAlpha = if (series.favorite) CommonSeriesItemDefaults.BrowseFavoriteCoverAlpha else 1f,
         badge = {
-            InLibraryBadge(enabled = manga.favorite)
+            InLibraryBadge(enabled = series.favorite)
         },
         onLongClick = onLongClick,
         onClick = onClick,

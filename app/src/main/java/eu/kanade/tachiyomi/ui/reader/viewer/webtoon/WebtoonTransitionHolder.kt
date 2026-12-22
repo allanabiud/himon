@@ -6,13 +6,13 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.LinearLayout
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderTransitionView
 import eu.kanade.tachiyomi.ui.reader.viewer.transitionDownloadState
 import eu.kanade.tachiyomi.util.system.dpToPx
 
 /**
- * Holder of the webtoon viewer that contains a chapter transition.
+ * Holder of the webtoon viewer that contains an issue transition.
  */
 class WebtoonTransitionHolder(
     val layout: LinearLayout,
@@ -36,15 +36,15 @@ class WebtoonTransitionHolder(
     /**
      * Binds the given [transition] with this view holder.
      */
-    fun bind(transition: ChapterTransition) {
+    fun bind(transition: IssueTransition) {
         transitionView.bind(
             transition = transition,
             downloadState = viewer.downloadManager.transitionDownloadState(
                 transition,
-                viewer.activity.viewModel.manga,
+                viewer.activity.viewModel.series,
                 viewer.activity.viewModel.source,
             ),
-            onRetry = viewer.activity::requestPreloadChapter,
+            onRetry = viewer.activity::requestPreloadIssue,
             statusPadding = PaddingValues(vertical = 16.dp),
         )
     }

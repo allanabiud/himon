@@ -9,7 +9,7 @@ open class ReaderPage(
     var stream: (() -> InputStream)? = null,
 ) : Page(index, imageUrl) {
 
-    open lateinit var chapter: ReaderChapter
+    open lateinit var issue: ReaderIssue
 
     /** Set by a viewer before the download; filled during [Page.State.DownloadImage]. */
     @Volatile

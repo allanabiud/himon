@@ -38,22 +38,22 @@ class CategoryRepositoryImpl(
             .subscribeToList()
     }
 
-    override suspend fun getCategoriesByMangaId(mangaId: Long): List<Category> {
+    override suspend fun getCategoriesBySeriesId(seriesId: Long): List<Category> {
         return database.categoryQueries
-            .getCategoriesByMangaId(mangaId, ::mapCategory)
+            .getCategoriesBySeriesId(seriesId, ::mapCategory)
             .awaitAsList()
     }
 
-    override fun getCategoriesByMangaIdAsFlow(mangaId: Long): Flow<List<Category>> {
+    override fun getCategoriesBySeriesIdAsFlow(seriesId: Long): Flow<List<Category>> {
         return database.categoryQueries
-            .getCategoriesByMangaId(mangaId, ::mapCategory)
+            .getCategoriesBySeriesId(seriesId, ::mapCategory)
             .subscribeToList()
     }
 
-    override suspend fun getCategoriesByMangaIds(mangaIds: List<Long>): Map<Long, List<Category>> {
+    override suspend fun getCategoriesBySeriesIds(seriesIds: List<Long>): Map<Long, List<Category>> {
         return database.categoryQueries
-            .getCategoriesByMangaIds(mangaIds) { mangaId, id, name, order, flags ->
-                mangaId to mapCategory(id, name, order, flags)
+            .getCategoriesBySeriesIds(seriesIds) { seriesId, id, name, order, flags ->
+                seriesId to mapCategory(id, name, order, flags)
             }
             .awaitAsList()
             .groupBy({ it.first }, { it.second })

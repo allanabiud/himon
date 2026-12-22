@@ -8,7 +8,7 @@ import eu.kanade.tachiyomi.util.storage.DiskUtil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import mihon.core.metro.AppCoroutineScope
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -62,11 +62,11 @@ class CoverCache(
     /**
      * Returns the cover from cache.
      *
-     * @param mangaThumbnailUrl thumbnail url for the manga.
+     * @param seriesThumbnailUrl thumbnail url for the series.
      * @return cover image.
      */
-    fun getCoverFile(mangaThumbnailUrl: String?): File? {
-        return mangaThumbnailUrl?.let {
+    fun getCoverFile(seriesThumbnailUrl: String?): File? {
+        return seriesThumbnailUrl?.let {
             File(cacheDir, DiskUtil.hashKeyForDisk(it))
         }
     }
@@ -74,29 +74,29 @@ class CoverCache(
     /**
      * Returns the custom cover from cache.
      *
-     * @param mangaId the manga id.
+     * @param seriesId the series id.
      * @return cover image.
      */
-    fun getCustomCoverFile(mangaId: Long?): File {
-        return File(customCoverCacheDir, DiskUtil.hashKeyForDisk(mangaId.toString()))
+    fun getCustomCoverFile(seriesId: Long?): File {
+        return File(customCoverCacheDir, DiskUtil.hashKeyForDisk(seriesId.toString()))
     }
 
-    fun hasCustomCover(mangaId: Long?): Boolean {
-        val file = getCustomCoverFile(mangaId)
+    fun hasCustomCover(seriesId: Long?): Boolean {
+        val file = getCustomCoverFile(seriesId)
         if (!customCoversIndexed) return file.exists()
         return synchronized(customCoverNames) { file.name in customCoverNames }
     }
 
     /**
-     * Saves the given stream as the manga's custom cover to cache.
+     * Saves the given stream as the series' custom cover to cache.
      *
-     * @param manga the manga.
+     * @param series the series.
      * @param inputStream the stream to copy.
      * @throws IOException if there's any error.
      */
     @Throws(IOException::class)
-    fun setCustomCoverToCache(manga: Manga, inputStream: InputStream) {
-        val file = getCustomCoverFile(manga.id)
+    fun setCustomCoverToCache(series: Series, inputStream: InputStream) {
+        val file = getCustomCoverFile(series.id)
         file.outputStream().use {
             inputStream.copyTo(it)
         }
@@ -107,34 +107,34 @@ class CoverCache(
     }
 
     /**
-     * Delete the cover files of the manga from the cache.
+     * Delete the cover files of the series from the cache.
      *
-     * @param manga the manga.
+     * @param series the series.
      * @param deleteCustomCover whether the custom cover should be deleted.
      * @return number of files that were deleted.
      */
-    fun deleteFromCache(manga: Manga, deleteCustomCover: Boolean = false): Int {
+    fun deleteFromCache(series: Series, deleteCustomCover: Boolean = false): Int {
         var deleted = 0
 
-        getCoverFile(manga.thumbnailUrl)?.let {
+        getCoverFile(series.thumbnailUrl)?.let {
             if (it.exists() && it.delete()) ++deleted
         }
 
         if (deleteCustomCover) {
-            if (deleteCustomCover(manga.id)) ++deleted
+            if (deleteCustomCover(series.id)) ++deleted
         }
 
         return deleted
     }
 
     /**
-     * Delete custom cover of the manga from the cache
+     * Delete custom cover of the series from the cache
      *
-     * @param mangaId the manga id.
+     * @param seriesId the series id.
      * @return whether the cover was deleted.
      */
-    fun deleteCustomCover(mangaId: Long?): Boolean {
-        val file = getCustomCoverFile(mangaId)
+    fun deleteCustomCover(seriesId: Long?): Boolean {
+        val file = getCustomCoverFile(seriesId)
         val deleted = file.exists() && file.delete()
         synchronized(customCoverNames) {
             customCoverNames.remove(file.name)

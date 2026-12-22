@@ -22,7 +22,7 @@ import java.util.regex.Pattern
 import mihon.icons.materialsymbols.R as MaterialSymbolsR
 
 /**
- * DownloadNotifier is used to show notifications when downloading one or multiple chapters.
+ * DownloadNotifier is used to show notifications when downloading one or multiple issues.
  *
  * @param context context of application
  */
@@ -59,8 +59,8 @@ class DownloadNotifier(
      * those can only be dismissed by the user.
      */
     fun dismissProgress() {
-        context.cancelNotification(Notifications.ID_DOWNLOAD_CHAPTER_PROGRESS)
-        context.cancelNotification(Notifications.ID_DOWNLOAD_CHAPTER_PAUSED)
+        context.cancelNotification(Notifications.ID_DOWNLOAD_ISSUE_PROGRESS)
+        context.cancelNotification(Notifications.ID_DOWNLOAD_ISSUE_PAUSED)
     }
 
     private var lastProgressNotificationTime = 0L
@@ -82,7 +82,7 @@ class DownloadNotifier(
 
         with(progressNotificationBuilder) {
             if (!isDownloading) {
-                context.cancelNotification(Notifications.ID_DOWNLOAD_CHAPTER_PAUSED)
+                context.cancelNotification(Notifications.ID_DOWNLOAD_ISSUE_PAUSED)
                 setSmallIcon(android.R.drawable.stat_sys_download)
                 clearActions()
                 // Open download manager when clicked
@@ -97,7 +97,7 @@ class DownloadNotifier(
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
                     context.stringResource(MR.strings.action_show_manga),
-                    NotificationReceiver.openEntryPendingActivity(context, download.manga.id),
+                    NotificationReceiver.openEntryPendingActivity(context, download.series.id),
                 )
             }
 
@@ -111,20 +111,20 @@ class DownloadNotifier(
                 setContentTitle(downloadingProgressText)
                 setContentText(null)
             } else {
-                val title = download.manga.title.chop(15)
+                val title = download.series.title.chop(15)
                 val quotedTitle = Pattern.quote(title)
-                val chapter = download.chapter.name.replaceFirst(
+                val issue = download.issue.name.replaceFirst(
                     "$quotedTitle[\\s]*[-]*[\\s]*".toRegex(RegexOption.IGNORE_CASE),
                     "",
                 )
-                setContentTitle("$title - $chapter".chop(30))
+                setContentTitle("$title - $issue".chop(30))
                 setContentText(downloadingProgressText)
             }
 
             setProgress(download.pages!!.size, download.downloadedImages, false)
             setOngoing(true)
 
-            show(Notifications.ID_DOWNLOAD_CHAPTER_PROGRESS)
+            show(Notifications.ID_DOWNLOAD_ISSUE_PROGRESS)
         }
     }
 
@@ -135,7 +135,7 @@ class DownloadNotifier(
         // The progress id belongs to the download worker's foreground service, which takes the
         // notification with it when the worker stops
         context.notify(
-            Notifications.ID_DOWNLOAD_CHAPTER_PAUSED,
+            Notifications.ID_DOWNLOAD_ISSUE_PAUSED,
             Notifications.CHANNEL_DOWNLOADER_PROGRESS,
         ) {
             setContentTitle(context.stringResource(MR.strings.chapter_paused))
@@ -179,12 +179,12 @@ class DownloadNotifier(
      *
      * @param reason the text to show.
      * @param timeout duration after which to automatically dismiss the notification.
-     * @param mangaId the id of the entry being warned about
+     * @param seriesId the id of the entry being warned about
      * Only works on Android 8+.
      */
-    fun onWarning(reason: String, timeout: Long? = null, contentIntent: PendingIntent? = null, mangaId: Long? = null) {
+    fun onWarning(reason: String, timeout: Long? = null, contentIntent: PendingIntent? = null, seriesId: Long? = null) {
         context.notify(
-            Notifications.ID_DOWNLOAD_CHAPTER_ERROR,
+            Notifications.ID_DOWNLOAD_ISSUE_ERROR,
             Notifications.CHANNEL_DOWNLOADER_ERROR,
         ) {
             setContentTitle(context.stringResource(MR.strings.download_notifier_downloader_title))
@@ -192,11 +192,11 @@ class DownloadNotifier(
             setSmallIcon(MaterialSymbolsR.drawable.rounded_filled_warning)
             setAutoCancel(true)
             setContentIntent(NotificationHandler.openDownloadManagerPendingActivity(context))
-            if (mangaId != null) {
+            if (seriesId != null) {
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
                     context.stringResource(MR.strings.action_show_manga),
-                    NotificationReceiver.openEntryPendingActivity(context, mangaId),
+                    NotificationReceiver.openEntryPendingActivity(context, seriesId),
                 )
             }
             timeout?.let { setTimeoutAfter(it) }
@@ -212,26 +212,26 @@ class DownloadNotifier(
      * being overwritten.
      *
      * @param error string containing error information.
-     * @param chapter string containing chapter title.
-     * @param mangaId the id of the entry that the error occurred on
+     * @param issue string containing issue title.
+     * @param seriesId the id of the entry that the error occurred on
      */
-    fun onError(error: String? = null, chapter: String? = null, mangaTitle: String? = null, mangaId: Long? = null) {
+    fun onError(error: String? = null, issue: String? = null, seriesTitle: String? = null, seriesId: Long? = null) {
         // Create notification
         context.notify(
-            Notifications.ID_DOWNLOAD_CHAPTER_ERROR,
+            Notifications.ID_DOWNLOAD_ISSUE_ERROR,
             Notifications.CHANNEL_DOWNLOADER_ERROR,
         ) {
             setContentTitle(
-                mangaTitle?.plus(": $chapter") ?: context.stringResource(MR.strings.download_notifier_downloader_title),
+                seriesTitle?.plus(": $issue") ?: context.stringResource(MR.strings.download_notifier_downloader_title),
             )
             setContentText(error ?: context.stringResource(MR.strings.download_notifier_unknown_error))
             setSmallIcon(MaterialSymbolsR.drawable.rounded_filled_warning)
             setContentIntent(NotificationHandler.openDownloadManagerPendingActivity(context))
-            if (mangaId != null) {
+            if (seriesId != null) {
                 addAction(
                     MaterialSymbolsR.drawable.rounded_book,
                     context.stringResource(MR.strings.action_show_manga),
-                    NotificationReceiver.openEntryPendingActivity(context, mangaId),
+                    NotificationReceiver.openEntryPendingActivity(context, seriesId),
                 )
             }
         }

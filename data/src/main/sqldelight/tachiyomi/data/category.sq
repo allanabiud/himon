@@ -26,21 +26,21 @@ SELECT id, name, `order`, flags
 FROM category
 ORDER BY `order`;
 
-getCategoriesByMangaId:
+getCategoriesBySeriesId:
 SELECT C.id, C.name, C.`order`, C.flags
 FROM category C
-JOIN manga_category MC
+JOIN series_category MC
 ON C.id = MC.category_id
-WHERE MC.manga_id = :mangaId
+WHERE MC.series_id = :seriesId
 ORDER BY C.`order`;
 
-getCategoriesByMangaIds:
-SELECT MC.manga_id, C.id, C.name, C.`order`, C.flags
+getCategoriesBySeriesIds:
+SELECT MC.series_id, C.id, C.name, C.`order`, C.flags
 FROM category C
-JOIN manga_category MC
+JOIN series_category MC
 ON C.id = MC.category_id
-WHERE MC.manga_id IN :mangaIds
-ORDER BY MC.manga_id, C.`order`;
+WHERE MC.series_id IN :seriesIds
+ORDER BY MC.series_id, C.`order`;
 
 insert:
 -- The position is taken inside the insert, so two categories created at once cannot claim the same one

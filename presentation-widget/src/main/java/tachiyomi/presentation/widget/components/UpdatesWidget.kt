@@ -65,7 +65,7 @@ fun UpdatesWidget(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            coverRow.forEach { (mangaId, cover) ->
+                            coverRow.forEach { (seriesId, cover) ->
                                 Box(
                                     modifier = GlanceModifier
                                         .padding(horizontal = 3.dp),
@@ -75,15 +75,15 @@ fun UpdatesWidget(
                                         context,
                                         Class.forName(Constants.MAIN_ACTIVITY),
                                     ).apply {
-                                        action = Constants.SHORTCUT_MANGA
-                                        putExtra(Constants.MANGA_EXTRA, mangaId)
+                                        action = Constants.SHORTCUT_SERIES
+                                        putExtra(Constants.SERIES_EXTRA, seriesId)
                                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
                                         // https://issuetracker.google.com/issues/238793260
-                                        addCategory(mangaId.toString())
+                                        addCategory(seriesId.toString())
                                     }
-                                    UpdatesMangaCover(
+                                    UpdatesSeriesCover(
                                         cover = cover,
                                         modifier = GlanceModifier.clickable(actionStartActivity(intent)),
                                     )

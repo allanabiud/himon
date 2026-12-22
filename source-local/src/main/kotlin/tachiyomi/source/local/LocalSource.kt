@@ -33,7 +33,7 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.core.metadata.comicinfo.COMIC_INFO_FILE
 import tachiyomi.core.metadata.comicinfo.ComicInfo
 import tachiyomi.core.metadata.comicinfo.copyFromComicInfo
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.i18n.MR
 import tachiyomi.source.local.image.LocalCoverManager
 import tachiyomi.source.local.io.Archive
@@ -132,7 +132,7 @@ class LocalSource(
 
         // Augment details based on metadata files
         try {
-            val directory = fileSystem.getMangaDirectory(series.key) ?: error("${series.key} is not a valid directory")
+            val directory = fileSystem.getSeriesDirectory(series.key) ?: error("${series.key} is not a valid directory")
             val files = directory.listFiles().orEmpty()
 
             val comicInfoFile = files.firstOrNull { it.name == COMIC_INFO_FILE }
@@ -147,7 +147,7 @@ class LocalSource(
 
                 // Copy ComicInfo.xml from an issue's archive to top level if found
                 noXmlFile == null -> {
-                    val copiedFile = copyComicInfoFileFromChapters(files.filter(Archive::isSupported), directory)
+                    val copiedFile = copyComicInfoFileFromIssues(files.filter(Archive::isSupported), directory)
                     if (copiedFile != null) {
                         series.copyFromComicInfo(parseComicInfo(copiedFile.openInputStream()))
                     } else {
@@ -161,19 +161,19 @@ class LocalSource(
         }
     }
 
-    private fun <T> getComicInfoForChapter(chapter: UniFile, block: (InputStream) -> T): T? {
-        return if (chapter.isDirectory) {
-            chapter.findFile(COMIC_INFO_FILE)?.openInputStream()?.use(block)
+    private fun <T> getComicInfoForIssue(issue: UniFile, block: (InputStream) -> T): T? {
+        return if (issue.isDirectory) {
+            issue.findFile(COMIC_INFO_FILE)?.openInputStream()?.use(block)
         } else {
-            chapter.archiveReader(context).use { reader ->
+            issue.archiveReader(context).use { reader ->
                 reader.getInputStream(COMIC_INFO_FILE)?.use(block)
             }
         }
     }
 
-    private fun copyComicInfoFileFromChapters(chapterArchives: List<UniFile>, folder: UniFile): UniFile? {
-        for (chapter in chapterArchives) {
-            val file = getComicInfoForChapter(chapter) f@{ stream ->
+    private fun copyComicInfoFileFromIssues(issueArchives: List<UniFile>, folder: UniFile): UniFile? {
+        for (issue in issueArchives) {
+            val file = getComicInfoForIssue(issue) f@{ stream ->
                 return@f copyComicInfoFile(stream, folder)
             }
             if (file != null) return file
@@ -196,7 +196,7 @@ class LocalSource(
     }
 
     private fun getIssues(series: SourceSeries): List<SourceIssue> {
-        val issues = fileSystem.getFilesInMangaDirectory(series.key)
+        val issues = fileSystem.getFilesInSeriesDirectory(series.key)
             // Only keep supported formats
             .filterNot { it.name.orEmpty().startsWith('.') }
             .filter { it.isDirectory || Archive.isSupported(it) || it.extension.equals("epub", true) }
@@ -210,7 +210,7 @@ class LocalSource(
                         if (format is Format.Epub) {
                             format.file.epubReader(context).use { it.fillMetadata(series, this) }
                         } else {
-                            getComicInfoForChapter(file) { copyFromComicInfo(parseComicInfo(it)) }
+                            getComicInfoForIssue(file) { copyFromComicInfo(parseComicInfo(it)) }
                         }
                     } catch (e: Exception) {
                         logcat(LogPriority.ERROR, e) { "Failed to read metadata for ${file.name}" }
@@ -231,10 +231,10 @@ class LocalSource(
 
     fun getFormat(issueKey: String): Format {
         try {
-            val (mangaDirName, chapterName) = issueKey.split('/', limit = 2)
+            val (seriesDirName, issueName) = issueKey.split('/', limit = 2)
             return fileSystem.getBaseDirectory()
-                ?.findFile(mangaDirName)
-                ?.findFile(chapterName)
+                ?.findFile(seriesDirName)
+                ?.findFile(issueName)
                 ?.let(Format.Companion::valueOf)
                 ?: throw Exception(context.stringResource(MR.strings.chapter_not_found))
         } catch (e: Format.UnknownFormatException) {
@@ -293,7 +293,7 @@ class LocalSource(
     }
 }
 
-fun Manga.isLocal(): Boolean = source == LocalSource.ID
+fun Series.isLocal(): Boolean = source == LocalSource.ID
 
 fun Source.isLocal(): Boolean = id == LocalSource.ID
 

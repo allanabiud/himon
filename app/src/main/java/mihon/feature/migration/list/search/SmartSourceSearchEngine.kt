@@ -4,22 +4,22 @@ import app.himon.source.Source
 import app.himon.source.model.SourceSeries
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.source.model.toManga
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.source.model.toSeries
 
 class SmartSourceSearchEngine(extraSearchParams: String?) : BaseSmartSearchEngine<SourceSeries>(extraSearchParams) {
 
     override fun getTitle(result: SourceSeries) = result.title
 
-    suspend fun regularSearch(source: Source, title: String): Manga? {
+    suspend fun regularSearch(source: Source, title: String): Series? {
         return regularSearch(makeSearchAction(source), title).let {
-            it?.toManga(source.id)
+            it?.toSeries(source.id)
         }
     }
 
-    suspend fun deepSearch(source: Source, title: String): Manga? {
+    suspend fun deepSearch(source: Source, title: String): Series? {
         return deepSearch(makeSearchAction(source), title).let {
-            it?.toManga(source.id)
+            it?.toSeries(source.id)
         }
     }
 

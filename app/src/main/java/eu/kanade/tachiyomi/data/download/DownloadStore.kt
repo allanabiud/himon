@@ -9,9 +9,9 @@ import eu.kanade.tachiyomi.data.download.model.Download
 import eu.kanade.tachiyomi.source.isOnline
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import tachiyomi.domain.chapter.interactor.GetChapter
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.interactor.GetIssue
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 
 /**
@@ -23,8 +23,8 @@ class DownloadStore(
     context: Context,
     private val sourceManager: SourceManager,
     private val json: Json,
-    private val getManga: GetManga,
-    private val getChapter: GetChapter,
+    private val getSeries: GetSeries,
+    private val getIssue: GetIssue,
 ) {
 
     /**
@@ -85,7 +85,7 @@ class DownloadStore(
      * @param download the download.
      */
     private fun getKey(download: Download): String {
-        return download.chapter.id.toString()
+        return download.issue.id.toString()
     }
 
     /**
@@ -99,14 +99,14 @@ class DownloadStore(
 
         val downloads = mutableListOf<Download>()
         if (objs.isNotEmpty()) {
-            val cachedManga = mutableMapOf<Long, Manga?>()
-            for ((mangaId, chapterId) in objs) {
-                val manga = cachedManga.getOrPut(mangaId) {
-                    getManga.await(mangaId)
+            val cachedSeries = mutableMapOf<Long, Series?>()
+            for ((seriesId, issueId) in objs) {
+                val series = cachedSeries.getOrPut(seriesId) {
+                    getSeries.await(seriesId)
                 } ?: continue
-                val source = sourceManager.get(manga.source) ?.takeIf { it.isOnline() } ?: continue
-                val chapter = getChapter.await(chapterId) ?: continue
-                downloads.add(Download(source, manga, chapter))
+                val source = sourceManager.get(series.source) ?.takeIf { it.isOnline() } ?: continue
+                val issue = getIssue.await(issueId) ?: continue
+                downloads.add(Download(source, series, issue))
             }
         }
 
@@ -121,7 +121,7 @@ class DownloadStore(
      * @param download the download to serialize.
      */
     private fun serialize(download: Download): String {
-        val obj = DownloadObject(download.manga.id, download.chapter.id, counter++)
+        val obj = DownloadObject(download.series.id, download.issue.id, counter++)
         return json.encodeToString(obj)
     }
 
@@ -142,9 +142,9 @@ class DownloadStore(
 /**
  * Class used for download serialization
  *
- * @param mangaId the id of the manga.
- * @param chapterId the id of the chapter.
+ * @param seriesId the id of the series.
+ * @param issueId the id of the issue.
  * @param order the order of the download in the queue.
  */
 @Serializable
-private data class DownloadObject(val mangaId: Long, val chapterId: Long, val order: Int)
+private data class DownloadObject(val seriesId: Long, val issueId: Long, val order: Int)

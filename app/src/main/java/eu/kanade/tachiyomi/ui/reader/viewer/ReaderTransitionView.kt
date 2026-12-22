@@ -9,8 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.AbstractComposeView
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 
 /**
  * [ReaderTransitionPage] for the view-based viewers, in the theme of its reader-themed [context].
@@ -25,9 +25,9 @@ class ReaderTransitionView @JvmOverloads constructor(context: Context, attrs: At
     }
 
     fun bind(
-        transition: ChapterTransition,
+        transition: IssueTransition,
         downloadState: TransitionDownloadState?,
-        onRetry: (ReaderChapter) -> Unit,
+        onRetry: (ReaderIssue) -> Unit,
         onButtonPressChange: (pressed: Boolean) -> Unit = {},
         statusPadding: PaddingValues = PaddingValues(),
     ) {
@@ -50,9 +50,9 @@ class ReaderTransitionView @JvmOverloads constructor(context: Context, attrs: At
     }
 
     private data class Data(
-        val transition: ChapterTransition,
+        val transition: IssueTransition,
         val downloadState: TransitionDownloadState?,
-        val onRetry: (ReaderChapter) -> Unit,
+        val onRetry: (ReaderIssue) -> Unit,
         val onButtonPressChange: (pressed: Boolean) -> Unit,
         val statusPadding: PaddingValues,
     )

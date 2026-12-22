@@ -4,7 +4,7 @@ import android.content.Context
 import android.net.Uri
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.backup.models.Backup
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
+import eu.kanade.tachiyomi.data.backup.models.BackupSeries
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.protobuf.ProtoBuf
@@ -40,7 +40,7 @@ class BackupDecoder(
     /**
      * Decode the entries of a potentially-gzipped backup one at a time.
      */
-    fun decodeEntries(uri: Uri): Flow<BackupManga> = flow {
+    fun decodeEntries(uri: Uri): Flow<BackupSeries> = flow {
         read(uri) { reader ->
             while (orInvalid { reader.nextEntry() }) {
                 emit(orInvalid { reader.readEntry() })

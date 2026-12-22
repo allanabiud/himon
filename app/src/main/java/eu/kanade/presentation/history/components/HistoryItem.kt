@@ -20,9 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import eu.kanade.presentation.manga.components.MangaCover
+import eu.kanade.presentation.series.components.SeriesCover
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
-import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.util.formatIssueNumber
 import eu.kanade.tachiyomi.util.lang.toTimestampString
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Delete
@@ -53,7 +53,7 @@ fun HistoryItem(
             .padding(horizontal = MaterialTheme.padding.medium, vertical = MaterialTheme.padding.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MangaCover.Book(
+        SeriesCover.Book(
             modifier = Modifier.fillMaxHeight(),
             data = history.coverData,
             onClick = onClickCover,
@@ -75,10 +75,10 @@ fun HistoryItem(
                 history.readAt?.toTimestampString(timeFormatter) ?: ""
             }
             Text(
-                text = if (history.chapterNumber > -1) {
+                text = if (history.issueNumber > -1) {
                     stringResource(
                         MR.strings.recent_manga_time,
-                        formatChapterNumber(history.chapterNumber),
+                        formatIssueNumber(history.issueNumber),
                         readAt,
                     )
                 } else {
@@ -89,7 +89,7 @@ fun HistoryItem(
             )
         }
 
-        if (!history.coverData.isMangaFavorite) {
+        if (!history.coverData.isSeriesFavorite) {
             IconButton(onClick = onClickFavorite) {
                 Icon(
                     imageVector = MaterialSymbols.Rounded.Favorite,

@@ -11,6 +11,6 @@ sealed interface StatsScreenState {
     data class Success(
         val overview: StatsData.Overview,
         val titles: StatsData.Titles,
-        val chapters: StatsData.Chapters,
+        val issues: StatsData.Issues,
     ) : StatsScreenState
 }

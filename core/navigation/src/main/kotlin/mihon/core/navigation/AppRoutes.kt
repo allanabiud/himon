@@ -13,11 +13,11 @@ data class WebViewRoute(
 ) : NavKey
 
 @Serializable
-data class MangaNotesRoute(val mangaId: Long) : NavKey
+data class SeriesNotesRoute(val seriesId: Long) : NavKey
 
 @Serializable
-data class MangaRoute(
-    val mangaId: Long,
+data class SeriesRoute(
+    val seriesId: Long,
     val fromSource: Boolean = false,
 ) : NavKey
 
@@ -46,26 +46,26 @@ data class ExtensionDetailsRoute(val pkgName: String) : NavKey
 data object ExtensionFilterRoute : NavKey
 
 @Serializable
-data class MigrateMangaRoute(val sourceId: Long) : NavKey
+data class MigrateSeriesRoute(val sourceId: Long) : NavKey
 
 @Serializable
-data class MigrateSearchRoute(val mangaId: Long) : NavKey
+data class MigrateSearchRoute(val seriesId: Long) : NavKey
 
 @Serializable
 data class MigrateSourceSearchRoute(
-    val currentMangaId: Long,
+    val currentSeriesId: Long,
     val sourceId: Long,
     val query: String?,
 ) : NavKey
 
 @Serializable
-data class MigrationConfigRoute(val mangaIds: Collection<Long>) : NavKey {
-    constructor(mangaId: Long) : this(listOf(mangaId))
+data class MigrationConfigRoute(val seriesIds: Collection<Long>) : NavKey {
+    constructor(seriesId: Long) : this(listOf(seriesId))
 }
 
 @Serializable
 data class MigrationListRoute(
-    val mangaIds: Collection<Long>,
+    val seriesIds: Collection<Long>,
     val extraSearchQuery: String?,
 ) : NavKey
 

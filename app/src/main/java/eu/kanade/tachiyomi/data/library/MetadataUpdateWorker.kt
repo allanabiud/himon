@@ -25,11 +25,11 @@ import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import mihon.app.di.AppGraph
 import mihon.core.metro.metroGraph
-import mihon.domain.source.interactor.UpdateMangaFromRemote
+import mihon.domain.source.interactor.UpdateSeriesFromRemote
 import tachiyomi.core.common.util.system.logcat
-import tachiyomi.domain.library.model.LibraryManga
-import tachiyomi.domain.manga.interactor.GetLibraryManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.library.model.LibrarySeries
+import tachiyomi.domain.series.interactor.GetLibrarySeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.concurrent.atomics.AtomicInt
@@ -44,20 +44,20 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
 
     @Inject private lateinit var sourceManager: SourceManager
 
-    @Inject private lateinit var getLibraryManga: GetLibraryManga
+    @Inject private lateinit var getLibrarySeries: GetLibrarySeries
 
-    @Inject private lateinit var updateMangaFromRemote: UpdateMangaFromRemote
+    @Inject private lateinit var updateSeriesFromRemote: UpdateSeriesFromRemote
 
     @Inject private lateinit var notifier: LibraryUpdateNotifier
 
-    private var mangaToUpdate: List<LibraryManga> = mutableListOf()
+    private var seriesToUpdate: List<LibrarySeries> = mutableListOf()
 
     override suspend fun doWork(): Result {
         graph.inject(this)
 
         setForegroundSafely()
 
-        addMangaToQueue()
+        addSeriesToQueue()
 
         return withContext(Dispatchers.IO) {
             try {
@@ -90,38 +90,38 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
     }
 
     /**
-     * Adds list of manga to be updated.
+     * Adds list of series to be updated.
      */
-    private suspend fun addMangaToQueue() {
-        mangaToUpdate = getLibraryManga.await()
-        notifier.showQueueSizeWarningNotificationIfNeeded(mangaToUpdate)
+    private suspend fun addSeriesToQueue() {
+        seriesToUpdate = getLibrarySeries.await()
+        notifier.showQueueSizeWarningNotificationIfNeeded(seriesToUpdate)
     }
 
     private suspend fun updateMetadata() {
         val semaphore = Semaphore(5)
         val progressCount = AtomicInt(0)
-        val currentlyUpdatingManga = CopyOnWriteArrayList<Manga>()
+        val currentlyUpdatingSeries = CopyOnWriteArrayList<Series>()
 
         coroutineScope {
-            mangaToUpdate.groupBy { it.manga.source }
+            seriesToUpdate.groupBy { it.series.source }
                 .values
-                .map { mangaInSource ->
+                .map { seriesInSource ->
                     async {
                         semaphore.withPermit {
-                            mangaInSource.forEach { libraryManga ->
-                                val manga = libraryManga.manga
+                            seriesInSource.forEach { librarySeries ->
+                                val series = librarySeries.series
                                 ensureActive()
 
                                 withUpdateNotification(
-                                    currentlyUpdatingManga,
+                                    currentlyUpdatingSeries,
                                     progressCount,
-                                    manga,
+                                    series,
                                 ) {
-                                    val source = sourceManager.get(manga.source) ?: return@withUpdateNotification
+                                    val source = sourceManager.get(series.source) ?: return@withUpdateNotification
                                     try {
-                                        updateMangaFromRemote(
+                                        updateSeriesFromRemote(
                                             source = source,
-                                            manga = manga,
+                                            series = series,
                                             fetchDetails = true,
                                         ).getOrThrow()
                                     } catch (e: Throwable) {
@@ -140,30 +140,30 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
     }
 
     private suspend fun withUpdateNotification(
-        updatingManga: CopyOnWriteArrayList<Manga>,
+        updatingSeries: CopyOnWriteArrayList<Series>,
         completed: AtomicInt,
-        manga: Manga,
+        series: Series,
         block: suspend () -> Unit,
     ) = coroutineScope {
         ensureActive()
 
-        updatingManga.add(manga)
+        updatingSeries.add(series)
         notifier.showProgressNotification(
-            updatingManga,
+            updatingSeries,
             completed.load(),
-            mangaToUpdate.size,
+            seriesToUpdate.size,
         )
 
         block()
 
         ensureActive()
 
-        updatingManga.remove(manga)
+        updatingSeries.remove(series)
         completed.fetchAndIncrement()
         notifier.showProgressNotification(
-            updatingManga,
+            updatingSeries,
             completed.load(),
-            mangaToUpdate.size,
+            seriesToUpdate.size,
         )
     }
 
@@ -171,7 +171,7 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
         private const val TAG = "MetadataUpdate"
         private const val WORK_NAME_MANUAL = "MetadataUpdate"
 
-        private const val MANGA_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
+        private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 
         suspend fun startNow(workManager: WorkManager): Boolean {
             if (workManager.isRunning(TAG)) {

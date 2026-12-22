@@ -15,7 +15,7 @@ data class GeneralSettings(
     val doubleTapAnimDuration: Int,
     val volumeKeysEnabled: Boolean,
     val volumeKeysInverted: Boolean,
-    val alwaysShowChapterTransition: Boolean,
+    val alwaysShowIssueTransition: Boolean,
     val navigationOverlayOnStart: Boolean,
 ) {
     val automaticBackground: Boolean

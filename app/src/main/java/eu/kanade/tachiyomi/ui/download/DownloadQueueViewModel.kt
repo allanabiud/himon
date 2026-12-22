@@ -75,19 +75,19 @@ class DownloadQueueViewModel(
     }
 
     /**
-     * Moves all the downloads of the manga of [download] to the top or bottom of the queue.
+     * Moves all the downloads of the series of [download] to the top or bottom of the queue.
      */
     fun moveSeries(download: Download, toTop: Boolean) {
         val (selectedSeries, otherSeries) = state.value
             .flatMap { it.downloads }
-            .partition { it.manga.id == download.manga.id }
+            .partition { it.series.id == download.series.id }
         reorder(if (toTop) selectedSeries + otherSeries else otherSeries + selectedSeries)
     }
 
     fun cancelSeries(download: Download) {
         val allDownloadsForSeries = state.value
             .flatMap { it.downloads }
-            .filter { it.manga.id == download.manga.id }
+            .filter { it.series.id == download.series.id }
         if (allDownloadsForSeries.isNotEmpty()) {
             cancel(allDownloadsForSeries)
         }

@@ -26,9 +26,9 @@ data class LibrarySort(
         data object LastRead : Type(0b00000100)
         data object LastUpdate : Type(0b00001000)
         data object UnreadCount : Type(0b00001100)
-        data object TotalChapters : Type(0b00010000)
-        data object LatestChapter : Type(0b00010100)
-        data object ChapterFetchDate : Type(0b00011000)
+        data object TotalIssues : Type(0b00010000)
+        data object LatestIssue : Type(0b00010100)
+        data object IssueFetchDate : Type(0b00011000)
         data object DateAdded : Type(0b00011100)
 
         // 0b00100000 was used for the tracker score
@@ -74,9 +74,9 @@ data class LibrarySort(
                 Type.LastRead,
                 Type.LastUpdate,
                 Type.UnreadCount,
-                Type.TotalChapters,
-                Type.LatestChapter,
-                Type.ChapterFetchDate,
+                Type.TotalIssues,
+                Type.LatestIssue,
+                Type.IssueFetchDate,
                 Type.DateAdded,
                 Type.Random,
             )
@@ -101,9 +101,9 @@ data class LibrarySort(
                     "LAST_READ" -> Type.LastRead
                     "LAST_MANGA_UPDATE" -> Type.LastUpdate
                     "UNREAD_COUNT" -> Type.UnreadCount
-                    "TOTAL_CHAPTERS" -> Type.TotalChapters
-                    "LATEST_CHAPTER" -> Type.LatestChapter
-                    "CHAPTER_FETCH_DATE" -> Type.ChapterFetchDate
+                    "TOTAL_CHAPTERS" -> Type.TotalIssues
+                    "LATEST_CHAPTER" -> Type.LatestIssue
+                    "CHAPTER_FETCH_DATE" -> Type.IssueFetchDate
                     "DATE_ADDED" -> Type.DateAdded
                     "RANDOM" -> Type.Random
                     else -> Type.Alphabetical
@@ -122,9 +122,9 @@ data class LibrarySort(
             Type.LastRead -> "LAST_READ"
             Type.LastUpdate -> "LAST_MANGA_UPDATE"
             Type.UnreadCount -> "UNREAD_COUNT"
-            Type.TotalChapters -> "TOTAL_CHAPTERS"
-            Type.LatestChapter -> "LATEST_CHAPTER"
-            Type.ChapterFetchDate -> "CHAPTER_FETCH_DATE"
+            Type.TotalIssues -> "TOTAL_CHAPTERS"
+            Type.LatestIssue -> "LATEST_CHAPTER"
+            Type.IssueFetchDate -> "CHAPTER_FETCH_DATE"
             Type.DateAdded -> "DATE_ADDED"
             Type.Random -> "RANDOM"
         }

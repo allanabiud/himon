@@ -320,7 +320,7 @@ data object SettingsAdvancedScreen : SearchableSettings {
                     },
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = libraryPreferences.updateMangaTitles,
+                    preference = libraryPreferences.updateSeriesTitles,
                     title = stringResource(MR.strings.pref_update_library_manga_titles),
                     subtitle = stringResource(MR.strings.pref_update_library_manga_titles_summary),
                 ),
@@ -330,7 +330,7 @@ data object SettingsAdvancedScreen : SearchableSettings {
                     subtitle = stringResource(MR.strings.pref_disallow_non_ascii_filenames_details),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = libraryPreferences.enableChapterNameHash,
+                    preference = libraryPreferences.enableIssueNameHash,
                     title = stringResource(MR.strings.pref_enable_chapter_name_hash),
                     subtitle = stringResource(MR.strings.pref_enable_chapter_name_hash_details),
                 ),

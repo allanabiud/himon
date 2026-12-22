@@ -26,11 +26,11 @@ import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_CHARGING
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_NETWORK_NOT_METERED
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_ONLY_ON_WIFI
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_HAS_UNREAD
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_COMPLETED
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_READ
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MARK_DUPLICATE_CHAPTER_READ_EXISTING
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MARK_DUPLICATE_CHAPTER_READ_NEW
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.MARK_DUPLICATE_ISSUE_READ_EXISTING
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.MARK_DUPLICATE_ISSUE_READ_NEW
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_HAS_UNREAD
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_NON_COMPLETED
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_NON_READ
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
@@ -191,11 +191,11 @@ data object SettingsLibraryScreen : SearchableSettings {
                     subtitle = stringResource(MR.strings.pref_library_update_refresh_metadata_summary),
                 ),
                 Preference.PreferenceItem.MultiSelectListPreference(
-                    preference = libraryPreferences.autoUpdateMangaRestrictions,
+                    preference = libraryPreferences.autoUpdateSeriesRestrictions,
                     entries = mapOf(
-                        MANGA_HAS_UNREAD to stringResource(MR.strings.pref_update_only_completely_read),
-                        MANGA_NON_READ to stringResource(MR.strings.pref_update_only_started),
-                        MANGA_NON_COMPLETED to stringResource(MR.strings.pref_update_only_non_completed),
+                        SERIES_HAS_UNREAD to stringResource(MR.strings.pref_update_only_completely_read),
+                        SERIES_NON_READ to stringResource(MR.strings.pref_update_only_started),
+                        SERIES_NON_COMPLETED to stringResource(MR.strings.pref_update_only_non_completed),
                     ),
                     title = stringResource(MR.strings.pref_library_update_smart_update),
                 ),
@@ -217,13 +217,13 @@ data object SettingsLibraryScreen : SearchableSettings {
                 Preference.PreferenceItem.ListPreference(
                     preference = libraryPreferences.swipeToStartAction,
                     entries = mapOf(
-                        LibraryPreferences.ChapterSwipeAction.Disabled to
+                        LibraryPreferences.IssueSwipeAction.Disabled to
                             stringResource(MR.strings.disabled),
-                        LibraryPreferences.ChapterSwipeAction.ToggleBookmark to
+                        LibraryPreferences.IssueSwipeAction.ToggleBookmark to
                             stringResource(MR.strings.action_bookmark),
-                        LibraryPreferences.ChapterSwipeAction.ToggleRead to
+                        LibraryPreferences.IssueSwipeAction.ToggleRead to
                             stringResource(MR.strings.action_mark_as_read),
-                        LibraryPreferences.ChapterSwipeAction.Download to
+                        LibraryPreferences.IssueSwipeAction.Download to
                             stringResource(MR.strings.action_download),
                     ),
                     title = stringResource(MR.strings.pref_chapter_swipe_start),
@@ -231,29 +231,29 @@ data object SettingsLibraryScreen : SearchableSettings {
                 Preference.PreferenceItem.ListPreference(
                     preference = libraryPreferences.swipeToEndAction,
                     entries = mapOf(
-                        LibraryPreferences.ChapterSwipeAction.Disabled to
+                        LibraryPreferences.IssueSwipeAction.Disabled to
                             stringResource(MR.strings.disabled),
-                        LibraryPreferences.ChapterSwipeAction.ToggleBookmark to
+                        LibraryPreferences.IssueSwipeAction.ToggleBookmark to
                             stringResource(MR.strings.action_bookmark),
-                        LibraryPreferences.ChapterSwipeAction.ToggleRead to
+                        LibraryPreferences.IssueSwipeAction.ToggleRead to
                             stringResource(MR.strings.action_mark_as_read),
-                        LibraryPreferences.ChapterSwipeAction.Download to
+                        LibraryPreferences.IssueSwipeAction.Download to
                             stringResource(MR.strings.action_download),
                     ),
                     title = stringResource(MR.strings.pref_chapter_swipe_end),
                 ),
                 Preference.PreferenceItem.MultiSelectListPreference(
-                    preference = libraryPreferences.markDuplicateReadChapterAsRead,
+                    preference = libraryPreferences.markDuplicateReadIssueAsRead,
                     entries = mapOf(
-                        MARK_DUPLICATE_CHAPTER_READ_EXISTING to
+                        MARK_DUPLICATE_ISSUE_READ_EXISTING to
                             stringResource(MR.strings.pref_mark_duplicate_read_chapter_read_existing),
-                        MARK_DUPLICATE_CHAPTER_READ_NEW to
+                        MARK_DUPLICATE_ISSUE_READ_NEW to
                             stringResource(MR.strings.pref_mark_duplicate_read_chapter_read_new),
                     ),
                     title = stringResource(MR.strings.pref_mark_duplicate_read_chapter_read),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = libraryPreferences.hideMissingChapters,
+                    preference = libraryPreferences.hideMissingIssues,
                     title = stringResource(MR.strings.pref_hide_missing_chapter_indicators),
                 ),
                 Preference.PreferenceItem.SwitchPreference(

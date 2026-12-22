@@ -7,7 +7,7 @@ import mihon.core.archive.ArchiveReader
 import tachiyomi.core.common.util.system.ImageUtil
 
 /**
- * Loader used to load a chapter from an archive file.
+ * Loader used to load an issue from an archive file.
  */
 internal class ArchivePageLoader(private val reader: ArchiveReader) : PageLoader() {
     override var isLocal: Boolean = true

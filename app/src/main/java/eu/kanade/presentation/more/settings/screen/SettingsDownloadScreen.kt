@@ -42,7 +42,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                 title = stringResource(MR.strings.connected_to_wifi),
             ),
             Preference.PreferenceItem.SwitchPreference(
-                preference = downloadPreferences.saveChaptersAsCBZ,
+                preference = downloadPreferences.saveIssuesAsCBZ,
                 title = stringResource(MR.strings.save_chapter_as_cbz),
             ),
             Preference.PreferenceItem.SliderPreference(
@@ -56,7 +56,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                 title = stringResource(MR.strings.pref_download_concurrent_pages),
                 subtitle = stringResource(MR.strings.pref_download_concurrent_pages_summary),
             ),
-            getDeleteChaptersGroup(
+            getDeleteIssuesGroup(
                 downloadPreferences = downloadPreferences,
                 categories = allCategories,
             ),
@@ -69,7 +69,7 @@ data object SettingsDownloadScreen : SearchableSettings {
     }
 
     @Composable
-    private fun getDeleteChaptersGroup(
+    private fun getDeleteIssuesGroup(
         downloadPreferences: DownloadPreferences,
         categories: List<Category>,
     ): Preference.PreferenceGroup {
@@ -93,7 +93,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                     title = stringResource(MR.strings.pref_remove_after_read),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = downloadPreferences.removeBookmarkedChapters,
+                    preference = downloadPreferences.removeBookmarkedIssues,
                     title = stringResource(MR.strings.pref_remove_bookmarked_chapters),
                 ),
                 getExcludedCategoriesPreference(
@@ -122,15 +122,15 @@ data object SettingsDownloadScreen : SearchableSettings {
         downloadPreferences: DownloadPreferences,
         allCategories: List<Category>,
     ): Preference.PreferenceGroup {
-        val downloadNewChaptersPref = downloadPreferences.downloadNewChapters
-        val downloadNewUnreadChaptersOnlyPref = downloadPreferences.downloadNewUnreadChaptersOnly
-        val downloadNewChapterCategoriesPref = downloadPreferences.downloadNewChapterCategories
-        val downloadNewChapterCategoriesExcludePref = downloadPreferences.downloadNewChapterCategoriesExclude
+        val downloadNewIssuesPref = downloadPreferences.downloadNewIssues
+        val downloadNewUnreadIssuesOnlyPref = downloadPreferences.downloadNewUnreadIssuesOnly
+        val downloadNewIssueCategoriesPref = downloadPreferences.downloadNewIssueCategories
+        val downloadNewIssueCategoriesExcludePref = downloadPreferences.downloadNewIssueCategoriesExclude
 
-        val downloadNewChapters by downloadNewChaptersPref.collectAsState()
+        val downloadNewIssues by downloadNewIssuesPref.collectAsState()
 
-        val included by downloadNewChapterCategoriesPref.collectAsState()
-        val excluded by downloadNewChapterCategoriesExcludePref.collectAsState()
+        val included by downloadNewIssueCategoriesPref.collectAsState()
+        val excluded by downloadNewIssueCategoriesExcludePref.collectAsState()
         var showDialog by rememberSaveable { mutableStateOf(false) }
         if (showDialog) {
             TriStateListDialog(
@@ -142,8 +142,8 @@ data object SettingsDownloadScreen : SearchableSettings {
                 itemLabel = { it.visualName },
                 onDismissRequest = { showDialog = false },
                 onValueChanged = { newIncluded, newExcluded ->
-                    downloadNewChapterCategoriesPref.set(newIncluded.fastMap { it.id.toString() }.toSet())
-                    downloadNewChapterCategoriesExcludePref.set(newExcluded.fastMap { it.id.toString() }.toSet())
+                    downloadNewIssueCategoriesPref.set(newIncluded.fastMap { it.id.toString() }.toSet())
+                    downloadNewIssueCategoriesExcludePref.set(newExcluded.fastMap { it.id.toString() }.toSet())
                     showDialog = false
                 },
             )
@@ -153,13 +153,13 @@ data object SettingsDownloadScreen : SearchableSettings {
             title = stringResource(MR.strings.pref_category_auto_download),
             preferenceItems = listOf(
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = downloadNewChaptersPref,
+                    preference = downloadNewIssuesPref,
                     title = stringResource(MR.strings.pref_download_new),
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = downloadNewUnreadChaptersOnlyPref,
+                    preference = downloadNewUnreadIssuesOnlyPref,
                     title = stringResource(MR.strings.pref_download_new_unread_chapters_only),
-                    visible = downloadNewChapters,
+                    visible = downloadNewIssues,
                 ),
                 Preference.PreferenceItem.TextPreference(
                     title = stringResource(MR.strings.categories),
@@ -168,7 +168,7 @@ data object SettingsDownloadScreen : SearchableSettings {
                         included = included,
                         excluded = excluded,
                     ),
-                    visible = downloadNewChapters,
+                    visible = downloadNewIssues,
                     onClick = { showDialog = true },
                 ),
             ),

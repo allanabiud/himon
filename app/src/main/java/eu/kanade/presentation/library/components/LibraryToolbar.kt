@@ -37,7 +37,7 @@ fun LibraryToolbar(
     onClickFilter: () -> Unit,
     onClickRefresh: () -> Unit,
     onClickGlobalUpdate: () -> Unit,
-    onClickOpenRandomManga: () -> Unit,
+    onClickOpenRandomSeries: () -> Unit,
     searchQuery: String?,
     onSearchQueryChange: (String?) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior?,
@@ -57,7 +57,7 @@ fun LibraryToolbar(
         onClickFilter = onClickFilter,
         onClickRefresh = onClickRefresh,
         onClickGlobalUpdate = onClickGlobalUpdate,
-        onClickOpenRandomManga = onClickOpenRandomManga,
+        onClickOpenRandomSeries = onClickOpenRandomSeries,
         scrollBehavior = scrollBehavior,
     )
 }
@@ -72,7 +72,7 @@ private fun LibraryRegularToolbar(
     onClickFilter: () -> Unit,
     onClickRefresh: () -> Unit,
     onClickGlobalUpdate: () -> Unit,
-    onClickOpenRandomManga: () -> Unit,
+    onClickOpenRandomSeries: () -> Unit,
     scrollBehavior: TopAppBarScrollBehavior?,
 ) {
     val pillAlpha = if (isSystemInDarkTheme()) 0.12f else 0.08f
@@ -85,9 +85,9 @@ private fun LibraryRegularToolbar(
                     modifier = Modifier.weight(1f, false),
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (title.numberOfManga != null) {
+                if (title.numberOfSeries != null) {
                     Pill(
-                        text = "${title.numberOfManga}",
+                        text = "${title.numberOfSeries}",
                         color = MaterialTheme.colorScheme.onBackground.copy(alpha = pillAlpha),
                         fontSize = 14.sp,
                     )
@@ -121,7 +121,7 @@ private fun LibraryRegularToolbar(
                     ),
                     AppBar.OverflowAction(
                         title = stringResource(MR.strings.action_open_random_manga),
-                        onClick = onClickOpenRandomManga,
+                        onClick = onClickOpenRandomSeries,
                     ),
                 ),
             )
@@ -163,5 +163,5 @@ private fun LibrarySelectionToolbar(
 @Immutable
 data class LibraryToolbarTitle(
     val text: String,
-    val numberOfManga: Int? = null,
+    val numberOfSeries: Int? = null,
 )

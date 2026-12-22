@@ -48,8 +48,8 @@ import mihon.core.metro.AppCoroutineScope
 import tachiyomi.core.common.storage.extension
 import tachiyomi.core.common.storage.nameWithoutExtension
 import tachiyomi.core.common.util.system.logcat
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.domain.storage.service.StorageManager
 import java.io.File
@@ -136,173 +136,173 @@ class DownloadCache(
     }
 
     /**
-     * Returns the ids of the downloaded chapters among the given chapters of one manga.
+     * Returns the ids of the downloaded issues among the given issues of one series.
      *
-     * @param chapters the chapters to query, all of the same manga.
-     * @param mangaTitle the title of the manga to query.
-     * @param sourceId the id of the source of the chapters.
+     * @param issues the issues to query, all of the same series.
+     * @param seriesTitle the title of the series to query.
+     * @param sourceId the id of the source of the issues.
      */
-    fun getDownloadedChapterIds(chapters: List<Chapter>, mangaTitle: String, sourceId: Long): Set<Long> {
+    fun getDownloadedIssueIds(issues: List<Issue>, seriesTitle: String, sourceId: Long): Set<Long> {
         renewCache()
 
-        val mangaDir = rootDownloadsDir.sourceDirs[sourceId]?.mangaDirs?.get(provider.getMangaDirName(mangaTitle))
-        if (mangaDir == null || mangaDir.chapterDirs.isEmpty()) return emptySet()
+        val seriesDir = rootDownloadsDir.sourceDirs[sourceId]?.seriesDirs?.get(provider.getSeriesDirName(seriesTitle))
+        if (seriesDir == null || seriesDir.issueDirs.isEmpty()) return emptySet()
 
-        return chapters
-            .filter { chapter ->
-                provider.getValidChapterDirNames(chapter.name, chapter.scanlator, chapter.url)
-                    .any { it in mangaDir.chapterDirs }
+        return issues
+            .filter { issue ->
+                provider.getValidIssueDirNames(issue.name, issue.scanlator, issue.url)
+                    .any { it in seriesDir.issueDirs }
             }
             .mapTo(HashSet()) { it.id }
     }
 
     /**
-     * Returns true if the chapter is downloaded.
+     * Returns true if the issue is downloaded.
      *
-     * @param chapterName the name of the chapter to query.
-     * @param chapterScanlator scanlator of the chapter to query
-     * @param chapterUrl the url of the chapter to query
-     * @param mangaTitle the title of the manga to query.
-     * @param sourceId the id of the source of the chapter.
+     * @param issueName the name of the issue to query.
+     * @param issueScanlator scanlator of the issue to query
+     * @param issueUrl the url of the issue to query
+     * @param seriesTitle the title of the series to query.
+     * @param sourceId the id of the source of the issue.
      */
-    fun isChapterDownloaded(
-        chapterName: String,
-        chapterScanlator: String?,
-        chapterUrl: String,
-        mangaTitle: String,
+    fun isIssueDownloaded(
+        issueName: String,
+        issueScanlator: String?,
+        issueUrl: String,
+        seriesTitle: String,
         sourceId: Long,
     ): Boolean {
         renewCache()
 
         val sourceDir = rootDownloadsDir.sourceDirs[sourceId]
         if (sourceDir != null) {
-            val mangaDir = sourceDir.mangaDirs[provider.getMangaDirName(mangaTitle)]
-            if (mangaDir != null) {
-                return provider.getValidChapterDirNames(
-                    chapterName,
-                    chapterScanlator,
-                    chapterUrl,
-                ).any { it in mangaDir.chapterDirs }
+            val seriesDir = sourceDir.seriesDirs[provider.getSeriesDirName(seriesTitle)]
+            if (seriesDir != null) {
+                return provider.getValidIssueDirNames(
+                    issueName,
+                    issueScanlator,
+                    issueUrl,
+                ).any { it in seriesDir.issueDirs }
             }
         }
         return false
     }
 
     /**
-     * Returns the amount of downloaded chapters.
+     * Returns the amount of downloaded issues.
      */
     fun getTotalDownloadCount(): Int {
         renewCache()
 
         // The disk index stores a folder shared by several ids once per id
         return rootDownloadsDir.sourceDirs.values.distinctBy { it.dir?.uri }.sumOf { sourceDir ->
-            sourceDir.mangaDirs.values.sumOf { mangaDir ->
-                mangaDir.chapterDirs.size
+            sourceDir.seriesDirs.values.sumOf { seriesDir ->
+                seriesDir.issueDirs.size
             }
         }
     }
 
     /**
-     * Returns the amount of downloaded chapters for a manga.
+     * Returns the amount of downloaded issues for a series.
      *
-     * @param manga the manga to check.
+     * @param series the series to check.
      */
-    fun getDownloadCount(manga: Manga): Int {
+    fun getDownloadCount(series: Series): Int {
         renewCache()
 
-        val sourceDir = rootDownloadsDir.sourceDirs[manga.source]
+        val sourceDir = rootDownloadsDir.sourceDirs[series.source]
         if (sourceDir != null) {
-            val mangaDir = sourceDir.mangaDirs[provider.getMangaDirName(manga.title)]
-            if (mangaDir != null) {
-                return mangaDir.chapterDirs.size
+            val seriesDir = sourceDir.seriesDirs[provider.getSeriesDirName(series.title)]
+            if (seriesDir != null) {
+                return seriesDir.issueDirs.size
             }
         }
         return 0
     }
 
     /**
-     * Returns the amount of downloaded chapters for each of the given manga, keyed by manga id.
+     * Returns the amount of downloaded issues for each of the given series, keyed by series id.
      *
-     * @param manga the manga to check.
+     * @param series the series to check.
      */
-    fun getDownloadCounts(manga: List<Manga>): Map<Long, Int> {
+    fun getDownloadCounts(series: List<Series>): Map<Long, Int> {
         renewCache()
 
         val sourceDirs = rootDownloadsDir.sourceDirs
-        return manga.associate {
-            val mangaDirs = sourceDirs[it.source]?.mangaDirs
+        return series.associate {
+            val seriesDirs = sourceDirs[it.source]?.seriesDirs
             // Building the directory name is the costly part, so it's skipped for sources without downloads
-            val mangaDir = if (mangaDirs.isNullOrEmpty()) {
+            val seriesDir = if (seriesDirs.isNullOrEmpty()) {
                 null
             } else {
-                mangaDirs[provider.getMangaDirName(it.title)]
+                seriesDirs[provider.getSeriesDirName(it.title)]
             }
-            it.id to (mangaDir?.chapterDirs?.size ?: 0)
+            it.id to (seriesDir?.issueDirs?.size ?: 0)
         }
     }
 
     /**
-     * Adds a chapter that has just been download to this cache.
+     * Adds an issue that has just been download to this cache.
      *
-     * @param chapterDirName the downloaded chapter's directory name.
-     * @param mangaUniFile the directory of the manga.
-     * @param manga the manga of the chapter.
+     * @param issueDirName the downloaded issue's directory name.
+     * @param seriesUniFile the directory of the series.
+     * @param series the series of the issue.
      */
-    suspend fun addChapter(chapterDirName: String, mangaUniFile: UniFile, manga: Manga) {
+    suspend fun addIssue(issueDirName: String, seriesUniFile: UniFile, series: Series) {
         rootDownloadsDirMutex.withLock {
             // Retrieve the cached source directory or cache a new one
-            var sourceDir = rootDownloadsDir.sourceDirs[manga.source]
+            var sourceDir = rootDownloadsDir.sourceDirs[series.source]
             if (sourceDir == null) {
-                val source = sourceManager.get(manga.source) ?: return
+                val source = sourceManager.get(series.source) ?: return
                 val sourceUniFile = provider.findSourceDir(source) ?: return
                 sourceDir = SourceDirectory(sourceUniFile)
-                rootDownloadsDir.sourceDirs += manga.source to sourceDir
+                rootDownloadsDir.sourceDirs += series.source to sourceDir
             }
 
-            // Retrieve the cached manga directory or cache a new one
-            val mangaDirName = provider.getMangaDirName(manga.title)
-            var mangaDir = sourceDir.mangaDirs[mangaDirName]
-            if (mangaDir == null) {
-                mangaDir = MangaDirectory(mangaUniFile)
-                sourceDir.mangaDirs += mangaDirName to mangaDir
+            // Retrieve the cached series directory or cache a new one
+            val seriesDirName = provider.getSeriesDirName(series.title)
+            var seriesDir = sourceDir.seriesDirs[seriesDirName]
+            if (seriesDir == null) {
+                seriesDir = SeriesDirectory(seriesUniFile)
+                sourceDir.seriesDirs += seriesDirName to seriesDir
             }
 
-            // Save the chapter directory
-            mangaDir.chapterDirs += chapterDirName
+            // Save the issue directory
+            seriesDir.issueDirs += issueDirName
         }
 
         notifyChanges()
     }
 
     /**
-     * Removes a chapter that has been deleted from this cache.
+     * Removes an issue that has been deleted from this cache.
      *
-     * @param chapter the chapter to remove.
-     * @param manga the manga of the chapter.
+     * @param issue the issue to remove.
+     * @param series the series of the issue.
      */
-    suspend fun removeChapter(chapter: Chapter, manga: Manga) {
+    suspend fun removeIssue(issue: Issue, series: Series) {
         rootDownloadsDirMutex.withLock {
-            val sourceDir = rootDownloadsDir.sourceDirs[manga.source] ?: return
-            val mangaDir = sourceDir.mangaDirs[provider.getMangaDirName(manga.title)] ?: return
-            mangaDir.chapterDirs -=
-                provider.getValidChapterDirNames(chapter.name, chapter.scanlator, chapter.url).toSet()
+            val sourceDir = rootDownloadsDir.sourceDirs[series.source] ?: return
+            val seriesDir = sourceDir.seriesDirs[provider.getSeriesDirName(series.title)] ?: return
+            seriesDir.issueDirs -=
+                provider.getValidIssueDirNames(issue.name, issue.scanlator, issue.url).toSet()
         }
 
         notifyChanges()
     }
 
     /**
-     * Removes a list of chapters that have been deleted from this cache.
+     * Removes a list of issues that have been deleted from this cache.
      *
-     * @param chapters the list of chapter to remove.
-     * @param manga the manga of the chapter.
+     * @param issues the list of issue to remove.
+     * @param series the series of the issue.
      */
-    suspend fun removeChapters(chapters: List<Chapter>, manga: Manga) {
+    suspend fun removeIssues(issues: List<Issue>, series: Series) {
         rootDownloadsDirMutex.withLock {
-            val sourceDir = rootDownloadsDir.sourceDirs[manga.source] ?: return
-            val mangaDir = sourceDir.mangaDirs[provider.getMangaDirName(manga.title)] ?: return
-            mangaDir.chapterDirs -= chapters
-                .flatMap { provider.getValidChapterDirNames(it.name, it.scanlator, it.url) }
+            val sourceDir = rootDownloadsDir.sourceDirs[series.source] ?: return
+            val seriesDir = sourceDir.seriesDirs[provider.getSeriesDirName(series.title)] ?: return
+            seriesDir.issueDirs -= issues
+                .flatMap { provider.getValidIssueDirNames(it.name, it.scanlator, it.url) }
                 .toSet()
         }
 
@@ -310,16 +310,16 @@ class DownloadCache(
     }
 
     /**
-     * Removes a manga that has been deleted from this cache.
+     * Removes a series that has been deleted from this cache.
      *
-     * @param manga the manga to remove.
+     * @param series the series to remove.
      */
-    suspend fun removeManga(manga: Manga) {
+    suspend fun removeSeries(series: Series) {
         rootDownloadsDirMutex.withLock {
-            val sourceDir = rootDownloadsDir.sourceDirs[manga.source] ?: return
-            val mangaDirName = provider.getMangaDirName(manga.title)
-            if (sourceDir.mangaDirs.containsKey(mangaDirName)) {
-                sourceDir.mangaDirs -= mangaDirName
+            val sourceDir = rootDownloadsDir.sourceDirs[series.source] ?: return
+            val seriesDirName = provider.getSeriesDirName(series.title)
+            if (sourceDir.seriesDirs.containsKey(seriesDirName)) {
+                sourceDir.seriesDirs -= seriesDirName
             }
         }
 
@@ -327,34 +327,34 @@ class DownloadCache(
     }
 
     /**
-     * Renames a manga in this cache.
+     * Renames a series in this cache.
      *
-     * @param manga the manga being renamed.
-     * @param mangaUniFile the manga's new directory.
-     * @param newTitle the manga's new title.
+     * @param series the series being renamed.
+     * @param seriesUniFile the series' new directory.
+     * @param newTitle the series' new title.
      */
-    suspend fun renameManga(manga: Manga, mangaUniFile: UniFile, newTitle: String) {
+    suspend fun renameSeries(series: Series, seriesUniFile: UniFile, newTitle: String) {
         rootDownloadsDirMutex.withLock {
-            val sourceDir = rootDownloadsDir.sourceDirs[manga.source] ?: return
-            val oldMangaDirName = provider.getMangaDirName(manga.title)
-            var oldChapterDirs: Set<String>? = null
-            // Save the old name's cached chapter dirs
-            if (sourceDir.mangaDirs.containsKey(oldMangaDirName)) {
-                oldChapterDirs = sourceDir.mangaDirs[oldMangaDirName]?.chapterDirs
-                sourceDir.mangaDirs -= oldMangaDirName
+            val sourceDir = rootDownloadsDir.sourceDirs[series.source] ?: return
+            val oldSeriesDirName = provider.getSeriesDirName(series.title)
+            var oldIssueDirs: Set<String>? = null
+            // Save the old name's cached issue dirs
+            if (sourceDir.seriesDirs.containsKey(oldSeriesDirName)) {
+                oldIssueDirs = sourceDir.seriesDirs[oldSeriesDirName]?.issueDirs
+                sourceDir.seriesDirs -= oldSeriesDirName
             }
 
-            // Retrieve/create the cached manga directory for new name
-            val newMangaDirName = provider.getMangaDirName(newTitle)
-            var mangaDir = sourceDir.mangaDirs[newMangaDirName]
-            if (mangaDir == null) {
-                mangaDir = MangaDirectory(mangaUniFile)
-                sourceDir.mangaDirs += newMangaDirName to mangaDir
+            // Retrieve/create the cached series directory for new name
+            val newSeriesDirName = provider.getSeriesDirName(newTitle)
+            var seriesDir = sourceDir.seriesDirs[newSeriesDirName]
+            if (seriesDir == null) {
+                seriesDir = SeriesDirectory(seriesUniFile)
+                sourceDir.seriesDirs += newSeriesDirName to seriesDir
             }
 
-            // Add the old chapters to new name's cache
-            if (!oldChapterDirs.isNullOrEmpty()) {
-                mangaDir.chapterDirs += oldChapterDirs
+            // Add the old issues to new name's cache
+            if (!oldIssueDirs.isNullOrEmpty()) {
+                seriesDir.issueDirs += oldIssueDirs
             }
         }
 
@@ -415,12 +415,12 @@ class DownloadCache(
 
                 updatedRootDir.sourceDirs.values.distinct().map { sourceDir ->
                     async {
-                        sourceDir.mangaDirs = sourceDir.dir?.listFiles().orEmpty()
+                        sourceDir.seriesDirs = sourceDir.dir?.listFiles().orEmpty()
                             .filter { it.isDirectory && !it.name.isNullOrBlank() }
-                            .associate { it.name!! to MangaDirectory(it) }
+                            .associate { it.name!! to SeriesDirectory(it) }
 
-                        sourceDir.mangaDirs.values.forEach { mangaDir ->
-                            val chapterDirs = mangaDir.dir?.listFiles().orEmpty()
+                        sourceDir.seriesDirs.values.forEach { seriesDir ->
+                            val issueDirs = seriesDir.dir?.listFiles().orEmpty()
                                 .mapNotNull {
                                     when {
                                         // Ignore incomplete downloads
@@ -435,7 +435,7 @@ class DownloadCache(
                                 }
                                 .toSet()
 
-                            mangaDir.chapterDirs = chapterDirs
+                            seriesDir.issueDirs = issueDirs
                         }
                     }
                 }
@@ -510,19 +510,19 @@ private class SourceDirectory(
     @Contextual
     val dir: UniFile?,
     @Volatile
-    var mangaDirs: Map<String, MangaDirectory> = mapOf(),
+    var seriesDirs: Map<String, SeriesDirectory> = mapOf(),
 )
 
 /**
- * Class to store the files under a manga directory.
+ * Class to store the files under a series directory.
  */
 @Serializable
-private class MangaDirectory(
+private class SeriesDirectory(
     @Contextual
     val dir: UniFile?,
     // Replaced rather than changed in place, so the lock-free lookups always read a consistent set
     @Volatile
-    var chapterDirs: Set<String> = emptySet(),
+    var issueDirs: Set<String> = emptySet(),
 )
 
 private class UniFileAsStringSerializer(private val context: Context) : KSerializer<UniFile?> {

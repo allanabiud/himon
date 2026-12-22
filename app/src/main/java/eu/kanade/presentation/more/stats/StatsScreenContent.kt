@@ -43,7 +43,7 @@ fun StatsScreenContent(
             TitlesStats(state.titles)
         }
         item {
-            ChapterStats(state.chapters)
+            IssueStats(state.issues)
         }
     }
 }
@@ -64,7 +64,7 @@ private fun LazyItemScope.OverviewSection(
             modifier = Modifier.height(IntrinsicSize.Min),
         ) {
             StatsOverviewItem(
-                title = data.libraryMangaCount.toString(),
+                title = data.librarySeriesCount.toString(),
                 subtitle = stringResource(MR.strings.in_library),
                 icon = MaterialSymbols.Rounded.CollectionsBookmark,
             )
@@ -74,7 +74,7 @@ private fun LazyItemScope.OverviewSection(
                 icon = MaterialSymbols.Rounded.Schedule,
             )
             StatsOverviewItem(
-                title = data.completedMangaCount.toString(),
+                title = data.completedSeriesCount.toString(),
                 subtitle = stringResource(MR.strings.label_completed_titles),
                 icon = MaterialSymbols.Rounded.LocalLibrary,
             )
@@ -93,11 +93,11 @@ private fun LazyItemScope.TitlesStats(
                 stringResource(MR.strings.label_titles_in_global_update),
             )
             StatsItem(
-                data.startedMangaCount.toString(),
+                data.startedSeriesCount.toString(),
                 stringResource(MR.strings.label_started),
             )
             StatsItem(
-                data.localMangaCount.toString(),
+                data.localSeriesCount.toString(),
                 stringResource(MR.strings.label_local),
             )
         }
@@ -105,17 +105,17 @@ private fun LazyItemScope.TitlesStats(
 }
 
 @Composable
-private fun LazyItemScope.ChapterStats(
-    data: StatsData.Chapters,
+private fun LazyItemScope.IssueStats(
+    data: StatsData.Issues,
 ) {
     SectionCard(MR.strings.chapters) {
         Row {
             StatsItem(
-                data.totalChapterCount.toString(),
+                data.totalIssueCount.toString(),
                 stringResource(MR.strings.label_total_chapters),
             )
             StatsItem(
-                data.readChapterCount.toString(),
+                data.readIssueCount.toString(),
                 stringResource(MR.strings.label_read_chapters),
             )
             StatsItem(

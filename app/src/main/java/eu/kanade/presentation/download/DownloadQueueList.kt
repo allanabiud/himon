@@ -202,7 +202,7 @@ fun DownloadQueueList(
 private const val SECTION_KEY = "section-"
 private const val DOWNLOAD_KEY = "download-"
 private val DownloadQueueSection.key get() = "$SECTION_KEY$id"
-private val Download.key get() = "$DOWNLOAD_KEY${chapter.id}"
+private val Download.key get() = "$DOWNLOAD_KEY${issue.id}"
 
 private class CoordinatesHolder {
     var value: LayoutCoordinates? = null
@@ -333,7 +333,7 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
                     Text(
-                        text = download.manga.title,
+                        text = download.series.title,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -348,7 +348,7 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
                     }
                 }
                 Text(
-                    text = download.chapter.name,
+                    text = download.issue.name,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall,

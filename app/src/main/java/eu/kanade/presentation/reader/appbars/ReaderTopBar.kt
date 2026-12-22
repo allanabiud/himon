@@ -13,8 +13,8 @@ import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
 fun ReaderTopBar(
-    mangaTitle: String?,
-    chapterTitle: String?,
+    seriesTitle: String?,
+    issueTitle: String?,
     navigateUp: () -> Unit,
     bookmarked: Boolean,
     onToggleBookmarked: () -> Unit,
@@ -26,8 +26,8 @@ fun ReaderTopBar(
     AppBar(
         modifier = modifier,
         backgroundColor = Color.Transparent,
-        title = mangaTitle,
-        subtitle = chapterTitle,
+        title = seriesTitle,
+        subtitle = issueTitle,
         navigateUp = navigateUp,
         actions = {
             AppBarActions(

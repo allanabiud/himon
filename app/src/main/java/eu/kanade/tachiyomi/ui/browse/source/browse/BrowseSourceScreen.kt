@@ -33,19 +33,19 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.BrowseSourceContent
 import eu.kanade.presentation.browse.MissingSourceScreen
 import eu.kanade.presentation.browse.components.BrowseSourceToolbar
-import eu.kanade.presentation.browse.components.RemoveMangaDialog
+import eu.kanade.presentation.browse.components.RemoveSeriesDialog
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
-import eu.kanade.presentation.manga.DuplicateMangaDialog
+import eu.kanade.presentation.series.DuplicateSeriesDialog
 import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel.Content
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mihon.core.navigation.CategoryRoute
 import mihon.core.navigation.LocalAssistUrl
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
+import mihon.core.navigation.SeriesRoute
 import mihon.core.navigation.SourcePreferencesRoute
 import mihon.core.navigation.WebViewRoute
-import mihon.feature.migration.dialog.MigrateMangaDialog
+import mihon.feature.migration.dialog.MigrateSeriesDialog
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.presentation.core.util.collectAsLazyPagingItems
@@ -165,7 +165,7 @@ fun BrowseSourceScreen(
     ) { paddingValues ->
         BrowseSourceContent(
             source = source,
-            mangaList = viewModel.mangaPagerFlowFlow.collectAsLazyPagingItems(),
+            seriesList = viewModel.seriesPagerFlowFlow.collectAsLazyPagingItems(),
             columns = viewModel.getColumnsPreference(LocalConfiguration.current.orientation),
             displayMode = viewModel.displayMode,
             snackbarHostState = snackbarHostState,
@@ -173,16 +173,16 @@ fun BrowseSourceScreen(
             onWebViewClick = onWebViewClick,
             onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
             onLocalSourceHelpClick = onHelpClick,
-            onMangaClick = { navigator.push(MangaRoute(it.id, true)) },
-            onMangaLongClick = { manga ->
+            onSeriesClick = { navigator.push(SeriesRoute(it.id, true)) },
+            onSeriesLongClick = { series ->
                 scope.launch(Dispatchers.IO) {
-                    val duplicates = viewModel.getDuplicateLibraryManga(manga)
+                    val duplicates = viewModel.getDuplicateLibrarySeries(series)
                     when {
-                        manga.favorite -> viewModel.setDialog(BrowseSourceViewModel.Dialog.RemoveManga(manga))
+                        series.favorite -> viewModel.setDialog(BrowseSourceViewModel.Dialog.RemoveSeries(series))
                         duplicates.isNotEmpty() -> viewModel.setDialog(
-                            BrowseSourceViewModel.Dialog.AddDuplicateManga(manga, duplicates),
+                            BrowseSourceViewModel.Dialog.AddDuplicateSeries(series, duplicates),
                         )
-                        else -> viewModel.addFavorite(manga)
+                        else -> viewModel.addFavorite(series)
                     }
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 }
@@ -200,42 +200,42 @@ fun BrowseSourceScreen(
                 onFilter = viewModel::applyFilters,
             )
         }
-        is BrowseSourceViewModel.Dialog.AddDuplicateManga -> {
-            DuplicateMangaDialog(
+        is BrowseSourceViewModel.Dialog.AddDuplicateSeries -> {
+            DuplicateSeriesDialog(
                 duplicates = dialog.duplicates,
                 onDismissRequest = onDismissRequest,
-                onConfirm = { viewModel.addFavorite(dialog.manga) },
-                onOpenManga = { navigator.push(MangaRoute(it.id)) },
-                onMigrate = { viewModel.setDialog(BrowseSourceViewModel.Dialog.Migrate(dialog.manga, it)) },
+                onConfirm = { viewModel.addFavorite(dialog.series) },
+                onOpenSeries = { navigator.push(SeriesRoute(it.id)) },
+                onMigrate = { viewModel.setDialog(BrowseSourceViewModel.Dialog.Migrate(dialog.series, it)) },
             )
         }
 
         is BrowseSourceViewModel.Dialog.Migrate -> {
-            MigrateMangaDialog(
+            MigrateSeriesDialog(
                 current = dialog.current,
                 target = dialog.target,
                 // Initiated from the context of [dialog.target] so we show [dialog.current].
-                onClickTitle = { navigator.push(MangaRoute(dialog.current.id)) },
+                onClickTitle = { navigator.push(SeriesRoute(dialog.current.id)) },
                 onDismissRequest = onDismissRequest,
             )
         }
-        is BrowseSourceViewModel.Dialog.RemoveManga -> {
-            RemoveMangaDialog(
+        is BrowseSourceViewModel.Dialog.RemoveSeries -> {
+            RemoveSeriesDialog(
                 onDismissRequest = onDismissRequest,
                 onConfirm = {
-                    viewModel.changeMangaFavorite(dialog.manga)
+                    viewModel.changeSeriesFavorite(dialog.series)
                 },
-                mangaToRemove = dialog.manga,
+                seriesToRemove = dialog.series,
             )
         }
-        is BrowseSourceViewModel.Dialog.ChangeMangaCategory -> {
+        is BrowseSourceViewModel.Dialog.ChangeSeriesCategory -> {
             ChangeCategoryDialog(
                 initialSelection = dialog.initialSelection,
                 onDismissRequest = onDismissRequest,
                 onEditCategories = { navigator.push(CategoryRoute) },
                 onConfirm = { include, _ ->
-                    viewModel.changeMangaFavorite(dialog.manga)
-                    viewModel.moveMangaToCategories(dialog.manga, include)
+                    viewModel.changeSeriesFavorite(dialog.series)
+                    viewModel.moveSeriesToCategories(dialog.series, include)
                 },
             )
         }

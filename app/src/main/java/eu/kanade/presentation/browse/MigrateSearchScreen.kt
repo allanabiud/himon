@@ -6,7 +6,7 @@ import app.himon.source.Source
 import eu.kanade.presentation.browse.components.GlobalSearchToolbar
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.presentation.core.components.material.Scaffold
 
 @Composable
@@ -18,10 +18,10 @@ fun MigrateSearchScreen(
     onSearch: (String) -> Unit,
     onChangeSearchFilter: (SourceFilter) -> Unit,
     onToggleResults: () -> Unit,
-    getManga: @Composable (Manga) -> State<Manga>,
+    getSeries: @Composable (Series) -> State<Series>,
     onClickSource: (Source) -> Unit,
-    onClickItem: (Manga) -> Unit,
-    onLongClickItem: (Manga) -> Unit,
+    onClickItem: (Series) -> Unit,
+    onLongClickItem: (Series) -> Unit,
 ) {
     Scaffold(
         topBar = { scrollBehavior ->
@@ -45,7 +45,7 @@ fun MigrateSearchScreen(
             fromSourceId = fromSourceId,
             items = state.filteredItems,
             contentPadding = paddingValues,
-            getManga = getManga,
+            getSeries = getSeries,
             onClickSource = onClickSource,
             onClickItem = onClickItem,
             onLongClickItem = onLongClickItem,

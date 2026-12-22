@@ -13,16 +13,16 @@ import eu.kanade.presentation.category.components.ChangeCategoryDialog
 import eu.kanade.presentation.history.HistoryScreen
 import eu.kanade.presentation.history.components.HistoryDeleteAllDialog
 import eu.kanade.presentation.history.components.HistoryDeleteDialog
-import eu.kanade.presentation.manga.DuplicateMangaDialog
+import eu.kanade.presentation.series.DuplicateSeriesDialog
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import kotlinx.coroutines.flow.collectLatest
 import mihon.core.navigation.CategoryRoute
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
-import mihon.feature.migration.dialog.MigrateMangaDialog
+import mihon.core.navigation.SeriesRoute
+import mihon.feature.migration.dialog.MigrateSeriesDialog
 import tachiyomi.core.common.i18n.stringResource
-import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.issue.model.Issue
 import tachiyomi.i18n.MR
 
 @Composable
@@ -39,8 +39,8 @@ fun HistoryScreen() {
         snackbarHostState = snackbarHostState,
         navigateUp = navigator::pop,
         onSearchQueryChange = viewModel::updateSearchQuery,
-        onClickCover = { navigator.push(MangaRoute(it)) },
-        onClickResume = viewModel::getNextChapterForManga,
+        onClickCover = { navigator.push(SeriesRoute(it)) },
+        onClickResume = viewModel::getNextIssueForSeries,
         onDialogChange = viewModel::setDialog,
         onClickFavorite = viewModel::addFavorite,
     )
@@ -52,7 +52,7 @@ fun HistoryScreen() {
                 onDismissRequest = onDismissRequest,
                 onDelete = { all ->
                     if (all) {
-                        viewModel.removeAllFromHistory(dialog.history.mangaId)
+                        viewModel.removeAllFromHistory(dialog.history.seriesId)
                     } else {
                         viewModel.removeFromHistory(dialog.history)
                     }
@@ -65,13 +65,13 @@ fun HistoryScreen() {
                 onDelete = viewModel::removeAllHistory,
             )
         }
-        is HistoryViewModel.Dialog.DuplicateManga -> {
-            DuplicateMangaDialog(
+        is HistoryViewModel.Dialog.DuplicateSeries -> {
+            DuplicateSeriesDialog(
                 duplicates = dialog.duplicates,
                 onDismissRequest = onDismissRequest,
-                onConfirm = { viewModel.addFavorite(dialog.manga) },
-                onOpenManga = { navigator.push(MangaRoute(it.id)) },
-                onMigrate = { viewModel.showMigrateDialog(dialog.manga, it) },
+                onConfirm = { viewModel.addFavorite(dialog.series) },
+                onOpenSeries = { navigator.push(SeriesRoute(it.id)) },
+                onMigrate = { viewModel.showMigrateDialog(dialog.series, it) },
             )
         }
         is HistoryViewModel.Dialog.ChangeCategory -> {
@@ -80,16 +80,16 @@ fun HistoryScreen() {
                 onDismissRequest = onDismissRequest,
                 onEditCategories = { navigator.push(CategoryRoute) },
                 onConfirm = { include, _ ->
-                    viewModel.moveMangaToCategoriesAndAddToLibrary(dialog.manga, include)
+                    viewModel.moveSeriesToCategoriesAndAddToLibrary(dialog.series, include)
                 },
             )
         }
         is HistoryViewModel.Dialog.Migrate -> {
-            MigrateMangaDialog(
+            MigrateSeriesDialog(
                 current = dialog.current,
                 target = dialog.target,
                 // Initiated from the context of [dialog.target] so we show [dialog.current].
-                onClickTitle = { navigator.push(MangaRoute(dialog.current.id)) },
+                onClickTitle = { navigator.push(SeriesRoute(dialog.current.id)) },
                 onDismissRequest = onDismissRequest,
             )
         }
@@ -109,15 +109,15 @@ fun HistoryScreen() {
                     snackbarHostState.showSnackbar(context.stringResource(MR.strings.internal_error))
                 HistoryViewModel.Event.HistoryCleared ->
                     snackbarHostState.showSnackbar(context.stringResource(MR.strings.clear_history_completed))
-                is HistoryViewModel.Event.OpenChapter -> openChapter(context, snackbarHostState, e.chapter)
+                is HistoryViewModel.Event.OpenIssue -> openIssue(context, snackbarHostState, e.issue)
             }
         }
     }
 }
 
-private suspend fun openChapter(context: Context, snackbarHostState: SnackbarHostState, chapter: Chapter?) {
-    if (chapter != null) {
-        val intent = ReaderActivity.newIntent(context, chapter.mangaId, chapter.id)
+private suspend fun openIssue(context: Context, snackbarHostState: SnackbarHostState, issue: Issue?) {
+    if (issue != null) {
+        val intent = ReaderActivity.newIntent(context, issue.seriesId, issue.id)
         context.startActivity(intent)
     } else {
         snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))

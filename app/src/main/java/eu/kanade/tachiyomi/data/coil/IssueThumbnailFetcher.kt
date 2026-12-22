@@ -26,10 +26,10 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
-import mihon.data.cache.ChapterCache
+import mihon.data.cache.IssueCache
 import okio.Buffer
 import okio.FileSystem
-import tachiyomi.domain.chapter.model.Chapter
+import tachiyomi.domain.issue.model.Issue
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.source.model.toSourceIssue
 import tachiyomi.domain.source.service.SourceManager
@@ -41,15 +41,15 @@ import java.io.InputStream
  * The cover of an issue, which is its first page.
  */
 data class IssueThumbnail(
-    val chapter: Chapter,
-    val mangaTitle: String,
+    val issue: Issue,
+    val seriesTitle: String,
     val sourceId: Long,
 )
 
 class IssueThumbnailKeyer : Keyer<IssueThumbnail> {
     // The date changes with a local issue's file
     override fun key(data: IssueThumbnail, options: Options): String =
-        "issue;${data.chapter.mangaId};${data.chapter.url};${data.chapter.dateUpload}"
+        "issue;${data.issue.seriesId};${data.issue.url};${data.issue.dateUpload}"
 }
 
 /**
@@ -63,7 +63,7 @@ class IssueThumbnailFetcher(
     private val diskCache: DiskCache?,
     private val sourceManager: SourceManager,
     private val downloadProvider: DownloadProvider,
-    private val chapterCache: ChapterCache,
+    private val issueCache: IssueCache,
     private val libraryPreferences: LibraryPreferences,
 ) : Fetcher {
 
@@ -109,9 +109,9 @@ class IssueThumbnailFetcher(
         !libraryPreferences.loadIssueCoversOnlyOverWifi.get() || context.activeNetworkState().isWifi
 
     private suspend fun getLocalPageLoader(source: Source): PageLoader? {
-        val chapter = data.chapter
+        val issue = data.issue
         if (source is LocalSource) {
-            return when (val format = source.getFormat(chapter.url)) {
+            return when (val format = source.getFormat(issue.url)) {
                 is Format.Directory -> DirectoryPageLoader(format.file)
                 is Format.Archive -> ArchivePageLoader(format.file.archiveReader(context))
                 is Format.Epub -> EpubPageLoader(format.file.epubReader(context))
@@ -119,7 +119,7 @@ class IssueThumbnailFetcher(
         }
 
         val download = downloadProvider
-            .findChapterDir(chapter.name, chapter.scanlator, chapter.url, data.mangaTitle, source)
+            .findIssueDir(issue.name, issue.scanlator, issue.url, data.seriesTitle, source)
             ?: return null
         return if (download.isFile) {
             ArchivePageLoader(download.archiveReader(context))
@@ -130,18 +130,18 @@ class IssueThumbnailFetcher(
 
     // Goes through the reader's cache, so opening the issue afterwards doesn't download the page again
     private suspend fun openOnlinePage(source: Source): InputStream {
-        val chapter = data.chapter
-        chapter.coverUrl?.let {
+        val issue = data.issue
+        issue.coverUrl?.let {
             return source.client.newCall(source.imageRequest(it)).awaitSuccess().body.byteStream()
         }
 
-        val imageUrls = chapterCache.getPageList(chapter)
-            ?: source.getPages(chapter.toSourceIssue()).map {
+        val imageUrls = issueCache.getPageList(issue)
+            ?: source.getPages(issue.toSourceIssue()).map {
                 it.imageUrl
-            }.also { chapterCache.putPageList(chapter, it) }
+            }.also { issueCache.putPageList(issue, it) }
         val imageUrl = imageUrls.first()
-        val file = chapterCache.getImageFile(imageUrl)
-            ?: chapterCache.putImage(imageUrl, source.client.newCall(source.imageRequest(imageUrl)).awaitSuccess())
+        val file = issueCache.getImageFile(imageUrl)
+            ?: issueCache.putImage(imageUrl, source.client.newCall(source.imageRequest(imageUrl)).awaitSuccess())
         return file.inputStream()
     }
 
@@ -174,7 +174,7 @@ class IssueThumbnailFetcher(
     class Factory(
         private val sourceManager: SourceManager,
         private val downloadProviderLazy: Lazy<DownloadProvider>,
-        private val chapterCacheLazy: Lazy<ChapterCache>,
+        private val issueCacheLazy: Lazy<IssueCache>,
         private val libraryPreferences: LibraryPreferences,
     ) : Fetcher.Factory<IssueThumbnail> {
 
@@ -186,7 +186,7 @@ class IssueThumbnailFetcher(
                 diskCache = imageLoader.diskCache,
                 sourceManager = sourceManager,
                 downloadProvider = downloadProviderLazy.value,
-                chapterCache = chapterCacheLazy.value,
+                issueCache = issueCacheLazy.value,
                 libraryPreferences = libraryPreferences,
             )
         }

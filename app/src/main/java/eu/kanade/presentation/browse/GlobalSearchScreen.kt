@@ -15,7 +15,7 @@ import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SourceFilter
 import eu.kanade.tachiyomi.util.system.LocaleHelper
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.presentation.core.components.material.Scaffold
 
 @Composable
@@ -26,10 +26,10 @@ fun GlobalSearchScreen(
     onSearch: (String) -> Unit,
     onChangeSearchFilter: (SourceFilter) -> Unit,
     onToggleResults: () -> Unit,
-    getManga: @Composable (Manga) -> State<Manga>,
+    getSeries: @Composable (Series) -> State<Series>,
     onClickSource: (Source) -> Unit,
-    onClickItem: (Manga) -> Unit,
-    onLongClickItem: (Manga) -> Unit,
+    onClickItem: (Series) -> Unit,
+    onLongClickItem: (Series) -> Unit,
 ) {
     Scaffold(
         topBar = { scrollBehavior ->
@@ -52,7 +52,7 @@ fun GlobalSearchScreen(
         GlobalSearchContent(
             items = state.filteredItems,
             contentPadding = paddingValues,
-            getManga = getManga,
+            getSeries = getSeries,
             onClickSource = onClickSource,
             onClickItem = onClickItem,
             onLongClickItem = onLongClickItem,
@@ -64,10 +64,10 @@ fun GlobalSearchScreen(
 internal fun GlobalSearchContent(
     items: Map<Source, SearchItemResult>,
     contentPadding: PaddingValues,
-    getManga: @Composable (Manga) -> State<Manga>,
+    getSeries: @Composable (Series) -> State<Series>,
     onClickSource: (Source) -> Unit,
-    onClickItem: (Manga) -> Unit,
-    onLongClickItem: (Manga) -> Unit,
+    onClickItem: (Series) -> Unit,
+    onLongClickItem: (Series) -> Unit,
     fromSourceId: Long? = null,
 ) {
     LazyColumn(
@@ -90,7 +90,7 @@ internal fun GlobalSearchContent(
                         is SearchItemResult.Success -> {
                             GlobalSearchCardRow(
                                 titles = result.result,
-                                getManga = getManga,
+                                getSeries = getSeries,
                                 onClick = onClickItem,
                                 onLongClick = onLongClickItem,
                             )

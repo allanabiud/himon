@@ -10,13 +10,13 @@ import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.model.visualName
 import tachiyomi.source.local.isLocal
 
-fun Source.getNameForMangaInfo(preferences: SourcePreferences): String {
+fun Source.getNameForSeriesInfo(preferences: SourcePreferences): String {
     val enabledLanguages = preferences.enabledLanguages.get()
         .filterNot { it in listOf("all", "other") }
     val hasOneActiveLanguages = enabledLanguages.size == 1
     val isInEnabledLanguages = language in enabledLanguages
     return when {
-        // For edge cases where user disables a source they got manga of in their library.
+        // For edge cases where user disables a source they got series of in their library.
         hasOneActiveLanguages && !isInEnabledLanguages -> visualName
         // Hide the language tag when only one language is used.
         hasOneActiveLanguages && isInEnabledLanguages -> name

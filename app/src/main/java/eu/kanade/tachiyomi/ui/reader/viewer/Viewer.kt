@@ -8,7 +8,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 
 /**
  * Interface for implementing a viewer.
@@ -27,9 +27,9 @@ interface Viewer {
     fun destroy() {}
 
     /**
-     * Tells this viewer to set the given [chapters] as active.
+     * Tells this viewer to set the given [issues] as active.
      */
-    fun setChapters(chapters: ViewerChapters)
+    fun setIssues(issues: ViewerIssues)
 
     /**
      * Tells this viewer to move to the given [page].

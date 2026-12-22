@@ -3,20 +3,20 @@ package eu.kanade.presentation.more.stats.data
 sealed interface StatsData {
 
     data class Overview(
-        val libraryMangaCount: Int,
-        val completedMangaCount: Int,
+        val librarySeriesCount: Int,
+        val completedSeriesCount: Int,
         val totalReadDuration: Long,
     ) : StatsData
 
     data class Titles(
         val globalUpdateItemCount: Int,
-        val startedMangaCount: Int,
-        val localMangaCount: Int,
+        val startedSeriesCount: Int,
+        val localSeriesCount: Int,
     ) : StatsData
 
-    data class Chapters(
-        val totalChapterCount: Int,
-        val readChapterCount: Int,
+    data class Issues(
+        val totalIssueCount: Int,
+        val readIssueCount: Int,
         val downloadCount: Int,
     ) : StatsData
 }

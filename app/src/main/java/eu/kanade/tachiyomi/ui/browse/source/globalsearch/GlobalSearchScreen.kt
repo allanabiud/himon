@@ -11,7 +11,7 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.GlobalSearchScreen
 import mihon.core.navigation.BrowseSourceRoute
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
+import mihon.core.navigation.SeriesRoute
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable
@@ -37,9 +37,9 @@ fun GlobalSearchScreen(
             when (val result = state.items.values.singleOrNull()) {
                 SearchItemResult.Loading -> return@LaunchedEffect
                 is SearchItemResult.Success -> {
-                    val manga = result.result.singleOrNull()
-                    if (manga != null) {
-                        navigator.replace(MangaRoute(manga.id, true))
+                    val series = result.result.singleOrNull()
+                    if (series != null) {
+                        navigator.replace(SeriesRoute(series.id, true))
                     } else {
                         // Backoff to result screen
                         showSingleLoadingScreen = false
@@ -54,14 +54,14 @@ fun GlobalSearchScreen(
             navigateUp = navigator::pop,
             onChangeSearchQuery = viewModel::updateSearchQuery,
             onSearch = { viewModel.search() },
-            getManga = { viewModel.getManga(it) },
+            getSeries = { viewModel.getSeries(it) },
             onChangeSearchFilter = viewModel::setSourceFilter,
             onToggleResults = viewModel::toggleFilterResults,
             onClickSource = {
                 navigator.push(BrowseSourceRoute(it.id, state.searchQuery))
             },
-            onClickItem = { navigator.push(MangaRoute(it.id, true)) },
-            onLongClickItem = { navigator.push(MangaRoute(it.id, true)) },
+            onClickItem = { navigator.push(SeriesRoute(it.id, true)) },
+            onLongClickItem = { navigator.push(SeriesRoute(it.id, true)) },
         )
     }
 }

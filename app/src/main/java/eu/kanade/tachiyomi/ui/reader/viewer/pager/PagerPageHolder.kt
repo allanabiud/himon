@@ -22,7 +22,7 @@ import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 
 /**
- * View of the ViewPager that contains a page of a chapter.
+ * View of the ViewPager that contains a page of an issue.
  */
 @SuppressLint("ViewConstructor")
 class PagerPageHolder(
@@ -84,7 +84,7 @@ class PagerPageHolder(
      * the Job is cancelled.
      */
     private suspend fun loadPageAndProcessStatus() {
-        val loader = page.chapter.pageLoader ?: return
+        val loader = page.issue.pageLoader ?: return
 
         supervisorScope {
             launch(Dispatchers.IO) {
@@ -209,7 +209,7 @@ class PagerPageHolder(
         errorLayout.bind(
             page = page,
             error = error,
-            sourceId = viewer.activity.viewModel.manga?.source,
+            sourceId = viewer.activity.viewModel.series?.source,
             onButtonPressChange = { pressed -> viewer.pager.setGestureDetectorEnabled(!pressed) },
         )
     }

@@ -18,10 +18,10 @@ import androidx.core.view.isVisible
 import androidx.viewpager.widget.ViewPager
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
 import eu.kanade.tachiyomi.ui.reader.model.InsertPage
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.setting.GeneralSettings
 import eu.kanade.tachiyomi.ui.reader.viewer.LocalPageColorFilter
 import eu.kanade.tachiyomi.ui.reader.viewer.PagedSettings
@@ -89,7 +89,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      */
     private val adapter = PagerViewerAdapter(this, pagerItems)
 
-    private val tracker = PagerPageTracker(activity, pagerItems, ::setChaptersInternal) { page, forward ->
+    private val tracker = PagerPageTracker(activity, pagerItems, ::setIssuesInternal) { page, forward ->
         getPageHolder(page)?.onPageSelected(forward)
     }
 
@@ -195,29 +195,29 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             .firstOrNull { it.item == page }
 
     /**
-     * Tells this viewer to set the given [chapters] as active. If the pager is currently idle,
-     * it sets the chapters immediately, otherwise they are saved and set when it becomes idle.
+     * Tells this viewer to set the given [issues] as active. If the pager is currently idle,
+     * it sets the issues immediately, otherwise they are saved and set when it becomes idle.
      */
-    override fun setChapters(chapters: ViewerChapters) {
-        tracker.setChapters(chapters)
+    override fun setIssues(issues: ViewerIssues) {
+        tracker.setIssues(issues)
     }
 
     /**
-     * Sets the active [chapters] on this pager.
+     * Sets the active [issues] on this pager.
      */
-    private fun setChaptersInternal(chapters: ViewerChapters) {
+    private fun setIssuesInternal(issues: ViewerIssues) {
         // Remove listener so the change in item doesn't trigger it
         pager.removeOnPageChangeListener(pagerListener)
 
-        val forceTransition = general.alwaysShowChapterTransition ||
-            adapter.items.getOrNull(pager.currentItem) is ChapterTransition
-        adapter.setChapters(chapters, forceTransition)
+        val forceTransition = general.alwaysShowIssueTransition ||
+            adapter.items.getOrNull(pager.currentItem) is IssueTransition
+        adapter.setIssues(issues, forceTransition)
 
-        // Layout the pager once a chapter is being set
+        // Layout the pager once an issue is being set
         if (pager.isGone) {
             logcat { "Pager first layout" }
-            val pages = chapters.currChapter.pages ?: return
-            moveToPage(pages[min(chapters.currChapter.requestedPage, pages.lastIndex)])
+            val pages = issues.currIssue.pages ?: return
+            moveToPage(pages[min(issues.currIssue.requestedPage, pages.lastIndex)])
             pager.isVisible = true
         }
 

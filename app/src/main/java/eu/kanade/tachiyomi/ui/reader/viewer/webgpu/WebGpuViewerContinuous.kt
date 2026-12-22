@@ -41,8 +41,8 @@ class WebGpuViewerContinuous(activity: ReaderActivity, val useGap: Boolean = fal
             }
 
             val page0 = state.getPage(0)
-            val edge = (page0 is TransitionPage && page0.prevChapter == null) ||
-                (readThrough is TransitionPage && readThrough.nextChapter == null)
+            val edge = (page0 is TransitionPage && page0.prevIssue == null) ||
+                (readThrough is TransitionPage && readThrough.nextIssue == null)
 
             val first = wasAtEdge == null
             val edgeChanged = edge != wasAtEdge
@@ -75,7 +75,7 @@ class WebGpuViewerContinuous(activity: ReaderActivity, val useGap: Boolean = fal
     private fun readerPageFor(imagePage: ImagePage): ReaderPage? {
         // Off the page itself: a transition page is never currentPage (the scroll walk stops
         // before it), so it is the first thing a preload evicts.
-        if (imagePage is TransitionPage) return imagePage.prevChapter?.pages?.lastOrNull()
+        if (imagePage is TransitionPage) return imagePage.prevIssue?.pages?.lastOrNull()
 
         // Only an image page needs the lookup - nothing on it names its ReaderPage. Evicted
         // means scrolled well clear of, so there is no progress left to report.

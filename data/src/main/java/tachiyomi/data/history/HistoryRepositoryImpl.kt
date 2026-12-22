@@ -42,16 +42,16 @@ class HistoryRepositoryImpl(
             .awaitAsOne()
     }
 
-    override suspend fun getHistoryByMangaId(mangaId: Long): List<History> {
+    override suspend fun getHistoryBySeriesId(seriesId: Long): List<History> {
         return database.historyQueries
-            .getHistoryByMangaId(mangaId, HistoryMapper::mapHistory)
+            .getHistoryBySeriesId(seriesId, HistoryMapper::mapHistory)
             .awaitAsList()
     }
 
-    override suspend fun getHistoryByMangaIds(mangaIds: List<Long>): Map<Long, List<History>> {
+    override suspend fun getHistoryBySeriesIds(seriesIds: List<Long>): Map<Long, List<History>> {
         return database.historyQueries
-            .getHistoryByMangaIds(mangaIds) { mangaId, id, chapterId, readAt, readDuration ->
-                mangaId to HistoryMapper.mapHistory(id, chapterId, readAt, readDuration)
+            .getHistoryBySeriesIds(seriesIds) { seriesId, id, issueId, readAt, readDuration ->
+                seriesId to HistoryMapper.mapHistory(id, issueId, readAt, readDuration)
             }
             .awaitAsList()
             .groupBy({ it.first }, { it.second })
@@ -65,9 +65,9 @@ class HistoryRepositoryImpl(
         }
     }
 
-    override suspend fun resetHistoryByMangaId(mangaId: Long) {
+    override suspend fun resetHistoryBySeriesId(seriesId: Long) {
         try {
-            database.historyQueries.resetHistoryByMangaId(mangaId)
+            database.historyQueries.resetHistoryBySeriesId(seriesId)
         } catch (e: Exception) {
             logcat(LogPriority.ERROR, throwable = e)
         }
@@ -90,7 +90,7 @@ class HistoryRepositoryImpl(
     override suspend fun upsertHistory(historyUpdate: HistoryUpdate) {
         try {
             database.historyQueries.upsert(
-                chapterId = historyUpdate.chapterId,
+                issueId = historyUpdate.issueId,
                 readAt = historyUpdate.readAt,
                 readDuration = historyUpdate.sessionReadDuration,
             )

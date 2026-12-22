@@ -1,0 +1,915 @@
+package eu.kanade.presentation.series
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SmallExtendedFloatingActionButton
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.animateFloatingActionButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastAll
+import androidx.compose.ui.util.fastAny
+import androidx.compose.ui.util.fastMap
+import app.himon.source.model.IssueFormat
+import eu.kanade.presentation.components.relativeDateText
+import eu.kanade.presentation.components.releaseDateText
+import eu.kanade.presentation.series.components.ExpandableSeriesDescription
+import eu.kanade.presentation.series.components.IssueCover
+import eu.kanade.presentation.series.components.IssueDownloadAction
+import eu.kanade.presentation.series.components.IssueGridItem
+import eu.kanade.presentation.series.components.IssueGridRow
+import eu.kanade.presentation.series.components.IssueHeader
+import eu.kanade.presentation.series.components.MissingIssueCountListItem
+import eu.kanade.presentation.series.components.SeriesActionRow
+import eu.kanade.presentation.series.components.SeriesBottomActionMenu
+import eu.kanade.presentation.series.components.SeriesInfoBox
+import eu.kanade.presentation.series.components.SeriesIssueListItem
+import eu.kanade.presentation.series.components.SeriesToolbar
+import eu.kanade.presentation.series.components.issueGridColumnChoices
+import eu.kanade.presentation.series.components.issueGridColumns
+import eu.kanade.presentation.series.components.toIssueGridRows
+import eu.kanade.presentation.util.formatIssueNumber
+import eu.kanade.tachiyomi.data.download.model.Download
+import eu.kanade.tachiyomi.source.getNameForSeriesInfo
+import eu.kanade.tachiyomi.ui.series.IssueList
+import eu.kanade.tachiyomi.ui.series.SeriesViewModel
+import eu.kanade.tachiyomi.util.system.copyToClipboard
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.roundedfilled.PlayArrow
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.library.service.LibraryPreferences
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.source.model.StubSource
+import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.TwoPanelBox
+import tachiyomi.presentation.core.components.VerticalFastScroller
+import tachiyomi.presentation.core.components.material.PullRefresh
+import tachiyomi.presentation.core.components.material.Scaffold
+import tachiyomi.presentation.core.i18n.stringResource
+import tachiyomi.presentation.core.util.shouldExpandFAB
+import tachiyomi.source.local.isLocal
+
+@Composable
+fun SeriesScreen(
+    state: SeriesViewModel.State.Success,
+    snackbarHostState: SnackbarHostState,
+    isTabletUi: Boolean,
+    issueGridColumns: Int,
+    issueSwipeStartAction: LibraryPreferences.IssueSwipeAction,
+    issueSwipeEndAction: LibraryPreferences.IssueSwipeAction,
+    navigateUp: () -> Unit,
+    onIssueClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    downloadProgressProvider: (issueId: Long) -> Int,
+    onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
+
+    // For tags menu
+    onTagSearch: (String) -> Unit,
+
+    onFilterButtonClicked: () -> Unit,
+    onRefresh: () -> Unit,
+    onContinueReading: () -> Unit,
+    onSearch: (query: String, global: Boolean) -> Unit,
+
+    // For cover dialog
+    onCoverClicked: () -> Unit,
+
+    // For top action menu
+    onShareClicked: (() -> Unit)?,
+    onDownloadActionClicked: ((DownloadAction) -> Unit)?,
+    onEditCategoryClicked: (() -> Unit)?,
+    onMigrateClicked: (() -> Unit)?,
+    onEditNotesClicked: () -> Unit,
+
+    // For bottom action menu
+    onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
+    onMultiMarkAsReadClicked: (List<Issue>, markAsRead: Boolean) -> Unit,
+    onMarkPreviousAsReadClicked: (Issue) -> Unit,
+    onMultiDeleteClicked: (List<Issue>) -> Unit,
+
+    // For issue swipe
+    onIssueSwipe: (IssueList.Item, LibraryPreferences.IssueSwipeAction) -> Unit,
+
+    // Issue selection
+    onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
+    onAllIssueSelected: (Boolean) -> Unit,
+    onInvertSelection: () -> Unit,
+) {
+    val context = LocalContext.current
+    val onCopyTagToClipboard: (tag: String) -> Unit = {
+        if (it.isNotEmpty()) {
+            context.copyToClipboard(it, it)
+        }
+    }
+
+    val preferredIssueColumns = issueGridColumns.takeIf { it > 0 }
+        ?.coerceAtMost(issueGridColumnChoices(isTabletUi).last)
+
+    if (!isTabletUi) {
+        SeriesScreenSmallImpl(
+            state = state,
+            preferredIssueColumns = preferredIssueColumns,
+            snackbarHostState = snackbarHostState,
+            issueSwipeStartAction = issueSwipeStartAction,
+            issueSwipeEndAction = issueSwipeEndAction,
+            navigateUp = navigateUp,
+            onIssueClicked = onIssueClicked,
+            onDownloadIssue = onDownloadIssue,
+            downloadProgressProvider = downloadProgressProvider,
+            onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
+            onTagSearch = onTagSearch,
+            onCopyTagToClipboard = onCopyTagToClipboard,
+            onFilterClicked = onFilterButtonClicked,
+            onRefresh = onRefresh,
+            onContinueReading = onContinueReading,
+            onSearch = onSearch,
+            onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
+            onDownloadActionClicked = onDownloadActionClicked,
+            onEditCategoryClicked = onEditCategoryClicked,
+            onMigrateClicked = onMigrateClicked,
+            onEditNotesClicked = onEditNotesClicked,
+            onMultiBookmarkClicked = onMultiBookmarkClicked,
+            onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
+            onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
+            onMultiDeleteClicked = onMultiDeleteClicked,
+            onIssueSwipe = onIssueSwipe,
+            onIssueSelected = onIssueSelected,
+            onAllIssueSelected = onAllIssueSelected,
+            onInvertSelection = onInvertSelection,
+        )
+    } else {
+        SeriesScreenLargeImpl(
+            state = state,
+            preferredIssueColumns = preferredIssueColumns,
+            snackbarHostState = snackbarHostState,
+            issueSwipeStartAction = issueSwipeStartAction,
+            issueSwipeEndAction = issueSwipeEndAction,
+            navigateUp = navigateUp,
+            onIssueClicked = onIssueClicked,
+            onDownloadIssue = onDownloadIssue,
+            downloadProgressProvider = downloadProgressProvider,
+            onAddToLibraryClicked = onAddToLibraryClicked,
+            onWebViewClicked = onWebViewClicked,
+            onWebViewLongClicked = onWebViewLongClicked,
+            onTagSearch = onTagSearch,
+            onCopyTagToClipboard = onCopyTagToClipboard,
+            onFilterButtonClicked = onFilterButtonClicked,
+            onRefresh = onRefresh,
+            onContinueReading = onContinueReading,
+            onSearch = onSearch,
+            onCoverClicked = onCoverClicked,
+            onShareClicked = onShareClicked,
+            onDownloadActionClicked = onDownloadActionClicked,
+            onEditCategoryClicked = onEditCategoryClicked,
+            onMigrateClicked = onMigrateClicked,
+            onEditNotesClicked = onEditNotesClicked,
+            onMultiBookmarkClicked = onMultiBookmarkClicked,
+            onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
+            onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
+            onMultiDeleteClicked = onMultiDeleteClicked,
+            onIssueSwipe = onIssueSwipe,
+            onIssueSelected = onIssueSelected,
+            onAllIssueSelected = onAllIssueSelected,
+            onInvertSelection = onInvertSelection,
+        )
+    }
+}
+
+@Composable
+private fun SeriesScreenSmallImpl(
+    state: SeriesViewModel.State.Success,
+    preferredIssueColumns: Int?,
+    snackbarHostState: SnackbarHostState,
+    issueSwipeStartAction: LibraryPreferences.IssueSwipeAction,
+    issueSwipeEndAction: LibraryPreferences.IssueSwipeAction,
+    navigateUp: () -> Unit,
+    onIssueClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    downloadProgressProvider: (issueId: Long) -> Int,
+    onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
+
+    // For tags menu
+    onTagSearch: (String) -> Unit,
+    onCopyTagToClipboard: (tag: String) -> Unit,
+
+    onFilterClicked: () -> Unit,
+    onRefresh: () -> Unit,
+    onContinueReading: () -> Unit,
+    onSearch: (query: String, global: Boolean) -> Unit,
+
+    // For cover dialog
+    onCoverClicked: () -> Unit,
+
+    // For top action menu
+    onShareClicked: (() -> Unit)?,
+    onDownloadActionClicked: ((DownloadAction) -> Unit)?,
+    onEditCategoryClicked: (() -> Unit)?,
+    onMigrateClicked: (() -> Unit)?,
+    onEditNotesClicked: () -> Unit,
+
+    // For bottom action menu
+    onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
+    onMultiMarkAsReadClicked: (List<Issue>, markAsRead: Boolean) -> Unit,
+    onMarkPreviousAsReadClicked: (Issue) -> Unit,
+    onMultiDeleteClicked: (List<Issue>) -> Unit,
+
+    // For issue swipe
+    onIssueSwipe: (IssueList.Item, LibraryPreferences.IssueSwipeAction) -> Unit,
+
+    // Issue selection
+    onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
+    onAllIssueSelected: (Boolean) -> Unit,
+    onInvertSelection: () -> Unit,
+) {
+    val density = LocalDensity.current
+    val issueListState = rememberLazyListState()
+    var fittingIssueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueColumns = preferredIssueColumns ?: fittingIssueColumns
+    val issueRows = remember(state.issueListItems, issueColumns) {
+        state.issueListItems.toIssueGridRows(issueColumns)
+    }
+
+    val (issues, listItem, isAnySelected) = remember(state) {
+        Triple(
+            first = state.processedIssues,
+            second = state.issueListItems,
+            third = state.isAnySelected,
+        )
+    }
+
+    BackHandler(enabled = isAnySelected) {
+        onAllIssueSelected(false)
+    }
+
+    Scaffold(
+        topBar = {
+            val isFirstItemVisible by remember {
+                derivedStateOf { issueListState.firstVisibleItemIndex == 0 }
+            }
+            val isFirstItemScrolled by remember {
+                derivedStateOf { issueListState.firstVisibleItemScrollOffset > 0 }
+            }
+            val titleAlpha by animateFloatAsState(
+                if (!isFirstItemVisible) 1f else 0f,
+                label = "Top Bar Title",
+            )
+            val backgroundAlpha by animateFloatAsState(
+                if (!isFirstItemVisible || isFirstItemScrolled) 1f else 0f,
+                label = "Top Bar Background",
+            )
+            SeriesToolbar(
+                title = state.series.title,
+                hasFilters = state.filterActive,
+                navigateUp = navigateUp,
+                onClickFilter = onFilterClicked,
+                onClickShare = onShareClicked,
+                onClickDownload = onDownloadActionClicked,
+                onClickRefresh = onRefresh,
+                onClickMigrate = onMigrateClicked,
+                actionModeCounter = state.selectedIssues.size,
+                onCancelActionMode = { onAllIssueSelected(false) },
+                onSelectAll = { onAllIssueSelected(true) },
+                onInvertSelection = { onInvertSelection() },
+                titleAlphaProvider = { titleAlpha },
+                backgroundAlphaProvider = { backgroundAlpha },
+            )
+        },
+        bottomBar = {
+            SharedSeriesBottomActionMenu(
+                selected = state.selectedIssues,
+                onMultiBookmarkClicked = onMultiBookmarkClicked,
+                onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
+                onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
+                onDownloadIssue = onDownloadIssue,
+                onMultiDeleteClicked = onMultiDeleteClicked,
+                fillFraction = 1f,
+            )
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        floatingActionButton = {
+            val isFABVisible = state.hasUnreadIssues && !isAnySelected
+            SmallExtendedFloatingActionButton(
+                text = {
+                    Text(
+                        text = stringResource(
+                            if (state.hasReadIssues) MR.strings.action_resume else MR.strings.action_start,
+                        ),
+                    )
+                },
+                icon = { Icon(imageVector = MaterialSymbols.RoundedFilled.PlayArrow, contentDescription = null) },
+                onClick = onContinueReading,
+                expanded = issueListState.shouldExpandFAB(),
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = isFABVisible,
+                    alignment = Alignment.BottomEnd,
+                ),
+            )
+        },
+    ) { contentPadding ->
+        val topPadding = contentPadding.calculateTopPadding()
+
+        PullRefresh(
+            refreshing = state.isRefreshingData,
+            onRefresh = onRefresh,
+            enabled = !isAnySelected,
+            indicatorPadding = PaddingValues(top = topPadding),
+        ) {
+            val layoutDirection = LocalLayoutDirection.current
+            VerticalFastScroller(
+                listState = issueListState,
+                topContentPadding = topPadding,
+                endContentPadding = contentPadding.calculateEndPadding(layoutDirection),
+            ) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .onSizeChanged {
+                            fittingIssueColumns = issueGridColumns(with(density) { it.width.toDp() })
+                        },
+                    state = issueListState,
+                    contentPadding = PaddingValues(
+                        start = contentPadding.calculateStartPadding(layoutDirection),
+                        end = contentPadding.calculateEndPadding(layoutDirection),
+                        bottom = contentPadding.calculateBottomPadding(),
+                    ),
+                ) {
+                    item(
+                        key = SeriesScreenItem.INFO_BOX,
+                        contentType = SeriesScreenItem.INFO_BOX,
+                    ) {
+                        SeriesInfoBox(
+                            isTabletUi = false,
+                            appBarPadding = topPadding,
+                            series = state.series,
+                            source = remember { state.source },
+                            sourceName = state.sourceName,
+                            isStubSource = remember { state.source is StubSource },
+                            onCoverClick = onCoverClicked,
+                            doSearch = onSearch,
+                        )
+                    }
+
+                    item(
+                        key = SeriesScreenItem.ACTION_ROW,
+                        contentType = SeriesScreenItem.ACTION_ROW,
+                    ) {
+                        SeriesActionRow(
+                            favorite = state.series.favorite,
+                            onAddToLibraryClicked = onAddToLibraryClicked,
+                            onWebViewClicked = onWebViewClicked,
+                            onWebViewLongClicked = onWebViewLongClicked,
+                            onEditCategory = onEditCategoryClicked,
+                            onEditNotes = onEditNotesClicked,
+                        )
+                    }
+
+                    item(
+                        key = SeriesScreenItem.DESCRIPTION_WITH_TAG,
+                        contentType = SeriesScreenItem.DESCRIPTION_WITH_TAG,
+                    ) {
+                        ExpandableSeriesDescription(
+                            defaultExpandState = state.isFromSource,
+                            description = state.series.description,
+                            tagsProvider = { state.series.genre },
+                            notes = state.series.notes,
+                            onTagSearch = onTagSearch,
+                            onCopyTagToClipboard = onCopyTagToClipboard,
+                            onEditNotes = onEditNotesClicked,
+                        )
+                    }
+
+                    item(
+                        key = SeriesScreenItem.ISSUE_HEADER,
+                        contentType = SeriesScreenItem.ISSUE_HEADER,
+                    ) {
+                        IssueHeader(
+                            enabled = !isAnySelected,
+                            issueCount = issues.size,
+                            publishedCount = state.publishedCount,
+                            missingIssueCount = state.missingIssueCount,
+                            onClick = onFilterClicked,
+                        )
+                    }
+
+                    sharedIssueItems(
+                        series = state.series,
+                        issues = listItem,
+                        rows = issueRows,
+                        columns = issueColumns,
+                        isAnyIssueSelected = state.selectedIssues.isNotEmpty(),
+                        issueSwipeStartAction = issueSwipeStartAction,
+                        issueSwipeEndAction = issueSwipeEndAction,
+                        onIssueClicked = onIssueClicked,
+                        onDownloadIssue = onDownloadIssue,
+                        downloadProgressProvider = downloadProgressProvider,
+                        onIssueSelected = onIssueSelected,
+                        onIssueSwipe = onIssueSwipe,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SeriesScreenLargeImpl(
+    state: SeriesViewModel.State.Success,
+    preferredIssueColumns: Int?,
+    snackbarHostState: SnackbarHostState,
+    issueSwipeStartAction: LibraryPreferences.IssueSwipeAction,
+    issueSwipeEndAction: LibraryPreferences.IssueSwipeAction,
+    navigateUp: () -> Unit,
+    onIssueClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    downloadProgressProvider: (issueId: Long) -> Int,
+    onAddToLibraryClicked: () -> Unit,
+    onWebViewClicked: (() -> Unit)?,
+    onWebViewLongClicked: (() -> Unit)?,
+
+    // For tags menu
+    onTagSearch: (String) -> Unit,
+    onCopyTagToClipboard: (tag: String) -> Unit,
+
+    onFilterButtonClicked: () -> Unit,
+    onRefresh: () -> Unit,
+    onContinueReading: () -> Unit,
+    onSearch: (query: String, global: Boolean) -> Unit,
+
+    // For cover dialog
+    onCoverClicked: () -> Unit,
+
+    // For top action menu
+    onShareClicked: (() -> Unit)?,
+    onDownloadActionClicked: ((DownloadAction) -> Unit)?,
+    onEditCategoryClicked: (() -> Unit)?,
+    onMigrateClicked: (() -> Unit)?,
+    onEditNotesClicked: () -> Unit,
+
+    // For bottom action menu
+    onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
+    onMultiMarkAsReadClicked: (List<Issue>, markAsRead: Boolean) -> Unit,
+    onMarkPreviousAsReadClicked: (Issue) -> Unit,
+    onMultiDeleteClicked: (List<Issue>) -> Unit,
+
+    // For swipe actions
+    onIssueSwipe: (IssueList.Item, LibraryPreferences.IssueSwipeAction) -> Unit,
+
+    // Issue selection
+    onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
+    onAllIssueSelected: (Boolean) -> Unit,
+    onInvertSelection: () -> Unit,
+) {
+    val layoutDirection = LocalLayoutDirection.current
+    val density = LocalDensity.current
+
+    val (issues, listItem, isAnySelected) = remember(state) {
+        Triple(
+            first = state.processedIssues,
+            second = state.issueListItems,
+            third = state.isAnySelected,
+        )
+    }
+
+    val insetPadding = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal).asPaddingValues()
+    var topBarHeight by remember { mutableIntStateOf(0) }
+
+    val issueListState = rememberLazyListState()
+    var fittingIssueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueColumns = preferredIssueColumns ?: fittingIssueColumns
+    val issueRows = remember(state.issueListItems, issueColumns) {
+        state.issueListItems.toIssueGridRows(issueColumns)
+    }
+
+    BackHandler(enabled = isAnySelected) {
+        onAllIssueSelected(false)
+    }
+
+    Scaffold(
+        topBar = {
+            SeriesToolbar(
+                modifier = Modifier.onSizeChanged { topBarHeight = it.height },
+                title = state.series.title,
+                hasFilters = state.filterActive,
+                navigateUp = navigateUp,
+                onClickFilter = onFilterButtonClicked,
+                onClickShare = onShareClicked,
+                onClickDownload = onDownloadActionClicked,
+                onClickRefresh = onRefresh,
+                onClickMigrate = onMigrateClicked,
+                onCancelActionMode = { onAllIssueSelected(false) },
+                actionModeCounter = state.selectedIssues.size,
+                onSelectAll = { onAllIssueSelected(true) },
+                onInvertSelection = { onInvertSelection() },
+                titleAlphaProvider = { 1f },
+                backgroundAlphaProvider = { 1f },
+            )
+        },
+        bottomBar = {
+            // Aligned by its own modifier: a wrapper would always be laid out, and the scaffold then drops the
+            // navigation bar inset under the FAB
+            SharedSeriesBottomActionMenu(
+                selected = state.selectedIssues,
+                onMultiBookmarkClicked = onMultiBookmarkClicked,
+                onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
+                onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
+                onDownloadIssue = onDownloadIssue,
+                onMultiDeleteClicked = onMultiDeleteClicked,
+                fillFraction = 0.5f,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentWidth(Alignment.End),
+            )
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        floatingActionButton = {
+            val isFABVisible = state.hasUnreadIssues && !isAnySelected
+            SmallExtendedFloatingActionButton(
+                text = {
+                    Text(
+                        text = stringResource(
+                            if (state.hasReadIssues) MR.strings.action_resume else MR.strings.action_start,
+                        ),
+                    )
+                },
+                icon = { Icon(imageVector = MaterialSymbols.RoundedFilled.PlayArrow, contentDescription = null) },
+                onClick = onContinueReading,
+                expanded = issueListState.shouldExpandFAB(),
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = isFABVisible,
+                    alignment = Alignment.BottomEnd,
+                ),
+            )
+        },
+    ) { contentPadding ->
+        PullRefresh(
+            refreshing = state.isRefreshingData,
+            onRefresh = onRefresh,
+            enabled = !isAnySelected,
+            indicatorPadding = PaddingValues(
+                start = insetPadding.calculateStartPadding(layoutDirection),
+                top = with(density) { topBarHeight.toDp() },
+                end = insetPadding.calculateEndPadding(layoutDirection),
+            ),
+        ) {
+            TwoPanelBox(
+                modifier = Modifier.padding(
+                    start = contentPadding.calculateStartPadding(layoutDirection),
+                    end = contentPadding.calculateEndPadding(layoutDirection),
+                ),
+                startContent = {
+                    Column(
+                        modifier = Modifier
+                            .verticalScroll(rememberScrollState())
+                            .padding(bottom = contentPadding.calculateBottomPadding()),
+                    ) {
+                        SeriesInfoBox(
+                            isTabletUi = true,
+                            appBarPadding = contentPadding.calculateTopPadding(),
+                            series = state.series,
+                            source = remember { state.source },
+                            sourceName = state.sourceName,
+                            isStubSource = remember { state.source is StubSource },
+                            onCoverClick = onCoverClicked,
+                            doSearch = onSearch,
+                        )
+                        SeriesActionRow(
+                            favorite = state.series.favorite,
+                            onAddToLibraryClicked = onAddToLibraryClicked,
+                            onWebViewClicked = onWebViewClicked,
+                            onWebViewLongClicked = onWebViewLongClicked,
+                            onEditCategory = onEditCategoryClicked,
+                            onEditNotes = onEditNotesClicked,
+                        )
+                        ExpandableSeriesDescription(
+                            defaultExpandState = true,
+                            description = state.series.description,
+                            tagsProvider = { state.series.genre },
+                            notes = state.series.notes,
+                            onTagSearch = onTagSearch,
+                            onCopyTagToClipboard = onCopyTagToClipboard,
+                            onEditNotes = onEditNotesClicked,
+                        )
+                    }
+                },
+                endContent = {
+                    VerticalFastScroller(
+                        listState = issueListState,
+                        topContentPadding = contentPadding.calculateTopPadding(),
+                    ) {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .onSizeChanged {
+                                    fittingIssueColumns = issueGridColumns(with(density) { it.width.toDp() })
+                                },
+                            state = issueListState,
+                            contentPadding = PaddingValues(
+                                top = contentPadding.calculateTopPadding(),
+                                bottom = contentPadding.calculateBottomPadding(),
+                            ),
+                        ) {
+                            item(
+                                key = SeriesScreenItem.ISSUE_HEADER,
+                                contentType = SeriesScreenItem.ISSUE_HEADER,
+                            ) {
+                                IssueHeader(
+                                    enabled = !isAnySelected,
+                                    issueCount = issues.size,
+                                    publishedCount = state.publishedCount,
+                                    missingIssueCount = state.missingIssueCount,
+                                    onClick = onFilterButtonClicked,
+                                )
+                            }
+
+                            sharedIssueItems(
+                                series = state.series,
+                                issues = listItem,
+                                rows = issueRows,
+                                columns = issueColumns,
+                                isAnyIssueSelected = state.selectedIssues.isNotEmpty(),
+                                issueSwipeStartAction = issueSwipeStartAction,
+                                issueSwipeEndAction = issueSwipeEndAction,
+                                onIssueClicked = onIssueClicked,
+                                onDownloadIssue = onDownloadIssue,
+                                downloadProgressProvider = downloadProgressProvider,
+                                onIssueSelected = onIssueSelected,
+                                onIssueSwipe = onIssueSwipe,
+                            )
+                        }
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SharedSeriesBottomActionMenu(
+    selected: List<IssueList.Item>,
+    onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
+    onMultiMarkAsReadClicked: (List<Issue>, markAsRead: Boolean) -> Unit,
+    onMarkPreviousAsReadClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    onMultiDeleteClicked: (List<Issue>) -> Unit,
+    fillFraction: Float,
+    modifier: Modifier = Modifier,
+) {
+    SeriesBottomActionMenu(
+        visible = selected.isNotEmpty(),
+        modifier = modifier.fillMaxWidth(fillFraction),
+        onBookmarkClicked = {
+            onMultiBookmarkClicked.invoke(selected.fastMap { it.issue }, true)
+        }.takeIf { selected.fastAny { !it.issue.bookmark } },
+        onRemoveBookmarkClicked = {
+            onMultiBookmarkClicked.invoke(selected.fastMap { it.issue }, false)
+        }.takeIf { selected.fastAll { it.issue.bookmark } },
+        onMarkAsReadClicked = {
+            onMultiMarkAsReadClicked(selected.fastMap { it.issue }, true)
+        }.takeIf { selected.fastAny { !it.issue.read } },
+        onMarkAsUnreadClicked = {
+            onMultiMarkAsReadClicked(selected.fastMap { it.issue }, false)
+        }.takeIf { selected.fastAny { it.issue.read || it.issue.lastPageRead > 0 } },
+        onMarkPreviousAsReadClicked = {
+            onMarkPreviousAsReadClicked(selected[0].issue)
+        }.takeIf { selected.size == 1 },
+        onDownloadClicked = {
+            onDownloadIssue!!(selected.toList(), IssueDownloadAction.START)
+        }.takeIf {
+            onDownloadIssue != null && selected.fastAny { it.downloadState != Download.State.DOWNLOADED }
+        },
+        onDeleteClicked = {
+            onMultiDeleteClicked(selected.fastMap { it.issue })
+        }.takeIf {
+            selected.fastAny { it.downloadState == Download.State.DOWNLOADED }
+        },
+    )
+}
+
+private fun LazyListScope.sharedIssueItems(
+    series: Series,
+    issues: List<IssueList>,
+    rows: List<List<IssueList>>,
+    columns: Int,
+    isAnyIssueSelected: Boolean,
+    issueSwipeStartAction: LibraryPreferences.IssueSwipeAction,
+    issueSwipeEndAction: LibraryPreferences.IssueSwipeAction,
+    onIssueClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    downloadProgressProvider: (issueId: Long) -> Int,
+    onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
+    onIssueSwipe: (IssueList.Item, LibraryPreferences.IssueSwipeAction) -> Unit,
+) {
+    if (series.issueLayout == Series.ISSUE_LAYOUT_GRID) {
+        issueGridItems(
+            series = series,
+            rows = rows,
+            columns = columns,
+            isAnyIssueSelected = isAnyIssueSelected,
+            onIssueClicked = onIssueClicked,
+            onDownloadIssue = onDownloadIssue,
+            downloadProgressProvider = downloadProgressProvider,
+            onIssueSelected = onIssueSelected,
+        )
+        return
+    }
+
+    items(
+        items = issues,
+        key = { it.key },
+        contentType = { SeriesScreenItem.ISSUE },
+    ) { item ->
+        val haptic = LocalHapticFeedback.current
+
+        when (item) {
+            is IssueList.MissingCount -> {
+                MissingIssueCountListItem(count = item.count)
+            }
+            is IssueList.Item -> {
+                SeriesIssueListItem(
+                    cover = {
+                        IssueCover(
+                            series = series,
+                            issue = item.issue,
+                            modifier = Modifier.height(64.dp),
+                        )
+                    },
+                    title = issueTitle(series, item.issue),
+                    date = issueDate(item.issue),
+                    readProgress = issueReadProgress(item.issue),
+                    scanlator = item.issue.scanlator.takeIf { !it.isNullOrBlank() },
+                    read = item.issue.read,
+                    bookmark = item.issue.bookmark,
+                    selected = item.selected,
+                    downloadIndicatorEnabled = !isAnyIssueSelected && !series.isLocal(),
+                    downloadStateProvider = { item.downloadState },
+                    downloadProgressProvider = { downloadProgressProvider(item.id) },
+                    issueSwipeStartAction = issueSwipeStartAction,
+                    issueSwipeEndAction = issueSwipeEndAction,
+                    onLongClick = {
+                        onIssueSelected(item, !item.selected, true)
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    },
+                    onClick = {
+                        onIssueItemClick(
+                            issueItem = item,
+                            isAnyIssueSelected = isAnyIssueSelected,
+                            onToggleSelection = { onIssueSelected(item, !item.selected, false) },
+                            onIssueClicked = onIssueClicked,
+                        )
+                    },
+                    onDownloadClick = if (onDownloadIssue != null) {
+                        { onDownloadIssue(listOf(item), it) }
+                    } else {
+                        null
+                    },
+                    onIssueSwipe = {
+                        onIssueSwipe(item, it)
+                    },
+                )
+            }
+        }
+    }
+}
+
+private fun LazyListScope.issueGridItems(
+    series: Series,
+    rows: List<List<IssueList>>,
+    columns: Int,
+    isAnyIssueSelected: Boolean,
+    onIssueClicked: (Issue) -> Unit,
+    onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
+    downloadProgressProvider: (issueId: Long) -> Int,
+    onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
+) {
+    items(
+        items = rows,
+        key = { row -> row.first().key },
+        contentType = { row -> row.first()::class },
+    ) { row ->
+        val haptic = LocalHapticFeedback.current
+
+        val missing = row.first() as? IssueList.MissingCount
+        if (missing != null) {
+            MissingIssueCountListItem(count = missing.count)
+            return@items
+        }
+
+        IssueGridRow(items = row.filterIsInstance<IssueList.Item>(), columns = columns) { item ->
+            IssueGridItem(
+                cover = { modifier -> IssueCover(series = series, issue = item.issue, modifier = modifier) },
+                title = issueTitle(series, item.issue),
+                readProgress = issueReadProgress(item.issue),
+                read = item.issue.read,
+                bookmark = item.issue.bookmark,
+                selected = item.selected,
+                downloadIndicatorEnabled = !isAnyIssueSelected,
+                downloadStateProvider = { item.downloadState },
+                downloadProgressProvider = { downloadProgressProvider(item.id) },
+                onLongClick = {
+                    onIssueSelected(item, !item.selected, true)
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                },
+                onClick = {
+                    onIssueItemClick(
+                        issueItem = item,
+                        isAnyIssueSelected = isAnyIssueSelected,
+                        onToggleSelection = { onIssueSelected(item, !item.selected, false) },
+                        onIssueClicked = onIssueClicked,
+                    )
+                },
+                onDownloadClick = if (onDownloadIssue != null && !series.isLocal()) {
+                    { onDownloadIssue(listOf(item), it) }
+                } else {
+                    null
+                },
+            )
+        }
+    }
+}
+
+private val IssueList.key: String
+    get() = when (this) {
+        is IssueList.MissingCount -> "missing-count-$id"
+        is IssueList.Item -> "issue-$id"
+    }
+
+@Composable
+private fun issueTitle(series: Series, issue: Issue): String {
+    val showNumber = series.displayMode == Series.ISSUE_DISPLAY_NUMBER && issue.format == IssueFormat.ISSUE
+    return if (showNumber) {
+        stringResource(MR.strings.display_mode_chapter, formatIssueNumber(issue))
+    } else {
+        issue.name
+    }
+}
+
+@Composable
+private fun issueDate(issue: Issue): String =
+    issue.releaseDate?.let { releaseDateText(it) } ?: relativeDateText(issue.dateUpload)
+
+@Composable
+private fun issueReadProgress(issue: Issue): String? {
+    return issue.lastPageRead
+        .takeIf { !issue.read && it > 0 }
+        ?.let { stringResource(MR.strings.chapter_progress, it + 1) }
+}
+
+// Until the list is measured
+private const val DEFAULT_ISSUE_COLUMNS = 3
+
+private fun onIssueItemClick(
+    issueItem: IssueList.Item,
+    isAnyIssueSelected: Boolean,
+    onToggleSelection: (Boolean) -> Unit,
+    onIssueClicked: (Issue) -> Unit,
+) {
+    when {
+        issueItem.selected -> onToggleSelection(false)
+        isAnyIssueSelected -> onToggleSelection(true)
+        else -> onIssueClicked(issueItem.issue)
+    }
+}

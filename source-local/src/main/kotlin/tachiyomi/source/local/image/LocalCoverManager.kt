@@ -20,8 +20,8 @@ class LocalCoverManager(
     private val fileSystem: LocalSourceFileSystem,
 ) {
 
-    fun find(mangaUrl: String): UniFile? {
-        return fileSystem.getFilesInMangaDirectory(mangaUrl)
+    fun find(seriesUrl: String): UniFile? {
+        return fileSystem.getFilesInSeriesDirectory(seriesUrl)
             // Get all file whose names start with "cover"
             .filter { it.isFile && it.nameWithoutExtension.equals("cover", ignoreCase = true) }
             // Get the first actual image
@@ -29,16 +29,16 @@ class LocalCoverManager(
     }
 
     fun update(
-        mangaUrl: String,
+        seriesUrl: String,
         inputStream: InputStream,
     ): UniFile? {
-        val directory = fileSystem.getMangaDirectory(mangaUrl)
+        val directory = fileSystem.getSeriesDirectory(seriesUrl)
         if (directory == null) {
             inputStream.close()
             return null
         }
 
-        val targetFile = find(mangaUrl) ?: directory.createFile(DEFAULT_COVER_NAME)!!
+        val targetFile = find(seriesUrl) ?: directory.createFile(DEFAULT_COVER_NAME)!!
 
         inputStream.use { input ->
             targetFile.openOutputStream().use { output ->

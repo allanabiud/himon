@@ -39,9 +39,9 @@ import eu.kanade.tachiyomi.data.coil.InstalledSourceIconKeyer
 import eu.kanade.tachiyomi.data.coil.InstalledSourceSymbolKeyer
 import eu.kanade.tachiyomi.data.coil.IssueThumbnailFetcher
 import eu.kanade.tachiyomi.data.coil.IssueThumbnailKeyer
-import eu.kanade.tachiyomi.data.coil.MangaCoverFetcher
-import eu.kanade.tachiyomi.data.coil.MangaCoverKeyer
-import eu.kanade.tachiyomi.data.coil.MangaKeyer
+import eu.kanade.tachiyomi.data.coil.SeriesCoverFetcher
+import eu.kanade.tachiyomi.data.coil.SeriesCoverKeyer
+import eu.kanade.tachiyomi.data.coil.SeriesKeyer
 import eu.kanade.tachiyomi.data.download.DownloadProvider
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.extension.ExtensionManager
@@ -66,7 +66,7 @@ import mihon.core.metro.AppCoroutineScope
 import mihon.core.metro.GraphProvider
 import mihon.core.migration.Migration
 import mihon.core.migration.Migrator
-import mihon.data.cache.ChapterCache
+import mihon.data.cache.IssueCache
 import mihon.telemetry.TelemetryConfig
 import org.conscrypt.Conscrypt
 import tachiyomi.core.common.i18n.stringResource
@@ -107,7 +107,7 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
     @Inject private lateinit var downloadProvider: Lazy<DownloadProvider>
 
-    @Inject private lateinit var chapterCache: Lazy<ChapterCache>
+    @Inject private lateinit var issueCache: Lazy<IssueCache>
 
     @Inject private lateinit var widgetManager: WidgetManager
 
@@ -235,13 +235,13 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                 add(ImageDecoder.Factory())
                 // Fetcher.Factory
                 add(BufferedSourceFetcher.Factory())
-                add(MangaCoverFetcher.MangaCoverFactory(callFactoryLazy, coverCache, sourceManager))
-                add(MangaCoverFetcher.MangaFactory(callFactoryLazy, coverCache, sourceManager))
+                add(SeriesCoverFetcher.SeriesCoverFactory(callFactoryLazy, coverCache, sourceManager))
+                add(SeriesCoverFetcher.SeriesFactory(callFactoryLazy, coverCache, sourceManager))
                 add(
                     IssueThumbnailFetcher.Factory(
                         sourceManager,
                         downloadProvider,
-                        chapterCache,
+                        issueCache,
                         graph.libraryPreferences,
                     ),
                 )
@@ -249,8 +249,8 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                 add(ExtensionIconFetcher.SourceFactory(context, extensionManager))
                 add(ExtensionIconFetcher.SymbolFactory(context, extensionManager))
                 // Keyer
-                add(MangaCoverKeyer(coverCache))
-                add(MangaKeyer(coverCache))
+                add(SeriesCoverKeyer(coverCache))
+                add(SeriesKeyer(coverCache))
                 add(IssueThumbnailKeyer())
                 add(InstalledExtensionIconKeyer())
                 add(InstalledSourceIconKeyer())

@@ -70,19 +70,19 @@ object DatabaseBindings {
             historyAdapter = History.Adapter(
                 read_atAdapter = InstantColumnAdapter,
             ),
-            mangaAdapter = Manga.Adapter(
+            seriesAdapter = Series.Adapter(
                 remote_genreAdapter = StringListColumnAdapter,
                 remote_memoAdapter = MemoColumnAdapter,
                 user_favorite_atAdapter = InstantColumnAdapter,
-                state_chapter_last_updateAdapter = InstantColumnAdapter,
-                state_chapter_next_updateAdapter = InstantColumnAdapter,
+                state_issue_last_updateAdapter = InstantColumnAdapter,
+                state_issue_next_updateAdapter = InstantColumnAdapter,
                 state_cover_last_modifiedAdapter = InstantColumnAdapter,
                 remote_creatorsAdapter = CreatorsColumnAdapter,
                 remote_start_yearAdapter = IntColumnAdapter,
                 remote_issue_countAdapter = IntColumnAdapter,
                 remote_reading_directionAdapter = EnumColumnAdapter(),
             ),
-            chapterAdapter = Chapter.Adapter(
+            issueAdapter = Issue.Adapter(
                 remote_date_uploadAdapter = InstantColumnAdapter,
                 remote_memoAdapter = MemoColumnAdapter,
                 user_last_page_readAdapter = IntColumnAdapter,

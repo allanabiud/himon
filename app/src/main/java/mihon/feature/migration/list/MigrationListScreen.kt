@@ -11,31 +11,31 @@ import androidx.navigation3.runtime.result.ResultEffect
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.tachiyomi.util.system.toast
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrateSearchRoute
+import mihon.core.navigation.SeriesRoute
 import mihon.feature.migration.list.components.MigrationExitDialog
-import mihon.feature.migration.list.components.MigrationMangaDialog
 import mihon.feature.migration.list.components.MigrationProgressDialog
+import mihon.feature.migration.list.components.MigrationSeriesDialog
 import tachiyomi.i18n.MR
 
 @Composable
 fun MigrationListScreen(
-    mangaIds: Collection<Long>,
+    seriesIds: Collection<Long>,
     extraSearchQuery: String?,
 ) {
     val navigator = LocalNavigator.current
     val viewModel =
         assistedMetroViewModel<MigrationListViewModel, MigrationListViewModel.Factory> {
-            create(mangaIds = mangaIds, extraSearchQuery = extraSearchQuery)
+            create(seriesIds = seriesIds, extraSearchQuery = extraSearchQuery)
         }
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
 
     ResultEffect<MatchOverrideEvent> {
-        viewModel.useMangaForMigration(
+        viewModel.useSeriesForMigration(
             current = it.current,
             target = it.target,
-            onMissingChapters = {
+            onMissingIssues = {
                 context.toast(MR.strings.migrationListScreen_matchWithoutChapterToast, Toast.LENGTH_LONG)
             },
         )
@@ -51,29 +51,29 @@ fun MigrationListScreen(
         migrationComplete = state.migrationComplete,
         finishedCount = state.finishedCount,
         onItemClick = {
-            navigator.push(MangaRoute(it.id, true))
+            navigator.push(SeriesRoute(it.id, true))
         },
         onSearchManually = { migrationItem ->
-            navigator.push(MigrateSearchRoute(migrationItem.manga.id))
+            navigator.push(MigrateSearchRoute(migrationItem.series.id))
         },
-        onSkip = { viewModel.removeManga(it) },
-        onMigrate = { viewModel.migrateNow(mangaId = it, replace = true) },
-        onCopy = { viewModel.migrateNow(mangaId = it, replace = false) },
+        onSkip = { viewModel.removeSeries(it) },
+        onMigrate = { viewModel.migrateNow(seriesId = it, replace = true) },
+        onCopy = { viewModel.migrateNow(seriesId = it, replace = false) },
         openMigrationDialog = viewModel::showMigrateDialog,
     )
 
     when (val dialog = state.dialog) {
         is MigrationListViewModel.Dialog.Migrate -> {
-            MigrationMangaDialog(
+            MigrationSeriesDialog(
                 onDismissRequest = viewModel::dismissDialog,
                 copy = dialog.copy,
                 totalCount = dialog.totalCount,
                 skippedCount = dialog.skippedCount,
                 onMigrate = {
                     if (dialog.copy) {
-                        viewModel.copyMangas()
+                        viewModel.copySeriesList()
                     } else {
-                        viewModel.migrateMangas()
+                        viewModel.migrateSeriesList()
                     }
                 },
             )

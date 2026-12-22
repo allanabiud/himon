@@ -25,7 +25,7 @@ import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.materialsymbols.rounded.Refresh
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.domain.library.model.LibraryDisplayMode
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.model.visualName
 import tachiyomi.i18n.MR
@@ -39,7 +39,7 @@ import tachiyomi.source.local.LocalSource
 @Composable
 fun BrowseSourceContent(
     source: Source?,
-    mangaList: LazyPagingItems<StateFlow<Manga>>,
+    seriesList: LazyPagingItems<StateFlow<Series>>,
     columns: GridCells,
     displayMode: LibraryDisplayMode,
     snackbarHostState: SnackbarHostState,
@@ -47,20 +47,20 @@ fun BrowseSourceContent(
     onWebViewClick: () -> Unit,
     onHelpClick: () -> Unit,
     onLocalSourceHelpClick: () -> Unit,
-    onMangaClick: (Manga) -> Unit,
-    onMangaLongClick: (Manga) -> Unit,
+    onSeriesClick: (Series) -> Unit,
+    onSeriesLongClick: (Series) -> Unit,
 ) {
     val context = LocalContext.current
 
-    val errorState = mangaList.loadState.refresh.takeIf { it is LoadState.Error }
-        ?: mangaList.loadState.append.takeIf { it is LoadState.Error }
+    val errorState = seriesList.loadState.refresh.takeIf { it is LoadState.Error }
+        ?: seriesList.loadState.append.takeIf { it is LoadState.Error }
 
     val getErrorMessage: (LoadState.Error) -> String = { state ->
         with(context) { state.error.formattedMessage }
     }
 
     LaunchedEffect(errorState) {
-        if (mangaList.itemCount > 0 && errorState != null && errorState is LoadState.Error) {
+        if (seriesList.itemCount > 0 && errorState != null && errorState is LoadState.Error) {
             val result = snackbarHostState.showSnackbar(
                 message = getErrorMessage(errorState),
                 actionLabel = context.stringResource(MR.strings.action_retry),
@@ -68,17 +68,17 @@ fun BrowseSourceContent(
             )
             when (result) {
                 SnackbarResult.Dismissed -> snackbarHostState.currentSnackbarData?.dismiss()
-                SnackbarResult.ActionPerformed -> mangaList.retry()
+                SnackbarResult.ActionPerformed -> seriesList.retry()
             }
         }
     }
 
-    if (mangaList.itemCount == 0 && mangaList.loadState.refresh is LoadState.Loading) {
+    if (seriesList.itemCount == 0 && seriesList.loadState.refresh is LoadState.Loading) {
         LoadingScreen(Modifier.padding(contentPadding))
         return
     }
 
-    if (mangaList.itemCount == 0) {
+    if (seriesList.itemCount == 0) {
         EmptyScreen(
             modifier = Modifier.padding(contentPadding),
             message = when (errorState) {
@@ -98,7 +98,7 @@ fun BrowseSourceContent(
                     EmptyScreenAction(
                         stringRes = MR.strings.action_retry,
                         icon = MaterialSymbols.Rounded.Refresh,
-                        onClick = mangaList::refresh,
+                        onClick = seriesList::refresh,
                     ),
                     EmptyScreenAction(
                         stringRes = MR.strings.action_open_in_web_view,
@@ -120,28 +120,28 @@ fun BrowseSourceContent(
     when (displayMode) {
         LibraryDisplayMode.ComfortableGrid -> {
             BrowseSourceComfortableGrid(
-                mangaList = mangaList,
+                seriesList = seriesList,
                 columns = columns,
                 contentPadding = contentPadding,
-                onMangaClick = onMangaClick,
-                onMangaLongClick = onMangaLongClick,
+                onSeriesClick = onSeriesClick,
+                onSeriesLongClick = onSeriesLongClick,
             )
         }
         LibraryDisplayMode.List -> {
             BrowseSourceList(
-                mangaList = mangaList,
+                seriesList = seriesList,
                 contentPadding = contentPadding,
-                onMangaClick = onMangaClick,
-                onMangaLongClick = onMangaLongClick,
+                onSeriesClick = onSeriesClick,
+                onSeriesLongClick = onSeriesLongClick,
             )
         }
         LibraryDisplayMode.CompactGrid, LibraryDisplayMode.CoverOnlyGrid -> {
             BrowseSourceCompactGrid(
-                mangaList = mangaList,
+                seriesList = seriesList,
                 columns = columns,
                 contentPadding = contentPadding,
-                onMangaClick = onMangaClick,
-                onMangaLongClick = onMangaLongClick,
+                onSeriesClick = onSeriesClick,
+                onSeriesLongClick = onSeriesLongClick,
             )
         }
     }

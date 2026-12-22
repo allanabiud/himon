@@ -6,7 +6,7 @@ import tachiyomi.i18n.MR
 data class BackupOptions(
     val libraryEntries: Boolean = true,
     val categories: Boolean = true,
-    val chapters: Boolean = true,
+    val issues: Boolean = true,
     val history: Boolean = true,
     val readEntries: Boolean = true,
     val appSettings: Boolean = true,
@@ -18,7 +18,7 @@ data class BackupOptions(
     fun asBooleanArray() = booleanArrayOf(
         libraryEntries,
         categories,
-        chapters,
+        issues,
         history,
         readEntries,
         appSettings,
@@ -38,8 +38,8 @@ data class BackupOptions(
             ),
             Entry(
                 label = MR.strings.chapters,
-                getter = BackupOptions::chapters,
-                setter = { options, enabled -> options.copy(chapters = enabled) },
+                getter = BackupOptions::issues,
+                setter = { options, enabled -> options.copy(issues = enabled) },
                 enabled = { it.libraryEntries },
             ),
             Entry(
@@ -88,7 +88,7 @@ data class BackupOptions(
         fun fromBooleanArray(array: BooleanArray) = BackupOptions(
             libraryEntries = array[0],
             categories = array[1],
-            chapters = array[2],
+            issues = array[2],
             history = array[3],
             readEntries = array[4],
             appSettings = array[5],

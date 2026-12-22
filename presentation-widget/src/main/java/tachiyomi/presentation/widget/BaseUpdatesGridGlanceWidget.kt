@@ -41,7 +41,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import mihon.core.metro.metroGraph
 import mihon.presentation.widget.di.PresentationWidgetGraph
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.SeriesCover
 import tachiyomi.domain.updates.interactor.GetUpdates
 import tachiyomi.domain.updates.model.UpdatesWithRelations
 import tachiyomi.presentation.widget.components.CoverHeight
@@ -124,15 +124,15 @@ abstract class BaseUpdatesGridGlanceWidget : GlanceAppWidget() {
         val roundPx = context.resources.getDimension(R.dimen.appwidget_inner_radius)
         return withContext(Dispatchers.Default) {
             this@prepareData
-                .distinctBy { it.mangaId }
+                .distinctBy { it.seriesId }
                 .take(rowCount * columnCount)
                 .map { updatesView ->
                     val request = ImageRequest.Builder(context)
                         .data(
-                            MangaCover(
-                                mangaId = updatesView.mangaId,
+                            SeriesCover(
+                                seriesId = updatesView.seriesId,
                                 sourceId = updatesView.sourceId,
-                                isMangaFavorite = true,
+                                isSeriesFavorite = true,
                                 url = updatesView.coverData.url,
                                 lastModified = updatesView.coverData.lastModified,
                             ),
@@ -153,7 +153,7 @@ abstract class BaseUpdatesGridGlanceWidget : GlanceAppWidget() {
                         .image
                         ?.asDrawable(context.resources)
                         ?.toBitmap()
-                    Pair(updatesView.mangaId, bitmap)
+                    Pair(updatesView.seriesId, bitmap)
                 }
         }
     }

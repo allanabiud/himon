@@ -8,16 +8,16 @@ internal class HistoryWithRelationsProvider : PreviewParameterProvider<HistoryWi
 
     private val simple = HistoryWithRelations(
         id = 1L,
-        chapterId = 2L,
-        mangaId = 3L,
+        issueId = 2L,
+        seriesId = 3L,
         title = "Test Title",
-        chapterNumber = 10.2,
+        issueNumber = 10.2,
         readAt = Instant.fromEpochMilliseconds(1697247357L),
         readDuration = 123L,
-        coverData = tachiyomi.domain.manga.model.MangaCover(
-            mangaId = 3L,
+        coverData = tachiyomi.domain.series.model.SeriesCover(
+            seriesId = 3L,
             sourceId = 4L,
-            isMangaFavorite = false,
+            isSeriesFavorite = false,
             url = "https://example.com/cover.png",
             lastModified = Instant.fromEpochMilliseconds(5L),
         ),
@@ -25,38 +25,38 @@ internal class HistoryWithRelationsProvider : PreviewParameterProvider<HistoryWi
 
     private val historyWithoutReadAt = HistoryWithRelations(
         id = 1L,
-        chapterId = 2L,
-        mangaId = 3L,
+        issueId = 2L,
+        seriesId = 3L,
         title = "Test Title",
-        chapterNumber = 10.2,
+        issueNumber = 10.2,
         readAt = null,
         readDuration = 123L,
-        coverData = tachiyomi.domain.manga.model.MangaCover(
-            mangaId = 3L,
+        coverData = tachiyomi.domain.series.model.SeriesCover(
+            seriesId = 3L,
             sourceId = 4L,
-            isMangaFavorite = false,
+            isSeriesFavorite = false,
             url = "https://example.com/cover.png",
             lastModified = Instant.fromEpochMilliseconds(5L),
         ),
     )
 
-    private val historyWithNegativeChapterNumber = HistoryWithRelations(
+    private val historyWithNegativeIssueNumber = HistoryWithRelations(
         id = 1L,
-        chapterId = 2L,
-        mangaId = 3L,
+        issueId = 2L,
+        seriesId = 3L,
         title = "Test Title",
-        chapterNumber = -2.0,
+        issueNumber = -2.0,
         readAt = Instant.fromEpochMilliseconds(1697247357L),
         readDuration = 123L,
-        coverData = tachiyomi.domain.manga.model.MangaCover(
-            mangaId = 3L,
+        coverData = tachiyomi.domain.series.model.SeriesCover(
+            seriesId = 3L,
             sourceId = 4L,
-            isMangaFavorite = false,
+            isSeriesFavorite = false,
             url = "https://example.com/cover.png",
             lastModified = Instant.fromEpochMilliseconds(5L),
         ),
     )
 
     override val values: Sequence<HistoryWithRelations>
-        get() = sequenceOf(simple, historyWithoutReadAt, historyWithNegativeChapterNumber)
+        get() = sequenceOf(simple, historyWithoutReadAt, historyWithNegativeIssueNumber)
 }

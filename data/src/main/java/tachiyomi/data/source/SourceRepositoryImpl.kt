@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import tachiyomi.data.Database
 import tachiyomi.data.subscribeToList
-import tachiyomi.domain.manga.interactor.NetworkToLocalManga
+import tachiyomi.domain.series.interactor.NetworkToLocalSeries
 import tachiyomi.domain.source.model.SourceWithCount
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.repository.SourcePagingSource
@@ -26,7 +26,7 @@ import tachiyomi.domain.source.model.Source as DomainSource
 class SourceRepositoryImpl(
     private val sourceManager: SourceManager,
     private val database: Database,
-    private val networkToLocalManga: NetworkToLocalManga,
+    private val networkToLocalSeries: NetworkToLocalSeries,
 ) : SourceRepository {
 
     override fun getSources(): Flow<List<DomainSource>> {
@@ -40,7 +40,7 @@ class SourceRepositoryImpl(
     }
 
     override fun getSourcesWithFavoriteCount(): Flow<List<Pair<DomainSource, Long>>> {
-        val sourceIdWithFavoriteCountFlow = database.mangaQueries
+        val sourceIdWithFavoriteCountFlow = database.seriesQueries
             .getSourceIdWithFavoriteCount()
             .subscribeToList()
         return combine(sourceIdWithFavoriteCountFlow, sourceManager.sources) { sourceIdWithFavoriteCount, _ ->
@@ -57,9 +57,9 @@ class SourceRepositoryImpl(
             }
     }
 
-    override fun getSourcesWithNonLibraryManga(): Flow<List<SourceWithCount>> {
-        return database.mangaQueries
-            .getSourceIdsWithNonLibraryManga()
+    override fun getSourcesWithNonLibrarySeries(): Flow<List<SourceWithCount>> {
+        return database.seriesQueries
+            .getSourceIdsWithNonLibrarySeries()
             .subscribeToList()
             .map { sourceId ->
                 sourceId.map { (sourceId, count) ->
@@ -73,13 +73,13 @@ class SourceRepositoryImpl(
     }
 
     override fun search(sourceId: Long, query: String, filters: List<Filter>): SourcePagingSource {
-        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga) { source, page ->
+        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalSeries) { source, page ->
             source.search(query, filters, page)
         }
     }
 
     override fun browse(sourceId: Long, listing: Listing): SourcePagingSource {
-        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalManga) { source, page ->
+        return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalSeries) { source, page ->
             source.browse(listing, page)
         }
     }

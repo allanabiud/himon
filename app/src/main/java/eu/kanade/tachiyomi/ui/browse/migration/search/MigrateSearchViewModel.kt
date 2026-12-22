@@ -14,32 +14,32 @@ import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchItemResult
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import kotlinx.coroutines.launch
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.interactor.NetworkToLocalManga
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.interactor.NetworkToLocalSeries
 import tachiyomi.domain.source.service.SourceManager
 
 @AssistedInject
 class MigrateSearchViewModel(
-    @Assisted val mangaId: Long,
+    @Assisted val seriesId: Long,
     sourcePreferences: SourcePreferences,
     extensionManager: ExtensionManager,
-    networkToLocalManga: NetworkToLocalManga,
-    getManga: GetManga,
+    networkToLocalSeries: NetworkToLocalSeries,
+    getSeries: GetSeries,
     preferences: SourcePreferences,
     private val sourceManager: SourceManager,
 ) : SearchViewModel(
     sourcePreferences = sourcePreferences,
     sourceManager = sourceManager,
     extensionManager = extensionManager,
-    networkToLocalManga = networkToLocalManga,
-    getManga = getManga,
+    networkToLocalSeries = networkToLocalSeries,
+    getSeries = getSeries,
     preferences = preferences,
 ) {
     @AssistedFactory
     @ManualViewModelAssistedFactoryKey
     @ContributesIntoMap(AppScope::class)
     interface Factory : ManualViewModelAssistedFactory {
-        fun create(mangaId: Long): MigrateSearchViewModel
+        fun create(seriesId: Long): MigrateSearchViewModel
     }
 
     private val migrationSources by lazy { sourcePreferences.migrationSources.get() }
@@ -53,11 +53,11 @@ class MigrateSearchViewModel(
 
     init {
         viewModelScope.launch {
-            val manga = getManga.await(mangaId)!!
+            val series = getSeries.await(seriesId)!!
             updateState {
                 it.copy(
-                    from = manga,
-                    searchQuery = manga.title,
+                    from = series,
+                    searchQuery = series.title,
                 )
             }
             search()

@@ -43,9 +43,9 @@ fun HistoryScreen(
     snackbarHostState: SnackbarHostState,
     navigateUp: () -> Unit,
     onSearchQueryChange: (String?) -> Unit,
-    onClickCover: (mangaId: Long) -> Unit,
-    onClickResume: (mangaId: Long, chapterId: Long) -> Unit,
-    onClickFavorite: (mangaId: Long) -> Unit,
+    onClickCover: (seriesId: Long) -> Unit,
+    onClickResume: (seriesId: Long, issueId: Long) -> Unit,
+    onClickFavorite: (seriesId: Long) -> Unit,
     onDialogChange: (HistoryViewModel.Dialog?) -> Unit,
 ) {
     Scaffold(
@@ -90,10 +90,10 @@ fun HistoryScreen(
                 HistoryScreenContent(
                     history = it,
                     contentPadding = contentPadding,
-                    onClickCover = { history -> onClickCover(history.mangaId) },
-                    onClickResume = { history -> onClickResume(history.mangaId, history.chapterId) },
+                    onClickCover = { history -> onClickCover(history.seriesId) },
+                    onClickResume = { history -> onClickResume(history.seriesId, history.issueId) },
                     onClickDelete = { item -> onDialogChange(HistoryViewModel.Dialog.Delete(item)) },
-                    onClickFavorite = { history -> onClickFavorite(history.mangaId) },
+                    onClickFavorite = { history -> onClickFavorite(history.seriesId) },
                 )
             }
         }

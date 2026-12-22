@@ -12,11 +12,11 @@ interface CategoryRepository {
 
     fun getAllAsFlow(): Flow<List<Category>>
 
-    suspend fun getCategoriesByMangaId(mangaId: Long): List<Category>
+    suspend fun getCategoriesBySeriesId(seriesId: Long): List<Category>
 
-    fun getCategoriesByMangaIdAsFlow(mangaId: Long): Flow<List<Category>>
+    fun getCategoriesBySeriesIdAsFlow(seriesId: Long): Flow<List<Category>>
 
-    suspend fun getCategoriesByMangaIds(mangaIds: List<Long>): Map<Long, List<Category>>
+    suspend fun getCategoriesBySeriesIds(seriesIds: List<Long>): Map<Long, List<Category>>
 
     suspend fun insert(category: NewCategory)
 

@@ -15,7 +15,7 @@ import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.updates.UpdatesViewModel.Event
 import kotlinx.coroutines.flow.collectLatest
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
+import mihon.core.navigation.SeriesRoute
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
 
@@ -32,17 +32,17 @@ fun UpdatesScreen() {
         snackbarHostState = viewModel.snackbarHostState,
         lastUpdated = viewModel.lastUpdated,
         navigateUp = navigator::pop,
-        onClickCover = { item -> navigator.push(MangaRoute(item.update.mangaId)) },
+        onClickCover = { item -> navigator.push(SeriesRoute(item.update.seriesId)) },
         onSelectAll = viewModel::toggleAllSelection,
         onInvertSelection = viewModel::invertSelection,
         onUpdateLibrary = viewModel::updateLibrary,
-        onDownloadChapter = viewModel::downloadChapters,
+        onDownloadIssue = viewModel::downloadIssues,
         onMultiBookmarkClicked = viewModel::bookmarkUpdates,
         onMultiMarkAsReadClicked = viewModel::markUpdatesRead,
-        onMultiDeleteClicked = viewModel::showConfirmDeleteChapters,
+        onMultiDeleteClicked = viewModel::showConfirmDeleteIssues,
         onUpdateSelected = viewModel::toggleSelection,
-        onOpenChapter = {
-            val intent = ReaderActivity.newIntent(context, it.update.mangaId, it.update.chapterId)
+        onOpenIssue = {
+            val intent = ReaderActivity.newIntent(context, it.update.seriesId, it.update.issueId)
             context.startActivity(intent)
         },
         onFilterClicked = viewModel::showFilterDialog,
@@ -54,7 +54,7 @@ fun UpdatesScreen() {
         is UpdatesViewModel.Dialog.DeleteConfirmation -> {
             UpdatesDeleteConfirmationDialog(
                 onDismissRequest = onDismissDialog,
-                onConfirm = { viewModel.deleteChapters(dialog.toDelete) },
+                onConfirm = { viewModel.deleteIssues(dialog.toDelete) },
             )
         }
         is UpdatesViewModel.Dialog.FilterSheet -> {

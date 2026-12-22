@@ -47,9 +47,9 @@ import kotlinx.serialization.Serializable
 import mihon.app.di.appGraph
 import mihon.core.navigation.DownloadQueueRoute
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.Navigator
 import mihon.core.navigation.NavigatorDisplay
+import mihon.core.navigation.SeriesRoute
 import mihon.core.navigation.rememberNavigator
 import mihon.presentation.core.util.isTabletUi
 import soup.compose.material.motion.animation.materialFadeThroughIn
@@ -185,8 +185,8 @@ fun HomeScreen() {
         }
         tabNavigator.replaceAll(route)
 
-        if (it is TabEvent.Library && it.mangaIdToOpen != null) {
-            navigator.push(MangaRoute(it.mangaIdToOpen))
+        if (it is TabEvent.Library && it.seriesIdToOpen != null) {
+            navigator.push(SeriesRoute(it.seriesIdToOpen))
         }
         if (it is TabEvent.More && it.toDownloads) {
             navigator.push(DownloadQueueRoute)
@@ -288,7 +288,7 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
 }
 
 sealed interface TabEvent {
-    data class Library(val mangaIdToOpen: Long? = null, val query: String? = null) : TabEvent
+    data class Library(val seriesIdToOpen: Long? = null, val query: String? = null) : TabEvent
     data class Browse(val toExtensions: Boolean = false) : TabEvent
     data class More(val toDownloads: Boolean) : TabEvent
 }

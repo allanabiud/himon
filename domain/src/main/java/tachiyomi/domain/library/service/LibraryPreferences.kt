@@ -9,7 +9,7 @@ import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.preference.getEnum
 import tachiyomi.domain.library.model.LibraryDisplayMode
 import tachiyomi.domain.library.model.LibrarySort
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 
 @Inject
 @SingleIn(AppScope::class)
@@ -49,10 +49,10 @@ class LibraryPreferences(
             DEVICE_ONLY_ON_WIFI,
         ),
     )
-    val autoUpdateMangaRestrictions: Preference<Set<String>> = preferenceStore.getStringSet(
+    val autoUpdateSeriesRestrictions: Preference<Set<String>> = preferenceStore.getStringSet(
         "library_update_manga_restriction",
         setOf(
-            MANGA_NON_COMPLETED,
+            SERIES_NON_COMPLETED,
         ),
     )
 
@@ -63,7 +63,7 @@ class LibraryPreferences(
         false,
     )
 
-    val markDuplicateReadChapterAsRead: Preference<Set<String>> = preferenceStore.getStringSet(
+    val markDuplicateReadIssueAsRead: Preference<Set<String>> = preferenceStore.getStringSet(
         "mark_duplicate_read_chapter_read",
         emptySet(),
     )
@@ -136,62 +136,62 @@ class LibraryPreferences(
 
     // endregion
 
-    // region Chapter
+    // region Issue
 
-    val filterChapterByRead: Preference<Long> = preferenceStore.getLong(
+    val filterIssueByRead: Preference<Long> = preferenceStore.getLong(
         "default_chapter_filter_by_read",
-        Manga.SHOW_ALL,
+        Series.SHOW_ALL,
     )
 
-    val filterChapterByDownloaded: Preference<Long> = preferenceStore.getLong(
+    val filterIssueByDownloaded: Preference<Long> = preferenceStore.getLong(
         "default_chapter_filter_by_downloaded",
-        Manga.SHOW_ALL,
+        Series.SHOW_ALL,
     )
 
-    val filterChapterByBookmarked: Preference<Long> = preferenceStore.getLong(
+    val filterIssueByBookmarked: Preference<Long> = preferenceStore.getLong(
         "default_chapter_filter_by_bookmarked",
-        Manga.SHOW_ALL,
+        Series.SHOW_ALL,
     )
 
     // and upload date
-    val sortChapterBySourceOrNumber: Preference<Long> = preferenceStore.getLong(
+    val sortIssueBySourceOrNumber: Preference<Long> = preferenceStore.getLong(
         "default_chapter_sort_by_source_or_number",
-        Manga.CHAPTER_SORTING_NUMBER,
+        Series.ISSUE_SORTING_NUMBER,
     )
 
-    val displayChapterByNameOrNumber: Preference<Long> = preferenceStore.getLong(
+    val displayIssueByNameOrNumber: Preference<Long> = preferenceStore.getLong(
         "default_chapter_display_by_name_or_number",
-        Manga.CHAPTER_DISPLAY_NAME,
+        Series.ISSUE_DISPLAY_NAME,
     )
 
     val issueLayout: Preference<Long> = preferenceStore.getLong(
         "default_issue_layout",
-        Manga.ISSUE_LAYOUT_GRID,
+        Series.ISSUE_LAYOUT_GRID,
     )
 
     /** 0 fits as many as the screen has room for. */
     val issueGridColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
 
-    val sortChapterByAscendingOrDescending: Preference<Long> = preferenceStore.getLong(
+    val sortIssueByAscendingOrDescending: Preference<Long> = preferenceStore.getLong(
         "default_chapter_sort_by_ascending_or_descending",
-        Manga.CHAPTER_SORT_ASC,
+        Series.ISSUE_SORT_ASC,
     )
 
-    fun setChapterSettingsDefault(manga: Manga) {
-        filterChapterByRead.set(manga.unreadFilterRaw)
-        filterChapterByDownloaded.set(manga.downloadedFilterRaw)
-        filterChapterByBookmarked.set(manga.bookmarkedFilterRaw)
-        sortChapterBySourceOrNumber.set(manga.sorting)
-        displayChapterByNameOrNumber.set(manga.displayMode)
-        issueLayout.set(manga.issueLayout)
-        sortChapterByAscendingOrDescending.set(
-            if (manga.sortDescending()) Manga.CHAPTER_SORT_DESC else Manga.CHAPTER_SORT_ASC,
+    fun setIssueSettingsDefault(series: Series) {
+        filterIssueByRead.set(series.unreadFilterRaw)
+        filterIssueByDownloaded.set(series.downloadedFilterRaw)
+        filterIssueByBookmarked.set(series.bookmarkedFilterRaw)
+        sortIssueBySourceOrNumber.set(series.sorting)
+        displayIssueByNameOrNumber.set(series.displayMode)
+        issueLayout.set(series.issueLayout)
+        sortIssueByAscendingOrDescending.set(
+            if (series.sortDescending()) Series.ISSUE_SORT_DESC else Series.ISSUE_SORT_ASC,
         )
     }
 
-    val autoClearChapterCache: Preference<Boolean> = preferenceStore.getBoolean("auto_clear_chapter_cache", false)
+    val autoClearIssueCache: Preference<Boolean> = preferenceStore.getBoolean("auto_clear_chapter_cache", false)
 
-    val hideMissingChapters: Preference<Boolean> = preferenceStore.getBoolean(
+    val hideMissingIssues: Preference<Boolean> = preferenceStore.getBoolean(
         "pref_hide_missing_chapter_indicators",
         false,
     )
@@ -204,30 +204,30 @@ class LibraryPreferences(
 
     // region Swipe Actions
 
-    val swipeToStartAction: Preference<ChapterSwipeAction> = preferenceStore.getEnum(
+    val swipeToStartAction: Preference<IssueSwipeAction> = preferenceStore.getEnum(
         "pref_chapter_swipe_end_action",
-        ChapterSwipeAction.ToggleBookmark,
+        IssueSwipeAction.ToggleBookmark,
     )
 
-    val swipeToEndAction: Preference<ChapterSwipeAction> = preferenceStore.getEnum(
+    val swipeToEndAction: Preference<IssueSwipeAction> = preferenceStore.getEnum(
         "pref_chapter_swipe_start_action",
-        ChapterSwipeAction.ToggleRead,
+        IssueSwipeAction.ToggleRead,
     )
 
-    val updateMangaTitles: Preference<Boolean> = preferenceStore.getBoolean("pref_update_library_manga_titles", false)
+    val updateSeriesTitles: Preference<Boolean> = preferenceStore.getBoolean("pref_update_library_manga_titles", false)
 
     val disallowNonAsciiFilenames: Preference<Boolean> = preferenceStore.getBoolean(
         "disallow_non_ascii_filenames",
         false,
     )
-    val enableChapterNameHash: Preference<Boolean> = preferenceStore.getBoolean(
+    val enableIssueNameHash: Preference<Boolean> = preferenceStore.getBoolean(
         "pref_enable_chapter_name_hash",
         false,
     )
 
     // endregion
 
-    enum class ChapterSwipeAction {
+    enum class IssueSwipeAction {
         ToggleRead,
         ToggleBookmark,
         Download,
@@ -239,12 +239,12 @@ class LibraryPreferences(
         const val DEVICE_NETWORK_NOT_METERED = "network_not_metered"
         const val DEVICE_CHARGING = "ac"
 
-        const val MANGA_NON_COMPLETED = "manga_ongoing"
-        const val MANGA_HAS_UNREAD = "manga_fully_read"
-        const val MANGA_NON_READ = "manga_started"
+        const val SERIES_NON_COMPLETED = "manga_ongoing"
+        const val SERIES_HAS_UNREAD = "manga_fully_read"
+        const val SERIES_NON_READ = "manga_started"
 
-        const val MARK_DUPLICATE_CHAPTER_READ_NEW = "new"
-        const val MARK_DUPLICATE_CHAPTER_READ_EXISTING = "existing"
+        const val MARK_DUPLICATE_ISSUE_READ_NEW = "new"
+        const val MARK_DUPLICATE_ISSUE_READ_EXISTING = "existing"
 
         const val DEFAULT_CATEGORY_PREF_KEY = "default_category"
         private const val LIBRARY_UPDATE_CATEGORIES_PREF_KEY = "library_update_categories"

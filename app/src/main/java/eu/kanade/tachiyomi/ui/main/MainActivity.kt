@@ -102,18 +102,18 @@ import mihon.core.navigation.HistoryRoute
 import mihon.core.navigation.HomeRoute
 import mihon.core.navigation.LocalAssistContentManager
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.Navigator
 import mihon.core.navigation.NavigatorDisplay
 import mihon.core.navigation.NewUpdateRoute
 import mihon.core.navigation.OnboardingRoute
 import mihon.core.navigation.RestoreBackupRoute
+import mihon.core.navigation.SeriesRoute
 import mihon.core.navigation.UpdatesRoute
 import mihon.core.navigation.appEntries
 import mihon.core.navigation.rememberNavigator
 import mihon.core.navigation.rememberOverlaySheetSceneStrategy
 import mihon.core.navigation.rememberTwoPaneSettingsSceneStrategy
-import mihon.data.cache.ChapterCache
+import mihon.data.cache.IssueCache
 import mihon.domain.database.repository.DatabaseRepository
 import mihon.presentation.core.util.isTabletUi
 import soup.compose.material.motion.animation.materialSharedAxisX
@@ -138,7 +138,7 @@ class MainActivity : BaseActivity() {
 
     @Inject private lateinit var downloadCache: DownloadCache
 
-    @Inject private lateinit var chapterCache: ChapterCache
+    @Inject private lateinit var issueCache: IssueCache
 
     @Inject private lateinit var databaseRepository: DatabaseRepository
 
@@ -316,7 +316,7 @@ class MainActivity : BaseActivity() {
                         .onEach {
                             val currentRoute = navigator.current
                             if (currentRoute is BrowseSourceRoute ||
-                                (currentRoute is MangaRoute && currentRoute.fromSource)
+                                (currentRoute is SeriesRoute && currentRoute.fromSource)
                             ) {
                                 navigator.popToRoot()
                             }
@@ -344,8 +344,8 @@ class MainActivity : BaseActivity() {
         }
         setSplashScreenExitAnimation(splashScreen)
 
-        if (isLaunch && libraryPreferences.autoClearChapterCache.get()) {
-            lifecycleScope.launch { chapterCache.clear() }
+        if (isLaunch && libraryPreferences.autoClearIssueCache.get()) {
+            lifecycleScope.launch { issueCache.clear() }
         }
     }
 
@@ -507,8 +507,8 @@ class MainActivity : BaseActivity() {
 
         val tabToOpen = when (intent.action) {
             Constants.SHORTCUT_LIBRARY -> TabEvent.Library()
-            Constants.SHORTCUT_MANGA -> {
-                val idToOpen = intent.extras?.getLong(Constants.MANGA_EXTRA) ?: return false
+            Constants.SHORTCUT_SERIES -> {
+                val idToOpen = intent.extras?.getLong(Constants.SERIES_EXTRA) ?: return false
                 navigator.popToRoot()
                 TabEvent.Library(idToOpen)
             }

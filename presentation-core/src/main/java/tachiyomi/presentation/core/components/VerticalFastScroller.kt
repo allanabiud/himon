@@ -328,8 +328,8 @@ private class ListThumbPosition(private val state: LazyListState) : ThumbPositio
 }
 
 /**
- * [ScrollIndicatorState] for a list whose items differ a lot in height, like the manga screen's tall header
- * above many short chapter rows. Remembers each item's measured size and estimates unmeasured items from the
+ * [ScrollIndicatorState] for a list whose items differ a lot in height, like the series screen's tall header
+ * above many short issue rows. Remembers each item's measured size and estimates unmeasured items from the
  * most common content type, so the thumb moves evenly instead of per item.
  */
 private class MeasuredListScrollIndicatorState(private val state: LazyListState) : ScrollIndicatorState {

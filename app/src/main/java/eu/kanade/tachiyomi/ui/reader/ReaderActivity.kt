@@ -74,7 +74,7 @@ import eu.kanade.presentation.reader.ReaderPageActionsDialog
 import eu.kanade.presentation.reader.ReaderPageIndicator
 import eu.kanade.presentation.reader.ReadingModeSelectDialog
 import eu.kanade.presentation.reader.appbars.ReaderAppBars
-import eu.kanade.presentation.reader.components.ChapterNavigatorType
+import eu.kanade.presentation.reader.components.IssueNavigatorType
 import eu.kanade.presentation.reader.settings.ReaderSettingsDialog
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.notification.NotificationReceiver
@@ -85,9 +85,9 @@ import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Error
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel.SetAsCoverResult.Success
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsViewModel
@@ -126,10 +126,10 @@ class ReaderActivity : BaseActivity() {
     private val graph: AppGraph by lazy { metroGraph() }
 
     companion object {
-        fun newIntent(context: Context, mangaId: Long?, chapterId: Long?): Intent {
+        fun newIntent(context: Context, seriesId: Long?, issueId: Long?): Intent {
             return Intent(context, ReaderActivity::class.java).apply {
-                putExtra("manga", mangaId)
-                putExtra("chapter", chapterId)
+                putExtra("series", seriesId)
+                putExtra("issue", issueId)
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             }
         }
@@ -263,7 +263,7 @@ class ReaderActivity : BaseActivity() {
                 AppBars(state = state)
             }
 
-            if (state.isLoadingAdjacentChapter) {
+            if (state.isLoadingAdjacentIssue) {
                 AlertDialog(
                     onDismissRequest = {},
                     confirmButton = {},
@@ -330,8 +330,8 @@ class ReaderActivity : BaseActivity() {
 
         NotificationReceiver.dismissNotification(
             this,
-            viewModel.mangaId.hashCode(),
-            Notifications.ID_NEW_CHAPTERS,
+            viewModel.seriesId.hashCode(),
+            Notifications.ID_NEW_ISSUES,
         )
 
         setMenuVisibility(viewModel.state.value.menuVisible)
@@ -346,28 +346,28 @@ class ReaderActivity : BaseActivity() {
             .map { it.initError }
             .distinctUntilChanged()
             .filterNotNull()
-            .onEach(::setInitialChapterError)
+            .onEach(::setInitialIssueError)
             .launchIn(lifecycleScope)
 
         viewModel.state
-            .map { it.manga }
+            .map { it.series }
             .distinctUntilChanged()
             .filterNotNull()
             .onEach { updateViewer() }
             .launchIn(lifecycleScope)
 
         viewModel.state
-            .map { it.viewerChapters }
+            .map { it.viewerIssues }
             .distinctUntilChanged()
             .filterNotNull()
-            .onEach(::setChapters)
+            .onEach(::setIssues)
             .launchIn(lifecycleScope)
 
         viewModel.eventFlow
             .onEach { event ->
                 when (event) {
-                    ReaderViewModel.Event.ReloadViewerChapters -> {
-                        viewModel.state.value.viewerChapters?.let(::setChapters)
+                    ReaderViewModel.Event.ReloadViewerIssues -> {
+                        viewModel.state.value.viewerIssues?.let(::setIssues)
                     }
                     ReaderViewModel.Event.PageChanged -> {
                         displayRefreshHost.flash()
@@ -508,11 +508,11 @@ class ReaderActivity : BaseActivity() {
             Key.DirectionUp, Key.PageUp -> Action.BACKWARD
             Key.Menu -> Action.MENU
             Key.N -> {
-                if (isUp) loadNextChapter()
+                if (isUp) loadNextIssue()
                 return true
             }
             Key.P -> {
-                if (isUp) loadPreviousChapter()
+                if (isUp) loadPreviousIssue()
                 return true
             }
             else -> return false
@@ -542,11 +542,11 @@ class ReaderActivity : BaseActivity() {
     @Composable
     fun AppBars(state: ReaderViewModel.State) {
         val hasUrl = state.source?.isOnline() == true
-        val readingMode = ReadingMode.fromPreference(viewModel.getMangaReadingMode())
+        val readingMode = ReadingMode.fromPreference(viewModel.getSeriesReadingMode())
 
         val cropBorderPaged by readerPreferences.cropBorders.collectAsState()
         val cropBorderWebtoon by readerPreferences.cropBordersWebtoon.collectAsState()
-        val isPagerType = ReadingMode.isPagerType(viewModel.getMangaReadingMode())
+        val isPagerType = ReadingMode.isPagerType(viewModel.getSeriesReadingMode())
         val cropEnabled = if (isPagerType) cropBorderPaged else cropBorderWebtoon
 
         val verticalNavigatorModes by readerPreferences.verticalNavigator.collectAsState()
@@ -557,34 +557,34 @@ class ReaderActivity : BaseActivity() {
         ReaderAppBars(
             visible = state.menuVisible,
 
-            mangaTitle = state.manga?.title,
-            chapterTitle = state.currentChapter?.chapter?.name,
+            seriesTitle = state.series?.title,
+            issueTitle = state.currentIssue?.issue?.name,
             navigateUp = onBackPressedDispatcher::onBackPressed,
-            onClickTopAppBar = ::openMangaScreen,
+            onClickTopAppBar = ::openSeriesScreen,
             bookmarked = state.bookmarked,
-            onToggleBookmarked = viewModel::toggleChapterBookmark,
-            onOpenInWebView = ::openChapterInWebView.takeIf { hasUrl },
-            onOpenInBrowser = ::openChapterInBrowser.takeIf { hasUrl },
-            onShare = ::shareChapter.takeIf { hasUrl },
+            onToggleBookmarked = viewModel::toggleIssueBookmark,
+            onOpenInWebView = ::openIssueInWebView.takeIf { hasUrl },
+            onOpenInBrowser = ::openIssueInBrowser.takeIf { hasUrl },
+            onShare = ::shareIssue.takeIf { hasUrl },
 
-            chapterNavigatorType = if (!verticalNavigator) {
+            issueNavigatorType = if (!verticalNavigator) {
                 if (readingMode == ReadingMode.RIGHT_TO_LEFT) {
-                    ChapterNavigatorType.HORIZONTAL_RTL
+                    IssueNavigatorType.HORIZONTAL_RTL
                 } else {
-                    ChapterNavigatorType.HORIZONTAL_LTR
+                    IssueNavigatorType.HORIZONTAL_LTR
                 }
             } else {
                 if (verticalNavigatorOnLeft) {
-                    ChapterNavigatorType.VERTICAL_LEFT
+                    IssueNavigatorType.VERTICAL_LEFT
                 } else {
-                    ChapterNavigatorType.VERTICAL_RIGHT
+                    IssueNavigatorType.VERTICAL_RIGHT
                 }
             },
             verticalNavigatorHeight = verticalNavigatorHeight / 100f,
-            onNextChapter = ::loadNextChapter,
-            enabledNext = state.viewerChapters?.nextChapter != null,
-            onPreviousChapter = ::loadPreviousChapter,
-            enabledPrevious = state.viewerChapters?.prevChapter != null,
+            onNextIssue = ::loadNextIssue,
+            enabledNext = state.viewerIssues?.nextIssue != null,
+            onPreviousIssue = ::loadPreviousIssue,
+            enabledPrevious = state.viewerIssues?.prevIssue != null,
             currentPage = state.currentPage,
             totalPages = state.totalPages,
             onPageIndexChange = {
@@ -596,11 +596,11 @@ class ReaderActivity : BaseActivity() {
             },
 
             readingMode = ReadingMode.fromPreference(
-                viewModel.getMangaReadingMode(resolveDefault = false),
+                viewModel.getSeriesReadingMode(resolveDefault = false),
             ),
             onClickReadingMode = viewModel::openReadingModeSelectDialog,
             orientation = ReaderOrientation.fromPreference(
-                viewModel.getMangaOrientation(resolveDefault = false),
+                viewModel.getSeriesOrientation(resolveDefault = false),
             ),
             onClickOrientation = viewModel::openOrientationModeSelectDialog,
             cropEnabled = cropEnabled,
@@ -626,54 +626,54 @@ class ReaderActivity : BaseActivity() {
     }
 
     /**
-     * Called from the presenter when a manga is ready. Used to instantiate the appropriate viewer.
+     * Called from the presenter when a series is ready. Used to instantiate the appropriate viewer.
      */
     private fun updateViewer() {
         val prevViewer = viewer
-        val readingMode = viewModel.getMangaReadingMode()
+        val readingMode = viewModel.getSeriesReadingMode()
         settingsViewModel.setViewerReadingMode(ReadingMode.fromPreference(readingMode))
         val newViewer = ReadingMode.toViewer(readingMode, this)
 
-        setOrientation(viewModel.getMangaOrientation())
+        setOrientation(viewModel.getSeriesOrientation())
 
         // Destroy previous viewer if there was one
         prevViewer?.destroy()
         viewerFlow.value = newViewer
 
         if (readerPreferences.showReadingMode.get()) {
-            showReadingModeToast(viewModel.getMangaReadingMode())
+            showReadingModeToast(viewModel.getSeriesReadingMode())
         }
 
         isLoadingViewer = true
     }
 
-    private fun openMangaScreen() {
-        viewModel.manga?.id?.let { id ->
+    private fun openSeriesScreen() {
+        viewModel.series?.id?.let { id ->
             startActivity(
                 Intent(this, MainActivity::class.java).apply {
-                    action = Constants.SHORTCUT_MANGA
-                    putExtra(Constants.MANGA_EXTRA, id)
+                    action = Constants.SHORTCUT_SERIES
+                    putExtra(Constants.SERIES_EXTRA, id)
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 },
             )
         }
     }
 
-    private fun openChapterInWebView() {
-        val manga = viewModel.manga ?: return
+    private fun openIssueInWebView() {
+        val series = viewModel.series ?: return
         assistUrl?.let {
-            val intent = WebViewActivity.newIntent(this@ReaderActivity, it, manga.title)
+            val intent = WebViewActivity.newIntent(this@ReaderActivity, it, series.title)
             startActivity(intent)
         }
     }
 
-    private fun openChapterInBrowser() {
+    private fun openIssueInBrowser() {
         assistUrl?.let {
             openInBrowser(it.toUri(), forceDefaultBrowser = false)
         }
     }
 
-    private fun shareChapter() {
+    private fun shareIssue() {
         assistUrl?.let {
             val intent = it.toUri().toShareIntent(this, type = "text/plain")
             startActivity(intent)
@@ -690,26 +690,26 @@ class ReaderActivity : BaseActivity() {
     }
 
     /**
-     * Called from the presenter whenever a new [viewerChapters] have been set. It delegates the
+     * Called from the presenter whenever a new [viewerIssues] have been set. It delegates the
      * method to the current viewer, but also set the subtitle on the toolbar, and
-     * hides or disables the reader prev/next buttons if there's a prev or next chapter
+     * hides or disables the reader prev/next buttons if there's a prev or next issue
      */
-    private fun setChapters(viewerChapters: ViewerChapters) {
+    private fun setIssues(viewerIssues: ViewerIssues) {
         isLoadingViewer = false
-        viewer?.setChapters(viewerChapters)
+        viewer?.setIssues(viewerIssues)
 
         lifecycleScope.launch(Dispatchers.IO) {
-            viewModel.getChapterUrl()?.let { url ->
+            viewModel.getIssueUrl()?.let { url ->
                 assistUrl = url
             }
         }
     }
 
     /**
-     * Called from the presenter if the initial load couldn't load the pages of the chapter. In
+     * Called from the presenter if the initial load couldn't load the pages of the issue. In
      * this case the activity is closed and a toast is shown to the user.
      */
-    private fun setInitialChapterError(error: Throwable) {
+    private fun setInitialIssueError(error: Throwable) {
         logcat(LogPriority.ERROR, error)
         finish()
         toast(error.message)
@@ -721,29 +721,29 @@ class ReaderActivity : BaseActivity() {
      */
     private fun moveToPageIndex(index: Int) {
         val viewer = this.viewer ?: return
-        val currentChapter = viewModel.state.value.currentChapter ?: return
-        val page = currentChapter.pages?.getOrNull(index) ?: return
+        val currentIssue = viewModel.state.value.currentIssue ?: return
+        val page = currentIssue.pages?.getOrNull(index) ?: return
         viewer.moveToPage(page)
     }
 
     /**
-     * Tells the presenter to load the next chapter and mark it as active. The progress dialog
+     * Tells the presenter to load the next issue and mark it as active. The progress dialog
      * should be automatically shown.
      */
-    private fun loadNextChapter() {
+    private fun loadNextIssue() {
         lifecycleScope.launch {
-            viewModel.loadNextChapter()
+            viewModel.loadNextIssue()
             moveToPageIndex(0)
         }
     }
 
     /**
-     * Tells the presenter to load the previous chapter and mark it as active. The progress dialog
+     * Tells the presenter to load the previous issue and mark it as active. The progress dialog
      * should be automatically shown.
      */
-    private fun loadPreviousChapter() {
+    private fun loadPreviousIssue() {
         lifecycleScope.launch {
-            viewModel.loadPreviousChapter()
+            viewModel.loadPreviousIssue()
             moveToPageIndex(0)
         }
     }
@@ -765,11 +765,11 @@ class ReaderActivity : BaseActivity() {
     }
 
     /**
-     * Called from the viewer when the given [chapter] should be preloaded. It should be called when
-     * the viewer is reaching the beginning or end of a chapter or the transition page is active.
+     * Called from the viewer when the given [issue] should be preloaded. It should be called when
+     * the viewer is reaching the beginning or end of an issue or the transition page is active.
      */
-    fun requestPreloadChapter(chapter: ReaderChapter) {
-        lifecycleScope.launch(Dispatchers.IO) { viewModel.preload(chapter) }
+    fun requestPreloadIssue(issue: ReaderIssue) {
+        lifecycleScope.launch(Dispatchers.IO) { viewModel.preload(issue) }
     }
 
     /**
@@ -803,12 +803,12 @@ class ReaderActivity : BaseActivity() {
      * sharing tool.
      */
     private fun onShareImageResult(uri: Uri, page: ReaderPage) {
-        val manga = viewModel.manga ?: return
-        val chapter = page.chapter.chapter
+        val series = viewModel.series ?: return
+        val issue = page.issue.issue
 
         val intent = uri.toShareIntent(
             context = applicationContext,
-            message = stringResource(MR.strings.share_page_info, manga.title, chapter.name, page.number),
+            message = stringResource(MR.strings.share_page_info, series.title, issue.name, page.number),
         )
         startActivity(intent)
     }

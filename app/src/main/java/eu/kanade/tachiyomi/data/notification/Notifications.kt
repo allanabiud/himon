@@ -36,17 +36,17 @@ object Notifications {
      */
     private const val GROUP_DOWNLOADER = "group_downloader"
     const val CHANNEL_DOWNLOADER_PROGRESS = "downloader_progress_channel"
-    const val ID_DOWNLOAD_CHAPTER_PROGRESS = -201
-    const val ID_DOWNLOAD_CHAPTER_PAUSED = -203
+    const val ID_DOWNLOAD_ISSUE_PROGRESS = -201
+    const val ID_DOWNLOAD_ISSUE_PAUSED = -203
     const val CHANNEL_DOWNLOADER_ERROR = "downloader_error_channel"
-    const val ID_DOWNLOAD_CHAPTER_ERROR = -202
+    const val ID_DOWNLOAD_ISSUE_ERROR = -202
 
     /**
      * Notification channel and ids used by the library updater.
      */
-    const val CHANNEL_NEW_CHAPTERS = "new_chapters_channel"
-    const val ID_NEW_CHAPTERS = -301
-    const val GROUP_NEW_CHAPTERS = "eu.kanade.tachiyomi.NEW_CHAPTERS"
+    const val CHANNEL_NEW_ISSUES = "new_issues_channel"
+    const val ID_NEW_ISSUES = -301
+    const val GROUP_NEW_ISSUES = "eu.kanade.tachiyomi.NEW_ISSUES"
 
     /**
      * Notification channel and ids used by the backup/restore system.
@@ -130,7 +130,7 @@ object Notifications {
                     setGroup(GROUP_LIBRARY)
                     setShowBadge(false)
                 },
-                buildNotificationChannel(CHANNEL_NEW_CHAPTERS, IMPORTANCE_DEFAULT) {
+                buildNotificationChannel(CHANNEL_NEW_ISSUES, IMPORTANCE_DEFAULT) {
                     setName(context.stringResource(MR.strings.channel_new_chapters))
                 },
                 buildNotificationChannel(CHANNEL_DOWNLOADER_PROGRESS, IMPORTANCE_LOW) {

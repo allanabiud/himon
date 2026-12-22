@@ -4,20 +4,20 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.Gravity
 import android.widget.LinearLayout
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderTransitionView
 import eu.kanade.tachiyomi.ui.reader.viewer.transitionDownloadState
 import eu.kanade.tachiyomi.util.system.dpToPx
 import eu.kanade.tachiyomi.widget.ViewPagerAdapter
 
 /**
- * View of the ViewPager that contains a chapter transition.
+ * View of the ViewPager that contains an issue transition.
  */
 @SuppressLint("ViewConstructor")
 class PagerTransitionHolder(
     readerThemedContext: Context,
     val viewer: PagerViewer,
-    val transition: ChapterTransition,
+    val transition: IssueTransition,
 ) : LinearLayout(readerThemedContext), ViewPagerAdapter.PositionableView {
 
     /**
@@ -39,10 +39,10 @@ class PagerTransitionHolder(
             transition = transition,
             downloadState = viewer.downloadManager.transitionDownloadState(
                 transition,
-                viewer.activity.viewModel.manga,
+                viewer.activity.viewModel.series,
                 viewer.activity.viewModel.source,
             ),
-            onRetry = viewer.activity::requestPreloadChapter,
+            onRetry = viewer.activity::requestPreloadIssue,
             onButtonPressChange = { pressed -> viewer.pager.setGestureDetectorEnabled(!pressed) },
         )
     }

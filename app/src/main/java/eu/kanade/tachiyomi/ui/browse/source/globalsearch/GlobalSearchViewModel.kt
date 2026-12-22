@@ -10,8 +10,8 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.interactor.NetworkToLocalManga
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.interactor.NetworkToLocalSeries
 import tachiyomi.domain.source.service.SourceManager
 
 @AssistedInject
@@ -21,16 +21,16 @@ class GlobalSearchViewModel(
     sourcePreferences: SourcePreferences,
     sourceManager: SourceManager,
     extensionManager: ExtensionManager,
-    networkToLocalManga: NetworkToLocalManga,
-    getManga: GetManga,
+    networkToLocalSeries: NetworkToLocalSeries,
+    getSeries: GetSeries,
     preferences: SourcePreferences,
 ) : SearchViewModel(
     initialState = State(searchQuery = initialQuery),
     sourcePreferences = sourcePreferences,
     sourceManager = sourceManager,
     extensionManager = extensionManager,
-    networkToLocalManga = networkToLocalManga,
-    getManga = getManga,
+    networkToLocalSeries = networkToLocalSeries,
+    getSeries = getSeries,
     preferences = preferences,
 ) {
 

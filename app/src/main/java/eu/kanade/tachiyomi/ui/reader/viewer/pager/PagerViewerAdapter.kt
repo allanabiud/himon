@@ -2,16 +2,16 @@ package eu.kanade.tachiyomi.ui.reader.viewer.pager
 
 import android.view.View
 import android.view.ViewGroup
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
 import eu.kanade.tachiyomi.ui.reader.model.InsertPage
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.util.system.createReaderThemeContext
 import eu.kanade.tachiyomi.widget.ViewPagerAdapter
 import tachiyomi.core.common.util.system.logcat
 
 /**
- * Pager adapter used by this [viewer] to where [ViewerChapters] updates are posted.
+ * Pager adapter used by this [viewer] to where [ViewerIssues] updates are posted.
  */
 class PagerViewerAdapter(
     private val viewer: PagerViewer,
@@ -31,12 +31,12 @@ class PagerViewerAdapter(
     private var readerThemedContext = viewer.activity.createReaderThemeContext()
 
     /**
-     * Updates this adapter with the given [chapters]. It handles setting a few pages of the
-     * next/previous chapter to allow seamless transitions and inverting the pages if the viewer
+     * Updates this adapter with the given [issues]. It handles setting a few pages of the
+     * next/previous issue to allow seamless transitions and inverting the pages if the viewer
      * has R2L direction.
      */
-    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean) {
-        val update = pagerItems.setChapters(chapters, forceTransition, viewer.pager.currentItem)
+    fun setIssues(issues: ViewerIssues, forceTransition: Boolean) {
+        val update = pagerItems.setIssues(issues, forceTransition, viewer.pager.currentItem)
         notifyDataSetChanged()
 
         update.position?.let { viewer.pager.setCurrentItem(it, false) }
@@ -58,7 +58,7 @@ class PagerViewerAdapter(
     override fun createView(container: ViewGroup, position: Int): View {
         return when (val item = items[position]) {
             is ReaderPage -> PagerPageHolder(readerThemedContext, viewer, item)
-            is ChapterTransition -> PagerTransitionHolder(readerThemedContext, viewer, item)
+            is IssueTransition -> PagerTransitionHolder(readerThemedContext, viewer, item)
             else -> throw NotImplementedError("Holder for ${item.javaClass} not implemented")
         }
     }

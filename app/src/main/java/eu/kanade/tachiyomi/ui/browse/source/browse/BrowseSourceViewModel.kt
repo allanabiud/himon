@@ -24,7 +24,7 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import eu.kanade.core.preference.asState
-import eu.kanade.domain.manga.interactor.UpdateManga
+import eu.kanade.domain.series.interactor.UpdateSeries
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.data.cache.CoverCache
 import eu.kanade.tachiyomi.util.removeCovers
@@ -50,15 +50,15 @@ import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.mapAsCheckboxState
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.interactor.GetCategories
-import tachiyomi.domain.category.interactor.SetMangaCategories
+import tachiyomi.domain.category.interactor.SetSeriesCategories
 import tachiyomi.domain.category.model.Category
-import tachiyomi.domain.chapter.interactor.SetMangaDefaultChapterFlags
+import tachiyomi.domain.issue.interactor.SetSeriesDefaultIssueFlags
 import tachiyomi.domain.library.service.LibraryPreferences
-import tachiyomi.domain.manga.interactor.GetDuplicateLibraryManga
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaUpdate
-import tachiyomi.domain.manga.model.MangaWithChapterCount
+import tachiyomi.domain.series.interactor.GetDuplicateLibrarySeries
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesUpdate
+import tachiyomi.domain.series.model.SeriesWithIssueCount
 import tachiyomi.domain.source.repository.SourceRepository
 import tachiyomi.domain.source.service.SourceManager
 import kotlin.time.Clock
@@ -74,12 +74,12 @@ class BrowseSourceViewModel(
     private val libraryPreferences: LibraryPreferences,
     private val coverCache: CoverCache,
     private val sourceRepository: SourceRepository,
-    private val getDuplicateLibraryManga: GetDuplicateLibraryManga,
+    private val getDuplicateLibrarySeries: GetDuplicateLibrarySeries,
     private val getCategories: GetCategories,
-    private val setMangaCategories: SetMangaCategories,
-    private val setMangaDefaultChapterFlags: SetMangaDefaultChapterFlags,
-    private val getManga: GetManga,
-    private val updateManga: UpdateManga,
+    private val setSeriesCategories: SetSeriesCategories,
+    private val setSeriesDefaultIssueFlags: SetSeriesDefaultIssueFlags,
+    private val getSeries: GetSeries,
+    private val updateSeries: UpdateSeries,
 ) : ViewModel() {
 
     val state: StateFlow<BrowseSourceViewModel.State>
@@ -128,7 +128,7 @@ class BrowseSourceViewModel(
      * Flow of Pager flow tied to [State.content]
      */
     private val hideInLibraryItems = sourcePreferences.hideInLibraryItems.get()
-    val mangaPagerFlowFlow = state.mapNotNull { it.content }
+    val seriesPagerFlowFlow = state.mapNotNull { it.content }
         .distinctUntilChanged()
         .map { content ->
             Pager(PagingConfig(pageSize = 25)) {
@@ -137,10 +137,10 @@ class BrowseSourceViewModel(
                     is Content.Search -> sourceRepository.search(sourceId, content.query.orEmpty(), content.filters)
                 }
             }.flow.map { pagingData ->
-                pagingData.map { manga ->
-                    getManga.subscribe(manga.url, manga.source)
-                        .map { it ?: manga }
-                        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), manga)
+                pagingData.map { series ->
+                    getSeries.subscribe(series.url, series.source)
+                        .map { it ?: series }
+                        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), series)
                 }
                     .filter { !hideInLibraryItems || !it.value.favorite }
             }
@@ -211,25 +211,25 @@ class BrowseSourceViewModel(
     }
 
     /**
-     * Adds or removes a manga from the library.
+     * Adds or removes a series from the library.
      *
-     * @param manga the manga to update.
+     * @param series the series to update.
      */
-    fun changeMangaFavorite(manga: Manga) {
+    fun changeSeriesFavorite(series: Series) {
         appScope.launch {
-            val update = if (manga.favorite) {
-                manga.removeCovers(coverCache)
-                MangaUpdate(manga.id) { favoriteAt = null }
+            val update = if (series.favorite) {
+                series.removeCovers(coverCache)
+                SeriesUpdate(series.id) { favoriteAt = null }
             } else {
-                setMangaDefaultChapterFlags.await(manga)
-                MangaUpdate(manga.id) { favoriteAt = Clock.System.now() }
+                setSeriesDefaultIssueFlags.await(series)
+                SeriesUpdate(series.id) { favoriteAt = Clock.System.now() }
             }
 
-            updateManga.await(update)
+            updateSeries.await(update)
         }
     }
 
-    fun addFavorite(manga: Manga) {
+    fun addFavorite(series: Series) {
         viewModelScope.launch {
             val categories = getCategories()
             val defaultCategoryId = libraryPreferences.defaultCategory.get()
@@ -238,24 +238,24 @@ class BrowseSourceViewModel(
             when {
                 // Default category set
                 defaultCategory != null -> {
-                    moveMangaToCategories(manga, defaultCategory)
+                    moveSeriesToCategories(series, defaultCategory)
 
-                    changeMangaFavorite(manga)
+                    changeSeriesFavorite(series)
                 }
 
                 // Automatic 'Default' or no categories
                 defaultCategoryId == 0 || categories.isEmpty() -> {
-                    moveMangaToCategories(manga)
+                    moveSeriesToCategories(series)
 
-                    changeMangaFavorite(manga)
+                    changeSeriesFavorite(series)
                 }
 
                 // Choose a category
                 else -> {
-                    val preselectedIds = getCategories.await(manga.id).map { it.id }
+                    val preselectedIds = getCategories.await(series.id).map { it.id }
                     setDialog(
-                        Dialog.ChangeMangaCategory(
-                            manga,
+                        Dialog.ChangeSeriesCategory(
+                            series,
                             categories.mapAsCheckboxState { it.id in preselectedIds },
                         ),
                     )
@@ -276,18 +276,18 @@ class BrowseSourceViewModel(
             .orEmpty()
     }
 
-    suspend fun getDuplicateLibraryManga(manga: Manga): List<MangaWithChapterCount> {
-        return getDuplicateLibraryManga.invoke(manga)
+    suspend fun getDuplicateLibrarySeries(series: Series): List<SeriesWithIssueCount> {
+        return getDuplicateLibrarySeries.invoke(series)
     }
 
-    private fun moveMangaToCategories(manga: Manga, vararg categories: Category) {
-        moveMangaToCategories(manga, categories.filter { it.id != 0L }.map { it.id })
+    private fun moveSeriesToCategories(series: Series, vararg categories: Category) {
+        moveSeriesToCategories(series, categories.filter { it.id != 0L }.map { it.id })
     }
 
-    fun moveMangaToCategories(manga: Manga, categoryIds: List<Long>) {
+    fun moveSeriesToCategories(series: Series, categoryIds: List<Long>) {
         viewModelScope.launch(Dispatchers.IO) {
-            setMangaCategories.await(
-                mangaId = manga.id,
+            setSeriesCategories.await(
+                seriesId = series.id,
                 categoryIds = categoryIds.toList(),
             )
         }
@@ -301,9 +301,9 @@ class BrowseSourceViewModel(
         state.update { it.copy(dialog = dialog) }
     }
 
-    fun showMigrateDialog(currentMangaId: Long, target: Manga) {
+    fun showMigrateDialog(currentSeriesId: Long, target: Series) {
         viewModelScope.launch {
-            val current = getManga.await(currentMangaId) ?: return@launch
+            val current = getSeries.await(currentSeriesId) ?: return@launch
             setDialog(Dialog.Migrate(target = target, current = current))
         }
     }
@@ -320,13 +320,13 @@ class BrowseSourceViewModel(
 
     sealed interface Dialog {
         data object Filter : Dialog
-        data class RemoveManga(val manga: Manga) : Dialog
-        data class AddDuplicateManga(val manga: Manga, val duplicates: List<MangaWithChapterCount>) : Dialog
-        data class ChangeMangaCategory(
-            val manga: Manga,
+        data class RemoveSeries(val series: Series) : Dialog
+        data class AddDuplicateSeries(val series: Series, val duplicates: List<SeriesWithIssueCount>) : Dialog
+        data class ChangeSeriesCategory(
+            val series: Series,
             val initialSelection: List<CheckboxState.State<Category>>,
         ) : Dialog
-        data class Migrate(val target: Manga, val current: Manga) : Dialog
+        data class Migrate(val target: Series, val current: Series) : Dialog
     }
 
     @Immutable

@@ -49,7 +49,7 @@ class DownloadWorker(context: Context, workerParams: WorkerParameters) : Corouti
             setSmallIcon(android.R.drawable.stat_sys_download)
         }.build()
         return ForegroundInfo(
-            Notifications.ID_DOWNLOAD_CHAPTER_PROGRESS,
+            Notifications.ID_DOWNLOAD_ISSUE_PROGRESS,
             notification,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC

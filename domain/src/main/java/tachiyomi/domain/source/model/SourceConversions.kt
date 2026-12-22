@@ -1,20 +1,20 @@
 package tachiyomi.domain.source.model
 
-import app.himon.source.model.SeriesStatus
 import app.himon.source.model.SourceIssue
 import app.himon.source.model.SourceSeries
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.chapter.model.ReleaseDate
-import tachiyomi.domain.manga.model.Creator
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaStatus
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.issue.model.ReleaseDate
+import tachiyomi.domain.series.model.Creator
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesStatus
 import app.himon.source.model.Creator as SourceCreator
 import app.himon.source.model.ReleaseDate as SourceReleaseDate
+import app.himon.source.model.SeriesStatus as SourceSeriesStatus
 
-fun SourceSeries.toManga(sourceId: Long): Manga = Manga.create().copy(
+fun SourceSeries.toSeries(sourceId: Long): Series = Series.create().copy(
     source = sourceId,
     url = key,
     title = title,
@@ -24,13 +24,13 @@ fun SourceSeries.toManga(sourceId: Long): Manga = Manga.create().copy(
     startYear = startYear,
     creators = creators.map { Creator(it.name, it.role) },
     genre = genres,
-    status = status.toMangaStatus(),
+    status = status.toSeriesStatus(),
     issueCount = issueCount,
     readingDirection = readingDirection,
     memo = extra.toJsonObject(),
 )
 
-fun Manga.toSourceSeries(): SourceSeries = SourceSeries(url, title).also {
+fun Series.toSourceSeries(): SourceSeries = SourceSeries(url, title).also {
     it.cover = thumbnailUrl
     it.description = description
     it.publisher = publisher
@@ -38,31 +38,31 @@ fun Manga.toSourceSeries(): SourceSeries = SourceSeries(url, title).also {
     it.creators = creators.map { creator -> SourceCreator(creator.name, creator.role) }
     it.genres = genre.orEmpty()
     it.status = when (status) {
-        MangaStatus.ONGOING -> SeriesStatus.ONGOING
-        MangaStatus.COMPLETED, MangaStatus.PUBLISHING_FINISHED -> SeriesStatus.FINISHED
-        MangaStatus.CANCELLED -> SeriesStatus.CANCELLED
-        MangaStatus.ON_HIATUS -> SeriesStatus.ON_HIATUS
-        else -> SeriesStatus.UNKNOWN
+        SeriesStatus.ONGOING -> SourceSeriesStatus.ONGOING
+        SeriesStatus.COMPLETED, SeriesStatus.PUBLISHING_FINISHED -> SourceSeriesStatus.FINISHED
+        SeriesStatus.CANCELLED -> SourceSeriesStatus.CANCELLED
+        SeriesStatus.ON_HIATUS -> SourceSeriesStatus.ON_HIATUS
+        else -> SourceSeriesStatus.UNKNOWN
     }
     it.issueCount = issueCount
     it.readingDirection = readingDirection
     it.extra = memo.toStringMap()
 }
 
-fun SeriesStatus.toMangaStatus(): Long = when (this) {
-    SeriesStatus.UNKNOWN -> MangaStatus.UNKNOWN
-    SeriesStatus.ONGOING -> MangaStatus.ONGOING
-    SeriesStatus.FINISHED -> MangaStatus.COMPLETED
-    SeriesStatus.CANCELLED -> MangaStatus.CANCELLED
-    SeriesStatus.ON_HIATUS -> MangaStatus.ON_HIATUS
+fun SourceSeriesStatus.toSeriesStatus(): Long = when (this) {
+    SourceSeriesStatus.UNKNOWN -> SeriesStatus.UNKNOWN
+    SourceSeriesStatus.ONGOING -> SeriesStatus.ONGOING
+    SourceSeriesStatus.FINISHED -> SeriesStatus.COMPLETED
+    SourceSeriesStatus.CANCELLED -> SeriesStatus.CANCELLED
+    SourceSeriesStatus.ON_HIATUS -> SeriesStatus.ON_HIATUS
 }
 
-fun SourceIssue.toChapter(): Chapter = Chapter.create().copy(
+fun SourceIssue.toIssue(): Issue = Issue.create().copy(
     url = key,
     name = name,
     coverUrl = cover,
     printedNumber = number?.trim()?.ifEmpty { null },
-    chapterNumber = sortNumber ?: number?.toSortNumber() ?: -1.0,
+    issueNumber = sortNumber ?: number?.toSortNumber() ?: -1.0,
     format = format,
     releaseDate = releaseDate?.let { ReleaseDate(it.year, it.month, it.day) },
     dateUpload = addedAt,
@@ -71,10 +71,10 @@ fun SourceIssue.toChapter(): Chapter = Chapter.create().copy(
     memo = extra.toJsonObject(),
 )
 
-fun Chapter.toSourceIssue(): SourceIssue = SourceIssue(url, name).also {
+fun Issue.toSourceIssue(): SourceIssue = SourceIssue(url, name).also {
     it.cover = coverUrl
     it.number = printedNumber
-    it.sortNumber = chapterNumber.takeIf { isRecognizedNumber }
+    it.sortNumber = issueNumber.takeIf { isRecognizedNumber }
     it.format = format
     it.releaseDate = releaseDate?.let { date -> SourceReleaseDate(date.year, date.month, date.day) }
     it.addedAt = dateUpload

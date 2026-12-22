@@ -25,18 +25,18 @@ import tachiyomi.core.common.storage.extension
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.interactor.GetCategories
-import tachiyomi.domain.chapter.interactor.GetChapter
-import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.download.service.DownloadPreferences
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.interactor.GetIssue
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.i18n.MR
 
 /**
- * This class is used to manage chapter downloads in the application. It must be instantiated once
- * and retrieved through dependency injection. You can use this class to queue new chapters or query
- * downloaded chapters.
+ * This class is used to manage issue downloads in the application. It must be instantiated once
+ * and retrieved through dependency injection. You can use this class to queue new issues or query
+ * downloaded issues.
  */
 @Inject
 @SingleIn(AppScope::class)
@@ -45,8 +45,8 @@ class DownloadManager(
     private val provider: DownloadProvider,
     private val cache: DownloadCache,
     private val getCategories: GetCategories,
-    private val getManga: GetManga,
-    private val getChapter: GetChapter,
+    private val getSeries: GetSeries,
+    private val getIssue: GetIssue,
     private val sourceManager: SourceManager,
     private val downloadPreferences: DownloadPreferences,
     private val downloader: Downloader,
@@ -84,38 +84,38 @@ class DownloadManager(
     }
 
     /**
-     * Returns the download from queue if the chapter is queued for download
-     * else it will return null which means that the chapter is not queued for download
+     * Returns the download from queue if the issue is queued for download
+     * else it will return null which means that the issue is not queued for download
      *
-     * @param chapterId the chapter to check.
+     * @param issueId the issue to check.
      */
-    fun getQueuedDownloadOrNull(chapterId: Long): Download? {
-        return queueState.value.find { it.chapter.id == chapterId }
+    fun getQueuedDownloadOrNull(issueId: Long): Download? {
+        return queueState.value.find { it.issue.id == issueId }
     }
 
     /**
-     * Returns the queued downloads by chapter id, for looking up many chapters at once.
+     * Returns the queued downloads by issue id, for looking up many issues at once.
      */
-    fun getQueuedDownloadsByChapterId(): Map<Long, Download> {
-        return queueState.value.associateBy { it.chapter.id }
+    fun getQueuedDownloadsByIssueId(): Map<Long, Download> {
+        return queueState.value.associateBy { it.issue.id }
     }
 
-    suspend fun startDownloadNow(chapterId: Long) {
+    suspend fun startDownloadNow(issueId: Long) {
         // If not in queue try to start a new download
-        val toAdd = getQueuedDownloadOrNull(chapterId) ?: downloadFromChapterId(chapterId) ?: return
+        val toAdd = getQueuedDownloadOrNull(issueId) ?: downloadFromIssueId(issueId) ?: return
         downloader.updateQueue { queue ->
-            val (existing, others) = queue.partition { it.chapter.id == chapterId }
+            val (existing, others) = queue.partition { it.issue.id == issueId }
             listOf(existing.firstOrNull() ?: toAdd) + others
         }
         startDownloads()
     }
 
-    private suspend fun downloadFromChapterId(chapterId: Long): Download? {
-        val chapter = getChapter.await(chapterId) ?: return null
-        val manga = getManga.await(chapter.mangaId) ?: return null
-        val source = sourceManager.get(manga.source) ?.takeIf { it.isOnline() } ?: return null
+    private suspend fun downloadFromIssueId(issueId: Long): Download? {
+        val issue = getIssue.await(issueId) ?: return null
+        val series = getSeries.await(issue.seriesId) ?: return null
+        val source = sourceManager.get(series.source) ?.takeIf { it.isOnline() } ?: return null
 
-        return Download(source, manga, chapter)
+        return Download(source, series, issue)
     }
 
     /**
@@ -126,21 +126,21 @@ class DownloadManager(
      */
     suspend fun reorderQueue(downloads: List<Download>) {
         downloader.updateQueue { queue ->
-            val queueById = queue.associateBy { it.chapter.id }
-            val orderedIds = downloads.mapTo(HashSet()) { it.chapter.id }
-            downloads.mapNotNull { queueById[it.chapter.id] } + queue.filter { it.chapter.id !in orderedIds }
+            val queueById = queue.associateBy { it.issue.id }
+            val orderedIds = downloads.mapTo(HashSet()) { it.issue.id }
+            downloads.mapNotNull { queueById[it.issue.id] } + queue.filter { it.issue.id !in orderedIds }
         }
     }
 
     /**
-     * Tells the downloader to enqueue the given list of chapters.
+     * Tells the downloader to enqueue the given list of issues.
      *
-     * @param manga the manga of the chapters.
-     * @param chapters the list of chapters to enqueue.
-     * @param autoStart whether to start the downloader after enqueing the chapters.
+     * @param series the series of the issues.
+     * @param issues the list of issues to enqueue.
+     * @param autoStart whether to start the downloader after enqueing the issues.
      */
-    suspend fun downloadChapters(manga: Manga, chapters: List<Chapter>, autoStart: Boolean = true) {
-        if (downloader.queueChapters(manga, chapters, autoStart)) {
+    suspend fun downloadIssues(series: Series, issues: List<Issue>, autoStart: Boolean = true) {
+        if (downloader.queueIssues(series, issues, autoStart)) {
             startDownloads()
         }
     }
@@ -153,24 +153,24 @@ class DownloadManager(
     suspend fun addDownloadsToStartOfQueue(downloads: List<Download>) {
         if (downloads.isEmpty()) return
         downloader.updateQueue { queue ->
-            val chapterIds = downloads.mapTo(HashSet()) { it.chapter.id }
-            downloads + queue.filter { it.chapter.id !in chapterIds }
+            val issueIds = downloads.mapTo(HashSet()) { it.issue.id }
+            downloads + queue.filter { it.issue.id !in issueIds }
         }
         startDownloads()
     }
 
     /**
-     * Builds the page list of a downloaded chapter.
+     * Builds the page list of a downloaded issue.
      *
-     * @param source the source of the chapter.
-     * @param manga the manga of the chapter.
-     * @param chapter the downloaded chapter.
-     * @return the list of pages from the chapter.
+     * @param source the source of the issue.
+     * @param series the series of the issue.
+     * @param issue the downloaded issue.
+     * @return the list of pages from the issue.
      */
-    suspend fun buildPageList(source: Source, manga: Manga, chapter: Chapter): List<Page> {
-        val chapterDir = provider.findChapterDir(chapter.name, chapter.scanlator, chapter.url, manga.title, source)
+    suspend fun buildPageList(source: Source, series: Series, issue: Issue): List<Page> {
+        val issueDir = provider.findIssueDir(issue.name, issue.scanlator, issue.url, series.title, source)
         val files = withContext(Dispatchers.IO) {
-            chapterDir?.listFiles().orEmpty()
+            issueDir?.listFiles().orEmpty()
                 .filter { it.isFile && ImageUtil.isImage(it.name) { it.openInputStream() } }
         }
 
@@ -185,121 +185,121 @@ class DownloadManager(
     }
 
     /**
-     * Returns the ids of the downloaded chapters among the given chapters of the manga.
+     * Returns the ids of the downloaded issues among the given issues of the series.
      *
-     * @param chapters the chapters to query, all of [manga].
-     * @param manga the manga of the chapters.
+     * @param issues the issues to query, all of [series].
+     * @param series the series of the issues.
      */
-    fun getDownloadedChapterIds(chapters: List<Chapter>, manga: Manga): Set<Long> {
-        return cache.getDownloadedChapterIds(chapters, manga.title, manga.source)
+    fun getDownloadedIssueIds(issues: List<Issue>, series: Series): Set<Long> {
+        return cache.getDownloadedIssueIds(issues, series.title, series.source)
     }
 
     /**
-     * Returns true if the chapter is downloaded.
+     * Returns true if the issue is downloaded.
      *
-     * @param chapterName the name of the chapter to query.
-     * @param chapterScanlator scanlator of the chapter to query
-     * @param mangaTitle the title of the manga to query.
-     * @param sourceId the id of the source of the chapter.
+     * @param issueName the name of the issue to query.
+     * @param issueScanlator scanlator of the issue to query
+     * @param seriesTitle the title of the series to query.
+     * @param sourceId the id of the source of the issue.
      */
-    fun isChapterDownloaded(
-        chapterName: String,
-        chapterScanlator: String?,
-        chapterUrl: String,
-        mangaTitle: String,
+    fun isIssueDownloaded(
+        issueName: String,
+        issueScanlator: String?,
+        issueUrl: String,
+        seriesTitle: String,
         sourceId: Long,
     ): Boolean {
-        return cache.isChapterDownloaded(chapterName, chapterScanlator, chapterUrl, mangaTitle, sourceId)
+        return cache.isIssueDownloaded(issueName, issueScanlator, issueUrl, seriesTitle, sourceId)
     }
 
     /**
-     * Returns true if the chapter is present on disk, bypassing the directory cache.
+     * Returns true if the issue is present on disk, bypassing the directory cache.
      *
-     * @param chapterName the name of the chapter to query.
-     * @param chapterScanlator scanlator of the chapter to query
-     * @param mangaTitle the title of the manga to query.
-     * @param source the source of the chapter.
+     * @param issueName the name of the issue to query.
+     * @param issueScanlator scanlator of the issue to query
+     * @param seriesTitle the title of the series to query.
+     * @param source the source of the issue.
      */
-    suspend fun isChapterDownloadedOnDisk(
-        chapterName: String,
-        chapterScanlator: String?,
-        chapterUrl: String,
-        mangaTitle: String,
+    suspend fun isIssueDownloadedOnDisk(
+        issueName: String,
+        issueScanlator: String?,
+        issueUrl: String,
+        seriesTitle: String,
         source: Source,
     ): Boolean {
-        return provider.findChapterDir(chapterName, chapterScanlator, chapterUrl, mangaTitle, source) != null
+        return provider.findIssueDir(issueName, issueScanlator, issueUrl, seriesTitle, source) != null
     }
 
     /**
-     * Returns the amount of downloaded chapters.
+     * Returns the amount of downloaded issues.
      */
     fun getDownloadCount(): Int {
         return cache.getTotalDownloadCount()
     }
 
     /**
-     * Returns the amount of downloaded chapters for a manga.
+     * Returns the amount of downloaded issues for a series.
      *
-     * @param manga the manga to check.
+     * @param series the series to check.
      */
-    fun getDownloadCount(manga: Manga): Int {
-        return cache.getDownloadCount(manga)
+    fun getDownloadCount(series: Series): Int {
+        return cache.getDownloadCount(series)
     }
 
     /**
-     * Returns the amount of downloaded chapters for each of the given manga, keyed by manga id.
+     * Returns the amount of downloaded issues for each of the given series, keyed by series id.
      *
-     * @param manga the manga to check.
+     * @param series the series to check.
      */
-    fun getDownloadCounts(manga: List<Manga>): Map<Long, Int> {
-        return cache.getDownloadCounts(manga)
+    fun getDownloadCounts(series: List<Series>): Map<Long, Int> {
+        return cache.getDownloadCounts(series)
     }
 
     suspend fun cancelQueuedDownloads(downloads: List<Download>) {
-        downloader.dequeue(downloads.map { it.chapter })
+        downloader.dequeue(downloads.map { it.issue })
     }
 
     /**
-     * Deletes the directories of a list of downloaded chapters.
+     * Deletes the directories of a list of downloaded issues.
      *
-     * @param chapters the list of chapters to delete.
-     * @param manga the manga of the chapters.
-     * @param source the source of the chapters.
+     * @param issues the list of issues to delete.
+     * @param series the series of the issues.
+     * @param source the source of the issues.
      */
-    suspend fun deleteChapters(chapters: List<Chapter>, manga: Manga, source: Source) {
+    suspend fun deleteIssues(issues: List<Issue>, series: Series, source: Source) {
         withContext(Dispatchers.IO) {
-            val filteredChapters = getChaptersToDelete(chapters, manga)
-            if (filteredChapters.isEmpty()) {
+            val filteredIssues = getIssuesToDelete(issues, series)
+            if (filteredIssues.isEmpty()) {
                 return@withContext
             }
 
-            downloader.dequeue(filteredChapters)
+            downloader.dequeue(filteredIssues)
 
-            val (mangaDir, chapterDirs) = provider.findChapterDirs(filteredChapters, manga, source)
-            chapterDirs.forEach { it.delete() }
-            cache.removeChapters(filteredChapters, manga)
+            val (seriesDir, issueDirs) = provider.findIssueDirs(filteredIssues, series, source)
+            issueDirs.forEach { it.delete() }
+            cache.removeIssues(filteredIssues, series)
 
-            // Delete manga directory if empty
-            if (mangaDir?.listFiles()?.isEmpty() == true) {
-                deleteManga(manga, source, removeQueued = false)
+            // Delete series directory if empty
+            if (seriesDir?.listFiles()?.isEmpty() == true) {
+                deleteSeries(series, source, removeQueued = false)
             }
         }
     }
 
     /**
-     * Deletes the directory of a downloaded manga.
+     * Deletes the directory of a downloaded series.
      *
-     * @param manga the manga to delete.
-     * @param source the source of the manga.
+     * @param series the series to delete.
+     * @param source the source of the series.
      * @param removeQueued whether to also remove queued downloads.
      */
-    suspend fun deleteManga(manga: Manga, source: Source, removeQueued: Boolean = true) {
+    suspend fun deleteSeries(series: Series, source: Source, removeQueued: Boolean = true) {
         withContext(Dispatchers.IO) {
             if (removeQueued) {
-                downloader.removeFromQueue(manga)
+                downloader.removeFromQueue(series)
             }
-            provider.findMangaDir(manga.title, source)?.delete()
-            cache.removeManga(manga)
+            provider.findSeriesDir(series.title, source)?.delete()
+            cache.removeSeries(series)
 
             // Delete source directory if empty
             val sourceDir = provider.findSourceDir(source)
@@ -311,23 +311,23 @@ class DownloadManager(
     }
 
     /**
-     * Adds a list of chapters to be deleted later.
+     * Adds a list of issues to be deleted later.
      *
-     * @param chapters the list of chapters to delete.
-     * @param manga the manga of the chapters.
+     * @param issues the list of issues to delete.
+     * @param series the series of the issues.
      */
-    suspend fun enqueueChaptersToDelete(chapters: List<Chapter>, manga: Manga) {
-        pendingDeleter.addChapters(getChaptersToDelete(chapters, manga), manga)
+    suspend fun enqueueIssuesToDelete(issues: List<Issue>, series: Series) {
+        pendingDeleter.addIssues(getIssuesToDelete(issues, series), series)
     }
 
     /**
-     * Triggers the execution of the deletion of pending chapters.
+     * Triggers the execution of the deletion of pending issues.
      */
-    suspend fun deletePendingChapters() {
-        val pendingChapters = pendingDeleter.getPendingChapters()
-        for ((manga, chapters) in pendingChapters) {
-            val source = sourceManager.get(manga.source) ?: continue
-            deleteChapters(chapters, manga, source)
+    suspend fun deletePendingIssues() {
+        val pendingIssues = pendingDeleter.getPendingIssues()
+        for ((series, issues) in pendingIssues) {
+            val source = sourceManager.get(series.source) ?: continue
+            deleteIssues(issues, series, source)
         }
     }
 
@@ -358,61 +358,61 @@ class DownloadManager(
     }
 
     /**
-     * Renames manga download folder
+     * Renames series download folder
      *
-     * @param manga the manga
-     * @param newTitle the new manga title.
+     * @param series the series
+     * @param newTitle the new series title.
      */
-    suspend fun renameManga(manga: Manga, newTitle: String) = withContext(Dispatchers.IO) {
-        val source = sourceManager.getOrStub(manga.source)
-        val oldFolder = provider.findMangaDir(manga.title, source) ?: return@withContext
-        val newName = provider.getMangaDirName(newTitle)
+    suspend fun renameSeries(series: Series, newTitle: String) = withContext(Dispatchers.IO) {
+        val source = sourceManager.getOrStub(series.source)
+        val oldFolder = provider.findSeriesDir(series.title, source) ?: return@withContext
+        val newName = provider.getSeriesDirName(newTitle)
 
         if (oldFolder.name == newName) return@withContext
 
-        // just to be safe, don't allow downloads for this manga while renaming it
-        downloader.removeFromQueue(manga)
+        // just to be safe, don't allow downloads for this series while renaming it
+        downloader.removeFromQueue(series)
 
         val capitalizationChanged = oldFolder.name.equals(newName, ignoreCase = true)
         if (capitalizationChanged) {
             val tempName = newName + Downloader.TMP_DIR_SUFFIX
             if (!oldFolder.renameTo(tempName)) {
-                logcat(LogPriority.ERROR) { "Failed to rename manga download folder: ${oldFolder.name}" }
+                logcat(LogPriority.ERROR) { "Failed to rename series download folder: ${oldFolder.name}" }
                 return@withContext
             }
         }
 
         if (oldFolder.renameTo(newName)) {
-            cache.renameManga(manga, oldFolder, newTitle)
+            cache.renameSeries(series, oldFolder, newTitle)
         } else {
-            logcat(LogPriority.ERROR) { "Failed to rename manga download folder: ${oldFolder.name}" }
+            logcat(LogPriority.ERROR) { "Failed to rename series download folder: ${oldFolder.name}" }
         }
     }
 
     /**
-     * Renames an already downloaded chapter
+     * Renames an already downloaded issue
      *
-     * @param source the source of the manga.
-     * @param manga the manga of the chapter.
-     * @param oldChapter the existing chapter with the old name.
-     * @param newChapter the target chapter with the new name.
+     * @param source the source of the series.
+     * @param series the series of the issue.
+     * @param oldIssue the existing issue with the old name.
+     * @param newIssue the target issue with the new name.
      */
-    suspend fun renameChapter(source: Source, manga: Manga, oldChapter: Chapter, newChapter: Chapter) =
+    suspend fun renameIssue(source: Source, series: Series, oldIssue: Issue, newIssue: Issue) =
         withContext(Dispatchers.IO) {
-            val oldNames = provider.getValidChapterDirNames(oldChapter.name, oldChapter.scanlator, oldChapter.url)
-            val mangaDir = provider.getMangaDir(manga.title, source).getOrElse { e ->
+            val oldNames = provider.getValidIssueDirNames(oldIssue.name, oldIssue.scanlator, oldIssue.url)
+            val seriesDir = provider.getSeriesDir(series.title, source).getOrElse { e ->
                 logcat(LogPriority.ERROR, e) {
-                    "Manga download folder doesn't exist. Skipping renaming after source sync"
+                    "Series download folder doesn't exist. Skipping renaming after source sync"
                 }
                 return@withContext
             }
 
-            // Assume there's only 1 version of the chapter name formats present
+            // Assume there's only 1 version of the issue name formats present
             val oldDownload = oldNames.asSequence()
-                .mapNotNull { mangaDir.findFile(it) }
+                .mapNotNull { seriesDir.findFile(it) }
                 .firstOrNull() ?: return@withContext
 
-            var newName = provider.getChapterDirName(newChapter.name, newChapter.scanlator, newChapter.url)
+            var newName = provider.getIssueDirName(newIssue.name, newIssue.scanlator, newIssue.url)
             if (oldDownload.isFile && oldDownload.extension == "cbz") {
                 newName += ".cbz"
             }
@@ -420,30 +420,30 @@ class DownloadManager(
             if (oldDownload.name == newName) return@withContext
 
             if (oldDownload.renameTo(newName)) {
-                cache.removeChapter(oldChapter, manga)
-                cache.addChapter(newName, mangaDir, manga)
+                cache.removeIssue(oldIssue, series)
+                cache.addIssue(newName, seriesDir, series)
             } else {
-                logcat(LogPriority.ERROR) { "Could not rename downloaded chapter: ${oldNames.joinToString()}" }
+                logcat(LogPriority.ERROR) { "Could not rename downloaded issue: ${oldNames.joinToString()}" }
             }
         }
 
-    private suspend fun getChaptersToDelete(chapters: List<Chapter>, manga: Manga): List<Chapter> {
+    private suspend fun getIssuesToDelete(issues: List<Issue>, series: Series): List<Issue> {
         // Retrieve the categories that are set to exclude from being deleted on read
         val categoriesToExclude = downloadPreferences.removeExcludeCategories.get().map(String::toLong)
 
-        val categoriesForManga = getCategories.await(manga.id)
+        val categoriesForSeries = getCategories.await(series.id)
             .map { it.id }
             .ifEmpty { listOf(0) }
-        val filteredCategoryManga = if (categoriesForManga.intersect(categoriesToExclude).isNotEmpty()) {
-            chapters.filterNot { it.read }
+        val filteredCategorySeries = if (categoriesForSeries.intersect(categoriesToExclude).isNotEmpty()) {
+            issues.filterNot { it.read }
         } else {
-            chapters
+            issues
         }
 
-        return if (!downloadPreferences.removeBookmarkedChapters.get()) {
-            filteredCategoryManga.filterNot { it.bookmark }
+        return if (!downloadPreferences.removeBookmarkedIssues.get()) {
+            filteredCategorySeries.filterNot { it.bookmark }
         } else {
-            filteredCategoryManga
+            filteredCategorySeries
         }
     }
 

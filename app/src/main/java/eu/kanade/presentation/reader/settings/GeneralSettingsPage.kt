@@ -124,7 +124,7 @@ internal fun ColumnScope.GeneralPage(viewModel: ReaderSettingsViewModel) {
 
     CheckboxItem(
         label = stringResource(MR.strings.pref_always_show_chapter_transition),
-        pref = viewModel.preferences.alwaysShowChapterTransition,
+        pref = viewModel.preferences.alwaysShowIssueTransition,
     )
 
     CheckboxItem(

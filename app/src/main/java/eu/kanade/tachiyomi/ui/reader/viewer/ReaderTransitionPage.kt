@@ -16,18 +16,18 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import eu.kanade.presentation.reader.ChapterTransition
+import eu.kanade.presentation.reader.IssueTransition
 import eu.kanade.presentation.reader.reportPress
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
 fun ReaderTransitionPage(
-    transition: ChapterTransition,
+    transition: IssueTransition,
     downloadState: TransitionDownloadState?,
-    onRetry: (ReaderChapter) -> Unit,
+    onRetry: (ReaderIssue) -> Unit,
     onButtonPressChange: (pressed: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     statusPadding: PaddingValues = PaddingValues(),
@@ -42,18 +42,18 @@ fun ReaderTransitionPage(
                 LocalTextStyle provides MaterialTheme.typography.bodySmall,
                 LocalContentColor provides MaterialTheme.colorScheme.onBackground,
             ) {
-                ChapterTransition(
+                IssueTransition(
                     transition,
-                    downloadState.currChapterDownloaded,
-                    downloadState.goingToChapterDownloaded,
+                    downloadState.currIssueDownloaded,
+                    downloadState.goingToIssueDownloaded,
                 )
             }
         }
 
-        val toChapter = transition.to ?: return@Column
-        val state by toChapter.stateFlow.collectAsState()
+        val toIssue = transition.to ?: return@Column
+        val state by toIssue.stateFlow.collectAsState()
         when (val state = state) {
-            is ReaderChapter.State.Loading -> Column(
+            is ReaderIssue.State.Loading -> Column(
                 modifier = Modifier.padding(statusPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -64,7 +64,7 @@ fun ReaderTransitionPage(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            is ReaderChapter.State.Error -> Column(
+            is ReaderIssue.State.Error -> Column(
                 modifier = Modifier.padding(statusPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -74,13 +74,13 @@ fun ReaderTransitionPage(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Button(
-                    onClick = { onRetry(toChapter) },
+                    onClick = { onRetry(toIssue) },
                     modifier = Modifier.reportPress(onButtonPressChange),
                 ) {
                     Text(stringResource(MR.strings.action_retry))
                 }
             }
-            is ReaderChapter.State.Wait, is ReaderChapter.State.Loaded -> {}
+            is ReaderIssue.State.Wait, is ReaderIssue.State.Loaded -> {}
         }
     }
 }

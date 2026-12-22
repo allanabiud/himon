@@ -3,7 +3,7 @@ package eu.kanade.tachiyomi.ui.reader.setting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.base.BasePreferences
-import eu.kanade.domain.manga.model.readingMode
+import eu.kanade.domain.series.model.readingMode
 import eu.kanade.tachiyomi.ui.reader.ReaderViewModel
 import eu.kanade.tachiyomi.ui.reader.viewer.LongStripSettings
 import eu.kanade.tachiyomi.ui.reader.viewer.NavigationSettings
@@ -42,23 +42,23 @@ class ReaderSettingsViewModel(
     private val basePreferences: BasePreferences,
 ) : ViewModel() {
 
-    val mangaFlow = readerViewModel.state
-        .map { it.manga }
+    val seriesFlow = readerViewModel.state
+        .map { it.series }
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     /**
      * The reading mode the viewer is made for, with the default resolved.
      */
-    val readingMode = combine(mangaFlow, preferences.defaultReadingMode.changes()) { manga, default ->
-        ReadingMode.fromPreference(manga?.readingMode?.toInt())
+    val readingMode = combine(seriesFlow, preferences.defaultReadingMode.changes()) { series, default ->
+        ReadingMode.fromPreference(series?.readingMode?.toInt())
             .takeIf { it != ReadingMode.DEFAULT }
             ?: ReadingMode.fromPreference(default)
     }
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
-            ReadingMode.fromPreference(readerViewModel.getMangaReadingMode()),
+            ReadingMode.fromPreference(readerViewModel.getSeriesReadingMode()),
         )
 
     /**
@@ -78,7 +78,7 @@ class ReaderSettingsViewModel(
         preferences.doubleTapAnimSpeed,
         preferences.readWithVolumeKeys,
         preferences.readWithVolumeKeysInverted,
-        preferences.alwaysShowChapterTransition,
+        preferences.alwaysShowIssueTransition,
         preferences.showNavigationOverlayOnStart,
     ) {
         GeneralSettings(
@@ -93,7 +93,7 @@ class ReaderSettingsViewModel(
             doubleTapAnimDuration = doubleTapAnimSpeed.get(),
             volumeKeysEnabled = readWithVolumeKeys.get(),
             volumeKeysInverted = readWithVolumeKeysInverted.get(),
-            alwaysShowChapterTransition = alwaysShowChapterTransition.get(),
+            alwaysShowIssueTransition = alwaysShowIssueTransition.get(),
             navigationOverlayOnStart = showNavigationOverlayOnStart.get(),
         )
     }
@@ -303,9 +303,9 @@ class ReaderSettingsViewModel(
         viewerMode.value = ViewerMode(readingMode, isWebGpu.get())
     }
 
-    fun setReadingMode(readingMode: ReadingMode) = readerViewModel.setMangaReadingMode(readingMode)
+    fun setReadingMode(readingMode: ReadingMode) = readerViewModel.setSeriesReadingMode(readingMode)
 
-    fun setOrientation(orientation: ReaderOrientation) = readerViewModel.setMangaOrientationType(orientation)
+    fun setOrientation(orientation: ReaderOrientation) = readerViewModel.setSeriesOrientationType(orientation)
 
     /**
      * Whether a viewer must show its tap zones because the reader is new to the user, which it is only once.

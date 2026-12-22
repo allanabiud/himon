@@ -4,14 +4,14 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.util.system.createReaderThemeContext
 
 /**
- * RecyclerView Adapter used by this [viewer] to where [ViewerChapters] updates are posted.
+ * RecyclerView Adapter used by this [viewer] to where [ViewerIssues] updates are posted.
  */
 class WebtoonAdapter(
     val viewer: WebtoonViewer,
@@ -31,12 +31,12 @@ class WebtoonAdapter(
     private var readerThemedContext = viewer.activity.createReaderThemeContext()
 
     /**
-     * Updates this adapter with the given [chapters]. It handles setting a few pages of the
-     * next/previous chapter to allow seamless transitions.
+     * Updates this adapter with the given [issues]. It handles setting a few pages of the
+     * next/previous issue to allow seamless transitions.
      */
-    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean) {
+    fun setIssues(issues: ViewerIssues, forceTransition: Boolean) {
         val oldItems = items
-        webtoonItems.setChapters(chapters, forceTransition)
+        webtoonItems.setIssues(issues, forceTransition)
         DiffUtil.calculateDiff(Callback(oldItems, items)).dispatchUpdatesTo(this)
     }
 
@@ -57,7 +57,7 @@ class WebtoonAdapter(
     override fun getItemViewType(position: Int): Int {
         return when (val item = items[position]) {
             is ReaderPage -> PAGE_VIEW
-            is ChapterTransition -> TRANSITION_VIEW
+            is IssueTransition -> TRANSITION_VIEW
             else -> error("Unknown view type for ${item.javaClass}")
         }
     }
@@ -87,7 +87,7 @@ class WebtoonAdapter(
         val item = items[position]
         when (holder) {
             is WebtoonPageHolder -> holder.bind(item as ReaderPage)
-            is WebtoonTransitionHolder -> holder.bind(item as ChapterTransition)
+            is WebtoonTransitionHolder -> holder.bind(item as IssueTransition)
         }
     }
 
@@ -143,11 +143,11 @@ class WebtoonAdapter(
 }
 
 /**
- * View holder type of a chapter page view.
+ * View holder type of an issue page view.
  */
 private const val PAGE_VIEW = 0
 
 /**
- * View holder type of a chapter transition view.
+ * View holder type of an issue transition view.
  */
 private const val TRANSITION_VIEW = 1

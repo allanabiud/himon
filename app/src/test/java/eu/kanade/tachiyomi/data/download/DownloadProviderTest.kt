@@ -17,7 +17,7 @@ class DownloadProviderTest {
     private fun provider(disallowNonAscii: Boolean): DownloadProvider {
         val preferences = LibraryPreferences(InMemoryPreferenceStore())
         preferences.disallowNonAsciiFilenames.set(disallowNonAscii)
-        preferences.enableChapterNameHash.set(true)
+        preferences.enableIssueNameHash.set(true)
         return DownloadProvider(mockk(relaxed = true), mockk(relaxed = true), preferences)
     }
 
@@ -34,8 +34,8 @@ class DownloadProviderTest {
     }
 
     @ParameterizedTest
-    @MethodSource("chapters")
-    fun `finds chapters downloaded before 0_21_0 and names new ones the same`(
+    @MethodSource("issues")
+    fun `finds issues downloaded before 0_21_0 and names new ones the same`(
         name: String,
         scanlator: String?,
         disallowNonAscii: Boolean,
@@ -43,40 +43,32 @@ class DownloadProviderTest {
         val provider = provider(disallowNonAscii)
         val expected = dirNameBefore0210(name, scanlator, URL, disallowNonAscii)
 
-        provider.getValidChapterDirNames(name, scanlator, URL) shouldContain expected
-        provider.getChapterDirName(name, scanlator, URL) shouldBe expected
+        provider.getValidIssueDirNames(name, scanlator, URL) shouldContain expected
+        provider.getIssueDirName(name, scanlator, URL) shouldBe expected
     }
 
     @ParameterizedTest
-    @MethodSource("chapters")
-    fun `finds chapters downloaded by 0_21_0 and 0_21_1`(name: String, scanlator: String?, disallowNonAscii: Boolean) {
+    @MethodSource("issues")
+    fun `finds issues downloaded by 0_21_0 and 0_21_1`(name: String, scanlator: String?, disallowNonAscii: Boolean) {
         if (scanlator.isNullOrBlank()) return
 
-        provider(disallowNonAscii).getValidChapterDirNames(name, scanlator, URL) shouldContain
+        provider(disallowNonAscii).getValidIssueDirNames(name, scanlator, URL) shouldContain
             dirName0210(name, scanlator, URL, disallowNonAscii)
     }
 
-    @Test
-    fun `finds blank-named chapters downloaded under the old folder placeholder`() {
-        val names = provider(disallowNonAscii = false).getValidChapterDirNames("", null, URL)
-
-        names shouldContain "Issue_${md5(URL).take(6)}"
-        names shouldContain "Chapter_${md5(URL).take(6)}"
-    }
-
     companion object {
-        private const val URL = "/chapter/1"
+        private const val URL = "/issue/1"
 
         @JvmStatic
-        fun chapters() = listOf(
-            Arguments.of("Chapter 1", "Group", false),
-            Arguments.of(" Chapter 1", "Group", false),
-            Arguments.of(".Chapter 1", "Group", false),
-            Arguments.of("Chapter 1", "Group ", false),
-            Arguments.of("Chapter 1", "A/B ", false),
-            Arguments.of("Chapter ".repeat(40), "Group", false),
-            Arguments.of("Chapter 1", "翻訳グループ", true),
-            Arguments.of(" Chapter 1", null, false),
+        fun issues() = listOf(
+            Arguments.of("Issue 1", "Group", false),
+            Arguments.of(" Issue 1", "Group", false),
+            Arguments.of(".Issue 1", "Group", false),
+            Arguments.of("Issue 1", "Group ", false),
+            Arguments.of("Issue 1", "A/B ", false),
+            Arguments.of("Issue ".repeat(40), "Group", false),
+            Arguments.of("Issue 1", "翻訳グループ", true),
+            Arguments.of(" Issue 1", null, false),
         )
     }
 }

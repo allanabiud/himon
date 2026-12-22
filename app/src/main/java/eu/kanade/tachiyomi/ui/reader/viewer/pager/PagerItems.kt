@@ -3,15 +3,15 @@ package eu.kanade.tachiyomi.ui.reader.viewer.pager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
 import eu.kanade.tachiyomi.ui.reader.model.InsertPage
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.viewer.viewerItems
 
 /**
- * Items of a pager, where [ViewerChapters] updates are posted, inverted when the pager [isReversed] reads right to
+ * Items of a pager, where [ViewerIssues] updates are posted, inverted when the pager [isReversed] reads right to
  * left. Wide pages split in two get an [InsertPage] for their second half.
  */
 class PagerItems(private val isReversed: Boolean) {
@@ -23,29 +23,29 @@ class PagerItems(private val isReversed: Boolean) {
         private set
 
     /**
-     * Holds preprocessed items so they don't get removed when changing chapter
+     * Holds preprocessed items so they don't get removed when changing issue
      */
     private var preprocessed: List<InsertPage> = emptyList()
 
-    var nextTransition: ChapterTransition.Next? = null
+    var nextTransition: IssueTransition.Next? = null
         private set
 
-    var currentChapter: ReaderChapter? = null
+    var currentIssue: ReaderIssue? = null
         private set
 
     /**
-     * Updates the items with the given [chapters] while the pager is at [currentPosition], and returns where it must
+     * Updates the items with the given [issues] while the pager is at [currentPosition], and returns where it must
      * go next.
      */
-    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean, currentPosition: Int): Update {
+    fun setIssues(issues: ViewerIssues, forceTransition: Boolean, currentPosition: Int): Update {
         var insertPageLastPage: InsertPage? = null
 
-        val currPages = chapters.currChapter.pages?.toMutableList()?.also { pages ->
+        val currPages = issues.currIssue.pages?.toMutableList()?.also { pages ->
             val lastPage = pages.last()
 
-            // Insert preprocessed pages into current page list. Pages of the adjacent chapters are split too, and
-            // placed by their index, so only this chapter's belong here.
-            preprocessed.filter { it.chapter.chapter.id == chapters.currChapter.chapter.id }
+            // Insert preprocessed pages into current page list. Pages of the adjacent issues are split too, and
+            // placed by their index, so only this issue's belong here.
+            preprocessed.filter { it.issue.issue.id == issues.currIssue.issue.id }
                 .sortedByDescending { it.index }
                 .forEach { page ->
                     if (lastPage.index == page.index) {
@@ -55,9 +55,9 @@ class PagerItems(private val isReversed: Boolean) {
                 }
         }
 
-        val newItems = viewerItems(chapters, forceTransition, currPages)
-        currentChapter = chapters.currChapter
-        nextTransition = ChapterTransition.Next(chapters.currChapter, chapters.nextChapter)
+        val newItems = viewerItems(issues, forceTransition, currPages)
+        currentIssue = issues.currIssue
+        nextTransition = IssueTransition.Next(issues.currIssue, issues.nextIssue)
 
         val currentItem = items.getOrNull(currentPosition)
 
@@ -65,13 +65,13 @@ class PagerItems(private val isReversed: Boolean) {
             newItems.reverse()
         }
 
-        val adjacentChapterIds = setOfNotNull(chapters.prevChapter?.chapter?.id, chapters.nextChapter?.chapter?.id)
-        preprocessed = preprocessed.filter { it.chapter.chapter.id in adjacentChapterIds }
+        val adjacentIssueIds = setOfNotNull(issues.prevIssue?.issue?.id, issues.nextIssue?.issue?.id)
+        preprocessed = preprocessed.filter { it.issue.issue.id in adjacentIssueIds }
         items = newItems
 
         // The pager only follows the pages it has laid out, so before its first layout it would stay at the same
-        // position while pages are added in front, e.g. the next chapter's in right to left, and land in another
-        // chapter
+        // position while pages are added in front, e.g. the next issue's in right to left, and land in another
+        // issue
         val position = items.indexOf(currentItem).takeIf { it != -1 && it != currentPosition }
         return Update(position, insertPageLastPage)
     }
@@ -84,10 +84,10 @@ class PagerItems(private val isReversed: Boolean) {
 
         val currentIndex = items.indexOf(currentPage)
 
-        // Put aside pages of an adjacent chapter until it becomes the current one, so they are not lost on the change
-        if (currentPage.chapter.chapter.id != currentChapter?.chapter?.id) {
-            val chapterId = newPage.chapter.chapter.id
-            if (preprocessed.none { it.chapter.chapter.id == chapterId && it.index == newPage.index }) {
+        // Put aside pages of an adjacent issue until it becomes the current one, so they are not lost on the change
+        if (currentPage.issue.issue.id != currentIssue?.issue?.id) {
+            val issueId = newPage.issue.issue.id
+            if (preprocessed.none { it.issue.issue.id == issueId && it.index == newPage.index }) {
                 preprocessed = preprocessed + newPage
             }
             return false
@@ -115,7 +115,7 @@ class PagerItems(private val isReversed: Boolean) {
 
     /**
      * Where the pager goes after the items change: to [position] to stay on the same item, then to [insertPage] at
-     * the end of the chapter, which it would skip otherwise.
+     * the end of the issue, which it would skip otherwise.
      */
     class Update(val position: Int?, val insertPage: InsertPage?)
 }

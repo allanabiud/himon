@@ -1,15 +1,15 @@
 package tachiyomi.domain.history.model
 
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.SeriesCover
 import kotlin.time.Instant
 
 data class HistoryWithRelations(
     val id: Long,
-    val chapterId: Long,
-    val mangaId: Long,
+    val issueId: Long,
+    val seriesId: Long,
     val title: String,
-    val chapterNumber: Double,
+    val issueNumber: Double,
     val readAt: Instant?,
     val readDuration: Long,
-    val coverData: MangaCover,
+    val coverData: SeriesCover,
 )

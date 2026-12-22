@@ -186,7 +186,7 @@ object ImageUtil {
     }
 
     /**
-     * Algorithm for determining what background to accompany a comic/manga page
+     * Algorithm for determining what background to accompany a comic/series page
      */
     fun chooseBackground(context: Context, imageStream: InputStream): Drawable {
         val image = try {

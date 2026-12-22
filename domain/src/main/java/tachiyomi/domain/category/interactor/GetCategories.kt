@@ -14,15 +14,15 @@ class GetCategories(
         return categoryRepository.getAllAsFlow()
     }
 
-    fun subscribe(mangaId: Long): Flow<List<Category>> {
-        return categoryRepository.getCategoriesByMangaIdAsFlow(mangaId)
+    fun subscribe(seriesId: Long): Flow<List<Category>> {
+        return categoryRepository.getCategoriesBySeriesIdAsFlow(seriesId)
     }
 
     suspend fun await(): List<Category> {
         return categoryRepository.getAll()
     }
 
-    suspend fun await(mangaId: Long): List<Category> {
-        return categoryRepository.getCategoriesByMangaId(mangaId)
+    suspend fun await(seriesId: Long): List<Category> {
+        return categoryRepository.getCategoriesBySeriesId(seriesId)
     }
 }

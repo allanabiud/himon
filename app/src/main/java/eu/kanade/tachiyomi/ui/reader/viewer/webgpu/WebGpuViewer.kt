@@ -34,9 +34,9 @@ import eu.kanade.tachiyomi.data.page.Page
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
 import eu.kanade.tachiyomi.ui.reader.loader.HttpPageLoader
 import eu.kanade.tachiyomi.ui.reader.model.DownloadStream
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.setting.GeneralSettings
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences.TransitionAnimation
@@ -126,7 +126,7 @@ open class WebGpuViewer(
     // Animations decode as they play, a few at a time, apart from page decodes.
     private val animationDispatcher = Dispatchers.Default.limitedParallelism(2)
 
-    // Guards pageCache, decodeQueue, deferredCleanup and chapterPreloadsInFlight.
+    // Guards pageCache, decodeQueue, deferredCleanup and issuePreloadsInFlight.
     private val lock = Object()
 
     /** Without it the worker parks in [lock].wait() after [destroy], keeping the activity alive. */
@@ -146,13 +146,13 @@ open class WebGpuViewer(
     private val watchJobs = HashMap<PageKey, Job>()
 
     /**
-     * Indices of the pages that take a spread to themselves, by chapter - see [spreadStartIndex].
+     * Indices of the pages that take a spread to themselves, by issue - see [spreadStartIndex].
      * Outlives [pageCache]: every page after one of these depends on it, long since evicted.
      */
     private val loneIndices = HashMap<Long?, TreeSet<Int>>()
 
-    /** Chapters [preloadChapterThenRetry] is already waiting on, by id. */
-    private val chapterPreloadsInFlight = HashSet<Long?>()
+    /** Issues [preloadIssueThenRetry] is already waiting on, by id. */
+    private val issuePreloadsInFlight = HashSet<Long?>()
 
     /**
      * Which side of a dual-page spread a [ViewerReaderPage] belongs on - app-level bookkeeping
@@ -167,13 +167,13 @@ open class WebGpuViewer(
     private val pairAspectTolerance = 0.1f
 
     private sealed class PageKey {
-        data class Reader(val chapterId: Long?, val index: Int) : PageKey()
+        data class Reader(val issueId: Long?, val index: Int) : PageKey()
         data class Transition(val prevId: Long?, val nextId: Long?) : PageKey()
     }
 
     private fun pageKey(page: ViewerPage): PageKey = when (page) {
-        is ViewerReaderPage -> PageKey.Reader(page.page.chapter.chapter.id, page.page.index)
-        is ViewerTransitionPage -> PageKey.Transition(page.prevChapter?.chapter?.id, page.nextChapter?.chapter?.id)
+        is ViewerReaderPage -> PageKey.Reader(page.page.issue.issue.id, page.page.index)
+        is ViewerTransitionPage -> PageKey.Transition(page.prevIssue?.issue?.id, page.nextIssue?.issue?.id)
         else -> PageKey.Transition(null, null)
     }
 
@@ -304,11 +304,11 @@ open class WebGpuViewer(
             auto = if (isReversed) ZoomStartPosition.RIGHT else ZoomStartPosition.LEFT,
         )
 
-    // Read from the render and decode threads, via the prevChapter/nextChapter getters.
+    // Read from the render and decode threads, via the prevIssue/nextIssue getters.
     @Volatile
-    var viewerChapters: ViewerChapters? = null
+    var viewerIssues: ViewerIssues? = null
 
-    val pages: List<ReaderPage>? get() = (currentPage as? ViewerReaderPage)?.page?.chapter?.pages
+    val pages: List<ReaderPage>? get() = (currentPage as? ViewerReaderPage)?.page?.issue?.pages
 
     @Volatile
     var currentPage: ViewerPage? = null
@@ -354,7 +354,7 @@ open class WebGpuViewer(
     open val preloadBehind = 2
 
     /**
-     * Everything [preloadPages] reaches, plus slack. Sized exactly, a chapter transition page - or
+     * Everything [preloadPages] reaches, plus slack. Sized exactly, an issue transition page - or
      * in dual mode a spread partner - evicts a page the next fetch asks for, and it decodes again.
      */
     open val cacheSize get() = 1 + preloadAhead + preloadBehind + if (isDualPageMode()) 3 else 1
@@ -387,22 +387,22 @@ open class WebGpuViewer(
 
         fun findNext(page: ViewerPage): ViewerPage? = when (page) {
             is ViewerReaderPage -> {
-                val chapterId = page.page.chapter.chapter.id
+                val issueId = page.page.issue.issue.id
                 val nextIndex = page.page.index + 1
                 candidates.find {
-                    it is ViewerReaderPage && it.page.chapter.chapter.id == chapterId && it.page.index == nextIndex
-                } ?: candidates.find { it is ViewerTransitionPage && it.prevChapter?.chapter?.id == chapterId }
-                    ?: page.nextChapter?.chapter?.id?.let { nextChapterId ->
+                    it is ViewerReaderPage && it.page.issue.issue.id == issueId && it.page.index == nextIndex
+                } ?: candidates.find { it is ViewerTransitionPage && it.prevIssue?.issue?.id == issueId }
+                    ?: page.nextIssue?.issue?.id?.let { nextIssueId ->
                         candidates.find {
-                            it is ViewerReaderPage && it.page.chapter.chapter.id == nextChapterId && it.page.index == 0
+                            it is ViewerReaderPage && it.page.issue.issue.id == nextIssueId && it.page.index == 0
                         }
                     }
             }
 
             is ViewerTransitionPage -> {
-                val nextChapterId = page.nextChapter?.chapter?.id
+                val nextIssueId = page.nextIssue?.issue?.id
                 candidates.find {
-                    it is ViewerReaderPage && it.page.chapter.chapter.id == nextChapterId && it.page.index == 0
+                    it is ViewerReaderPage && it.page.issue.issue.id == nextIssueId && it.page.index == 0
                 }
             }
 
@@ -411,15 +411,15 @@ open class WebGpuViewer(
 
         fun findPrev(page: ViewerPage): ViewerPage? = when (page) {
             is ViewerReaderPage -> {
-                val chapterId = page.page.chapter.chapter.id
+                val issueId = page.page.issue.issue.id
                 val prevIndex = page.page.index - 1
                 candidates.find {
-                    it is ViewerReaderPage && it.page.chapter.chapter.id == chapterId && it.page.index == prevIndex
-                } ?: candidates.find { it is ViewerTransitionPage && it.nextChapter?.chapter?.id == chapterId }
-                    ?: page.prevChapter?.let { prevChapter ->
-                        prevChapter.pages?.lastIndex?.let { lastIndex ->
+                    it is ViewerReaderPage && it.page.issue.issue.id == issueId && it.page.index == prevIndex
+                } ?: candidates.find { it is ViewerTransitionPage && it.nextIssue?.issue?.id == issueId }
+                    ?: page.prevIssue?.let { prevIssue ->
+                        prevIssue.pages?.lastIndex?.let { lastIndex ->
                             candidates.find {
-                                it is ViewerReaderPage && it.page.chapter.chapter.id == prevChapter.chapter.id &&
+                                it is ViewerReaderPage && it.page.issue.issue.id == prevIssue.issue.id &&
                                     it.page.index == lastIndex
                             }
                         }
@@ -427,10 +427,10 @@ open class WebGpuViewer(
             }
 
             is ViewerTransitionPage -> {
-                val prevChapterId = page.prevChapter?.chapter?.id
-                page.prevChapter?.pages?.lastIndex?.let { lastIndex ->
+                val prevIssueId = page.prevIssue?.issue?.id
+                page.prevIssue?.pages?.lastIndex?.let { lastIndex ->
                     candidates.find {
-                        it is ViewerReaderPage && it.page.chapter.chapter.id == prevChapterId &&
+                        it is ViewerReaderPage && it.page.issue.issue.id == prevIssueId &&
                             it.page.index == lastIndex
                     }
                 }
@@ -468,7 +468,7 @@ open class WebGpuViewer(
      * @param referencePage The page to use as reference for eviction (defaults to currentPage)
      */
     fun getPage(page: ReaderPage, referencePage: ViewerPage? = null): ViewerPage {
-        val key = PageKey.Reader(page.chapter.chapter.id, page.index)
+        val key = PageKey.Reader(page.issue.issue.id, page.index)
         return synchronized(lock) {
             findInCache(key) ?: ViewerReaderPage(page).also { newPage ->
                 pageCache[key] = newPage
@@ -481,13 +481,13 @@ open class WebGpuViewer(
     }
 
     fun getPage(
-        prevChapter: ReaderChapter?,
-        nextChapter: ReaderChapter?,
+        prevIssue: ReaderIssue?,
+        nextIssue: ReaderIssue?,
         referencePage: ViewerPage? = null,
     ): ViewerPage {
-        val key = PageKey.Transition(prevChapter?.chapter?.id, nextChapter?.chapter?.id)
+        val key = PageKey.Transition(prevIssue?.issue?.id, nextIssue?.issue?.id)
         return synchronized(lock) {
-            findInCache(key) ?: ViewerTransitionPage(prevChapter, nextChapter).also { newPage ->
+            findInCache(key) ?: ViewerTransitionPage(prevIssue, nextIssue).also { newPage ->
                 pageCache[key] = newPage
                 val limit = cacheSize
                 while (pageCache.size > limit) {
@@ -498,38 +498,38 @@ open class WebGpuViewer(
     }
 
     /**
-     * Kicks off loading [chapter] and, once its pages actually show up, re-runs
+     * Kicks off loading [issue] and, once its pages actually show up, re-runs
      * [preloadPages] from the current page - [ReaderActivity]'s viewModel.preload isn't
      * guaranteed to have finished loading by the time it returns, so a single immediate
-     * retry can race it and silently never queue the adjacent chapter's edge page for
-     * decode. Gives up after 5 seconds if the chapter never finishes loading.
+     * retry can race it and silently never queue the adjacent issue's edge page for
+     * decode. Gives up after 5 seconds if the issue never finishes loading.
      */
-    private fun preloadChapterThenRetry(chapter: ReaderChapter) {
+    private fun preloadIssueThenRetry(issue: ReaderIssue) {
         // fetchPage reaches prev/next per frame - unguarded, each frame starts another 5s poll.
-        val chapterId = chapter.chapter.id
+        val issueId = issue.issue.id
         synchronized(lock) {
-            if (!chapterPreloadsInFlight.add(chapterId)) return
+            if (!issuePreloadsInFlight.add(issueId)) return
         }
 
         scope.launch(Dispatchers.IO) {
             try {
-                activity.viewModel.preload(chapter)
+                activity.viewModel.preload(issue)
                 repeat(25) {
-                    if (chapter.state is ReaderChapter.State.Loaded) {
+                    if (issue.state is ReaderIssue.State.Loaded) {
                         currentPage?.let { preloadPages(it) }
                         return@launch
                     }
                     delay(200.milliseconds)
                 }
             } finally {
-                synchronized(lock) { chapterPreloadsInFlight.remove(chapterId) }
+                synchronized(lock) { issuePreloadsInFlight.remove(issueId) }
             }
         }
     }
 
     abstract class ViewerPage {
-        abstract val prevChapter: ReaderChapter?
-        abstract val nextChapter: ReaderChapter?
+        abstract val prevIssue: ReaderIssue?
+        abstract val nextIssue: ReaderIssue?
         abstract val prev: ViewerPage?
         abstract val next: ViewerPage?
 
@@ -543,16 +543,16 @@ open class WebGpuViewer(
     }
 
     inner class ViewerTransitionPage(
-        override val prevChapter: ReaderChapter?,
-        override val nextChapter: ReaderChapter?,
+        override val prevIssue: ReaderIssue?,
+        override val nextIssue: ReaderIssue?,
     ) : ViewerPage() {
-        override var imagePage: ImagePage = TransitionPage(this@WebGpuViewer, prevChapter, nextChapter)
+        override var imagePage: ImagePage = TransitionPage(this@WebGpuViewer, prevIssue, nextIssue)
 
         override val prev: ViewerPage?
-            get() = prevChapter?.pages?.lastOrNull()?.let { getPage(it, currentPage) }
+            get() = prevIssue?.pages?.lastOrNull()?.let { getPage(it, currentPage) }
 
         override val next: ViewerPage?
-            get() = nextChapter?.pages?.firstOrNull()?.let { getPage(it, currentPage) }
+            get() = nextIssue?.pages?.firstOrNull()?.let { getPage(it, currentPage) }
     }
 
     inner class ViewerReaderPage(val page: ReaderPage) : ViewerPage() {
@@ -605,50 +605,50 @@ open class WebGpuViewer(
                 it !== preview && it !is ImagePage.Compose && (it as? ImagePage.ImageSingle)?.isDecoded == true
             }
 
-        override val prevChapter: ReaderChapter?
-            get() = when (page.chapter) {
-                viewerChapters?.currChapter -> viewerChapters?.prevChapter
-                viewerChapters?.nextChapter -> viewerChapters?.currChapter
+        override val prevIssue: ReaderIssue?
+            get() = when (page.issue) {
+                viewerIssues?.currIssue -> viewerIssues?.prevIssue
+                viewerIssues?.nextIssue -> viewerIssues?.currIssue
                 else -> null
             }
 
-        override val nextChapter: ReaderChapter?
-            get() = when (page.chapter) {
-                viewerChapters?.currChapter -> viewerChapters?.nextChapter
-                viewerChapters?.prevChapter -> viewerChapters?.currChapter
+        override val nextIssue: ReaderIssue?
+            get() = when (page.issue) {
+                viewerIssues?.currIssue -> viewerIssues?.nextIssue
+                viewerIssues?.prevIssue -> viewerIssues?.currIssue
                 else -> null
             }
 
         override val prev: ViewerPage?
-            get() = page.chapter.pages?.let { pages ->
+            get() = page.issue.pages?.let { pages ->
                 pages.getOrNull(page.index - 1)?.let { getPage(it, currentPage) } ?: run {
-                    val prevChapter = prevChapter ?: return@run getPage(null, page.chapter, currentPage)
+                    val prevIssue = prevIssue ?: return@run getPage(null, page.issue, currentPage)
 
-                    if (prevChapter.state !is ReaderChapter.State.Loaded) {
-                        preloadChapterThenRetry(prevChapter)
+                    if (prevIssue.state !is ReaderIssue.State.Loaded) {
+                        preloadIssueThenRetry(prevIssue)
                     }
 
-                    if (general.alwaysShowChapterTransition) {
-                        getPage(prevChapter, page.chapter, currentPage)
+                    if (general.alwaysShowIssueTransition) {
+                        getPage(prevIssue, page.issue, currentPage)
                     } else {
-                        prevChapter.pages?.lastOrNull()?.let { getPage(it, currentPage) }
+                        prevIssue.pages?.lastOrNull()?.let { getPage(it, currentPage) }
                     }
                 }
             }
 
         override val next: ViewerPage?
-            get() = page.chapter.pages?.let { pages ->
+            get() = page.issue.pages?.let { pages ->
                 pages.getOrNull(page.index + 1)?.let { getPage(it, currentPage) } ?: run {
-                    val nextChapter = nextChapter ?: return@run getPage(page.chapter, null, currentPage)
+                    val nextIssue = nextIssue ?: return@run getPage(page.issue, null, currentPage)
 
-                    if (nextChapter.state !is ReaderChapter.State.Loaded) {
-                        preloadChapterThenRetry(nextChapter)
+                    if (nextIssue.state !is ReaderIssue.State.Loaded) {
+                        preloadIssueThenRetry(nextIssue)
                     }
 
-                    if (general.alwaysShowChapterTransition) {
-                        getPage(page.chapter, nextChapter, currentPage)
+                    if (general.alwaysShowIssueTransition) {
+                        getPage(page.issue, nextIssue, currentPage)
                     } else {
-                        nextChapter.pages?.firstOrNull()?.let { getPage(it, currentPage) }
+                        nextIssue.pages?.firstOrNull()?.let { getPage(it, currentPage) }
                     }
                 }
             }
@@ -683,7 +683,7 @@ open class WebGpuViewer(
      */
     private fun derivedSpreadPosition(page: ReaderPage): SpreadPosition {
         if (!isDualPageMode()) return SpreadPosition.SINGLE
-        val offset = page.index - spreadStartIndex(page.chapter.chapter.id, page.index)
+        val offset = page.index - spreadStartIndex(page.issue.issue.id, page.index)
         return if (offset >= 0 && offset % 2 == 0) anchorPosition else partnerPosition
     }
 
@@ -692,14 +692,14 @@ open class WebGpuViewer(
      * itself, so the page after a detected spread opens the next one instead of inheriting a parity
      * that page broke. Defaults to 1 - page 0 is the cover, and pairs with nothing.
      */
-    private fun spreadStartIndex(chapterId: Long?, index: Int): Int {
-        val lone = synchronized(lock) { loneIndices[chapterId]?.lower(index) } ?: return 1
+    private fun spreadStartIndex(issueId: Long?, index: Int): Int {
+        val lone = synchronized(lock) { loneIndices[issueId]?.lower(index) } ?: return 1
         return lone + 1
     }
 
     /** Registers whether [page] stands alone, for [spreadStartIndex]. Must hold [lock]. */
     private fun noteIfLone(page: ViewerReaderPage) {
-        val indices = loneIndices.getOrPut(page.page.chapter.chapter.id) { TreeSet() }
+        val indices = loneIndices.getOrPut(page.page.issue.issue.id) { TreeSet() }
         if (page.standsAlone) indices.add(page.page.index) else indices.remove(page.page.index)
     }
 
@@ -726,7 +726,7 @@ open class WebGpuViewer(
 
         if (page.spreadPosition == partnerPosition) {
             val prev = page.prev as? ViewerReaderPage ?: return page
-            if (prev.page.chapter == page.page.chapter && prev.spreadPosition == anchorPosition &&
+            if (prev.page.issue == page.page.issue && prev.spreadPosition == anchorPosition &&
                 canPairShapes(prev, page)
             ) {
                 return prev
@@ -740,7 +740,7 @@ open class WebGpuViewer(
     private fun spreadPartner(page: ViewerReaderPage): ViewerReaderPage? {
         if (!isDualPageMode()) return null
         if (page.spreadPosition != anchorPosition) return null
-        val next = (page.next as? ViewerReaderPage)?.takeIf { it.page.chapter == page.page.chapter } ?: return null
+        val next = (page.next as? ViewerReaderPage)?.takeIf { it.page.issue == page.page.issue } ?: return null
         return next.takeIf { it.spreadPosition == partnerPosition && canPairShapes(page, it) }
     }
 
@@ -770,7 +770,7 @@ open class WebGpuViewer(
         }
 
         // Null for a partner reaching here directly, which means no anchor before it - a lone
-        // RIGHT at a chapter boundary - so it draws alone on its own side.
+        // RIGHT at an issue boundary - so it draws alone on its own side.
         val partnerImagePage = spreadPartner(page)?.imagePage
 
         // LEFT/RIGHT map directly to the spread's left/right slot - independent of reading
@@ -942,7 +942,7 @@ open class WebGpuViewer(
 
             currentPage = (currentPage as? ViewerReaderPage)?.page?.let { getPage(it) }
                 ?: (currentPage as? ViewerTransitionPage)?.let {
-                    getPage(it.prevChapter, it.nextChapter)
+                    getPage(it.prevIssue, it.nextIssue)
                 }
 
             currentPage?.let { preloadPages(it) }
@@ -1045,7 +1045,7 @@ open class WebGpuViewer(
             deferredCleanup.forEach { it.cleanup() }
             deferredCleanup.clear()
             loneIndices.clear()
-            chapterPreloadsInFlight.clear()
+            issuePreloadsInFlight.clear()
             lock.notifyAll()
         }
     }
@@ -1063,7 +1063,7 @@ open class WebGpuViewer(
      * the page's last one. Cancelling it drops the download unless it has started.
      */
     private fun requestDownload(page: ViewerReaderPage) {
-        val loader = page.page.chapter.pageLoader ?: return
+        val loader = page.page.issue.pageLoader ?: return
         if (page.page.downloadStream == null) page.page.downloadStream = DownloadStream()
         synchronized(lock) {
             loadJobs.remove(pageKey(page))?.cancel()
@@ -1085,7 +1085,7 @@ open class WebGpuViewer(
             cleanupImage(old)
             if (page.state != PageState.LOADING) page.state = PageState.IDLE
         }
-        page.page.chapter.pageLoader?.retryPage(page.page)
+        page.page.issue.pageLoader?.retryPage(page.page)
         synchronized(lock) {
             if (pageInCache(page)) queueForDecode(page, prioritize = true)
         }
@@ -1094,7 +1094,7 @@ open class WebGpuViewer(
 
     /** Downloads [page] if needed, then re-queues it for decode once ready. */
     private fun startPageLoad(page: ViewerReaderPage) {
-        val loader = page.page.chapter.pageLoader ?: run {
+        val loader = page.page.issue.pageLoader ?: run {
             synchronized(lock) { if (pageInCache(page)) page.state = PageState.IDLE }
             return
         }
@@ -1231,7 +1231,7 @@ open class WebGpuViewer(
     private fun pageName(page: ViewerReaderPage): String {
         val p = page.page
         return p.imageUrl?.takeIf { it.isNotEmpty() }
-            ?: "${p.chapter.chapter.name} page ${p.index + 1}"
+            ?: "${p.issue.issue.name} page ${p.index + 1}"
     }
 
     /** Decodes [page] while it downloads; on failure the whole-file decode takes over. */
@@ -1804,18 +1804,18 @@ open class WebGpuViewer(
     }
 
     /**
-     * Tells this viewer to set the given [chapters] as active. If the pager is currently idle,
-     * it sets the chapters immediately, otherwise they are saved and set when it becomes idle.
+     * Tells this viewer to set the given [issues] as active. If the pager is currently idle,
+     * it sets the issues immediately, otherwise they are saved and set when it becomes idle.
      */
-    override fun setChapters(chapters: ViewerChapters) {
+    override fun setIssues(issues: ViewerIssues) {
         // Empty too: lastIndex would be -1, and the requested page is read from it.
-        val pages = chapters.currChapter.pages
+        val pages = issues.currIssue.pages
         if (pages.isNullOrEmpty()) return
 
-        this.viewerChapters = chapters
+        this.viewerIssues = issues
 
-        // Only when nothing shows yet - re-setting chapters must not move the page.
-        val page = currentPage ?: getPage(pages[min(chapters.currChapter.requestedPage, pages.lastIndex)])
+        // Only when nothing shows yet - re-setting issues must not move the page.
+        val page = currentPage ?: getPage(pages[min(issues.currIssue.requestedPage, pages.lastIndex)])
         val anchor = getSpreadAnchor(page)
         currentPage = anchor
         progressPage(anchor)?.let { activity.onPageSelected(it.page) }
@@ -1853,7 +1853,7 @@ open class WebGpuViewer(
 
                     if (!isContinuous) {
                         (settled as? ViewerTransitionPage)?.let { transitionPage ->
-                            if (transitionPage.prevChapter == null || transitionPage.nextChapter == null) {
+                            if (transitionPage.prevIssue == null || transitionPage.nextIssue == null) {
                                 activity.showMenu()
                             }
                         }
@@ -1887,7 +1887,7 @@ open class WebGpuViewer(
         preloadPages(newPage)
 
         (newPage as? ViewerTransitionPage)?.let { ViewerTransitionPage ->
-            if (ViewerTransitionPage.prevChapter == null || ViewerTransitionPage.nextChapter == null) {
+            if (ViewerTransitionPage.prevIssue == null || ViewerTransitionPage.nextIssue == null) {
                 activity.showMenu()
             }
         }
@@ -1895,26 +1895,26 @@ open class WebGpuViewer(
         if (previousPage == null) return
 
         val direction = when (previousPage) {
-            is ViewerReaderPage if newPage is ViewerReaderPage -> if (previousPage.page.chapter ==
-                newPage.page.chapter
+            is ViewerReaderPage if newPage is ViewerReaderPage -> if (previousPage.page.issue ==
+                newPage.page.issue
             ) {
                 (newPage.page.index - previousPage.page.index).coerceIn(-1, 1)
-            } else if (previousPage.page.chapter == newPage.prevChapter) {
+            } else if (previousPage.page.issue == newPage.prevIssue) {
                 1
             } else {
                 -1
             }
 
-            is ViewerTransitionPage if newPage is ViewerReaderPage -> if (previousPage.nextChapter ==
-                newPage.page.chapter
+            is ViewerTransitionPage if newPage is ViewerReaderPage -> if (previousPage.nextIssue ==
+                newPage.page.issue
             ) {
                 1
             } else {
                 -1
             }
 
-            is ViewerReaderPage if newPage is ViewerTransitionPage -> if (previousPage.page.chapter ==
-                newPage.prevChapter
+            is ViewerReaderPage if newPage is ViewerTransitionPage -> if (previousPage.page.issue ==
+                newPage.prevIssue
             ) {
                 1
             } else {

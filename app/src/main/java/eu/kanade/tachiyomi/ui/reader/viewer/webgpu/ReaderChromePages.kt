@@ -24,11 +24,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import ca.mpreg.webgpuviewer.viewer.ComposePageSize
 import ca.mpreg.webgpuviewer.viewer.ImagePage
-import eu.kanade.presentation.reader.ChapterTransition
+import eu.kanade.presentation.reader.IssueTransition
 import eu.kanade.presentation.reader.ReaderError
 import eu.kanade.presentation.util.formattedMessage
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderThemedContent
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
 import kotlinx.coroutines.Dispatchers
@@ -50,7 +50,7 @@ private const val STRIP_ERROR_HEIGHT_FRACTION = 0.8f
 private const val STRIP_PROGRESS_TOP_FRACTION = 0.25f
 
 /**
- * The reader's own chapter and page chrome, as composables, in the reader's theme.
+ * The reader's own issue and page chrome, as composables, in the reader's theme.
  *
  * Built on the reader background, which is fixed for the page's life: a theme change rebuilds every
  * page (see [WebGpuViewer]'s image property listener).
@@ -147,24 +147,24 @@ class ProgressPage(viewer: WebGpuViewer) : ReaderComposePage(viewer) {
     }
 }
 
-/** The page between two chapters, or before the first and after the last. */
+/** The page between two issues, or before the first and after the last. */
 class TransitionPage(
     viewer: WebGpuViewer,
-    val prevChapter: ReaderChapter?,
-    val nextChapter: ReaderChapter?,
+    val prevIssue: ReaderIssue?,
+    val nextIssue: ReaderIssue?,
 ) : ReaderComposePage(viewer, ComposePageSize.Wrap) {
 
-    /** As the pager and webtoon adapters framed it: leaving [prevChapter] for [nextChapter]. */
-    private val transition: ChapterTransition? = when {
-        prevChapter != null -> ChapterTransition.Next(prevChapter, nextChapter)
-        nextChapter != null -> ChapterTransition.Prev(nextChapter, null)
+    /** As the pager and webtoon adapters framed it: leaving [prevIssue] for [nextIssue]. */
+    private val transition: IssueTransition? = when {
+        prevIssue != null -> IssueTransition.Next(prevIssue, nextIssue)
+        nextIssue != null -> IssueTransition.Prev(nextIssue, null)
         else -> null
     }
 
     @Composable
     override fun PageContent() {
         val transition = transition ?: return
-        val goingToChapterDownloaded by produceState(false, transition) {
+        val goingToIssueDownloaded by produceState(false, transition) {
             value = withContext(Dispatchers.IO) { isDownloaded(transition) }
         }
 
@@ -182,26 +182,26 @@ class TransitionPage(
                 Modifier.padding(horizontal = TRANSITION_SIDE_PADDING.dp)
             }
             Box(modifier = padding.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                ChapterTransition(
+                IssueTransition(
                     transition = transition,
-                    currChapterDownloaded = transition.from.pageLoader?.isLocal == true,
-                    goingToChapterDownloaded = goingToChapterDownloaded,
+                    currIssueDownloaded = transition.from.pageLoader?.isLocal == true,
+                    goingToIssueDownloaded = goingToIssueDownloaded,
                 )
             }
         }
     }
 
     /** `ReaderTransitionView.bind`'s answer, which reads the disk. */
-    private suspend fun isDownloaded(transition: ChapterTransition): Boolean {
-        val manga = viewer.activity.viewModel.manga ?: return false
-        if (manga.isLocal()) return true
-        val chapter = transition.to?.chapter ?: return false
+    private suspend fun isDownloaded(transition: IssueTransition): Boolean {
+        val series = viewer.activity.viewModel.series ?: return false
+        if (series.isLocal()) return true
+        val issue = transition.to?.issue ?: return false
         val source = viewer.activity.viewModel.source ?: return false
-        return viewer.downloadManager.isChapterDownloadedOnDisk(
-            chapterName = chapter.name,
-            chapterScanlator = chapter.scanlator,
-            chapterUrl = chapter.url,
-            mangaTitle = manga.title,
+        return viewer.downloadManager.isIssueDownloadedOnDisk(
+            issueName = issue.name,
+            issueScanlator = issue.scanlator,
+            issueUrl = issue.url,
+            seriesTitle = series.title,
             source = source,
         )
     }

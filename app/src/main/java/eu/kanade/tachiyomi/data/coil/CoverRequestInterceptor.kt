@@ -3,8 +3,8 @@ package eu.kanade.tachiyomi.data.coil
 import coil3.intercept.Interceptor
 import coil3.request.ImageResult
 import coil3.request.SuccessResult
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesCover
 
 /**
  * De-duplicates concurrent requests for the same cover at the same size. Lists like updates show an entry's cover on
@@ -17,7 +17,7 @@ class CoverRequestInterceptor : Interceptor {
 
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
         val data = chain.request.data
-        if (data !is MangaCover && data !is Manga) return chain.proceed()
+        if (data !is SeriesCover && data !is Series) return chain.proceed()
 
         return concurrentRequests.apply(data to chain.size) { chain.proceed() }
     }

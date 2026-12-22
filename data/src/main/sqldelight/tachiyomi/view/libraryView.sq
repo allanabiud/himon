@@ -4,51 +4,51 @@ SELECT
     coalesce(C.total, 0) AS totalCount,
     coalesce(C.readCount, 0) AS readCount,
     C.latestUpload AS latestUpload,
-    C.fetchedAt AS chapterFetchedAt,
-    -- Joining history to every chapter is the slowest part of the query, and only entries with excluded
-    -- scanlators need the chapters to leave theirs out
-    CASE WHEN EXISTS (SELECT 0 FROM excluded_scanlator WHERE excluded_scanlator.manga_id = M.id)
+    C.fetchedAt AS issueFetchedAt,
+    -- Joining history to every issue is the slowest part of the query, and only entries with excluded
+    -- scanlators need the issues to leave theirs out
+    CASE WHEN EXISTS (SELECT 0 FROM excluded_scanlator WHERE excluded_scanlator.series_id = M.id)
     THEN (
         SELECT max(history.read_at)
         FROM history
-        JOIN chapter
-        ON chapter.id = history.chapter_id
-        WHERE history.manga_id = M.id
+        JOIN issue
+        ON issue.id = history.issue_id
+        WHERE history.series_id = M.id
         AND NOT EXISTS (
             SELECT 0 FROM excluded_scanlator
-            WHERE excluded_scanlator.manga_id = M.id
-            AND excluded_scanlator.scanlator = chapter.remote_scanlator
+            WHERE excluded_scanlator.series_id = M.id
+            AND excluded_scanlator.scanlator = issue.remote_scanlator
         )
     )
-    ELSE (SELECT max(history.read_at) FROM history WHERE history.manga_id = M.id)
+    ELSE (SELECT max(history.read_at) FROM history WHERE history.series_id = M.id)
     END AS lastRead,
     coalesce(C.bookmarkCount, 0) AS bookmarkCount,
     coalesce(MC.categories, '0') AS categories
-FROM manga M
+FROM series M
 LEFT JOIN (
     SELECT
-        chapter.manga_id,
+        issue.series_id,
         count(*) AS total,
         sum(user_read) AS readCount,
-        max(chapter.remote_date_upload) AS latestUpload,
-        max(chapter.state_date_fetch) AS fetchedAt,
-        sum(chapter.user_bookmark) AS bookmarkCount
-    FROM chapter
+        max(issue.remote_date_upload) AS latestUpload,
+        max(issue.state_date_fetch) AS fetchedAt,
+        sum(issue.user_bookmark) AS bookmarkCount
+    FROM issue
     LEFT JOIN excluded_scanlator
-    ON chapter.manga_id = excluded_scanlator.manga_id
-    AND chapter.remote_scanlator = excluded_scanlator.scanlator
+    ON issue.series_id = excluded_scanlator.series_id
+    AND issue.remote_scanlator = excluded_scanlator.scanlator
     WHERE excluded_scanlator.scanlator IS NULL
-    AND chapter.manga_id IN (SELECT id FROM manga WHERE user_favorite_at IS NOT NULL)
-    GROUP BY chapter.manga_id
+    AND issue.series_id IN (SELECT id FROM series WHERE user_favorite_at IS NOT NULL)
+    GROUP BY issue.series_id
 ) AS C
-ON M.id = C.manga_id
+ON M.id = C.series_id
 LEFT JOIN (
-    SELECT manga_id, group_concat(category_id) AS categories
-    FROM manga_category
-    WHERE manga_id IN (SELECT id FROM manga WHERE user_favorite_at IS NOT NULL)
-    GROUP BY manga_id
+    SELECT series_id, group_concat(category_id) AS categories
+    FROM series_category
+    WHERE series_id IN (SELECT id FROM series WHERE user_favorite_at IS NOT NULL)
+    GROUP BY series_id
 ) AS MC
-ON MC.manga_id = M.id
+ON MC.series_id = M.id
 WHERE M.user_favorite_at IS NOT NULL;
 
 library:
@@ -56,8 +56,8 @@ SELECT
     id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
     remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
     remote_reading_direction, remote_memo,
-    user_favorite_at, user_notes, user_reader_flags, user_chapter_flags,
-    state_chapter_last_update, state_chapter_next_update, state_chapter_fetch_interval,
+    user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
+    state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized, totalCount, readCount, latestUpload,
-    chapterFetchedAt, lastRead, bookmarkCount, categories
+    issueFetchedAt, lastRead, bookmarkCount, categories
 FROM libraryView;

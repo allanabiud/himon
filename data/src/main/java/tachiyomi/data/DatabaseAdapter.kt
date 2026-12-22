@@ -5,8 +5,8 @@ import app.himon.source.model.CreatorRole
 import kotlinx.serialization.json.JsonObject
 import mihon.core.common.extensions.toByteArray
 import mihon.core.common.extensions.toJsonObject
-import tachiyomi.domain.chapter.model.ReleaseDate
-import tachiyomi.domain.manga.model.Creator
+import tachiyomi.domain.issue.model.ReleaseDate
+import tachiyomi.domain.series.model.Creator
 import kotlin.time.Instant
 
 object InstantColumnAdapter : ColumnAdapter<Instant, Long> {

@@ -42,27 +42,27 @@ import logcat.LogPriority
 import mihon.app.di.AppGraph
 import mihon.app.di.appGraph
 import mihon.core.metro.metroGraph
-import mihon.domain.chapter.interactor.FilterChaptersForDownload
-import mihon.domain.source.interactor.UpdateMangaFromRemote
+import mihon.domain.issue.interactor.FilterIssuesForDownload
+import mihon.domain.source.interactor.UpdateSeriesFromRemote
 import tachiyomi.core.common.Constants
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.preference.getAndSet
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.model.Category
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.chapter.model.NoChaptersException
-import tachiyomi.domain.library.model.LibraryManga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.issue.model.NoIssuesException
+import tachiyomi.domain.library.model.LibrarySeries
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_CHARGING
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_NETWORK_NOT_METERED
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.DEVICE_ONLY_ON_WIFI
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_HAS_UNREAD
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_COMPLETED
-import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_READ
-import tachiyomi.domain.manga.interactor.GetLibraryManga
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaStatus
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_HAS_UNREAD
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_NON_COMPLETED
+import tachiyomi.domain.library.service.LibraryPreferences.Companion.SERIES_NON_READ
+import tachiyomi.domain.series.interactor.GetLibrarySeries
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesStatus
 import tachiyomi.domain.source.model.SourceNotInstalledException
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.i18n.MR
@@ -87,17 +87,17 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
 
     @Inject private lateinit var downloadManager: DownloadManager
 
-    @Inject private lateinit var getLibraryManga: GetLibraryManga
+    @Inject private lateinit var getLibrarySeries: GetLibrarySeries
 
-    @Inject private lateinit var getManga: GetManga
+    @Inject private lateinit var getSeries: GetSeries
 
-    @Inject private lateinit var filterChaptersForDownload: FilterChaptersForDownload
+    @Inject private lateinit var filterIssuesForDownload: FilterIssuesForDownload
 
-    @Inject private lateinit var updateMangaFromRemote: UpdateMangaFromRemote
+    @Inject private lateinit var updateSeriesFromRemote: UpdateSeriesFromRemote
 
     @Inject private lateinit var notifier: LibraryUpdateNotifier
 
-    private var mangaToUpdate: List<LibraryManga> = mutableListOf()
+    private var seriesToUpdate: List<LibrarySeries> = mutableListOf()
 
     override suspend fun doWork(): Result {
         graph.inject(this)
@@ -121,11 +121,11 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         libraryPreferences.lastUpdatedTimestamp.set(Clock.System.now().toEpochMilliseconds())
 
         val categoryId = inputData.getLong(KEY_CATEGORY, -1L)
-        addMangaToQueue(categoryId)
+        addSeriesToQueue(categoryId)
 
         return withContext(Dispatchers.IO) {
             try {
-                updateChapterList()
+                updateIssueList()
                 Result.success()
             } catch (e: Exception) {
                 if (e is CancellationException) {
@@ -154,53 +154,53 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
     }
 
     /**
-     * Adds list of manga to be updated.
+     * Adds list of series to be updated.
      *
      * @param categoryId the ID of the category to update, or -1 if no category specified.
      */
-    private suspend fun addMangaToQueue(categoryId: Long) {
-        val libraryManga = getLibraryManga.await()
+    private suspend fun addSeriesToQueue(categoryId: Long) {
+        val librarySeries = getLibrarySeries.await()
 
         val listToUpdate = if (categoryId != -1L) {
-            libraryManga.filter { categoryId in it.categories }
+            librarySeries.filter { categoryId in it.categories }
         } else {
             val includedCategories = libraryPreferences.updateCategories.get().map { it.toLong() }
             val excludedCategories = libraryPreferences.updateCategoriesExclude.get().map { it.toLong() }
 
-            libraryManga.filter {
+            librarySeries.filter {
                 val included = includedCategories.isEmpty() || it.categories.intersect(includedCategories).isNotEmpty()
                 val excluded = it.categories.intersect(excludedCategories).isNotEmpty()
                 included && !excluded
             }
         }
 
-        val restrictions = libraryPreferences.autoUpdateMangaRestrictions.get()
-        val skippedUpdates = mutableListOf<Pair<Manga, String?>>()
+        val restrictions = libraryPreferences.autoUpdateSeriesRestrictions.get()
+        val skippedUpdates = mutableListOf<Pair<Series, String?>>()
 
-        mangaToUpdate = listToUpdate
+        seriesToUpdate = listToUpdate
             .filter {
                 when {
-                    MANGA_NON_COMPLETED in restrictions && it.manga.status == MangaStatus.COMPLETED -> {
-                        skippedUpdates.add(it.manga to context.stringResource(MR.strings.skipped_reason_completed))
+                    SERIES_NON_COMPLETED in restrictions && it.series.status == SeriesStatus.COMPLETED -> {
+                        skippedUpdates.add(it.series to context.stringResource(MR.strings.skipped_reason_completed))
                         false
                     }
 
-                    MANGA_HAS_UNREAD in restrictions && it.unreadCount != 0L -> {
-                        skippedUpdates.add(it.manga to context.stringResource(MR.strings.skipped_reason_not_caught_up))
+                    SERIES_HAS_UNREAD in restrictions && it.unreadCount != 0L -> {
+                        skippedUpdates.add(it.series to context.stringResource(MR.strings.skipped_reason_not_caught_up))
                         false
                     }
 
-                    MANGA_NON_READ in restrictions && it.totalChapters > 0L && !it.hasStarted -> {
-                        skippedUpdates.add(it.manga to context.stringResource(MR.strings.skipped_reason_not_started))
+                    SERIES_NON_READ in restrictions && it.totalIssues > 0L && !it.hasStarted -> {
+                        skippedUpdates.add(it.series to context.stringResource(MR.strings.skipped_reason_not_started))
                         false
                     }
 
                     else -> true
                 }
             }
-            .sortedBy { it.manga.title }
+            .sortedBy { it.series.title }
 
-        notifier.showQueueSizeWarningNotificationIfNeeded(mangaToUpdate)
+        notifier.showQueueSizeWarningNotificationIfNeeded(seriesToUpdate)
 
         if (skippedUpdates.isNotEmpty()) {
             // TODO: surface skipped reasons to user?
@@ -214,64 +214,64 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
     }
 
     /**
-     * Method that updates manga in [mangaToUpdate]. It's called in a background thread, so it's safe
+     * Method that updates series in [seriesToUpdate]. It's called in a background thread, so it's safe
      * to do heavy operations or network calls here.
-     * For each manga it calls [updateManga] and updates the notification showing the current
+     * For each series it calls [updateSeries] and updates the notification showing the current
      * progress.
      *
      * @return an observable delivering the progress of each update.
      */
-    private suspend fun updateChapterList() {
+    private suspend fun updateIssueList() {
         val semaphore = Semaphore(5)
         val progressCount = AtomicInt(0)
-        val currentlyUpdatingManga = CopyOnWriteArrayList<Manga>()
-        val newUpdates = CopyOnWriteArrayList<Pair<Manga, Array<Chapter>>>()
-        val failedUpdates = CopyOnWriteArrayList<Pair<Manga, String?>>()
+        val currentlyUpdatingSeries = CopyOnWriteArrayList<Series>()
+        val newUpdates = CopyOnWriteArrayList<Pair<Series, Array<Issue>>>()
+        val failedUpdates = CopyOnWriteArrayList<Pair<Series, String?>>()
         val hasDownloads = AtomicBoolean(false)
 
         coroutineScope {
-            mangaToUpdate.groupBy { it.manga.source }.values
+            seriesToUpdate.groupBy { it.series.source }.values
                 .sortedByDescending { it.size }
-                .map { mangaInSource ->
+                .map { seriesInSource ->
                     async {
                         semaphore.withPermit {
-                            mangaInSource.forEach { libraryManga ->
-                                val manga = libraryManga.manga
+                            seriesInSource.forEach { librarySeries ->
+                                val series = librarySeries.series
                                 ensureActive()
 
-                                // Don't continue to update if manga is not in library
-                                if (getManga.await(manga.id)?.favorite != true) {
+                                // Don't continue to update if series is not in library
+                                if (getSeries.await(series.id)?.favorite != true) {
                                     return@forEach
                                 }
 
                                 withUpdateNotification(
-                                    currentlyUpdatingManga,
+                                    currentlyUpdatingSeries,
                                     progressCount,
-                                    manga,
+                                    series,
                                 ) {
                                     try {
-                                        val newChapters = updateManga(manga)
+                                        val newIssues = updateSeries(series)
                                             .sortedByDescending { it.sourceOrder }
 
-                                        if (newChapters.isNotEmpty()) {
-                                            val chaptersToDownload = filterChaptersForDownload.await(manga, newChapters)
+                                        if (newIssues.isNotEmpty()) {
+                                            val issuesToDownload = filterIssuesForDownload.await(series, newIssues)
 
-                                            if (chaptersToDownload.isNotEmpty()) {
-                                                downloadChapters(manga, chaptersToDownload)
+                                            if (issuesToDownload.isNotEmpty()) {
+                                                downloadIssues(series, issuesToDownload)
                                                 hasDownloads.store(true)
                                             }
 
                                             // Sources update concurrently, and getAndSet is a separate read and write
                                             synchronized(libraryPreferences.newUpdatesCount) {
-                                                libraryPreferences.newUpdatesCount.getAndSet { it + newChapters.size }
+                                                libraryPreferences.newUpdatesCount.getAndSet { it + newIssues.size }
                                             }
 
-                                            // Convert to the manga that contains new chapters
-                                            newUpdates.add(manga to newChapters.toTypedArray())
+                                            // Convert to the series that contains new issues
+                                            newUpdates.add(series to newIssues.toTypedArray())
                                         }
                                     } catch (e: Throwable) {
                                         val errorMessage = when (e) {
-                                            is NoChaptersException -> context.stringResource(
+                                            is NoIssuesException -> context.stringResource(
                                                 MR.strings.no_chapters_error,
                                             )
                                             // failedUpdates will already have the source, don't need to copy it into the message
@@ -280,7 +280,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
                                             )
                                             else -> e.message
                                         }
-                                        failedUpdates.add(manga to errorMessage)
+                                        failedUpdates.add(series to errorMessage)
                                     }
                                 }
                             }
@@ -308,64 +308,64 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         }
     }
 
-    private suspend fun downloadChapters(manga: Manga, chapters: List<Chapter>) {
+    private suspend fun downloadIssues(series: Series, issues: List<Issue>) {
         // We don't want to start downloading while the library is updating, because websites
         // may don't like it and they could ban the user.
-        downloadManager.downloadChapters(manga, chapters, false)
+        downloadManager.downloadIssues(series, issues, false)
     }
 
     /**
-     * Updates the chapters for the given manga and adds them to the database.
+     * Updates the issues for the given series and adds them to the database.
      *
-     * @param manga the manga to update.
-     * @return a pair of the inserted and removed chapters.
+     * @param series the series to update.
+     * @return a pair of the inserted and removed issues.
      */
-    private suspend fun updateManga(manga: Manga): List<Chapter> {
-        val source = sourceManager.getOrStub(manga.source)
+    private suspend fun updateSeries(series: Series): List<Issue> {
+        val source = sourceManager.getOrStub(series.source)
 
-        val update = updateMangaFromRemote(
+        val update = updateSeriesFromRemote(
             source = source,
-            manga = manga,
+            series = series,
             fetchDetails = libraryPreferences.autoUpdateMetadata.get(),
-            fetchChapters = true,
+            fetchIssues = true,
         )
             .getOrThrow()
 
-        return if (update.manga.favorite) update.newChapters else emptyList()
+        return if (update.series.favorite) update.newIssues else emptyList()
     }
 
     private suspend fun withUpdateNotification(
-        updatingManga: CopyOnWriteArrayList<Manga>,
+        updatingSeries: CopyOnWriteArrayList<Series>,
         completed: AtomicInt,
-        manga: Manga,
+        series: Series,
         block: suspend () -> Unit,
     ) = coroutineScope {
         ensureActive()
 
-        updatingManga.add(manga)
+        updatingSeries.add(series)
         notifier.showProgressNotification(
-            updatingManga,
+            updatingSeries,
             completed.load(),
-            mangaToUpdate.size,
+            seriesToUpdate.size,
         )
 
         block()
 
         ensureActive()
 
-        updatingManga.remove(manga)
+        updatingSeries.remove(series)
         completed.incrementAndFetch()
         notifier.showProgressNotification(
-            updatingManga,
+            updatingSeries,
             completed.load(),
-            mangaToUpdate.size,
+            seriesToUpdate.size,
         )
     }
 
     /**
      * Writes basic file of update errors to cache dir.
      */
-    private suspend fun writeErrorFile(errors: List<Pair<Manga, String?>>): File {
+    private suspend fun writeErrorFile(errors: List<Pair<Series, String?>>): File {
         try {
             if (errors.isNotEmpty()) {
                 val file = context.createFileInCacheDir("himon_update_errors.txt")
@@ -374,14 +374,14 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
                     // Error file format:
                     // ! Error
                     //   # Source
-                    //     - Manga
-                    errors.groupBy({ it.second }, { it.first }).forEach { (error, mangas) ->
+                    //     - Series
+                    errors.groupBy({ it.second }, { it.first }).forEach { (error, seriesList) ->
                         out.write("\n! ${error}\n")
-                        mangas.groupBy { it.source }.forEach { (srcId, mangas) ->
+                        seriesList.groupBy { it.source }.forEach { (srcId, seriesList) ->
                             val source = sourceManager.getOrStub(srcId)
                             out.write("  # $source\n")
-                            mangas.forEach { manga ->
-                                out.write("    - ${manga.title}\n")
+                            seriesList.forEach { series ->
+                                out.write("    - ${series.title}\n")
                             }
                         }
                     }
@@ -397,7 +397,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         private const val WORK_NAME_AUTO = "LibraryUpdate-auto"
         private const val WORK_NAME_MANUAL = "LibraryUpdate-manual"
 
-        private const val MANGA_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
+        private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 
         /**
          * Key for category to update.

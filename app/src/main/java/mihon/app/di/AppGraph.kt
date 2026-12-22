@@ -7,8 +7,8 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 import eu.kanade.domain.base.BasePreferences
-import eu.kanade.domain.chapter.service.ReadingProgressWorker
 import eu.kanade.domain.extension.interactor.TrustExtension
+import eu.kanade.domain.issue.service.ReadingProgressWorker
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.tachiyomi.App
@@ -37,7 +37,7 @@ import eu.kanade.tachiyomi.util.CrashLogUtil
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.protobuf.ProtoBuf
 import mihon.core.metro.IsDebugBuild
-import mihon.data.cache.ChapterCache
+import mihon.data.cache.IssueCache
 import mihon.domain.extension.interactor.GetExtensionStoreCountAsFlow
 import mihon.domain.extension.repository.ExtensionStoreRepository
 import nl.adaptivity.xmlutil.serialization.XML
@@ -46,8 +46,8 @@ import tachiyomi.domain.category.interactor.GetCategories
 import tachiyomi.domain.category.interactor.ResetCategoryFlags
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.library.service.LibraryPreferences
-import tachiyomi.domain.manga.interactor.GetFavorites
-import tachiyomi.domain.manga.interactor.ResetViewerFlags
+import tachiyomi.domain.series.interactor.GetFavorites
+import tachiyomi.domain.series.interactor.ResetViewerFlags
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.domain.storage.service.StoragePreferences
 
@@ -96,7 +96,7 @@ interface AppGraph : ViewModelGraph {
 
     val sourceManager: SourceManager
     val extensionManager: ExtensionManager
-    val chapterCache: ChapterCache
+    val issueCache: IssueCache
     val coverCache: CoverCache
     val downloadCache: DownloadCache
 

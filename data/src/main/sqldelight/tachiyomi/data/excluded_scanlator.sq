@@ -1,29 +1,29 @@
 CREATE TABLE excluded_scanlator(
-    manga_id INTEGER NOT NULL,
+    series_id INTEGER NOT NULL,
     scanlator TEXT NOT NULL,
-    UNIQUE(manga_id, scanlator),
-    FOREIGN KEY(manga_id) REFERENCES manga (id)
+    UNIQUE(series_id, scanlator),
+    FOREIGN KEY(series_id) REFERENCES series (id)
     ON DELETE CASCADE
 );
 
 
 insert:
-INSERT INTO excluded_scanlator(manga_id, scanlator)
-VALUES (:mangaId, :scanlator)
-ON CONFLICT(manga_id, scanlator) DO NOTHING;
+INSERT INTO excluded_scanlator(series_id, scanlator)
+VALUES (:seriesId, :scanlator)
+ON CONFLICT(series_id, scanlator) DO NOTHING;
 
 remove:
 DELETE FROM excluded_scanlator
-WHERE manga_id = :mangaId
+WHERE series_id = :seriesId
 AND scanlator IN :scanlators;
 
-getExcludedScanlatorsByMangaId:
+getExcludedScanlatorsBySeriesId:
 SELECT scanlator
 FROM excluded_scanlator
-WHERE manga_id = :mangaId;
+WHERE series_id = :seriesId;
 
-getExcludedScanlatorsByMangaIds:
-SELECT manga_id, scanlator
+getExcludedScanlatorsBySeriesIds:
+SELECT series_id, scanlator
 FROM excluded_scanlator
-WHERE manga_id IN :mangaIds
-ORDER BY manga_id, scanlator;
+WHERE series_id IN :seriesIds
+ORDER BY series_id, scanlator;

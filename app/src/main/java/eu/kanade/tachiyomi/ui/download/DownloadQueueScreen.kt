@@ -118,7 +118,7 @@ fun DownloadQueueScreen() {
                                         text = { Text(text = stringResource(MR.strings.action_newest)) },
                                         onClick = {
                                             viewModel.reorderQueue(
-                                                { it.chapter.dateUpload },
+                                                { it.issue.dateUpload },
                                                 true,
                                             )
                                             closeMenu()
@@ -128,7 +128,7 @@ fun DownloadQueueScreen() {
                                         text = { Text(text = stringResource(MR.strings.action_oldest)) },
                                         onClick = {
                                             viewModel.reorderQueue(
-                                                { it.chapter.dateUpload },
+                                                { it.issue.dateUpload },
                                                 false,
                                             )
                                             closeMenu()
@@ -143,7 +143,7 @@ fun DownloadQueueScreen() {
                                         text = { Text(text = stringResource(MR.strings.action_asc)) },
                                         onClick = {
                                             viewModel.reorderQueue(
-                                                { it.chapter.chapterNumber },
+                                                { it.issue.issueNumber },
                                                 false,
                                             )
                                             closeMenu()
@@ -153,7 +153,7 @@ fun DownloadQueueScreen() {
                                         text = { Text(text = stringResource(MR.strings.action_desc)) },
                                         onClick = {
                                             viewModel.reorderQueue(
-                                                { it.chapter.chapterNumber },
+                                                { it.issue.issueNumber },
                                                 true,
                                             )
                                             closeMenu()

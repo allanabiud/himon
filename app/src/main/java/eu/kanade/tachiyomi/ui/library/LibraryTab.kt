@@ -21,12 +21,12 @@ import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
-import eu.kanade.presentation.library.DeleteLibraryMangaDialog
+import eu.kanade.presentation.library.DeleteLibrarySeriesDialog
 import eu.kanade.presentation.library.LibrarySettingsDialog
 import eu.kanade.presentation.library.components.LibraryContent
 import eu.kanade.presentation.library.components.LibraryToolbar
-import eu.kanade.presentation.manga.components.LibraryBottomActionMenu
 import eu.kanade.presentation.more.onboarding.GETTING_STARTED_URL
+import eu.kanade.presentation.series.components.LibraryBottomActionMenu
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
 import eu.kanade.tachiyomi.ui.home.ShowBottomNavEvent
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
@@ -38,14 +38,14 @@ import mihon.core.navigation.CategoryRoute
 import mihon.core.navigation.GlobalSearchRoute
 import mihon.core.navigation.HistoryRoute
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrationConfigRoute
+import mihon.core.navigation.SeriesRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.Help
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.domain.category.model.Category
-import tachiyomi.domain.library.model.LibraryManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.library.model.LibrarySeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -99,11 +99,11 @@ fun LibraryTab() {
                 onClickFilter = viewModel::showSettingsDialog,
                 onClickRefresh = { scope.launch { onClickRefresh(state.activeCategory) } },
                 onClickGlobalUpdate = { scope.launch { onClickRefresh(null) } },
-                onClickOpenRandomManga = {
+                onClickOpenRandomSeries = {
                     scope.launch {
                         val randomItem = viewModel.getRandomLibraryItemForCurrentCategory()
                         if (randomItem != null) {
-                            navigator.push(MangaRoute(randomItem.libraryManga.manga.id))
+                            navigator.push(SeriesRoute(randomItem.librarySeries.series.id))
                         } else {
                             snackbarHostState.showSnackbar(
                                 context.stringResource(MR.strings.information_no_entries_found),
@@ -124,8 +124,8 @@ fun LibraryTab() {
                 onMarkAsReadClicked = { viewModel.markReadSelection(true) },
                 onMarkAsUnreadClicked = { viewModel.markReadSelection(false) },
                 onDownloadClicked = viewModel::performDownloadAction
-                    .takeIf { state.selectedManga.fastAll { !it.isLocal() } },
-                onDeleteClicked = viewModel::openDeleteMangaDialog,
+                    .takeIf { state.selectedSeries.fastAll { !it.isLocal() } },
+                onDeleteClicked = viewModel::openDeleteSeriesDialog,
                 onMigrateClicked = {
                     val selection = state.selection
                     viewModel.clearSelection()
@@ -163,23 +163,23 @@ fun LibraryTab() {
                     hasActiveFilters = state.hasActiveFilters,
                     showPageTabs = state.showCategoryTabs || !state.searchQuery.isNullOrEmpty(),
                     onChangeCurrentPage = viewModel::updateActiveCategoryIndex,
-                    onClickManga = { navigator.push(MangaRoute(it)) },
-                    onContinueReadingClicked = { it: LibraryManga ->
+                    onClickSeries = { navigator.push(SeriesRoute(it)) },
+                    onContinueReadingClicked = { it: LibrarySeries ->
                         scope.launch {
-                            val chapter = viewModel.getNextUnreadChapter(it.manga)
-                            if (chapter != null) {
+                            val issue = viewModel.getNextUnreadIssue(it.series)
+                            if (issue != null) {
                                 context.startActivity(
-                                    ReaderActivity.newIntent(context, chapter.mangaId, chapter.id),
+                                    ReaderActivity.newIntent(context, issue.seriesId, issue.id),
                                 )
                             } else {
                                 snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))
                             }
                         }
                         Unit
-                    }.takeIf { state.showMangaContinueButton },
+                    }.takeIf { state.showSeriesContinueButton },
                     onToggleSelection = viewModel::toggleSelection,
-                    onToggleRangeSelection = { category, manga ->
-                        viewModel.toggleRangeSelection(category, manga)
+                    onToggleRangeSelection = { category, series ->
+                        viewModel.toggleRangeSelection(category, series)
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
                     onRefresh = { onClickRefresh(state.activeCategory) },
@@ -214,16 +214,16 @@ fun LibraryTab() {
                 },
                 onConfirm = { include, exclude ->
                     viewModel.clearSelection()
-                    viewModel.setMangaCategories(dialog.manga, include, exclude)
+                    viewModel.setSeriesCategories(dialog.series, include, exclude)
                 },
             )
         }
-        is LibraryViewModel.Dialog.DeleteManga -> {
-            DeleteLibraryMangaDialog(
-                containsLocalManga = dialog.manga.any(Manga::isLocal),
+        is LibraryViewModel.Dialog.DeleteSeries -> {
+            DeleteLibrarySeriesDialog(
+                containsLocalSeries = dialog.series.any(Series::isLocal),
                 onDismissRequest = onDismissRequest,
-                onConfirm = { deleteManga, deleteChapter ->
-                    viewModel.removeMangas(dialog.manga, deleteManga, deleteChapter)
+                onConfirm = { deleteSeries, deleteIssue ->
+                    viewModel.removeSeriesList(dialog.series, deleteSeries, deleteIssue)
                     viewModel.clearSelection()
                 },
             )

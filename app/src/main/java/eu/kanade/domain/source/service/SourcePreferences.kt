@@ -88,7 +88,7 @@ class SourcePreferences(
 
     val migrationDeepSearchMode: Preference<Boolean> = preferenceStore.getBoolean("migration_deep_search", false)
 
-    val migrationPrioritizeByChapters: Preference<Boolean> = preferenceStore.getBoolean(
+    val migrationPrioritizeByIssues: Preference<Boolean> = preferenceStore.getBoolean(
         "migration_prioritize_by_chapters",
         false,
     )

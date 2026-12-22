@@ -1,43 +1,43 @@
 package eu.kanade.tachiyomi.ui.reader.viewer
 
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
-import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import eu.kanade.tachiyomi.ui.reader.model.ReaderIssue
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 
 /**
- * The items of a viewer for [chapters], top to bottom: the previous chapter's pages, its transition, [currentPages],
- * then the next transition and chapter's pages, so moving between chapters is seamless. A transition is left out
- * when its chapter is loaded and adjacent, unless [forceTransition].
+ * The items of a viewer for [issues], top to bottom: the previous issue's pages, its transition, [currentPages],
+ * then the next transition and issue's pages, so moving between issues is seamless. A transition is left out
+ * when its issue is loaded and adjacent, unless [forceTransition].
  */
 fun viewerItems(
-    chapters: ViewerChapters,
+    issues: ViewerIssues,
     forceTransition: Boolean,
-    currentPages: List<ReaderPage>? = chapters.currChapter.pages,
+    currentPages: List<ReaderPage>? = issues.currIssue.pages,
 ): MutableList<Any> {
     val items = mutableListOf<Any>()
 
-    // Forces chapter transition if there is missing chapters
-    val prevHasMissingChapters = calculateChapterGap(chapters.currChapter, chapters.prevChapter) > 0
-    val nextHasMissingChapters = calculateChapterGap(chapters.nextChapter, chapters.currChapter) > 0
+    // Forces issue transition if there is missing issues
+    val prevHasMissingIssues = calculateIssueGap(issues.currIssue, issues.prevIssue) > 0
+    val nextHasMissingIssues = calculateIssueGap(issues.nextIssue, issues.currIssue) > 0
 
-    // Add previous chapter pages and transition
-    chapters.prevChapter?.pages?.let(items::addAll)
+    // Add previous issue pages and transition
+    issues.prevIssue?.pages?.let(items::addAll)
 
-    // Skip transition page if the chapter is loaded & current page is not a transition page
-    if (prevHasMissingChapters || forceTransition || chapters.prevChapter?.state !is ReaderChapter.State.Loaded) {
-        items.add(ChapterTransition.Prev(chapters.currChapter, chapters.prevChapter))
+    // Skip transition page if the issue is loaded & current page is not a transition page
+    if (prevHasMissingIssues || forceTransition || issues.prevIssue?.state !is ReaderIssue.State.Loaded) {
+        items.add(IssueTransition.Prev(issues.currIssue, issues.prevIssue))
     }
 
-    // Add current chapter.
+    // Add current issue.
     currentPages?.let(items::addAll)
 
-    // Add next chapter transition and pages.
-    if (nextHasMissingChapters || forceTransition || chapters.nextChapter?.state !is ReaderChapter.State.Loaded) {
-        items.add(ChapterTransition.Next(chapters.currChapter, chapters.nextChapter))
+    // Add next issue transition and pages.
+    if (nextHasMissingIssues || forceTransition || issues.nextIssue?.state !is ReaderIssue.State.Loaded) {
+        items.add(IssueTransition.Next(issues.currIssue, issues.nextIssue))
     }
 
-    chapters.nextChapter?.pages?.let(items::addAll)
+    issues.nextIssue?.pages?.let(items::addAll)
 
     return items
 }

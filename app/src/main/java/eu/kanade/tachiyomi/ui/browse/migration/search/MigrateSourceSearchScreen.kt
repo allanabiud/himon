@@ -22,16 +22,16 @@ import eu.kanade.tachiyomi.ui.browse.source.browse.BrowseSourceViewModel
 import eu.kanade.tachiyomi.ui.browse.source.browse.SourceFilterDialog
 import eu.kanade.tachiyomi.ui.home.TabEvent
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrationListRoute
+import mihon.core.navigation.SeriesRoute
 import mihon.core.navigation.WebViewRoute
-import mihon.feature.migration.dialog.MigrateMangaDialog
+import mihon.feature.migration.dialog.MigrateSeriesDialog
 import mihon.feature.migration.list.MatchOverrideEvent
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.presentation.core.util.collectAsLazyPagingItems
 import tachiyomi.core.common.Constants
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
@@ -39,7 +39,7 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.source.local.LocalSource
 @Composable
 fun MigrateSourceSearchScreen(
-    currentMangaId: Long,
+    currentSeriesId: Long,
     sourceId: Long,
     query: String?,
 ) {
@@ -84,23 +84,23 @@ fun MigrateSourceSearchScreen(
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { paddingValues ->
-        val openMigrateDialog: (Manga) -> Unit = {
+        val openMigrateDialog: (Series) -> Unit = {
             val migrateListRoute = navigator
                 .routes.filterIsInstance<MigrationListRoute>()
                 .lastOrNull()
 
             if (migrateListRoute == null) {
-                viewModel.showMigrateDialog(currentMangaId = currentMangaId, target = it)
+                viewModel.showMigrateDialog(currentSeriesId = currentSeriesId, target = it)
             } else {
                 resultEventBus.sendResult(
-                    result = MatchOverrideEvent(current = currentMangaId, target = it.id),
+                    result = MatchOverrideEvent(current = currentSeriesId, target = it.id),
                 )
                 navigator.popTo { screen -> screen is MigrationListRoute }
             }
         }
         BrowseSourceContent(
             source = source,
-            mangaList = viewModel.mangaPagerFlowFlow.collectAsLazyPagingItems(),
+            seriesList = viewModel.seriesPagerFlowFlow.collectAsLazyPagingItems(),
             columns = viewModel.getColumnsPreference(LocalConfiguration.current.orientation),
             displayMode = viewModel.displayMode,
             snackbarHostState = snackbarHostState,
@@ -110,8 +110,8 @@ fun MigrateSourceSearchScreen(
             },
             onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
             onLocalSourceHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) },
-            onMangaClick = openMigrateDialog,
-            onMangaLongClick = { navigator.push(MangaRoute(it.id, true)) },
+            onSeriesClick = openMigrateDialog,
+            onSeriesLongClick = { navigator.push(SeriesRoute(it.id, true)) },
         )
     }
 
@@ -126,16 +126,16 @@ fun MigrateSourceSearchScreen(
             )
         }
         is BrowseSourceViewModel.Dialog.Migrate -> {
-            MigrateMangaDialog(
+            MigrateSeriesDialog(
                 current = dialog.current,
                 target = dialog.target,
                 // Initiated from the context of [dialog.current] so we show [dialog.target].
-                onClickTitle = { navigator.push(MangaRoute(dialog.target.id)) },
+                onClickTitle = { navigator.push(SeriesRoute(dialog.target.id)) },
                 onDismissRequest = onDismissRequest,
                 onComplete = {
                     navigator.popToRoot()
                     resultEventBus.sendResult<TabEvent>(TabEvent.Browse())
-                    navigator.push(MangaRoute(dialog.target.id))
+                    navigator.push(SeriesRoute(dialog.target.id))
                 },
             )
         }

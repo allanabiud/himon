@@ -11,10 +11,11 @@ standalone app that doesn't follow Mihon's changes.
   `ExtensionApi.VERSION` when you do: extensions built for an older version have to keep working. Publish it to the
   `himon-extensions` repo with `./gradlew :extension-api:publishReleasePublicationToExtensionsRepository`.
 - Extensions of Mihon and other apps aren't supported.
-- In the code, `Manga` means any series and `Chapter` any issue, whether it's a comic or a manga. User-visible English
-  text says "series" and "issue".
+- Both the code and user-visible English text say "series" and "issue", whether it's a comic or a manga. `Manga` and
+  `Chapter` only stay where something outside Himon uses them, such as `ComicInfo.xml` files.
 - Older Himon and Mihon backups must stay restorable: never reuse or renumber a protobuf field.
-- Database migrations are append-only.
+- Until the first public release, change the database's `.sq` files directly, without migrations. After it, migrations
+  are append-only.
 
 ## Code
 

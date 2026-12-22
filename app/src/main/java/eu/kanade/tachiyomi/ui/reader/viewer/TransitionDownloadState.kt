@@ -5,49 +5,49 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.himon.source.Source
 import eu.kanade.tachiyomi.data.download.DownloadManager
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
-import tachiyomi.domain.manga.model.Manga
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
+import tachiyomi.domain.series.model.Series
 import tachiyomi.source.local.isLocal
 
 class TransitionDownloadState(
-    val currChapterDownloaded: Boolean,
-    goingToChapterDownloaded: Boolean,
-    private val isGoingToChapterOnDisk: (suspend () -> Boolean)?,
+    val currIssueDownloaded: Boolean,
+    goingToIssueDownloaded: Boolean,
+    private val isGoingToIssueOnDisk: (suspend () -> Boolean)?,
 ) {
-    var goingToChapterDownloaded by mutableStateOf(goingToChapterDownloaded)
+    var goingToIssueDownloaded by mutableStateOf(goingToIssueDownloaded)
         private set
 
     suspend fun checkDisk() {
-        isGoingToChapterOnDisk?.let { goingToChapterDownloaded = it() }
+        isGoingToIssueOnDisk?.let { goingToIssueDownloaded = it() }
     }
 }
 
 fun DownloadManager.transitionDownloadState(
-    transition: ChapterTransition,
-    manga: Manga?,
+    transition: IssueTransition,
+    series: Series?,
     source: Source?,
 ): TransitionDownloadState? {
-    if (manga == null || source == null) return null
-    val goingToChapter = transition.to?.chapter.takeUnless { manga.isLocal() }
+    if (series == null || source == null) return null
+    val goingToIssue = transition.to?.issue.takeUnless { series.isLocal() }
     return TransitionDownloadState(
-        currChapterDownloaded = transition.from.pageLoader?.isLocal == true,
-        goingToChapterDownloaded = manga.isLocal() ||
-            goingToChapter?.let {
-                isChapterDownloaded(
-                    chapterName = it.name,
-                    chapterScanlator = it.scanlator,
-                    chapterUrl = it.url,
-                    mangaTitle = manga.title,
-                    sourceId = manga.source,
+        currIssueDownloaded = transition.from.pageLoader?.isLocal == true,
+        goingToIssueDownloaded = series.isLocal() ||
+            goingToIssue?.let {
+                isIssueDownloaded(
+                    issueName = it.name,
+                    issueScanlator = it.scanlator,
+                    issueUrl = it.url,
+                    seriesTitle = series.title,
+                    sourceId = series.source,
                 )
             } ?: false,
-        isGoingToChapterOnDisk = goingToChapter?.let {
+        isGoingToIssueOnDisk = goingToIssue?.let {
             {
-                isChapterDownloadedOnDisk(
-                    chapterName = it.name,
-                    chapterScanlator = it.scanlator,
-                    chapterUrl = it.url,
-                    mangaTitle = manga.title,
+                isIssueDownloadedOnDisk(
+                    issueName = it.name,
+                    issueScanlator = it.scanlator,
+                    issueUrl = it.url,
+                    seriesTitle = series.title,
                     source = source,
                 )
             }

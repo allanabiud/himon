@@ -7,11 +7,11 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.series.model.Series
 
 /**
- * Class used to keep a list of chapters for future deletion.
+ * Class used to keep a list of issues for future deletion.
  *
  * @param context the application context.
  */
@@ -23,82 +23,82 @@ class DownloadPendingDeleter(
 ) {
 
     /**
-     * Preferences used to store the list of chapters to delete.
+     * Preferences used to store the list of issues to delete.
      */
-    private val preferences by lazy { context.getSharedPreferences("chapters_to_delete", Context.MODE_PRIVATE) }
+    private val preferences by lazy { context.getSharedPreferences("issues_to_delete", Context.MODE_PRIVATE) }
 
     /**
-     * Last added chapter, used to avoid decoding from the preference too often.
+     * Last added issue, used to avoid decoding from the preference too often.
      */
     private var lastAddedEntry: Entry? = null
 
     /**
-     * Adds a list of chapters for future deletion.
+     * Adds a list of issues for future deletion.
      *
-     * @param chapters the chapters to be deleted.
-     * @param manga the manga of the chapters.
+     * @param issues the issues to be deleted.
+     * @param series the series of the issues.
      */
     @Synchronized
-    fun addChapters(chapters: List<Chapter>, manga: Manga) {
+    fun addIssues(issues: List<Issue>, series: Series) {
         val lastEntry = lastAddedEntry
 
-        val newEntry = if (lastEntry != null && lastEntry.manga.id == manga.id) {
-            // Append new chapters
-            val newChapters = lastEntry.chapters.addUniqueById(chapters)
+        val newEntry = if (lastEntry != null && lastEntry.series.id == series.id) {
+            // Append new issues
+            val newIssues = lastEntry.issues.addUniqueById(issues)
 
-            // If no chapters were added, do nothing
-            if (newChapters.size == lastEntry.chapters.size) return
+            // If no issues were added, do nothing
+            if (newIssues.size == lastEntry.issues.size) return
 
-            // Last entry matches the manga, reuse it to avoid decoding json from preferences
-            lastEntry.copy(chapters = newChapters)
+            // Last entry matches the series, reuse it to avoid decoding json from preferences
+            lastEntry.copy(issues = newIssues)
         } else {
-            val existingEntry = preferences.getString(manga.id.toString(), null)
+            val existingEntry = preferences.getString(series.id.toString(), null)
             if (existingEntry != null) {
-                // Existing entry found on preferences, decode json and add the new chapter
+                // Existing entry found on preferences, decode json and add the new issue
                 val savedEntry = json.decodeFromString<Entry>(existingEntry)
 
-                // Append new chapters
-                val newChapters = savedEntry.chapters.addUniqueById(chapters)
+                // Append new issues
+                val newIssues = savedEntry.issues.addUniqueById(issues)
 
-                // If no chapters were added, do nothing
-                if (newChapters.size == savedEntry.chapters.size) return
+                // If no issues were added, do nothing
+                if (newIssues.size == savedEntry.issues.size) return
 
-                savedEntry.copy(chapters = newChapters)
+                savedEntry.copy(issues = newIssues)
             } else {
                 // No entry has been found yet, create a new one
-                Entry(chapters.map { it.toEntry() }, manga.toEntry())
+                Entry(issues.map { it.toEntry() }, series.toEntry())
             }
         }
 
         // Save current state
         val json = json.encodeToString(newEntry)
         preferences.edit {
-            putString(newEntry.manga.id.toString(), json)
+            putString(newEntry.series.id.toString(), json)
         }
         lastAddedEntry = newEntry
     }
 
     /**
-     * Returns the list of chapters to be deleted grouped by its manga.
+     * Returns the list of issues to be deleted grouped by its series.
      *
-     * Note: the returned list of manga and chapters only contain basic information needed by the
+     * Note: the returned list of series and issues only contain basic information needed by the
      * downloader, so don't use them for anything else.
      */
     @Synchronized
-    fun getPendingChapters(): Map<Manga, List<Chapter>> {
+    fun getPendingIssues(): Map<Series, List<Issue>> {
         val entries = decodeAll()
         preferences.edit {
             clear()
         }
         lastAddedEntry = null
 
-        return entries.associate { (chapters, manga) ->
-            manga.toModel() to chapters.map { it.toModel() }
+        return entries.associate { (issues, series) ->
+            series.toModel() to issues.map { it.toModel() }
         }
     }
 
     /**
-     * Decodes all the chapters from preferences.
+     * Decodes all the issues from preferences.
      */
     private fun decodeAll(): List<Entry> {
         return preferences.all.values.mapNotNull { rawEntry ->
@@ -111,32 +111,32 @@ class DownloadPendingDeleter(
     }
 
     /**
-     * Returns a copy of chapter entries ensuring no duplicates by chapter id.
+     * Returns a copy of issue entries ensuring no duplicates by issue id.
      */
-    private fun List<ChapterEntry>.addUniqueById(chapters: List<Chapter>): List<ChapterEntry> {
+    private fun List<IssueEntry>.addUniqueById(issues: List<Issue>): List<IssueEntry> {
         val newList = toMutableList()
-        for (chapter in chapters) {
-            if (none { it.id == chapter.id }) {
-                newList.add(chapter.toEntry())
+        for (issue in issues) {
+            if (none { it.id == issue.id }) {
+                newList.add(issue.toEntry())
             }
         }
         return newList
     }
 
     /**
-     * Returns a manga entry from a manga model.
+     * Returns a series entry from a series model.
      */
-    private fun Manga.toEntry() = MangaEntry(id, url, title, source)
+    private fun Series.toEntry() = SeriesEntry(id, url, title, source)
 
     /**
-     * Returns a chapter entry from a chapter model.
+     * Returns an issue entry from an issue model.
      */
-    private fun Chapter.toEntry() = ChapterEntry(id, url, name, scanlator)
+    private fun Issue.toEntry() = IssueEntry(id, url, name, scanlator)
 
     /**
-     * Returns a manga model from a manga entry.
+     * Returns a series model from a series entry.
      */
-    private fun MangaEntry.toModel() = Manga.create().copy(
+    private fun SeriesEntry.toModel() = Series.create().copy(
         url = url,
         title = title,
         source = source,
@@ -144,9 +144,9 @@ class DownloadPendingDeleter(
     )
 
     /**
-     * Returns a chapter model from a chapter entry.
+     * Returns an issue model from an issue entry.
      */
-    private fun ChapterEntry.toModel() = Chapter.create().copy(
+    private fun IssueEntry.toModel() = Issue.create().copy(
         id = id,
         url = url,
         name = name,
@@ -154,19 +154,19 @@ class DownloadPendingDeleter(
     )
 
     /**
-     * Class used to save an entry of chapters with their manga into preferences.
+     * Class used to save an entry of issues with their series into preferences.
      */
     @Serializable
     private data class Entry(
-        val chapters: List<ChapterEntry>,
-        val manga: MangaEntry,
+        val issues: List<IssueEntry>,
+        val series: SeriesEntry,
     )
 
     /**
-     * Class used to save an entry for a chapter into preferences.
+     * Class used to save an entry for an issue into preferences.
      */
     @Serializable
-    private data class ChapterEntry(
+    private data class IssueEntry(
         val id: Long,
         val url: String,
         val name: String,
@@ -174,10 +174,10 @@ class DownloadPendingDeleter(
     )
 
     /**
-     * Class used to save an entry for a manga into preferences.
+     * Class used to save an entry for a series into preferences.
      */
     @Serializable
-    private data class MangaEntry(
+    private data class SeriesEntry(
         val id: Long,
         val url: String,
         val title: String,

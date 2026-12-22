@@ -14,21 +14,21 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import eu.kanade.presentation.library.components.CommonMangaItemDefaults
-import eu.kanade.presentation.library.components.MangaComfortableGridItem
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.manga.model.MangaCover
-import tachiyomi.domain.manga.model.asMangaCover
+import eu.kanade.presentation.library.components.CommonSeriesItemDefaults
+import eu.kanade.presentation.library.components.SeriesComfortableGridItem
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.series.model.SeriesCover
+import tachiyomi.domain.series.model.asSeriesCover
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
 fun GlobalSearchCardRow(
-    titles: List<Manga>,
-    getManga: @Composable (Manga) -> State<Manga>,
-    onClick: (Manga) -> Unit,
-    onLongClick: (Manga) -> Unit,
+    titles: List<Series>,
+    getSeries: @Composable (Series) -> State<Series>,
+    onClick: (Series) -> Unit,
+    onLongClick: (Series) -> Unit,
 ) {
     if (titles.isEmpty()) {
         EmptyResultItem()
@@ -40,10 +40,10 @@ fun GlobalSearchCardRow(
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
     ) {
         items(titles) {
-            val title by getManga(it)
-            MangaItem(
+            val title by getSeries(it)
+            SeriesItem(
                 title = title.title,
-                cover = title.asMangaCover(),
+                cover = title.asSeriesCover(),
                 isFavorite = title.favorite,
                 onClick = { onClick(title) },
                 onLongClick = { onLongClick(title) },
@@ -53,22 +53,22 @@ fun GlobalSearchCardRow(
 }
 
 @Composable
-private fun MangaItem(
+private fun SeriesItem(
     title: String,
-    cover: MangaCover,
+    cover: SeriesCover,
     isFavorite: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
     Box(modifier = Modifier.width(96.dp)) {
-        MangaComfortableGridItem(
+        SeriesComfortableGridItem(
             title = title,
             titleMaxLines = 3,
             coverData = cover,
             coverBadgeStart = {
                 InLibraryBadge(enabled = isFavorite)
             },
-            coverAlpha = if (isFavorite) CommonMangaItemDefaults.BrowseFavoriteCoverAlpha else 1f,
+            coverAlpha = if (isFavorite) CommonSeriesItemDefaults.BrowseFavoriteCoverAlpha else 1f,
             onClick = onClick,
             onLongClick = onLongClick,
         )

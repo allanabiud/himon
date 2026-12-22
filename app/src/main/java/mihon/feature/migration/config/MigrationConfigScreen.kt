@@ -73,7 +73,7 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.shouldExpandFAB
 
 @Composable
-fun MigrationConfigScreen(mangaIds: Collection<Long>) {
+fun MigrationConfigScreen(seriesIds: Collection<Long>) {
     val navigator = LocalNavigator.current
 
     val viewModel = metroViewModel<MigrationConfigViewModel>()
@@ -82,15 +82,15 @@ fun MigrationConfigScreen(mangaIds: Collection<Long>) {
     var migrationSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     fun continueMigration(openSheet: Boolean, extraSearchQuery: String?) {
-        val mangaId = mangaIds.singleOrNull()
-        if (mangaId == null && openSheet) {
+        val seriesId = seriesIds.singleOrNull()
+        if (seriesId == null && openSheet) {
             migrationSheetOpen = true
             return
         }
-        val route = if (mangaId == null) {
-            MigrationListRoute(mangaIds, extraSearchQuery)
+        val route = if (seriesId == null) {
+            MigrationListRoute(seriesIds, extraSearchQuery)
         } else {
-            MigrateSearchRoute(mangaId)
+            MigrateSearchRoute(seriesId)
         }
         navigator.replace(route)
     }

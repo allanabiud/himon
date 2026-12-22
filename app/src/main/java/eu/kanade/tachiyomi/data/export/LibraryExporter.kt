@@ -4,7 +4,7 @@ import android.content.Context
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 
 object LibraryExporter {
 
@@ -17,7 +17,7 @@ object LibraryExporter {
     suspend fun exportToCsv(
         context: Context,
         uri: Uri,
-        favorites: List<Manga>,
+        favorites: List<Series>,
         options: ExportOptions,
         onExportComplete: () -> Unit,
     ) {
@@ -32,7 +32,7 @@ object LibraryExporter {
 
     private val escapeRequired = listOf("\r", "\n", "\"", ",")
 
-    private fun generateCsvData(favorites: List<Manga>, options: ExportOptions): String {
+    private fun generateCsvData(favorites: List<Series>, options: ExportOptions): String {
         val columnSize = listOf(
             options.includeTitle,
             options.includeAuthor,
@@ -41,11 +41,11 @@ object LibraryExporter {
             .count { it }
 
         val rows = buildList(favorites.size) {
-            favorites.forEach { manga ->
+            favorites.forEach { series ->
                 buildList(columnSize) {
-                    if (options.includeTitle) add(manga.title)
-                    if (options.includeAuthor) add(manga.author)
-                    if (options.includeArtist) add(manga.artist)
+                    if (options.includeTitle) add(series.title)
+                    if (options.includeAuthor) add(series.author)
+                    if (options.includeArtist) add(series.artist)
                 }
                     .let(::add)
             }

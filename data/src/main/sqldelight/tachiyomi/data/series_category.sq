@@ -1,0 +1,20 @@
+CREATE TABLE series_category(
+    series_id INTEGER NOT NULL,
+    category_id INTEGER NOT NULL,
+    UNIQUE(series_id, category_id),
+    FOREIGN KEY(category_id) REFERENCES category (id)
+    ON DELETE CASCADE,
+    FOREIGN KEY(series_id) REFERENCES series (id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX series_category_category_id_index ON series_category(category_id);
+
+insert:
+INSERT INTO series_category(series_id, category_id)
+VALUES (:seriesId, :categoryId)
+ON CONFLICT(series_id, category_id) DO NOTHING;
+
+deleteSeriesCategoryBySeriesId:
+DELETE FROM series_category
+WHERE series_id = :seriesId;

@@ -9,14 +9,14 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.series.model.Series
 import kotlin.time.Duration.Companion.milliseconds
 
 data class Download(
     val source: Source,
-    val manga: Manga,
-    val chapter: Chapter,
+    val series: Series,
+    val issue: Issue,
 ) {
     @Transient
     private val _pagesFlow = MutableStateFlow<List<Page>?>(null)

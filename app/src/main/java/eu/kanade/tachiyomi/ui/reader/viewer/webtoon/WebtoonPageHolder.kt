@@ -28,7 +28,7 @@ import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 
 /**
- * Holder of the webtoon reader for a single page of a chapter.
+ * Holder of the webtoon reader for a single page of an issue.
  *
  * @param frame the root view for this holder.
  * @param viewer the webtoon viewer.
@@ -62,7 +62,7 @@ class WebtoonPageHolder(
         get() = viewer.recycler.height
 
     /**
-     * Page of a chapter.
+     * Page of an issue.
      */
     private var page: ReaderPage? = null
 
@@ -125,7 +125,7 @@ class WebtoonPageHolder(
      */
     private suspend fun loadPageAndProcessStatus() {
         val page = page ?: return
-        val loader = page.chapter.pageLoader ?: return
+        val loader = page.issue.pageLoader ?: return
         supervisorScope {
             launch(Dispatchers.IO) {
                 loader.loadPage(page)
@@ -241,7 +241,7 @@ class WebtoonPageHolder(
             frame.addView(it, FrameLayout.LayoutParams(MATCH_PARENT, (parentHeight * 0.8).toInt()))
             errorLayout = it
         }
-        errorLayout.bind(page = page, error = error, sourceId = viewer.activity.viewModel.manga?.source)
+        errorLayout.bind(page = page, error = error, sourceId = viewer.activity.viewModel.series?.source)
     }
 
     /**

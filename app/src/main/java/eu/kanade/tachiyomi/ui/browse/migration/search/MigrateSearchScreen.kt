@@ -8,18 +8,18 @@ import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.MigrateSearchScreen
 import eu.kanade.tachiyomi.ui.browse.source.globalsearch.SearchViewModel
 import mihon.core.navigation.LocalNavigator
-import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrateSourceSearchRoute
 import mihon.core.navigation.MigrationListRoute
-import mihon.feature.migration.dialog.MigrateMangaDialog
+import mihon.core.navigation.SeriesRoute
+import mihon.feature.migration.dialog.MigrateSeriesDialog
 import mihon.feature.migration.list.MatchOverrideEvent
 @Composable
-fun MigrateSearchScreen(mangaId: Long) {
+fun MigrateSearchScreen(seriesId: Long) {
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
 
     val viewModel =
-        assistedMetroViewModel<MigrateSearchViewModel, MigrateSearchViewModel.Factory> { create(mangaId = mangaId) }
+        assistedMetroViewModel<MigrateSearchViewModel, MigrateSearchViewModel.Factory> { create(seriesId = seriesId) }
     val state by viewModel.state.collectAsState()
 
     MigrateSearchScreen(
@@ -28,7 +28,7 @@ fun MigrateSearchScreen(mangaId: Long) {
         navigateUp = navigator::pop,
         onChangeSearchQuery = viewModel::updateSearchQuery,
         onSearch = { viewModel.search() },
-        getManga = { viewModel.getManga(it) },
+        getSeries = { viewModel.getSeries(it) },
         onChangeSearchFilter = viewModel::setSourceFilter,
         onToggleResults = viewModel::toggleFilterResults,
         onClickSource = { navigator.push(MigrateSourceSearchRoute(state.from!!.id, it.id, state.searchQuery)) },
@@ -38,26 +38,26 @@ fun MigrateSearchScreen(mangaId: Long) {
                 .lastOrNull()
 
             if (migrateListRoute == null) {
-                viewModel.setMigrateDialog(mangaId, it)
+                viewModel.setMigrateDialog(seriesId, it)
             } else {
                 resultEventBus.sendResult(
-                    result = MatchOverrideEvent(current = mangaId, target = it.id),
+                    result = MatchOverrideEvent(current = seriesId, target = it.id),
                 )
                 navigator.popTo { screen -> screen is MigrationListRoute }
             }
         },
-        onLongClickItem = { navigator.push(MangaRoute(it.id, true)) },
+        onLongClickItem = { navigator.push(SeriesRoute(it.id, true)) },
     )
 
     when (val dialog = state.dialog) {
         is SearchViewModel.Dialog.Migrate -> {
-            MigrateMangaDialog(
+            MigrateSeriesDialog(
                 current = dialog.current,
                 target = dialog.target,
                 // Initiated from the context of [dialog.current] so we show [dialog.target].
-                onClickTitle = { navigator.push(MangaRoute(dialog.target.id, true)) },
+                onClickTitle = { navigator.push(SeriesRoute(dialog.target.id, true)) },
                 onDismissRequest = { viewModel.clearDialog() },
-                onComplete = { navigator.replace(MangaRoute(dialog.target.id)) },
+                onComplete = { navigator.replace(SeriesRoute(dialog.target.id)) },
             )
         }
         else -> {}

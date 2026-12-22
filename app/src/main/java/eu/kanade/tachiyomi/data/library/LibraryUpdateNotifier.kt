@@ -32,9 +32,9 @@ import eu.kanade.tachiyomi.util.system.notify
 import tachiyomi.core.common.Constants
 import tachiyomi.core.common.i18n.pluralStringResource
 import tachiyomi.core.common.i18n.stringResource
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.library.model.LibraryManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.library.model.LibrarySeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.i18n.MR
 import java.math.RoundingMode
@@ -88,17 +88,17 @@ class LibraryUpdateNotifier(
     private var lastProgressNotificationTime = 0L
 
     /**
-     * Shows the notification containing the currently updating manga and the progress.
+     * Shows the notification containing the currently updating series and the progress.
      *
      * Called from several update coroutines at once, so it shares the builder under a lock and skips updates that
      * come faster than the system would show them anyway.
      *
-     * @param manga the manga that are being updated.
+     * @param series the series that are being updated.
      * @param current the current progress.
      * @param total the total progress.
      */
     @Synchronized
-    fun showProgressNotification(manga: List<Manga>, current: Int, total: Int) {
+    fun showProgressNotification(series: List<Series>, current: Int, total: Int) {
         val now = SystemClock.elapsedRealtime()
         if (current < total && now - lastProgressNotificationTime < NOTIF_PROGRESS_INTERVAL_MS) return
         lastProgressNotificationTime = now
@@ -112,7 +112,7 @@ class LibraryUpdateNotifier(
             )
 
         if (!securityPreferences.hideNotificationContent.get()) {
-            val updatingText = manga.joinToString("\n") { it.title.chop(40) }
+            val updatingText = series.joinToString("\n") { it.title.chop(40) }
             progressNotificationBuilder.setStyle(NotificationCompat.BigTextStyle().bigText(updatingText))
         }
 
@@ -127,13 +127,13 @@ class LibraryUpdateNotifier(
     /**
      * Warn when excessively checking any single source.
      */
-    suspend fun showQueueSizeWarningNotificationIfNeeded(mangaToUpdate: List<LibraryManga>) {
-        val maxUpdatesFromSource = mangaToUpdate
-            .groupBy { it.manga.source }
+    suspend fun showQueueSizeWarningNotificationIfNeeded(seriesToUpdate: List<LibrarySeries>) {
+        val maxUpdatesFromSource = seriesToUpdate
+            .groupBy { it.series.source }
             .filter { (sourceId, _) -> sourceManager.get(sourceId)?.isPersonalServer != true }
             .maxOfOrNull { it.value.size } ?: 0
 
-        if (maxUpdatesFromSource <= MANGA_PER_SOURCE_QUEUE_WARNING_THRESHOLD) {
+        if (maxUpdatesFromSource <= SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD) {
             return
         }
 
@@ -177,13 +177,13 @@ class LibraryUpdateNotifier(
     /**
      * Shows the notification containing the result of the update done by the service.
      *
-     * @param updates a list of manga with new updates.
+     * @param updates a list of series with new updates.
      */
-    suspend fun showUpdateNotifications(updates: List<Pair<Manga, Array<Chapter>>>) {
+    suspend fun showUpdateNotifications(updates: List<Pair<Series, Array<Issue>>>) {
         // Parent group notification
         context.notify(
-            Notifications.ID_NEW_CHAPTERS,
-            Notifications.CHANNEL_NEW_CHAPTERS,
+            Notifications.ID_NEW_ISSUES,
+            Notifications.CHANNEL_NEW_ISSUES,
         ) {
             setContentTitle(context.stringResource(MR.strings.notification_new_chapters))
             if (updates.size == 1 && !securityPreferences.hideNotificationContent.get()) {
@@ -211,7 +211,7 @@ class LibraryUpdateNotifier(
             setSmallIcon(R.drawable.ic_mihon)
             setLargeIcon(notificationBitmap)
 
-            setGroup(Notifications.GROUP_NEW_CHAPTERS)
+            setGroup(Notifications.GROUP_NEW_ISSUES)
             setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             setGroupSummary(true)
             priority = NotificationCompat.PRIORITY_HIGH
@@ -220,25 +220,25 @@ class LibraryUpdateNotifier(
             setAutoCancel(true)
         }
 
-        // Per-manga notification
+        // Per-series notification
         if (!securityPreferences.hideNotificationContent.get()) {
             context.notify(
-                updates.map { (manga, chapters) ->
+                updates.map { (series, issues) ->
                     NotificationManagerCompat.NotificationWithIdAndTag(
-                        manga.id.hashCode(),
-                        createNewChaptersNotification(manga, chapters),
+                        series.id.hashCode(),
+                        createNewIssuesNotification(series, issues),
                     )
                 },
             )
         }
     }
 
-    private suspend fun createNewChaptersNotification(manga: Manga, chapters: Array<Chapter>): Notification {
-        val icon = getMangaIcon(manga)
-        return context.notificationBuilder(Notifications.CHANNEL_NEW_CHAPTERS) {
-            setContentTitle(manga.title)
+    private suspend fun createNewIssuesNotification(series: Series, issues: Array<Issue>): Notification {
+        val icon = getSeriesIcon(series)
+        return context.notificationBuilder(Notifications.CHANNEL_NEW_ISSUES) {
+            setContentTitle(series.title)
 
-            val description = getNewChaptersDescription(chapters)
+            val description = getNewIssuesDescription(issues)
             setContentText(description)
             setStyle(NotificationCompat.BigTextStyle().bigText(description))
 
@@ -248,46 +248,46 @@ class LibraryUpdateNotifier(
                 setLargeIcon(icon)
             }
 
-            setGroup(Notifications.GROUP_NEW_CHAPTERS)
+            setGroup(Notifications.GROUP_NEW_ISSUES)
             setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             priority = NotificationCompat.PRIORITY_HIGH
 
-            // Open first chapter on tap
-            setContentIntent(NotificationReceiver.openChapterPendingActivity(context, manga, chapters.first()))
+            // Open first issue on tap
+            setContentIntent(NotificationReceiver.openIssuePendingActivity(context, series, issues.first()))
             setAutoCancel(true)
 
-            // Mark chapters as read action
+            // Mark issues as read action
             addAction(
                 MaterialSymbolsR.drawable.rounded_check,
                 context.stringResource(MR.strings.action_mark_as_read),
                 NotificationReceiver.markAsReadPendingBroadcast(
                     context,
-                    manga,
-                    chapters,
-                    Notifications.ID_NEW_CHAPTERS,
+                    series,
+                    issues,
+                    Notifications.ID_NEW_ISSUES,
                 ),
             )
-            // View chapters action
+            // View issues action
             addAction(
                 MaterialSymbolsR.drawable.rounded_book,
                 context.stringResource(MR.strings.action_view_chapters),
-                NotificationReceiver.openChapterPendingActivity(
+                NotificationReceiver.openIssuePendingActivity(
                     context,
-                    manga,
-                    Notifications.ID_NEW_CHAPTERS,
+                    series,
+                    Notifications.ID_NEW_ISSUES,
                 ),
             )
-            // Download chapters action
-            // Only add the action when chapters is within threshold
-            if (chapters.size <= Downloader.CHAPTERS_PER_SOURCE_QUEUE_WARNING_THRESHOLD) {
+            // Download issues action
+            // Only add the action when issues is within threshold
+            if (issues.size <= Downloader.ISSUES_PER_SOURCE_QUEUE_WARNING_THRESHOLD) {
                 addAction(
                     android.R.drawable.stat_sys_download_done,
                     context.stringResource(MR.strings.action_download),
-                    NotificationReceiver.downloadChaptersPendingBroadcast(
+                    NotificationReceiver.downloadIssuesPendingBroadcast(
                         context,
-                        manga,
-                        chapters,
-                        Notifications.ID_NEW_CHAPTERS,
+                        series,
+                        issues,
+                        Notifications.ID_NEW_ISSUES,
                     ),
                 )
             }
@@ -301,9 +301,9 @@ class LibraryUpdateNotifier(
         context.cancelNotification(Notifications.ID_LIBRARY_PROGRESS)
     }
 
-    private suspend fun getMangaIcon(manga: Manga): Bitmap? {
+    private suspend fun getSeriesIcon(series: Series): Bitmap? {
         val request = ImageRequest.Builder(context)
-            .data(manga)
+            .data(series)
             .transformations(CircleCropTransformation())
             .size(NOTIF_ICON_SIZE)
             .build()
@@ -311,61 +311,61 @@ class LibraryUpdateNotifier(
         return drawable?.getBitmapOrNull()
     }
 
-    private fun getNewChaptersDescription(chapters: Array<Chapter>): String {
-        val displayableChapterNumbers = chapters
+    private fun getNewIssuesDescription(issues: Array<Issue>): String {
+        val displayableIssueNumbers = issues
             .filter { it.isRecognizedNumber }
-            .sortedBy { it.chapterNumber }
+            .sortedBy { it.issueNumber }
             .map { formatIssueNumber(it) }
             .toSet()
 
-        return when (displayableChapterNumbers.size) {
-            // No sensible chapter numbers to show (i.e. no chapters have parsed chapter number)
+        return when (displayableIssueNumbers.size) {
+            // No sensible issue numbers to show (i.e. no issues have parsed issue number)
             0 -> {
                 // "1 new issue" or "5 new issues"
                 context.pluralStringResource(
                     MR.plurals.notification_chapters_generic,
-                    chapters.size,
-                    chapters.size,
+                    issues.size,
+                    issues.size,
                 )
             }
-            // Only 1 chapter has a parsed chapter number
+            // Only 1 issue has a parsed issue number
             1 -> {
-                val remaining = chapters.size - displayableChapterNumbers.size
+                val remaining = issues.size - displayableIssueNumbers.size
                 if (remaining == 0) {
                     // "Issue 2.5"
                     context.stringResource(
                         MR.strings.notification_chapters_single,
-                        displayableChapterNumbers.first(),
+                        displayableIssueNumbers.first(),
                     )
                 } else {
                     // "Issue 2.5 and 10 more"
                     context.stringResource(
                         MR.strings.notification_chapters_single_and_more,
-                        displayableChapterNumbers.first(),
+                        displayableIssueNumbers.first(),
                         remaining,
                     )
                 }
             }
-            // Everything else (i.e. multiple parsed chapter numbers)
+            // Everything else (i.e. multiple parsed issue numbers)
             else -> {
-                val shouldTruncate = displayableChapterNumbers.size > NOTIF_MAX_CHAPTERS
+                val shouldTruncate = displayableIssueNumbers.size > NOTIF_MAX_ISSUES
                 if (shouldTruncate) {
                     // "Issues 1, 2.5, 3, 4, 5 and 10 more"
-                    val remaining = displayableChapterNumbers.size - NOTIF_MAX_CHAPTERS
-                    val joinedChapterNumbers = displayableChapterNumbers
-                        .take(NOTIF_MAX_CHAPTERS)
+                    val remaining = displayableIssueNumbers.size - NOTIF_MAX_ISSUES
+                    val joinedIssueNumbers = displayableIssueNumbers
+                        .take(NOTIF_MAX_ISSUES)
                         .joinToString(", ")
                     context.pluralStringResource(
                         MR.plurals.notification_chapters_multiple_and_more,
                         remaining,
-                        joinedChapterNumbers,
+                        joinedIssueNumbers,
                         remaining,
                     )
                 } else {
                     // "Issues 1, 2.5, 3"
                     context.stringResource(
                         MR.strings.notification_chapters_multiple,
-                        displayableChapterNumbers.joinToString(", "),
+                        displayableIssueNumbers.joinToString(", "),
                     )
                 }
             }
@@ -393,8 +393,8 @@ class LibraryUpdateNotifier(
     }
 }
 
-private const val NOTIF_MAX_CHAPTERS = 5
+private const val NOTIF_MAX_ISSUES = 5
 private const val NOTIF_TITLE_MAX_LEN = 45
 private const val NOTIF_ICON_SIZE = 192
-private const val MANGA_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
+private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 private const val NOTIF_PROGRESS_INTERVAL_MS = 500L

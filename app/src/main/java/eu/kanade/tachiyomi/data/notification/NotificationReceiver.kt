@@ -7,7 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.net.toUri
 import dev.zacsweers.metro.Inject
-import eu.kanade.domain.chapter.interactor.SyncReadingProgress
+import eu.kanade.domain.issue.interactor.SyncReadingProgress
 import eu.kanade.tachiyomi.data.backup.restore.BackupRestoreWorker
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
@@ -23,13 +23,13 @@ import kotlinx.coroutines.launch
 import mihon.app.di.appGraph
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.core.common.Constants
-import tachiyomi.domain.chapter.interactor.GetChapter
-import tachiyomi.domain.chapter.interactor.UpdateChapter
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.chapter.model.ChapterUpdate
 import tachiyomi.domain.download.service.DownloadPreferences
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.interactor.GetIssue
+import tachiyomi.domain.issue.interactor.UpdateIssue
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.issue.model.IssueUpdate
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 import eu.kanade.tachiyomi.BuildConfig.APPLICATION_ID as ID
 
@@ -40,11 +40,11 @@ import eu.kanade.tachiyomi.BuildConfig.APPLICATION_ID as ID
  */
 class NotificationReceiver : BroadcastReceiver() {
 
-    @Inject private lateinit var getManga: GetManga
+    @Inject private lateinit var getSeries: GetSeries
 
-    @Inject private lateinit var getChapter: GetChapter
+    @Inject private lateinit var getIssue: GetIssue
 
-    @Inject private lateinit var updateChapter: UpdateChapter
+    @Inject private lateinit var updateIssue: UpdateIssue
 
     @Inject private lateinit var syncReadingProgress: SyncReadingProgress
 
@@ -85,28 +85,28 @@ class NotificationReceiver : BroadcastReceiver() {
             ACTION_CANCEL_RESTORE -> cancelRestore(context)
             // Cancel library update and dismiss notification
             ACTION_CANCEL_LIBRARY_UPDATE -> cancelLibraryUpdate(context)
-            // Mark updated manga chapters as read
+            // Mark updated series issues as read
             ACTION_MARK_AS_READ -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
                 if (notificationId > -1) {
                     dismissNotification(context, notificationId, intent.getIntExtra(EXTRA_GROUP_ID, 0))
                 }
-                val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
-                val mangaId = intent.getLongExtra(EXTRA_MANGA_ID, -1)
-                if (mangaId > -1) {
-                    markAsRead(urls, mangaId)
+                val urls = intent.getStringArrayExtra(EXTRA_ISSUE_URL) ?: return
+                val seriesId = intent.getLongExtra(EXTRA_SERIES_ID, -1)
+                if (seriesId > -1) {
+                    markAsRead(urls, seriesId)
                 }
             }
-            // Download manga chapters
-            ACTION_DOWNLOAD_CHAPTER -> {
+            // Download series issues
+            ACTION_DOWNLOAD_ISSUE -> {
                 val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, -1)
                 if (notificationId > -1) {
                     dismissNotification(context, notificationId, intent.getIntExtra(EXTRA_GROUP_ID, 0))
                 }
-                val urls = intent.getStringArrayExtra(EXTRA_CHAPTER_URL) ?: return
-                val mangaId = intent.getLongExtra(EXTRA_MANGA_ID, -1)
-                if (mangaId > -1) {
-                    downloadChapters(urls, mangaId)
+                val urls = intent.getStringArrayExtra(EXTRA_ISSUE_URL) ?: return
+                val seriesId = intent.getLongExtra(EXTRA_SERIES_ID, -1)
+                if (seriesId > -1) {
+                    downloadIssues(urls, seriesId)
                 }
             }
         }
@@ -162,43 +162,43 @@ class NotificationReceiver : BroadcastReceiver() {
     }
 
     /**
-     * Method called when user wants to mark manga chapters as read
+     * Method called when user wants to mark series issues as read
      *
-     * @param chapterUrls URLs of chapter to mark as read
-     * @param mangaId id of manga
+     * @param issueUrls URLs of issue to mark as read
+     * @param seriesId id of series
      */
-    private fun markAsRead(chapterUrls: Array<String>, mangaId: Long) {
+    private fun markAsRead(issueUrls: Array<String>, seriesId: Long) {
         launchAsync {
-            val chapters = chapterUrls.mapNotNull { getChapter.await(it, mangaId) }
-            val toUpdate = chapters
+            val issues = issueUrls.mapNotNull { getIssue.await(it, seriesId) }
+            val toUpdate = issues
                 .map {
                     if (downloadPreferences.removeAfterMarkedAsRead.get()) {
-                        val manga = getManga.await(mangaId)
-                        if (manga != null) {
-                            val source = sourceManager.get(manga.source)
+                        val series = getSeries.await(seriesId)
+                        if (series != null) {
+                            val source = sourceManager.get(series.source)
                             if (source != null) {
-                                downloadManager.deleteChapters(listOf(it), manga, source)
+                                downloadManager.deleteIssues(listOf(it), series, source)
                             }
                         }
                     }
-                    ChapterUpdate(it.id) { read = true }
+                    IssueUpdate(it.id) { read = true }
                 }
-            updateChapter.awaitAll(toUpdate)
-            syncReadingProgress.queue(chapters)
+            updateIssue.awaitAll(toUpdate)
+            syncReadingProgress.queue(issues)
         }
     }
 
     /**
-     * Method called when user wants to download chapters
+     * Method called when user wants to download issues
      *
-     * @param chapterUrls URLs of chapter to download
-     * @param mangaId id of manga
+     * @param issueUrls URLs of issue to download
+     * @param seriesId id of series
      */
-    private fun downloadChapters(chapterUrls: Array<String>, mangaId: Long) {
+    private fun downloadIssues(issueUrls: Array<String>, seriesId: Long) {
         launchAsync {
-            val manga = getManga.await(mangaId) ?: return@launchAsync
-            val chapters = chapterUrls.mapNotNull { getChapter.await(it, mangaId) }
-            downloadManager.downloadChapters(manga, chapters)
+            val series = getSeries.await(seriesId) ?: return@launchAsync
+            val issues = issueUrls.mapNotNull { getIssue.await(it, seriesId) }
+            downloadManager.downloadIssues(series, issues)
         }
     }
 
@@ -229,7 +229,7 @@ class NotificationReceiver : BroadcastReceiver() {
         private const val ACTION_CANCEL_LIBRARY_UPDATE = "$ID.$NAME.CANCEL_LIBRARY_UPDATE"
 
         private const val ACTION_MARK_AS_READ = "$ID.$NAME.MARK_AS_READ"
-        private const val ACTION_DOWNLOAD_CHAPTER = "$ID.$NAME.ACTION_DOWNLOAD_CHAPTER"
+        private const val ACTION_DOWNLOAD_ISSUE = "$ID.$NAME.ACTION_DOWNLOAD_ISSUE"
 
         private const val ACTION_OPEN_ENTRY = "$ID.$NAME.ACTION_OPEN_ENTRY"
 
@@ -242,11 +242,11 @@ class NotificationReceiver : BroadcastReceiver() {
         private const val EXTRA_URI = "$ID.$NAME.URI"
         private const val EXTRA_NOTIFICATION_ID = "$ID.$NAME.NOTIFICATION_ID"
         private const val EXTRA_GROUP_ID = "$ID.$NAME.EXTRA_GROUP_ID"
-        private const val EXTRA_MANGA_ID = "$ID.$NAME.EXTRA_MANGA_ID"
-        private const val EXTRA_CHAPTER_URL = "$ID.$NAME.EXTRA_CHAPTER_URL"
+        private const val EXTRA_SERIES_ID = "$ID.$NAME.EXTRA_SERIES_ID"
+        private const val EXTRA_ISSUE_URL = "$ID.$NAME.EXTRA_ISSUE_URL"
 
         /**
-         * Returns a [PendingIntent] that resumes the download of a chapter
+         * Returns a [PendingIntent] that resumes the download of an issue
          *
          * @param context context of application
          * @return [PendingIntent]
@@ -310,7 +310,7 @@ class NotificationReceiver : BroadcastReceiver() {
             /*
             Group notifications always have at least 2 notifications:
             - Group summary notification
-            - Single manga notification
+            - Single series notification
 
             If the single notification is dismissed by the system, ie by a user swipe or tapping on the notification,
             it will auto dismiss the group notification if there's no other single updates.
@@ -357,112 +357,112 @@ class NotificationReceiver : BroadcastReceiver() {
         }
 
         /**
-         * Returns [PendingIntent] that starts a reader activity containing chapter.
+         * Returns [PendingIntent] that starts a reader activity containing issue.
          *
          * @param context context of application
-         * @param manga manga of chapter
-         * @param chapter chapter that needs to be opened
+         * @param series series of issue
+         * @param issue issue that needs to be opened
          */
-        internal fun openChapterPendingActivity(context: Context, manga: Manga, chapter: Chapter): PendingIntent {
-            val newIntent = ReaderActivity.newIntent(context, manga.id, chapter.id)
+        internal fun openIssuePendingActivity(context: Context, series: Series, issue: Issue): PendingIntent {
+            val newIntent = ReaderActivity.newIntent(context, series.id, issue.id)
             return PendingIntent.getActivity(
                 context,
-                manga.id.hashCode(),
+                series.id.hashCode(),
                 newIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }
 
         /**
-         * Returns [PendingIntent] that opens the manga info controller.
+         * Returns [PendingIntent] that opens the series info controller.
          *
          * @param context context of application
-         * @param manga manga of chapter
+         * @param series series of issue
          */
-        internal fun openChapterPendingActivity(context: Context, manga: Manga, groupId: Int): PendingIntent {
+        internal fun openIssuePendingActivity(context: Context, series: Series, groupId: Int): PendingIntent {
             val newIntent =
-                Intent(context, MainActivity::class.java).setAction(Constants.SHORTCUT_MANGA)
+                Intent(context, MainActivity::class.java).setAction(Constants.SHORTCUT_SERIES)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                    .putExtra(Constants.MANGA_EXTRA, manga.id)
-                    .putExtra("notificationId", manga.id.hashCode())
+                    .putExtra(Constants.SERIES_EXTRA, series.id)
+                    .putExtra("notificationId", series.id.hashCode())
                     .putExtra("groupId", groupId)
             return PendingIntent.getActivity(
                 context,
-                manga.id.hashCode(),
+                series.id.hashCode(),
                 newIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }
 
         /**
-         * Returns [PendingIntent] that marks a chapter as read and deletes it if preferred
+         * Returns [PendingIntent] that marks an issue as read and deletes it if preferred
          *
          * @param context context of application
-         * @param manga manga of chapter
+         * @param series series of issue
          */
         internal fun markAsReadPendingBroadcast(
             context: Context,
-            manga: Manga,
-            chapters: Array<Chapter>,
+            series: Series,
+            issues: Array<Issue>,
             groupId: Int,
         ): PendingIntent {
             val newIntent = Intent(context, NotificationReceiver::class.java).apply {
                 action = ACTION_MARK_AS_READ
-                putExtra(EXTRA_CHAPTER_URL, chapters.map { it.url }.toTypedArray())
-                putExtra(EXTRA_MANGA_ID, manga.id)
-                putExtra(EXTRA_NOTIFICATION_ID, manga.id.hashCode())
+                putExtra(EXTRA_ISSUE_URL, issues.map { it.url }.toTypedArray())
+                putExtra(EXTRA_SERIES_ID, series.id)
+                putExtra(EXTRA_NOTIFICATION_ID, series.id.hashCode())
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(
                 context,
-                manga.id.hashCode(),
+                series.id.hashCode(),
                 newIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }
 
         /**
-         * Returns [PendingIntent] that downloads chapters
+         * Returns [PendingIntent] that downloads issues
          *
          * @param context context of application
-         * @param manga manga of chapter
+         * @param series series of issue
          */
-        internal fun downloadChaptersPendingBroadcast(
+        internal fun downloadIssuesPendingBroadcast(
             context: Context,
-            manga: Manga,
-            chapters: Array<Chapter>,
+            series: Series,
+            issues: Array<Issue>,
             groupId: Int,
         ): PendingIntent {
             val newIntent = Intent(context, NotificationReceiver::class.java).apply {
-                action = ACTION_DOWNLOAD_CHAPTER
-                putExtra(EXTRA_CHAPTER_URL, chapters.map { it.url }.toTypedArray())
-                putExtra(EXTRA_MANGA_ID, manga.id)
-                putExtra(EXTRA_NOTIFICATION_ID, manga.id.hashCode())
+                action = ACTION_DOWNLOAD_ISSUE
+                putExtra(EXTRA_ISSUE_URL, issues.map { it.url }.toTypedArray())
+                putExtra(EXTRA_SERIES_ID, series.id)
+                putExtra(EXTRA_NOTIFICATION_ID, series.id.hashCode())
                 putExtra(EXTRA_GROUP_ID, groupId)
             }
             return PendingIntent.getBroadcast(
                 context,
-                manga.id.hashCode(),
+                series.id.hashCode(),
                 newIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         }
 
         /**
-         * Returns [PendingIntent] that opens the manga info controller
+         * Returns [PendingIntent] that opens the series info controller
          *
          * @param context context of application
-         * @param mangaId id of the entry to open
+         * @param seriesId id of the entry to open
          */
-        internal fun openEntryPendingActivity(context: Context, mangaId: Long): PendingIntent {
-            val newIntent = Intent(context, MainActivity::class.java).setAction(Constants.SHORTCUT_MANGA)
+        internal fun openEntryPendingActivity(context: Context, seriesId: Long): PendingIntent {
+            val newIntent = Intent(context, MainActivity::class.java).setAction(Constants.SHORTCUT_SERIES)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra(Constants.MANGA_EXTRA, mangaId)
-                .putExtra("notificationId", mangaId.hashCode())
+                .putExtra(Constants.SERIES_EXTRA, seriesId)
+                .putExtra("notificationId", seriesId.hashCode())
 
             return PendingIntent.getActivity(
                 context,
-                mangaId.hashCode(),
+                seriesId.hashCode(),
                 newIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )

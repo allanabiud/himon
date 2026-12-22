@@ -33,8 +33,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import eu.kanade.presentation.reader.components.ChapterNavigator
-import eu.kanade.presentation.reader.components.ChapterNavigatorType
+import eu.kanade.presentation.reader.components.IssueNavigator
+import eu.kanade.presentation.reader.components.IssueNavigatorType
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import tachiyomi.presentation.core.components.material.padding
@@ -46,8 +46,8 @@ private val readerBarsFadeAnimationSpec = tween<Float>(150)
 fun ReaderAppBars(
     visible: Boolean,
 
-    mangaTitle: String?,
-    chapterTitle: String?,
+    seriesTitle: String?,
+    issueTitle: String?,
     navigateUp: () -> Unit,
     onClickTopAppBar: () -> Unit,
     bookmarked: Boolean,
@@ -56,11 +56,11 @@ fun ReaderAppBars(
     onOpenInBrowser: (() -> Unit)?,
     onShare: (() -> Unit)?,
 
-    chapterNavigatorType: ChapterNavigatorType,
+    issueNavigatorType: IssueNavigatorType,
     verticalNavigatorHeight: Float,
-    onNextChapter: () -> Unit,
+    onNextIssue: () -> Unit,
     enabledNext: Boolean,
-    onPreviousChapter: () -> Unit,
+    onPreviousIssue: () -> Unit,
     enabledPrevious: Boolean,
     currentPage: Int,
     totalPages: Int,
@@ -89,8 +89,8 @@ fun ReaderAppBars(
                 modifier = Modifier
                     .background(backgroundColor)
                     .clickable(onClick = onClickTopAppBar),
-                mangaTitle = mangaTitle,
-                chapterTitle = chapterTitle,
+                seriesTitle = seriesTitle,
+                issueTitle = issueTitle,
                 navigateUp = navigateUp,
                 bookmarked = bookmarked,
                 onToggleBookmarked = onToggleBookmarked,
@@ -100,8 +100,8 @@ fun ReaderAppBars(
             )
         }
 
-        if (!chapterNavigatorType.isHorizontal()) {
-            val sliderOnLeft = chapterNavigatorType == ChapterNavigatorType.VERTICAL_LEFT
+        if (!issueNavigatorType.isHorizontal()) {
+            val sliderOnLeft = issueNavigatorType == IssueNavigatorType.VERTICAL_LEFT
             CompositionLocalProvider(
                 LocalLayoutDirection provides if (sliderOnLeft) LayoutDirection.Ltr else LayoutDirection.Rtl,
             ) {
@@ -119,12 +119,12 @@ fun ReaderAppBars(
                                 modifier = Modifier.fillMaxHeight(),
                                 contentAlignment = Alignment.BottomCenter,
                             ) {
-                                ChapterNavigator(
+                                IssueNavigator(
                                     modifier = Modifier.fillMaxHeight(verticalNavigatorHeight),
-                                    type = chapterNavigatorType,
-                                    onNextChapter = onNextChapter,
+                                    type = issueNavigatorType,
+                                    onNextIssue = onNextIssue,
                                     enabledNext = enabledNext,
-                                    onPreviousChapter = onPreviousChapter,
+                                    onPreviousIssue = onPreviousIssue,
                                     enabledPrevious = enabledPrevious,
                                     currentPage = currentPage,
                                     totalPages = totalPages,
@@ -147,12 +147,12 @@ fun ReaderAppBars(
             exit = slideOutVertically(readerBarsSlideAnimationSpec) { it } + fadeOut(readerBarsFadeAnimationSpec),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
-                if (chapterNavigatorType.isHorizontal()) {
-                    ChapterNavigator(
-                        type = chapterNavigatorType,
-                        onNextChapter = onNextChapter,
+                if (issueNavigatorType.isHorizontal()) {
+                    IssueNavigator(
+                        type = issueNavigatorType,
+                        onNextIssue = onNextIssue,
                         enabledNext = enabledNext,
-                        onPreviousChapter = onPreviousChapter,
+                        onPreviousIssue = onPreviousIssue,
                         enabledPrevious = enabledPrevious,
                         currentPage = currentPage,
                         totalPages = totalPages,

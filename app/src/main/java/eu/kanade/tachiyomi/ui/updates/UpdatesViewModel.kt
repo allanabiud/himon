@@ -16,8 +16,8 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import eu.kanade.core.preference.asState
 import eu.kanade.core.util.addOrRemove
 import eu.kanade.core.util.insertSeparators
-import eu.kanade.domain.chapter.interactor.SetReadStatus
-import eu.kanade.presentation.manga.components.ChapterDownloadAction
+import eu.kanade.domain.issue.interactor.SetReadStatus
+import eu.kanade.presentation.series.components.IssueDownloadAction
 import eu.kanade.presentation.updates.UpdatesUiModel
 import eu.kanade.tachiyomi.data.download.DownloadCache
 import eu.kanade.tachiyomi.data.download.DownloadManager
@@ -52,12 +52,12 @@ import tachiyomi.core.common.preference.TriState
 import tachiyomi.core.common.util.lang.SubscriberGate
 import tachiyomi.core.common.util.lang.pausedWhileUnsubscribed
 import tachiyomi.core.common.util.system.logcat
-import tachiyomi.domain.chapter.interactor.GetChapter
-import tachiyomi.domain.chapter.interactor.UpdateChapter
-import tachiyomi.domain.chapter.model.ChapterUpdate
+import tachiyomi.domain.issue.interactor.GetIssue
+import tachiyomi.domain.issue.interactor.UpdateIssue
+import tachiyomi.domain.issue.model.IssueUpdate
 import tachiyomi.domain.library.service.LibraryPreferences
-import tachiyomi.domain.manga.interactor.GetManga
-import tachiyomi.domain.manga.model.applyFilter
+import tachiyomi.domain.series.interactor.GetSeries
+import tachiyomi.domain.series.model.applyFilter
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.domain.updates.interactor.GetUpdates
 import tachiyomi.domain.updates.model.UpdatesWithRelations
@@ -74,11 +74,11 @@ class UpdatesViewModel(
     private val sourceManager: SourceManager,
     private val downloadManager: DownloadManager,
     private val downloadCache: DownloadCache,
-    private val updateChapter: UpdateChapter,
+    private val updateIssue: UpdateIssue,
     private val setReadStatus: SetReadStatus,
     private val getUpdates: GetUpdates,
-    private val getManga: GetManga,
-    private val getChapter: GetChapter,
+    private val getSeries: GetSeries,
+    private val getIssue: GetIssue,
     private val libraryPreferences: LibraryPreferences,
     private val updatesPreferences: UpdatesPreferences,
 ) : ViewModel() {
@@ -94,7 +94,7 @@ class UpdatesViewModel(
 
     // First and last selected index in list
     private val selectedPositions: Array<Int> = arrayOf(-1, -1)
-    private val selectedChapterIds = MutableStateFlow(emptySet<Long>())
+    private val selectedIssueIds = MutableStateFlow(emptySet<Long>())
 
     private val dialog = MutableStateFlow<Dialog?>(null)
 
@@ -104,11 +104,11 @@ class UpdatesViewModel(
     // the list
     private val downloadProgress = mutableStateMapOf<Long, Int>()
 
-    // A finished chapter leaves the queue, and its last status change can be lost with it, so its state is left to
+    // A finished issue leaves the queue, and its last status change can be lost with it, so its state is left to
     // the queried item once it's no longer queued
     private val queuedDownloadStates = combine(downloadStates, downloadManager.queueState) { states, queue ->
-        val queuedChapterIds = queue.mapTo(HashSet()) { it.chapter.id }
-        states.filterKeys { it in queuedChapterIds }
+        val queuedIssueIds = queue.mapTo(HashSet()) { it.issue.id }
+        states.filterKeys { it in queuedIssueIds }
     }
 
     init {
@@ -120,25 +120,25 @@ class UpdatesViewModel(
         viewModelScope.launch {
             downloadManager.progressFlow()
                 .catch { logcat(LogPriority.ERROR, it) }
-                .collect { downloadProgress[it.chapter.id] = it.progress }
+                .collect { downloadProgress[it.issue.id] = it.progress }
         }
     }
 
     private fun updateDownloadState(download: Download) {
-        val chapterId = download.chapter.id
+        val issueId = download.issue.id
         downloadStates.update {
             // Terminal states are derived by the queried item itself, so drop the override instead
-            // of letting it outlive reality, e.g. showing a since deleted chapter as downloaded.
+            // of letting it outlive reality, e.g. showing a since deleted issue as downloaded.
             if (download.status == Download.State.NOT_DOWNLOADED || download.status == Download.State.DOWNLOADED) {
-                it - chapterId
+                it - issueId
             } else {
-                it + (chapterId to download.status)
+                it + (issueId to download.status)
             }
         }
         if (download.status == Download.State.DOWNLOADING) {
-            downloadProgress[chapterId] = download.progress
+            downloadProgress[issueId] = download.progress
         } else {
-            downloadProgress.remove(chapterId)
+            downloadProgress.remove(issueId)
         }
     }
 
@@ -191,7 +191,7 @@ class UpdatesViewModel(
 
     val state: StateFlow<State> = combine(
         updateItems,
-        selectedChapterIds,
+        selectedIssueIds,
         queuedDownloadStates.pausedWhileUnsubscribed(),
         dialog,
         hasActiveFilters,
@@ -200,9 +200,9 @@ class UpdatesViewModel(
             isLoading = items == null,
             hasActiveFilters = hasActiveFilters,
             items = items.orEmpty().map { item ->
-                val downloadState = downloads[item.update.chapterId]
+                val downloadState = downloads[item.update.issueId]
                 item.copy(
-                    selected = item.update.chapterId in selectedIds,
+                    selected = item.update.issueId in selectedIds,
                     downloadStateProvider = if (downloadState != null) {
                         { downloadState }
                     } else {
@@ -233,15 +233,15 @@ class UpdatesViewModel(
     }
 
     private fun List<UpdatesWithRelations>.toUpdateItems(): List<UpdatesItem> {
-        val queuedDownloads = downloadManager.getQueuedDownloadsByChapterId()
+        val queuedDownloads = downloadManager.getQueuedDownloadsByIssueId()
         return this
             .map { update ->
-                val activeDownload = queuedDownloads[update.chapterId]
-                val downloaded = downloadManager.isChapterDownloaded(
-                    update.chapterName,
+                val activeDownload = queuedDownloads[update.issueId]
+                val downloaded = downloadManager.isIssueDownloaded(
+                    update.issueName,
                     update.scanlator,
-                    update.chapterUrl,
-                    update.mangaTitle,
+                    update.issueUrl,
+                    update.seriesTitle,
                     update.sourceId,
                 )
                 val downloadState = when {
@@ -252,7 +252,7 @@ class UpdatesViewModel(
                 UpdatesItem(
                     update = update,
                     downloadStateProvider = { downloadState },
-                    downloadProgressProvider = { downloadProgress[update.chapterId] ?: 0 },
+                    downloadProgressProvider = { downloadProgress[update.issueId] ?: 0 },
                 )
             }
     }
@@ -263,38 +263,38 @@ class UpdatesViewModel(
         return started
     }
 
-    fun downloadChapters(items: List<UpdatesItem>, action: ChapterDownloadAction) {
+    fun downloadIssues(items: List<UpdatesItem>, action: IssueDownloadAction) {
         if (items.isEmpty()) return
         viewModelScope.launch {
             when (action) {
-                ChapterDownloadAction.START -> {
-                    downloadChapters(items)
+                IssueDownloadAction.START -> {
+                    downloadIssues(items)
                     if (items.any { it.downloadStateProvider() == Download.State.ERROR }) {
                         downloadManager.startDownloads()
                     }
                 }
-                ChapterDownloadAction.START_NOW -> {
-                    val chapterId = items.singleOrNull()?.update?.chapterId ?: return@launch
-                    startDownloadingNow(chapterId)
+                IssueDownloadAction.START_NOW -> {
+                    val issueId = items.singleOrNull()?.update?.issueId ?: return@launch
+                    startDownloadingNow(issueId)
                 }
-                ChapterDownloadAction.CANCEL -> {
-                    val chapterId = items.singleOrNull()?.update?.chapterId ?: return@launch
-                    cancelDownload(chapterId)
+                IssueDownloadAction.CANCEL -> {
+                    val issueId = items.singleOrNull()?.update?.issueId ?: return@launch
+                    cancelDownload(issueId)
                 }
-                ChapterDownloadAction.DELETE -> {
-                    deleteChapters(items)
+                IssueDownloadAction.DELETE -> {
+                    deleteIssues(items)
                 }
             }
             toggleAllSelection(false)
         }
     }
 
-    private suspend fun startDownloadingNow(chapterId: Long) {
-        downloadManager.startDownloadNow(chapterId)
+    private suspend fun startDownloadingNow(issueId: Long) {
+        downloadManager.startDownloadNow(issueId)
     }
 
-    private suspend fun cancelDownload(chapterId: Long) {
-        val activeDownload = downloadManager.getQueuedDownloadOrNull(chapterId) ?: return
+    private suspend fun cancelDownload(issueId: Long) {
+        val activeDownload = downloadManager.getQueuedDownloadOrNull(issueId) ?: return
         downloadManager.cancelQueuedDownloads(listOf(activeDownload))
         updateDownloadState(activeDownload.apply { status = Download.State.NOT_DOWNLOADED })
     }
@@ -302,14 +302,14 @@ class UpdatesViewModel(
     /**
      * Mark the selected updates list as read/unread.
      * @param updates the list of selected updates.
-     * @param read whether to mark chapters as read or unread.
+     * @param read whether to mark issues as read or unread.
      */
     fun markUpdatesRead(updates: List<UpdatesItem>, read: Boolean) {
         appScope.launch {
             setReadStatus.await(
                 read = read,
-                chapters = updates
-                    .mapNotNull { getChapter.await(it.update.chapterId) }
+                issues = updates
+                    .mapNotNull { getIssue.await(it.update.issueId) }
                     .toTypedArray(),
             )
         }
@@ -317,58 +317,58 @@ class UpdatesViewModel(
     }
 
     /**
-     * Bookmarks the given list of chapters.
-     * @param updates the list of chapters to bookmark.
+     * Bookmarks the given list of issues.
+     * @param updates the list of issues to bookmark.
      */
     fun bookmarkUpdates(updates: List<UpdatesItem>, bookmark: Boolean) {
         viewModelScope.launch {
             updates
                 .filterNot { it.update.bookmark == bookmark }
-                .map { ChapterUpdate(it.update.chapterId) { this.bookmark = bookmark } }
-                .let { updateChapter.awaitAll(it) }
+                .map { IssueUpdate(it.update.issueId) { this.bookmark = bookmark } }
+                .let { updateIssue.awaitAll(it) }
         }
         toggleAllSelection(false)
     }
 
     /**
-     * Downloads the given list of chapters with the manager.
-     * @param updatesItem the list of chapters to download.
+     * Downloads the given list of issues with the manager.
+     * @param updatesItem the list of issues to download.
      */
-    private fun downloadChapters(updatesItem: List<UpdatesItem>) {
+    private fun downloadIssues(updatesItem: List<UpdatesItem>) {
         appScope.launch {
-            val groupedUpdates = updatesItem.groupBy { it.update.mangaId }.values
+            val groupedUpdates = updatesItem.groupBy { it.update.seriesId }.values
             for (updates in groupedUpdates) {
-                val mangaId = updates.first().update.mangaId
-                val manga = getManga.await(mangaId) ?: continue
+                val seriesId = updates.first().update.seriesId
+                val series = getSeries.await(seriesId) ?: continue
                 // Don't download if source isn't available
-                sourceManager.get(manga.source) ?: continue
-                val chapters = updates.mapNotNull { getChapter.await(it.update.chapterId) }
-                downloadManager.downloadChapters(manga, chapters)
+                sourceManager.get(series.source) ?: continue
+                val issues = updates.mapNotNull { getIssue.await(it.update.issueId) }
+                downloadManager.downloadIssues(series, issues)
             }
         }
     }
 
     /**
-     * Delete selected chapters
+     * Delete selected issues
      *
-     * @param updatesItem list of chapters
+     * @param updatesItem list of issues
      */
-    fun deleteChapters(updatesItem: List<UpdatesItem>) {
+    fun deleteIssues(updatesItem: List<UpdatesItem>) {
         appScope.launch {
             updatesItem
-                .groupBy { it.update.mangaId }
+                .groupBy { it.update.seriesId }
                 .entries
-                .forEach { (mangaId, updates) ->
-                    val manga = getManga.await(mangaId) ?: return@forEach
-                    val source = sourceManager.get(manga.source) ?: return@forEach
-                    val chapters = updates.mapNotNull { getChapter.await(it.update.chapterId) }
-                    downloadManager.deleteChapters(chapters, manga, source)
+                .forEach { (seriesId, updates) ->
+                    val series = getSeries.await(seriesId) ?: return@forEach
+                    val source = sourceManager.get(series.source) ?: return@forEach
+                    val issues = updates.mapNotNull { getIssue.await(it.update.issueId) }
+                    downloadManager.deleteIssues(issues, series, source)
                 }
         }
         toggleAllSelection(false)
     }
 
-    fun showConfirmDeleteChapters(updatesItem: List<UpdatesItem>) {
+    fun showConfirmDeleteIssues(updatesItem: List<UpdatesItem>) {
         setDialog(Dialog.DeleteConfirmation(updatesItem))
     }
 
@@ -378,17 +378,17 @@ class UpdatesViewModel(
         fromLongPress: Boolean = false,
     ) {
         val items = state.value.items
-        val selectedIndex = items.indexOfFirst { it.update.chapterId == item.update.chapterId }
+        val selectedIndex = items.indexOfFirst { it.update.issueId == item.update.issueId }
         if (selectedIndex < 0) return
 
         // Read selection from its own flow, not the derived items, which lag behind it.
-        val currentSelection = selectedChapterIds.value
-        if ((item.update.chapterId in currentSelection) == selected) return
+        val currentSelection = selectedIssueIds.value
+        if ((item.update.issueId in currentSelection) == selected) return
 
         // Only visible items count, since the id set can retain ids filtered out of the list
-        val firstSelection = items.none { it.update.chapterId in currentSelection }
+        val firstSelection = items.none { it.update.issueId in currentSelection }
         val newSelection = currentSelection.toHashSet()
-        newSelection.addOrRemove(item.update.chapterId, selected)
+        newSelection.addOrRemove(item.update.issueId, selected)
 
         if (selected && fromLongPress) {
             if (firstSelection) {
@@ -408,14 +408,14 @@ class UpdatesViewModel(
                     range = IntRange.EMPTY
                 }
 
-                range.forEach { newSelection.add(items[it].update.chapterId) }
+                range.forEach { newSelection.add(items[it].update.issueId) }
             }
         } else if (!fromLongPress) {
             if (!selected) {
                 if (selectedIndex == selectedPositions[0]) {
-                    selectedPositions[0] = items.indexOfFirst { it.update.chapterId in newSelection }
+                    selectedPositions[0] = items.indexOfFirst { it.update.issueId in newSelection }
                 } else if (selectedIndex == selectedPositions[1]) {
-                    selectedPositions[1] = items.indexOfLast { it.update.chapterId in newSelection }
+                    selectedPositions[1] = items.indexOfLast { it.update.issueId in newSelection }
                 }
             } else {
                 if (selectedIndex < selectedPositions[0]) {
@@ -426,24 +426,24 @@ class UpdatesViewModel(
             }
         }
 
-        selectedChapterIds.update { newSelection }
+        selectedIssueIds.update { newSelection }
     }
 
     fun toggleAllSelection(selected: Boolean) {
-        val ids = if (selected) state.value.items.map { it.update.chapterId }.toSet() else emptySet()
-        selectedChapterIds.update { ids }
+        val ids = if (selected) state.value.items.map { it.update.issueId }.toSet() else emptySet()
+        selectedIssueIds.update { ids }
 
         selectedPositions[0] = -1
         selectedPositions[1] = -1
     }
 
     fun invertSelection() {
-        val current = selectedChapterIds.value
+        val current = selectedIssueIds.value
         val ids = state.value.items
-            .map { it.update.chapterId }
+            .map { it.update.issueId }
             .filterNot { it in current }
             .toSet()
-        selectedChapterIds.update { ids }
+        selectedIssueIds.update { ids }
 
         selectedPositions[0] = -1
         selectedPositions[1] = -1

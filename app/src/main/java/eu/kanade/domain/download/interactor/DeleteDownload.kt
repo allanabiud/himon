@@ -2,8 +2,8 @@ package eu.kanade.domain.download.interactor
 
 import dev.zacsweers.metro.Inject
 import eu.kanade.tachiyomi.data.download.DownloadManager
-import tachiyomi.domain.chapter.model.Chapter
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.issue.model.Issue
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.source.service.SourceManager
 
 @Inject
@@ -12,9 +12,9 @@ class DeleteDownload(
     private val downloadManager: DownloadManager,
 ) {
 
-    suspend fun awaitAll(manga: Manga, vararg chapters: Chapter) {
-        sourceManager.get(manga.source)?.let { source ->
-            downloadManager.deleteChapters(chapters.toList(), manga, source)
+    suspend fun awaitAll(series: Series, vararg issues: Issue) {
+        sourceManager.get(series.source)?.let { source ->
+            downloadManager.deleteIssues(issues.toList(), series, source)
         }
     }
 }

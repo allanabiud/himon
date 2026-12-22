@@ -2,11 +2,11 @@ package eu.kanade.tachiyomi.data.backup
 
 import eu.kanade.tachiyomi.data.backup.models.Backup
 import eu.kanade.tachiyomi.data.backup.models.BackupCategory
-import eu.kanade.tachiyomi.data.backup.models.BackupChapter
 import eu.kanade.tachiyomi.data.backup.models.BackupExtensionStore
 import eu.kanade.tachiyomi.data.backup.models.BackupHistory
-import eu.kanade.tachiyomi.data.backup.models.BackupManga
+import eu.kanade.tachiyomi.data.backup.models.BackupIssue
 import eu.kanade.tachiyomi.data.backup.models.BackupPreference
+import eu.kanade.tachiyomi.data.backup.models.BackupSeries
 import eu.kanade.tachiyomi.data.backup.models.BackupSource
 import eu.kanade.tachiyomi.data.backup.models.BackupSourcePreferences
 import eu.kanade.tachiyomi.data.backup.models.BooleanPreferenceValue
@@ -44,8 +44,8 @@ class BackupStreamTest {
 
         val (entries, metadata) = read(encode(backup))
 
-        entries.map(::encode) shouldBe backup.backupManga.map(::encode)
-        encode(metadata) shouldBe encode(backup.copy(backupManga = emptyList()))
+        entries.map(::encode) shouldBe backup.backupSeries.map(::encode)
+        encode(metadata) shouldBe encode(backup.copy(backupSeries = emptyList()))
     }
 
     @Test
@@ -59,8 +59,8 @@ class BackupStreamTest {
             count++
         }
 
-        count shouldBe backup.backupManga.size
-        encode(reader.readMetadata()) shouldBe encode(backup.copy(backupManga = emptyList()))
+        count shouldBe backup.backupSeries.size
+        encode(reader.readMetadata()) shouldBe encode(backup.copy(backupSeries = emptyList()))
     }
 
     @Test
@@ -69,21 +69,21 @@ class BackupStreamTest {
         val reader = BackupReader(Buffer().write(encode(backup)), parser)
 
         val entries = buildList {
-            while (reader.nextEntry()) add(reader.readEntry(PartialManga.serializer()))
+            while (reader.nextEntry()) add(reader.readEntry(PartialSeries.serializer()))
         }
 
-        entries.map { Triple(it.source, it.url, it.chapters.map(::encode)) } shouldBe backup.backupManga.map {
-            Triple(it.source, it.url, it.chapters.map(::encode))
+        entries.map { Triple(it.source, it.url, it.issues.map(::encode)) } shouldBe backup.backupSeries.map {
+            Triple(it.source, it.url, it.issues.map(::encode))
         }
-        encode(reader.readMetadata()) shouldBe encode(backup.copy(backupManga = emptyList()))
+        encode(reader.readMetadata()) shouldBe encode(backup.copy(backupSeries = emptyList()))
     }
 
     @Test
     fun `reader skips tracking from backups that still have it`() {
-        val manga = BackupManga(source = 1L, url = "/manga/1", title = "First", notes = "Note")
+        val series = BackupSeries(source = 1L, url = "/series/1", title = "First", notes = "Note")
         val tracking = byteArrayOf(0x08, 0x02, 0x10, 0x03)
         val entry = Buffer()
-            .write(encode(manga))
+            .write(encode(series))
             // Field 18, length-delimited
             .writeByte(0x92).writeByte(0x01).writeByte(tracking.size).write(tracking)
             .readByteArray()
@@ -91,13 +91,13 @@ class BackupStreamTest {
 
         val (entries, _) = read(input)
 
-        entries.map(::encode) shouldBe listOf(encode(manga))
+        entries.map(::encode) shouldBe listOf(encode(series))
     }
 
     @Test
     fun `reader takes fields in any order`() {
         val backup = backup()
-        val (first, second, third) = backup.backupManga
+        val (first, second, third) = backup.backupSeries
         val input = Buffer()
             .write(encode(Backup(emptyList(), backupSources = backup.backupSources)))
             .write(encode(Backup(listOf(first))))
@@ -113,8 +113,8 @@ class BackupStreamTest {
 
         val (entries, metadata) = read(input)
 
-        entries.map(::encode) shouldBe backup.backupManga.map(::encode)
-        encode(metadata) shouldBe encode(backup.copy(backupManga = emptyList()))
+        entries.map(::encode) shouldBe backup.backupSeries.map(::encode)
+        encode(metadata) shouldBe encode(backup.copy(backupSeries = emptyList()))
     }
 
     @Test
@@ -136,7 +136,7 @@ class BackupStreamTest {
         val bytes = encode(backup())
 
         // Cut inside the last entry, inside the metadata, and right after a tag
-        val entryEnd = encode(Backup(backup().backupManga)).size
+        val entryEnd = encode(Backup(backup().backupSeries)).size
         listOf(entryEnd - 1, bytes.size - 1, entryEnd + 1).forEach { size ->
             assertThrows<IOException> { read(bytes.copyOf(size)) }
         }
@@ -153,7 +153,7 @@ class BackupStreamTest {
             ByteArray(11) { 0xFF.toByte() },
             // An entry longer than the input
             byteArrayOf(0x0A, 0x10, 0x01),
-            // An entry that isn't a BackupManga
+            // An entry that isn't a BackupSeries
             byteArrayOf(0x0A, 0x02, 0x0F, 0x00),
         ).forEach { input ->
             assertThrows<IOException> { read(input) }
@@ -163,13 +163,13 @@ class BackupStreamTest {
     private fun write(backup: Backup): ByteArray {
         val sink = Buffer()
         val writer = BackupWriter(sink, parser)
-        backup.backupManga.forEach(writer::writeEntry)
-        writer.writeMetadata(backup.copy(backupManga = emptyList()))
+        backup.backupSeries.forEach(writer::writeEntry)
+        writer.writeMetadata(backup.copy(backupSeries = emptyList()))
         writer.isEmpty shouldBe false
         return sink.readByteArray()
     }
 
-    private fun read(bytes: ByteArray): Pair<List<BackupManga>, Backup> {
+    private fun read(bytes: ByteArray): Pair<List<BackupSeries>, Backup> {
         val reader = BackupReader(Buffer().write(bytes), parser)
         val entries = buildList {
             while (reader.nextEntry()) add(reader.readEntry())
@@ -179,39 +179,39 @@ class BackupStreamTest {
 
     private fun encode(backup: Backup) = parser.encodeToByteArray(Backup.serializer(), backup)
 
-    private fun encode(manga: BackupManga) = parser.encodeToByteArray(BackupManga.serializer(), manga)
+    private fun encode(series: BackupSeries) = parser.encodeToByteArray(BackupSeries.serializer(), series)
 
-    private fun encode(chapter: BackupChapter) = parser.encodeToByteArray(BackupChapter.serializer(), chapter)
+    private fun encode(issue: BackupIssue) = parser.encodeToByteArray(BackupIssue.serializer(), issue)
 
     @Serializable
-    private class PartialManga(
+    private class PartialSeries(
         @ProtoNumber(1) val source: Long,
         @ProtoNumber(2) val url: String,
-        @ProtoNumber(16) val chapters: List<BackupChapter> = emptyList(),
+        @ProtoNumber(16) val issues: List<BackupIssue> = emptyList(),
     )
 
     private fun backup() = Backup(
-        backupManga = listOf(
-            BackupManga(
+        backupSeries = listOf(
+            BackupSeries(
                 source = 1L,
-                url = "/manga/1",
+                url = "/series/1",
                 title = "First",
                 genre = listOf("Action", "Drama"),
-                chapters = listOf(
-                    BackupChapter(url = "/chapter/1", name = "Chapter 1", read = true, chapterNumber = 1f),
-                    BackupChapter(url = "/chapter/2", name = "Chapter 2", bookmark = true, lastPageRead = 4),
+                issues = listOf(
+                    BackupIssue(url = "/issue/1", name = "Issue 1", read = true, issueNumber = 1f),
+                    BackupIssue(url = "/issue/2", name = "Issue 2", bookmark = true, lastPageRead = 4),
                 ),
                 categories = listOf(0L, 1L),
-                history = listOf(BackupHistory(url = "/chapter/1", lastRead = 1_700_000_000_000L, readDuration = 60)),
+                history = listOf(BackupHistory(url = "/issue/1", lastRead = 1_700_000_000_000L, readDuration = 60)),
                 excludedScanlators = listOf("Group"),
             ),
-            BackupManga(source = 2L, url = "/manga/2", title = "Second", favorite = false),
-            BackupManga(
+            BackupSeries(source = 2L, url = "/series/2", title = "Second", favorite = false),
+            BackupSeries(
                 source = 1L,
-                url = "/manga/3",
+                url = "/series/3",
                 title = "Third",
                 description = "x".repeat(300),
-                chapters = List(200) { BackupChapter(url = "/chapter/3/$it", name = "Chapter $it") },
+                issues = List(200) { BackupIssue(url = "/issue/3/$it", name = "Issue $it") },
             ),
         ),
         backupCategories = listOf(

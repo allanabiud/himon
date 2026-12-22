@@ -17,7 +17,7 @@ class DownloadPreferences(
         true,
     )
 
-    val saveChaptersAsCBZ: Preference<Boolean> = preferenceStore.getBoolean("save_chapter_as_cbz", true)
+    val saveIssuesAsCBZ: Preference<Boolean> = preferenceStore.getBoolean("save_chapter_as_cbz", true)
 
     val autoDownloadWhileReading: Preference<Int> = preferenceStore.getInt("auto_download_while_reading", 0)
 
@@ -28,26 +28,26 @@ class DownloadPreferences(
         false,
     )
 
-    val removeBookmarkedChapters: Preference<Boolean> = preferenceStore.getBoolean("pref_remove_bookmarked", false)
+    val removeBookmarkedIssues: Preference<Boolean> = preferenceStore.getBoolean("pref_remove_bookmarked", false)
 
     val removeExcludeCategories: Preference<Set<String>> = preferenceStore.getStringSet(
         REMOVE_EXCLUDE_CATEGORIES_PREF_KEY,
         emptySet(),
     )
 
-    val downloadNewChapters: Preference<Boolean> = preferenceStore.getBoolean("download_new", false)
+    val downloadNewIssues: Preference<Boolean> = preferenceStore.getBoolean("download_new", false)
 
-    val downloadNewChapterCategories: Preference<Set<String>> = preferenceStore.getStringSet(
+    val downloadNewIssueCategories: Preference<Set<String>> = preferenceStore.getStringSet(
         DOWNLOAD_NEW_CATEGORIES_PREF_KEY,
         emptySet(),
     )
 
-    val downloadNewChapterCategoriesExclude: Preference<Set<String>> = preferenceStore.getStringSet(
+    val downloadNewIssueCategoriesExclude: Preference<Set<String>> = preferenceStore.getStringSet(
         DOWNLOAD_NEW_CATEGORIES_EXCLUDE_PREF_KEY,
         emptySet(),
     )
 
-    val downloadNewUnreadChaptersOnly: Preference<Boolean> = preferenceStore.getBoolean(
+    val downloadNewUnreadIssuesOnly: Preference<Boolean> = preferenceStore.getBoolean(
         "download_new_unread_chapters_only",
         false,
     )

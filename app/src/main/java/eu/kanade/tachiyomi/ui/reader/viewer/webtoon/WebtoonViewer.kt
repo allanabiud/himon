@@ -16,9 +16,9 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.WebtoonLayoutManager
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
-import eu.kanade.tachiyomi.ui.reader.model.ChapterTransition
+import eu.kanade.tachiyomi.ui.reader.model.IssueTransition
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
-import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
+import eu.kanade.tachiyomi.ui.reader.model.ViewerIssues
 import eu.kanade.tachiyomi.ui.reader.setting.GeneralSettings
 import eu.kanade.tachiyomi.ui.reader.viewer.LocalPageColorFilter
 import eu.kanade.tachiyomi.ui.reader.viewer.LongStripSettings
@@ -204,16 +204,16 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
     }
 
     /**
-     * Tells this viewer to set the given [chapters] as active.
+     * Tells this viewer to set the given [issues] as active.
      */
-    override fun setChapters(chapters: ViewerChapters) {
-        val forceTransition = general.alwaysShowChapterTransition || tracker.currentPage is ChapterTransition
-        adapter.setChapters(chapters, forceTransition)
+    override fun setIssues(issues: ViewerIssues) {
+        val forceTransition = general.alwaysShowIssueTransition || tracker.currentPage is IssueTransition
+        adapter.setIssues(issues, forceTransition)
 
         if (recycler.isGone) {
             logcat { "Recycler first layout" }
-            val pages = chapters.currChapter.pages ?: return
-            moveToPage(pages[min(chapters.currChapter.requestedPage, pages.lastIndex)])
+            val pages = issues.currIssue.pages ?: return
+            moveToPage(pages[min(issues.currIssue.requestedPage, pages.lastIndex)])
             recycler.isVisible = true
         }
     }

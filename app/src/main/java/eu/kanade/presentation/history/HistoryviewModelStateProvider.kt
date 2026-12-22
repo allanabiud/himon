@@ -5,7 +5,7 @@ import eu.kanade.tachiyomi.ui.history.HistoryViewModel
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import tachiyomi.domain.history.model.HistoryWithRelations
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.SeriesCover
 import kotlin.random.Random
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
@@ -93,16 +93,16 @@ class HistoryviewModelStateProvider : PreviewParameterProvider<HistoryViewModel.
                 historyBuilder(
                     HistoryWithRelations(
                         id = Random.nextLong(),
-                        chapterId = Random.nextLong(),
-                        mangaId = Random.nextLong(),
+                        issueId = Random.nextLong(),
+                        seriesId = Random.nextLong(),
                         title = "Test Title",
-                        chapterNumber = Random.nextDouble(),
+                        issueNumber = Random.nextDouble(),
                         readAt = Clock.System.now(),
                         readDuration = Random.nextLong(),
-                        coverData = MangaCover(
-                            mangaId = Random.nextLong(),
+                        coverData = SeriesCover(
+                            seriesId = Random.nextLong(),
                             sourceId = Random.nextLong(),
-                            isMangaFavorite = Random.nextBoolean(),
+                            isSeriesFavorite = Random.nextBoolean(),
                             url = "https://example.com/cover.png",
                             lastModified = Instant.fromEpochMilliseconds(Random.nextLong()),
                         ),

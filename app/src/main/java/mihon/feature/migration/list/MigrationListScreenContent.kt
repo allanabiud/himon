@@ -42,11 +42,11 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
-import eu.kanade.presentation.manga.components.MangaCover
-import eu.kanade.presentation.util.formatChapterNumber
+import eu.kanade.presentation.series.components.SeriesCover
+import eu.kanade.presentation.util.formatIssueNumber
 import eu.kanade.presentation.util.rememberResourceBitmapPainter
 import eu.kanade.tachiyomi.R
-import mihon.feature.migration.list.models.MigratingManga
+import mihon.feature.migration.list.models.MigratingSeries
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.ArrowForward
 import mihon.icons.materialsymbols.rounded.Check
@@ -55,7 +55,7 @@ import mihon.icons.materialsymbols.rounded.ContentCopy
 import mihon.icons.materialsymbols.rounded.CopyAll
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.MoreVert
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.Badge
 import tachiyomi.presentation.core.components.BadgeGroup
@@ -68,11 +68,11 @@ import tachiyomi.presentation.core.util.plus
 
 @Composable
 fun MigrationListScreenContent(
-    items: List<MigratingManga>,
+    items: List<MigratingSeries>,
     migrationComplete: Boolean,
     finishedCount: Int,
-    onItemClick: (Manga) -> Unit,
-    onSearchManually: (MigratingManga) -> Unit,
+    onItemClick: (Series) -> Unit,
+    onSearchManually: (MigratingSeries) -> Unit,
     onSkip: (Long) -> Unit,
     onMigrate: (Long) -> Unit,
     onCopy: (Long) -> Unit,
@@ -121,7 +121,7 @@ fun MigrationListScreenContent(
         },
     ) { contentPadding ->
         FastScrollLazyColumn(contentPadding = contentPadding + topSmallPaddingValues) {
-            items(items, key = { it.manga.id }) { item ->
+            items(items, key = { it.series.id }) { item ->
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -139,11 +139,11 @@ fun MigrationListScreenContent(
                             .weight(1f)
                             .align(Alignment.Top)
                             .fillMaxHeight(),
-                        manga = item.manga,
+                        series = item.series,
                         source = item.source,
-                        chapterCount = item.chapterCount,
-                        latestChapter = item.latestChapter,
-                        onClick = { onItemClick(item.manga) },
+                        issueCount = item.issueCount,
+                        latestIssue = item.latestIssue,
+                        onClick = { onItemClick(item.series) },
                     )
 
                     Icon(
@@ -166,9 +166,9 @@ fun MigrationListScreenContent(
                         modifier = Modifier.weight(0.2f),
                         result = result,
                         onSearchManually = { onSearchManually(item) },
-                        onSkip = { onSkip(item.manga.id) },
-                        onMigrate = { onMigrate(item.manga.id) },
-                        onCopy = { onCopy(item.manga.id) },
+                        onSkip = { onSkip(item.series.id) },
+                        onMigrate = { onMigrate(item.series.id) },
+                        onCopy = { onCopy(item.series.id) },
                     )
                 }
             }
@@ -179,10 +179,10 @@ fun MigrationListScreenContent(
 @Composable
 fun MigrationListItem(
     modifier: Modifier,
-    manga: Manga,
+    series: Series,
     source: String,
-    chapterCount: Int,
-    latestChapter: Double?,
+    issueCount: Int,
+    latestIssue: Double?,
     onClick: () -> Unit,
 ) {
     Column(
@@ -196,11 +196,11 @@ fun MigrationListItem(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(MangaCover.Book.ratio),
+                .aspectRatio(SeriesCover.Book.ratio),
         ) {
-            MangaCover.Book(
+            SeriesCover.Book(
                 modifier = Modifier.fillMaxWidth(),
-                data = manga,
+                data = series,
             )
             Box(
                 modifier = Modifier
@@ -219,13 +219,13 @@ fun MigrationListItem(
                 modifier = Modifier
                     .padding(8.dp)
                     .align(Alignment.BottomStart),
-                text = manga.title,
+                text = series.title,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2,
                 style = MaterialTheme.typography.labelMedium,
             )
             BadgeGroup(modifier = Modifier.padding(4.dp)) {
-                Badge(text = "$chapterCount")
+                Badge(text = "$issueCount")
             }
         }
 
@@ -240,13 +240,13 @@ fun MigrationListItem(
                 maxLines = 1,
                 style = MaterialTheme.typography.titleSmall,
             )
-            val formattedLatestChapters = remember(latestChapter) {
-                latestChapter?.let(::formatChapterNumber)
+            val formattedLatestIssues = remember(latestIssue) {
+                latestIssue?.let(::formatIssueNumber)
             }
             Text(
                 text = stringResource(
                     MR.strings.migrationListScreen_latestChapterLabel,
-                    formattedLatestChapters ?: stringResource(MR.strings.migrationListScreen_unknownLatestChapter),
+                    formattedLatestIssues ?: stringResource(MR.strings.migrationListScreen_unknownLatestChapter),
                 ),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,
@@ -259,23 +259,23 @@ fun MigrationListItem(
 @Composable
 fun MigrationListItemResult(
     modifier: Modifier,
-    result: MigratingManga.SearchResult,
-    onItemClick: (Manga) -> Unit,
+    result: MigratingSeries.SearchResult,
+    onItemClick: (Series) -> Unit,
 ) {
     Box(modifier.height(IntrinsicSize.Min)) {
         when (result) {
-            MigratingManga.SearchResult.Searching -> {
+            MigratingSeries.SearchResult.Searching -> {
                 Box(
                     modifier = Modifier
                         .widthIn(max = 150.dp)
                         .fillMaxSize()
-                        .aspectRatio(MangaCover.Book.ratio),
+                        .aspectRatio(SeriesCover.Book.ratio),
                     contentAlignment = Alignment.Center,
                 ) {
                     CircularProgressIndicator()
                 }
             }
-            MigratingManga.SearchResult.NotFound -> {
+            MigratingSeries.SearchResult.NotFound -> {
                 Column(
                     Modifier
                         .widthIn(max = 150.dp)
@@ -287,7 +287,7 @@ fun MigrationListItemResult(
                         contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .aspectRatio(MangaCover.Book.ratio)
+                            .aspectRatio(SeriesCover.Book.ratio)
                             .clip(MaterialTheme.shapes.extraSmall),
                         contentScale = ContentScale.Crop,
                     )
@@ -298,14 +298,14 @@ fun MigrationListItemResult(
                     )
                 }
             }
-            is MigratingManga.SearchResult.Success -> {
+            is MigratingSeries.SearchResult.Success -> {
                 MigrationListItem(
                     modifier = Modifier.fillMaxSize(),
-                    manga = result.manga,
+                    series = result.series,
                     source = result.source,
-                    chapterCount = result.chapterCount,
-                    latestChapter = result.latestChapter,
-                    onClick = { onItemClick(result.manga) },
+                    issueCount = result.issueCount,
+                    latestIssue = result.latestIssue,
+                    onClick = { onItemClick(result.series) },
                 )
             }
         }
@@ -315,7 +315,7 @@ fun MigrationListItemResult(
 @Composable
 private fun MigrationListItemAction(
     modifier: Modifier,
-    result: MigratingManga.SearchResult,
+    result: MigratingSeries.SearchResult,
     onSearchManually: () -> Unit,
     onSkip: () -> Unit,
     onMigrate: () -> Unit,
@@ -325,7 +325,7 @@ private fun MigrationListItemAction(
     val closeMenu = { menuExpanded = false }
     Box(modifier) {
         when (result) {
-            MigratingManga.SearchResult.Searching -> {
+            MigratingSeries.SearchResult.Searching -> {
                 IconButton(onClick = onSkip) {
                     Icon(
                         imageVector = MaterialSymbols.Rounded.Close,
@@ -333,7 +333,7 @@ private fun MigrationListItemAction(
                     )
                 }
             }
-            MigratingManga.SearchResult.NotFound, is MigratingManga.SearchResult.Success -> {
+            MigratingSeries.SearchResult.NotFound, is MigratingSeries.SearchResult.Success -> {
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = MaterialSymbols.Rounded.MoreVert,
@@ -359,7 +359,7 @@ private fun MigrationListItemAction(
                             onSkip()
                         },
                     )
-                    if (result is MigratingManga.SearchResult.Success) {
+                    if (result is MigratingSeries.SearchResult.Success) {
                         DropdownMenuItem(
                             text = { Text(stringResource(MR.strings.migrationListScreen_migrateNowActionLabel)) },
                             onClick = {

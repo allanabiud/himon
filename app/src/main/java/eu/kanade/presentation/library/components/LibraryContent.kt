@@ -21,7 +21,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.model.LibraryDisplayMode
-import tachiyomi.domain.library.model.LibraryManga
+import tachiyomi.domain.library.model.LibrarySeries
 import tachiyomi.presentation.core.components.material.PullRefresh
 import kotlin.time.Duration.Companion.seconds
 
@@ -35,10 +35,10 @@ fun LibraryContent(
     hasActiveFilters: Boolean,
     showPageTabs: Boolean,
     onChangeCurrentPage: (Int) -> Unit,
-    onClickManga: (Long) -> Unit,
-    onContinueReadingClicked: ((LibraryManga) -> Unit)?,
-    onToggleSelection: (Category, LibraryManga) -> Unit,
-    onToggleRangeSelection: (Category, LibraryManga) -> Unit,
+    onClickSeries: (Long) -> Unit,
+    onContinueReadingClicked: ((LibrarySeries) -> Unit)?,
+    onToggleSelection: (Category, LibrarySeries) -> Unit,
+    onToggleRangeSelection: (Category, LibrarySeries) -> Unit,
     onRefresh: suspend () -> Boolean,
     onGlobalSearchClicked: () -> Unit,
     getItemCountForCategory: (Category) -> Int?,
@@ -100,14 +100,14 @@ fun LibraryContent(
                 getDisplayMode = getDisplayMode,
                 getColumnsForOrientation = getColumnsForOrientation,
                 getItemsForCategory = getItemsForCategory,
-                onClickManga = { category, manga ->
+                onClickSeries = { category, series ->
                     if (selection.isNotEmpty()) {
-                        onToggleSelection(category, manga)
+                        onToggleSelection(category, series)
                     } else {
-                        onClickManga(manga.manga.id)
+                        onClickSeries(series.series.id)
                     }
                 },
-                onLongClickManga = onToggleRangeSelection,
+                onLongClickSeries = onToggleRangeSelection,
                 onClickContinueReading = onContinueReadingClicked,
             )
         }

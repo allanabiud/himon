@@ -65,7 +65,7 @@ import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.storage.displayablePath
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.backup.service.BackupPreferences
-import tachiyomi.domain.manga.model.Manga
+import tachiyomi.domain.series.model.Series
 import tachiyomi.domain.storage.service.StoragePreferences
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.TextButton
@@ -285,10 +285,10 @@ data object SettingsDataScreen : SearchableSettings {
         val scope = rememberCoroutineScope()
         val libraryPreferences = remember { context.appGraph.libraryPreferences }
 
-        val chapterCache = remember { context.appGraph.chapterCache }
+        val issueCache = remember { context.appGraph.issueCache }
         var cacheReadableSizeSema by remember { mutableIntStateOf(0) }
         val cacheReadableSize by produceState("", cacheReadableSizeSema) {
-            value = chapterCache.readableSize()
+            value = issueCache.readableSize()
         }
 
         return Preference.PreferenceGroup(
@@ -312,7 +312,7 @@ data object SettingsDataScreen : SearchableSettings {
                     onClick = {
                         scope.launch {
                             try {
-                                val deletedFiles = chapterCache.clear()
+                                val deletedFiles = issueCache.clear()
                                 context.toast(context.stringResource(MR.strings.cache_deleted, deletedFiles))
                                 cacheReadableSizeSema++
                             } catch (e: Exception) {
@@ -324,7 +324,7 @@ data object SettingsDataScreen : SearchableSettings {
                     },
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = libraryPreferences.autoClearChapterCache,
+                    preference = libraryPreferences.autoClearIssueCache,
                     title = stringResource(MR.strings.pref_auto_clear_chapter_cache),
                 ),
             ),
@@ -347,7 +347,7 @@ data object SettingsDataScreen : SearchableSettings {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val getFavorites = remember { context.appGraph.getFavorites }
-        var favorites by remember { mutableStateOf<List<Manga>>(emptyList()) }
+        var favorites by remember { mutableStateOf<List<Series>>(emptyList()) }
         LaunchedEffect(Unit) {
             favorites = getFavorites.await()
         }

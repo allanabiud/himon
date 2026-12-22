@@ -6,20 +6,20 @@ import app.himon.source.model.SeriesPage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import tachiyomi.domain.manga.interactor.NetworkToLocalManga
-import tachiyomi.domain.manga.model.Manga
-import tachiyomi.domain.source.model.toManga
+import tachiyomi.domain.series.interactor.NetworkToLocalSeries
+import tachiyomi.domain.series.model.Series
+import tachiyomi.domain.source.model.toSeries
 import tachiyomi.domain.source.repository.SourcePagingSource
 
 class RemotePagingSource(
     private val source: suspend () -> Source,
-    private val networkToLocalManga: NetworkToLocalManga,
+    private val networkToLocalSeries: NetworkToLocalSeries,
     private val loadPage: suspend (Source, Int) -> SeriesPage,
 ) : SourcePagingSource() {
 
-    private val seenManga = hashSetOf<String>()
+    private val seenSeries = hashSetOf<String>()
 
-    override suspend fun load(params: LoadParams<Long>): LoadResult<Long, Manga> {
+    override suspend fun load(params: LoadParams<Long>): LoadResult<Long, Series> {
         val page = params.key ?: 1
 
         return try {
@@ -30,13 +30,13 @@ class RemotePagingSource(
                     ?: throw NoResultsException()
             }
 
-            val manga = seriesPage.series
-                .map { it.toManga(source.id) }
-                .filter { seenManga.add(it.url) }
-                .let { networkToLocalManga(it) }
+            val series = seriesPage.series
+                .map { it.toSeries(source.id) }
+                .filter { seenSeries.add(it.url) }
+                .let { networkToLocalSeries(it) }
 
             LoadResult.Page(
-                data = manga,
+                data = series,
                 prevKey = null,
                 nextKey = if (seriesPage.hasNextPage) page + 1 else null,
             )
@@ -47,7 +47,7 @@ class RemotePagingSource(
         }
     }
 
-    override fun getRefreshKey(state: PagingState<Long, Manga>): Long? {
+    override fun getRefreshKey(state: PagingState<Long, Series>): Long? {
         return state.anchorPosition?.let { anchorPosition ->
             val anchorPage = state.closestPageToPosition(anchorPosition)
             anchorPage?.prevKey ?: anchorPage?.nextKey

@@ -2,46 +2,46 @@ package tachiyomi.data.history
 
 import tachiyomi.domain.history.model.History
 import tachiyomi.domain.history.model.HistoryWithRelations
-import tachiyomi.domain.manga.model.MangaCover
+import tachiyomi.domain.series.model.SeriesCover
 import kotlin.time.Instant
 
 object HistoryMapper {
     fun mapHistory(
         id: Long,
-        chapterId: Long,
+        issueId: Long,
         readAt: Instant?,
         readDuration: Long,
     ): History = History(
         id = id,
-        chapterId = chapterId,
+        issueId = issueId,
         readAt = readAt,
         readDuration = readDuration,
     )
 
     fun mapHistoryWithRelations(
         historyId: Long,
-        mangaId: Long,
-        chapterId: Long,
+        seriesId: Long,
+        issueId: Long,
         title: String,
         thumbnailUrl: String?,
         sourceId: Long,
         isFavorite: Boolean,
         coverLastModified: Instant?,
-        chapterNumber: Double,
+        issueNumber: Double,
         readAt: Instant?,
         readDuration: Long,
     ): HistoryWithRelations = HistoryWithRelations(
         id = historyId,
-        chapterId = chapterId,
-        mangaId = mangaId,
+        issueId = issueId,
+        seriesId = seriesId,
         title = title,
-        chapterNumber = chapterNumber,
+        issueNumber = issueNumber,
         readAt = readAt,
         readDuration = readDuration,
-        coverData = MangaCover(
-            mangaId = mangaId,
+        coverData = SeriesCover(
+            seriesId = seriesId,
             sourceId = sourceId,
-            isMangaFavorite = isFavorite,
+            isSeriesFavorite = isFavorite,
             url = thumbnailUrl,
             lastModified = coverLastModified,
         ),
