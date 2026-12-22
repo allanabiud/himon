@@ -14,8 +14,8 @@ import mihon.icons.materialsymbols.automirroredrounded.Label
 import mihon.icons.materialsymbols.rounded.CloudOff
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Eyeglasses2
-import mihon.icons.materialsymbols.rounded.NewReleases
 import mihon.icons.materialsymbols.rounded.QueryStats
+import mihon.icons.materialsymbols.rounded.ReleaseAlert
 import mihon.icons.materialsymbols.rounded.Settings
 import tachiyomi.core.common.Constants
 import tachiyomi.i18n.MR
@@ -80,7 +80,7 @@ fun MoreScreen(
                     } else {
                         null
                     },
-                    icon = MaterialSymbols.Rounded.NewReleases,
+                    icon = MaterialSymbols.Rounded.ReleaseAlert,
                     onPreferenceClick = onClickUpdates,
                 )
             }
