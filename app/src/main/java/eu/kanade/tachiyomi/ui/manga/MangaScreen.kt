@@ -147,7 +147,7 @@ fun MangaScreen(
         onDownloadActionClicked = viewModel::runDownloadAction.takeIf { !successState.source.isLocalOrStub() },
         onEditCategoryClicked = viewModel::showChangeCategoryDialog.takeIf { successState.manga.favorite },
         onEditFetchIntervalClicked = viewModel::showSetFetchIntervalDialog.takeIf {
-            successState.manga.favorite
+            successState.manga.favorite && viewModel.isUpdateIntervalEnabled
         },
         onMigrateClicked = {
             navigator.push(MigrationConfigRoute(successState.manga.id))
