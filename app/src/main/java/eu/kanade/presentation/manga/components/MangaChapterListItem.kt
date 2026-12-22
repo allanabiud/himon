@@ -47,6 +47,7 @@ import tachiyomi.presentation.core.util.selectedBackground
 
 @Composable
 fun MangaChapterListItem(
+    cover: @Composable () -> Unit,
     title: String,
     date: String?,
     readProgress: String?,
@@ -96,10 +97,14 @@ fun MangaChapterListItem(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
-                .padding(start = 16.dp, top = 12.dp, end = 8.dp, bottom = 12.dp),
+                .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            cover()
             Column(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .padding(start = 12.dp)
+                    .weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Row(
