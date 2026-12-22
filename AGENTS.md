@@ -1,6 +1,7 @@
 # Himon
 
-A fork of Mihon (itself a fork of Tachiyomi) reworked for comics rather than manga.
+A comic reader based on Mihon (itself a fork of Tachiyomi). It's made for comics first and works with manga too. It's a
+standalone app that doesn't follow Mihon's changes.
 
 ## Direction
 
@@ -8,11 +9,10 @@ A fork of Mihon (itself a fork of Tachiyomi) reworked for comics rather than man
   belong in extensions.
 - Keep existing extensions working: don't rename or break `SManga`, `SChapter` or anything else in `source-api`.
   New capabilities there are optional for extensions to implement.
-- User-visible English text says "issue" and "series", not "chapter" and "manga". Code identifiers and string keys
-  keep their upstream names.
+- In the code, `Manga` means any series and `Chapter` any issue, whether it's a comic or a manga. User-visible English
+  text says "series" and "issue".
 - Older Himon and Mihon backups must stay restorable: never reuse or renumber a protobuf field.
-- Database migrations are append-only. Prefer leaving an unused table over adding a migration that could collide
-  with Mihon's next one.
+- Database migrations are append-only.
 
 ## Code
 
