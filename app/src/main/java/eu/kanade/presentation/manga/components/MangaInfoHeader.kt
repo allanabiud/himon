@@ -84,10 +84,8 @@ import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.DoneAll
 import mihon.icons.materialsymbols.rounded.EditNote
 import mihon.icons.materialsymbols.rounded.Favorite
-import mihon.icons.materialsymbols.rounded.Person
 import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.materialsymbols.rounded.Schedule
-import mihon.icons.materialsymbols.roundedfilled.Brush
 import mihon.icons.materialsymbols.roundedfilled.Favorite
 import mihon.icons.materialsymbols.roundedfilled.Pause
 import mihon.icons.materialsymbols.roundedfilled.Warning
@@ -431,41 +429,7 @@ private fun ColumnScope.MangaContentInfo(
 
     Spacer(modifier = Modifier.height(2.dp))
 
-    Row(
-        modifier = Modifier.secondaryItemAlpha(),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = MaterialSymbols.Rounded.Person,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-        )
-        if (author.isNullOrBlank()) {
-            Text(
-                text = stringResource(MR.strings.unknown_author),
-                style = MaterialTheme.typography.titleSmall,
-                textAlign = textAlign,
-            )
-        } else {
-            CreatorNames(names = author, doSearch = doSearch, textAlign = textAlign)
-        }
-    }
-
-    if (!artist.isNullOrBlank() && author != artist) {
-        Row(
-            modifier = Modifier.secondaryItemAlpha(),
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = MaterialSymbols.RoundedFilled.Brush,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-            CreatorNames(names = artist, doSearch = doSearch, textAlign = textAlign)
-        }
-    }
+    SeriesCredits(author = author, artist = artist, onClick = { doSearch(it, true) }, textAlign = textAlign)
 
     Spacer(modifier = Modifier.height(2.dp))
 
@@ -526,37 +490,6 @@ private fun ColumnScope.MangaContentInfo(
                 },
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,
-            )
-        }
-    }
-}
-
-/**
- * Sources give all names as one text, which finds nothing when searched as a whole.
- */
-@Composable
-private fun CreatorNames(
-    names: String,
-    doSearch: (query: String, global: Boolean) -> Unit,
-    textAlign: TextAlign?,
-) {
-    val context = LocalContext.current
-    val creators = remember(names) { names.split(',').map { it.trim() }.filter { it.isNotEmpty() } }
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.padding.extraSmall,
-            alignment = if (textAlign == TextAlign.Center) Alignment.CenterHorizontally else Alignment.Start,
-        ),
-    ) {
-        creators.forEachIndexed { index, creator ->
-            Text(
-                text = if (index < creators.lastIndex) "$creator," else creator,
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.clickableNoIndication(
-                    onLongClick = { context.copyToClipboard(creator, creator) },
-                    onClick = { doSearch(creator, true) },
-                ),
-                textAlign = textAlign,
             )
         }
     }

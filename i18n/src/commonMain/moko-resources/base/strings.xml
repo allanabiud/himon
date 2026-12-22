@@ -736,6 +736,12 @@
     <string name="unknown_author">Unknown author</string>
     <string name="author">Author</string>
     <string name="artist">Artist</string>
+    <string name="creators_written_by">Written by</string>
+    <string name="creators_drawn_by">Drawn by</string>
+    <string name="creators_written_and_drawn_by">Written and drawn by</string>
+    <string name="creators_more">+%1$d</string>
+    <string name="creators_writers">Writers</string>
+    <string name="creators_artists">Artists</string>
     <!-- reserved for #6163 -->
     <string name="licensed">Licensed</string>
     <string name="publishing_finished">Publishing finished</string>
