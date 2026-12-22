@@ -10,6 +10,34 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [v0.1.0] - Unreleased
+The first version of Himon, based on Mihon v0.21.3 and the unreleased changes listed below it.
+
+### Added
+- Show issues with their own covers, in a list or a cover grid
+- Add settings for the covers per row in the cover grid and for loading issue covers only on Wi-Fi
+- Let extensions sync reading progress with their server and link to issue covers
+
+### Changed
+- Rename the app to Himon, with its own icon
+- Say "issue" and "series" instead of "chapter" and "manga"
+- Show issues in a cover grid, sorted by issue number from the first, by default
+- Read from left to right by default
+- Update every series that isn't completed by default, without waiting for its predicted release
+- Show the predicted release time only when predicting it is enabled
+- List each source once, pinned ones first, instead of in sections
+- Move History to the library toolbar and Updates to More
+- Keep Data and storage and About only in Settings
+
+### Removed
+- Remove the built-in trackers, which are left to extensions
+- Remove Mihon's donation prompts
+
+### Fixed
+- Fix years in file names being taken as issue numbers
+
+# Mihon's changelog
+
 ## [Unreleased]
 ### Added
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))
