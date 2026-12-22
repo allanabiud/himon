@@ -186,6 +186,8 @@ class MangaViewModel(
         states.filterKeys { it in queuedChapterIds }
     }
 
+    val issueGridColumns = libraryPreferences.issueGridColumns
+
     private val hideMissingChapters = libraryPreferences.hideMissingChapters.get()
 
     private var hasPromptedToAddBefore = false

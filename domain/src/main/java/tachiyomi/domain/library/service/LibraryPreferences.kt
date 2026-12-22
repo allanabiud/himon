@@ -177,6 +177,9 @@ class LibraryPreferences(
         Manga.ISSUE_LAYOUT_LIST,
     )
 
+    /** 0 fits as many as the screen has room for. */
+    val issueGridColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
+
     val sortChapterByAscendingOrDescending: Preference<Long> = preferenceStore.getLong(
         "default_chapter_sort_by_ascending_or_descending",
         Manga.CHAPTER_SORT_ASC,

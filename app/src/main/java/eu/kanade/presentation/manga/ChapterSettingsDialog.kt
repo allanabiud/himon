@@ -54,6 +54,9 @@ fun ChapterSettingsDialog(
     onSortModeChanged: (Long) -> Unit,
     onDisplayModeChanged: (Long) -> Unit,
     onIssueLayoutChanged: (Long) -> Unit,
+    issueGridColumns: Int,
+    issueGridColumnChoices: IntRange,
+    onIssueGridColumnsChanged: (Int) -> Unit,
     onSetAsDefault: (applyToExistingManga: Boolean) -> Unit,
     onResetToDefault: () -> Unit,
 ) {
@@ -121,6 +124,9 @@ fun ChapterSettingsDialog(
                         onItemSelected = onDisplayModeChanged,
                         issueLayout = manga?.issueLayout ?: Manga.ISSUE_LAYOUT_LIST,
                         onIssueLayoutSelected = onIssueLayoutChanged,
+                        gridColumns = issueGridColumns,
+                        gridColumnChoices = issueGridColumnChoices,
+                        onGridColumnsSelected = onIssueGridColumnsChanged,
                     )
                 }
             }
@@ -215,6 +221,9 @@ private fun ColumnScope.DisplayPage(
     onItemSelected: (Long) -> Unit,
     issueLayout: Long,
     onIssueLayoutSelected: (Long) -> Unit,
+    gridColumns: Int,
+    gridColumnChoices: IntRange,
+    onGridColumnsSelected: (Int) -> Unit,
 ) {
     SettingsChipRow(MR.strings.action_display_mode) {
         listOf(
@@ -226,6 +235,17 @@ private fun ColumnScope.DisplayPage(
                 onClick = { onIssueLayoutSelected(layout) },
                 label = { Text(stringResource(titleRes)) },
             )
+        }
+    }
+    if (issueLayout == Manga.ISSUE_LAYOUT_GRID) {
+        SettingsChipRow(MR.strings.pref_library_columns) {
+            (listOf(0) + gridColumnChoices).map { columns ->
+                FilterChip(
+                    selected = gridColumns.coerceAtMost(gridColumnChoices.last) == columns,
+                    onClick = { onGridColumnsSelected(columns) },
+                    label = { Text(if (columns > 0) "$columns" else stringResource(MR.strings.label_auto)) },
+                )
+            }
         }
     }
     listOf(

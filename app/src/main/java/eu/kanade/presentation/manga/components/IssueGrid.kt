@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -34,8 +35,18 @@ import tachiyomi.presentation.core.util.selectedBackground
 
 private val IssueGridMinCellWidth = 116.dp
 private const val READ_COVER_ALPHA = 0.5f
+private const val DOWNLOAD_BACKGROUND_ALPHA = 0.8f
 
-internal fun issueGridColumns(width: Dp): Int = (width / IssueGridMinCellWidth).toInt().coerceAtLeast(2)
+private const val ISSUE_GRID_MIN_COLUMNS = 2
+private const val ISSUE_GRID_MAX_COLUMNS = 4
+private const val ISSUE_GRID_MAX_COLUMNS_TABLET = 5
+
+internal fun issueGridColumnChoices(isTabletUi: Boolean): IntRange =
+    ISSUE_GRID_MIN_COLUMNS..(if (isTabletUi) ISSUE_GRID_MAX_COLUMNS_TABLET else ISSUE_GRID_MAX_COLUMNS)
+
+internal fun issueGridColumns(width: Dp): Int = (width / IssueGridMinCellWidth).toInt().coerceAtLeast(
+    ISSUE_GRID_MIN_COLUMNS,
+)
 
 /**
  * Splits the list into rows of up to [columns] issues, with each missing issues divider on a row of its own.
@@ -124,49 +135,51 @@ fun IssueGridItem(
                     )
                 }
             }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(vertical = 4.dp),
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+            if (onDownloadClick != null) {
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(4.dp),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = DOWNLOAD_BACKGROUND_ALPHA),
                 ) {
-                    if (!read) {
-                        Icon(
-                            imageVector = MaterialSymbols.RoundedFilled.Circle,
-                            contentDescription = stringResource(MR.strings.unread),
-                            modifier = Modifier.size(8.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.labelMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        color = LocalContentColor.current.copy(alpha = if (read) DISABLED_ALPHA else 1f),
-                    )
-                }
-                if (readProgress != null) {
-                    Text(
-                        text = readProgress,
-                        style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        color = LocalContentColor.current.copy(alpha = DISABLED_ALPHA),
+                    ChapterDownloadIndicator(
+                        enabled = downloadIndicatorEnabled,
+                        downloadStateProvider = downloadStateProvider,
+                        downloadProgressProvider = downloadProgressProvider,
+                        onClick = onDownloadClick,
                     )
                 }
             }
-            if (onDownloadClick != null) {
-                ChapterDownloadIndicator(
-                    enabled = downloadIndicatorEnabled,
-                    downloadStateProvider = downloadStateProvider,
-                    downloadProgressProvider = downloadProgressProvider,
-                    onClick = onDownloadClick,
+        }
+        Column(modifier = Modifier.padding(vertical = 4.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (!read) {
+                    Icon(
+                        imageVector = MaterialSymbols.RoundedFilled.Circle,
+                        contentDescription = stringResource(MR.strings.unread),
+                        modifier = Modifier.size(8.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = LocalContentColor.current.copy(alpha = if (read) DISABLED_ALPHA else 1f),
+                )
+            }
+            if (readProgress != null) {
+                Text(
+                    text = readProgress,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = LocalContentColor.current.copy(alpha = DISABLED_ALPHA),
                 )
             }
         }

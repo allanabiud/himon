@@ -60,6 +60,7 @@ import eu.kanade.presentation.manga.components.MangaChapterListItem
 import eu.kanade.presentation.manga.components.MangaInfoBox
 import eu.kanade.presentation.manga.components.MangaToolbar
 import eu.kanade.presentation.manga.components.MissingChapterCountListItem
+import eu.kanade.presentation.manga.components.issueGridColumnChoices
 import eu.kanade.presentation.manga.components.issueGridColumns
 import eu.kanade.presentation.manga.components.toIssueGridRows
 import eu.kanade.presentation.util.formatChapterNumber
@@ -90,6 +91,7 @@ fun MangaScreen(
     snackbarHostState: SnackbarHostState,
     nextUpdate: Instant?,
     isTabletUi: Boolean,
+    issueGridColumns: Int,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
     chapterSwipeEndAction: LibraryPreferences.ChapterSwipeAction,
     navigateUp: () -> Unit,
@@ -140,9 +142,13 @@ fun MangaScreen(
         }
     }
 
+    val preferredIssueColumns = issueGridColumns.takeIf { it > 0 }
+        ?.coerceAtMost(issueGridColumnChoices(isTabletUi).last)
+
     if (!isTabletUi) {
         MangaScreenSmallImpl(
             state = state,
+            preferredIssueColumns = preferredIssueColumns,
             snackbarHostState = snackbarHostState,
             nextUpdate = nextUpdate,
             chapterSwipeStartAction = chapterSwipeStartAction,
@@ -179,6 +185,7 @@ fun MangaScreen(
     } else {
         MangaScreenLargeImpl(
             state = state,
+            preferredIssueColumns = preferredIssueColumns,
             snackbarHostState = snackbarHostState,
             chapterSwipeStartAction = chapterSwipeStartAction,
             chapterSwipeEndAction = chapterSwipeEndAction,
@@ -218,6 +225,7 @@ fun MangaScreen(
 @Composable
 private fun MangaScreenSmallImpl(
     state: MangaViewModel.State.Success,
+    preferredIssueColumns: Int?,
     snackbarHostState: SnackbarHostState,
     nextUpdate: Instant?,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
@@ -266,7 +274,8 @@ private fun MangaScreenSmallImpl(
 ) {
     val density = LocalDensity.current
     val chapterListState = rememberLazyListState()
-    var issueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    var fittingIssueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueColumns = preferredIssueColumns ?: fittingIssueColumns
     val issueRows = remember(state.chapterListItems, issueColumns) {
         state.chapterListItems.toIssueGridRows(issueColumns)
     }
@@ -367,7 +376,9 @@ private fun MangaScreenSmallImpl(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .onSizeChanged { issueColumns = issueGridColumns(with(density) { it.width.toDp() }) },
+                        .onSizeChanged {
+                            fittingIssueColumns = issueGridColumns(with(density) { it.width.toDp() })
+                        },
                     state = chapterListState,
                     contentPadding = PaddingValues(
                         start = contentPadding.calculateStartPadding(layoutDirection),
@@ -457,6 +468,7 @@ private fun MangaScreenSmallImpl(
 @Composable
 fun MangaScreenLargeImpl(
     state: MangaViewModel.State.Success,
+    preferredIssueColumns: Int?,
     snackbarHostState: SnackbarHostState,
     nextUpdate: Instant?,
     chapterSwipeStartAction: LibraryPreferences.ChapterSwipeAction,
@@ -518,7 +530,8 @@ fun MangaScreenLargeImpl(
     var topBarHeight by remember { mutableIntStateOf(0) }
 
     val chapterListState = rememberLazyListState()
-    var issueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    var fittingIssueColumns by remember { mutableIntStateOf(DEFAULT_ISSUE_COLUMNS) }
+    val issueColumns = preferredIssueColumns ?: fittingIssueColumns
     val issueRows = remember(state.chapterListItems, issueColumns) {
         state.chapterListItems.toIssueGridRows(issueColumns)
     }
@@ -646,7 +659,9 @@ fun MangaScreenLargeImpl(
                         LazyColumn(
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .onSizeChanged { issueColumns = issueGridColumns(with(density) { it.width.toDp() }) },
+                                .onSizeChanged {
+                                    fittingIssueColumns = issueGridColumns(with(density) { it.width.toDp() })
+                                },
                             state = chapterListState,
                             contentPadding = PaddingValues(
                                 top = contentPadding.calculateTopPadding(),
