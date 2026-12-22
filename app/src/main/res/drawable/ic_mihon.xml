@@ -3,8 +3,22 @@
     android:height="256dp"
     android:viewportWidth="60"
     android:viewportHeight="60">
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M25.22,49.64L13.5,57.5L12.32,44.50A27.5,23.5 0 1 1 25.22,49.64ZM14.40,11.50L25.50,15.40L25.50,22.60L34.50,22.60L34.50,15.40L45.60,11.50L44.68,26.80L34.50,30.40L34.50,30.40L25.50,30.40L25.50,37.60L16.20,41.50ZM34.50,34.00L44.47,30.40L43.80,41.50L34.50,37.60Z" />
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="30"
+        android:translateY="30">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-52,-50L-15,-37L-15,-13L15,-13L15,-37L52,-50L48.94,1L15,13L-15,13L-15,37L-46,50Z"
+            android:strokeWidth="3"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M15,25L48.22,13L46,50L15,37Z"
+            android:strokeWidth="3"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>
