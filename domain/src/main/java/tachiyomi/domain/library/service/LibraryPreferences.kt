@@ -174,7 +174,7 @@ class LibraryPreferences(
 
     val issueLayout: Preference<Long> = preferenceStore.getLong(
         "default_issue_layout",
-        Manga.ISSUE_LAYOUT_LIST,
+        Manga.ISSUE_LAYOUT_GRID,
     )
 
     /** 0 fits as many as the screen has room for. */
