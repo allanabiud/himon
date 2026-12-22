@@ -28,6 +28,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - List each source once, pinned ones first, instead of in sections
 - Move History to the library toolbar and Updates to More
 - Keep Data and storage and About only in Settings
+- Say which order the selected sort option gives, like "First to last"
 
 ### Removed
 - Remove the built-in trackers, which are left to extensions

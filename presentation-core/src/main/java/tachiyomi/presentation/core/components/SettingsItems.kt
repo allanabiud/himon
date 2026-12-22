@@ -87,7 +87,12 @@ fun HeadingItem(text: String) {
 }
 
 @Composable
-fun SortItem(label: String, sortDescending: Boolean?, onClick: () -> Unit) {
+fun SortItem(
+    label: String,
+    sortDescending: Boolean?,
+    onClick: () -> Unit,
+    orderDescription: String? = null,
+) {
     val arrowIcon = when (sortDescending) {
         true -> MaterialSymbols.Rounded.ArrowDownward
         false -> MaterialSymbols.Rounded.ArrowUpward
@@ -98,13 +103,20 @@ fun SortItem(label: String, sortDescending: Boolean?, onClick: () -> Unit) {
         label = label,
         icon = arrowIcon,
         onClick = onClick,
+        description = orderDescription,
     )
 }
 
 @Composable
-fun BaseSortItem(label: String, icon: ImageVector?, onClick: () -> Unit) {
+fun BaseSortItem(
+    label: String,
+    icon: ImageVector?,
+    onClick: () -> Unit,
+    description: String? = null,
+) {
     BaseSettingsItem(
         label = label,
+        description = description,
         widget = {
             if (icon != null) {
                 Icon(
@@ -422,6 +434,7 @@ private fun BaseSettingsItem(
     label: String,
     widget: @Composable RowScope.() -> Unit,
     onClick: () -> Unit,
+    description: String? = null,
 ) {
     Row(
         modifier = Modifier
@@ -435,9 +448,18 @@ private fun BaseSettingsItem(
         horizontalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         widget(this)
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (description != null) {
+                Text(
+                    text = description,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
     }
 }

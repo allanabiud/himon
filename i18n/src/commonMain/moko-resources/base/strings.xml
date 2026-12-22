@@ -68,6 +68,16 @@
     <string name="action_sort_date_added">Date added</string>
     <string name="action_sort_tracker_score">Tracker score</string>
     <string name="action_sort_random">Random</string>
+    <string name="sort_order_a_to_z">A to Z</string>
+    <string name="sort_order_z_to_a">Z to A</string>
+    <string name="sort_order_first_to_last">First to last</string>
+    <string name="sort_order_last_to_first">Last to first</string>
+    <string name="sort_order_oldest_first">Oldest first</string>
+    <string name="sort_order_newest_first">Newest first</string>
+    <string name="sort_order_fewest_first">Fewest first</string>
+    <string name="sort_order_most_first">Most first</string>
+    <string name="sort_order_source">Same order as the source</string>
+    <string name="sort_order_source_reversed">Reverse order of the source</string>
     <string name="action_search">Search</string>
     <string name="action_search_hint">Search…</string>
     <string name="action_search_settings">Search settings</string>

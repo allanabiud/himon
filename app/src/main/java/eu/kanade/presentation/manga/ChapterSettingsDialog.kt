@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dev.icerock.moko.resources.StringResource
 import eu.kanade.domain.manga.model.downloadedFilter
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
@@ -207,12 +208,27 @@ private fun ColumnScope.SortPage(
         MR.strings.sort_by_upload_date to Manga.CHAPTER_SORTING_UPLOAD_DATE,
         MR.strings.action_sort_alpha to Manga.CHAPTER_SORTING_ALPHABET,
     ).map { (titleRes, mode) ->
+        val isSelected = sortingMode == mode
         SortItem(
             label = stringResource(titleRes),
-            sortDescending = sortDescending.takeIf { sortingMode == mode },
+            sortDescending = sortDescending.takeIf { isSelected },
             onClick = { onItemSelected(mode) },
+            orderDescription = if (isSelected) stringResource(sortOrderDescription(mode, sortDescending)) else null,
         )
     }
+}
+
+private fun sortOrderDescription(sortingMode: Long, descending: Boolean): StringResource = when (sortingMode) {
+    Manga.CHAPTER_SORTING_NUMBER ->
+        if (descending) MR.strings.sort_order_last_to_first else MR.strings.sort_order_first_to_last
+    // Descending is the order the source lists issues in, which is usually from the newest
+    Manga.CHAPTER_SORTING_SOURCE ->
+        if (descending) MR.strings.sort_order_source else MR.strings.sort_order_source_reversed
+    Manga.CHAPTER_SORTING_UPLOAD_DATE ->
+        if (descending) MR.strings.sort_order_newest_first else MR.strings.sort_order_oldest_first
+    Manga.CHAPTER_SORTING_ALPHABET ->
+        if (descending) MR.strings.sort_order_z_to_a else MR.strings.sort_order_a_to_z
+    else -> error("Invalid chapter sorting method: $sortingMode")
 }
 
 @Composable

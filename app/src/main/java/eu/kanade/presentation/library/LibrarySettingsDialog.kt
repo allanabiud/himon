@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.components.TabbedDialog
 import eu.kanade.presentation.components.TabbedDialogPaddings
 import eu.kanade.tachiyomi.ui.library.LibrarySettingsViewModel
@@ -163,6 +164,9 @@ private fun ColumnScope.SortPage(
         SortItem(
             label = stringResource(titleRes),
             sortDescending = sortDescending.takeIf { sortingMode == mode },
+            orderDescription = mode.orderDescription(sortDescending)
+                ?.takeIf { sortingMode == mode }
+                ?.let { stringResource(it) },
             onClick = {
                 val isTogglingDirection = sortingMode == mode
                 val direction = when {
@@ -181,6 +185,23 @@ private fun ColumnScope.SortPage(
             },
         )
     }
+}
+
+private fun LibrarySort.Type.orderDescription(descending: Boolean): StringResource? = when (this) {
+    LibrarySort.Type.Alphabetical ->
+        if (descending) MR.strings.sort_order_z_to_a else MR.strings.sort_order_a_to_z
+    LibrarySort.Type.TotalChapters,
+    LibrarySort.Type.UnreadCount,
+    ->
+        if (descending) MR.strings.sort_order_most_first else MR.strings.sort_order_fewest_first
+    LibrarySort.Type.LastRead,
+    LibrarySort.Type.LastUpdate,
+    LibrarySort.Type.LatestChapter,
+    LibrarySort.Type.ChapterFetchDate,
+    LibrarySort.Type.DateAdded,
+    ->
+        if (descending) MR.strings.sort_order_newest_first else MR.strings.sort_order_oldest_first
+    LibrarySort.Type.Random -> null
 }
 
 private val displayModes = listOf(
