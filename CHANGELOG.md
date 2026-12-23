@@ -41,7 +41,8 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Hide the status of a series when its source doesn't give one
 - Say which order the selected sort option gives, like "First to last"
 - Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
-- Name a few writers and pencillers of a series, with everyone in a list
+- Name up to three writers and pencillers of a series, with everyone in a list
+- Pick a theme from its colors, with a preview of the library
 - Show issue numbers as printed, like "½"
 - Don't count annuals, specials and collections as missing or duplicate issues
 - Mark read issues with a tick

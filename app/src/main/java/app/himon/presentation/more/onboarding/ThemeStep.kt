@@ -25,9 +25,6 @@ internal class ThemeStep : OnboardingStep {
         val appThemePref = uiPreferences.appTheme
         val appTheme by appThemePref.collectAsState()
 
-        val amoledPref = uiPreferences.themeDarkAmoled
-        val amoled by amoledPref.collectAsState()
-
         Column {
             AppThemeModePreferenceWidget(
                 value = themeMode,
@@ -39,7 +36,6 @@ internal class ThemeStep : OnboardingStep {
 
             AppThemePreferenceWidget(
                 value = appTheme,
-                amoled = amoled,
                 onItemClick = { appThemePref.set(it) },
             )
         }

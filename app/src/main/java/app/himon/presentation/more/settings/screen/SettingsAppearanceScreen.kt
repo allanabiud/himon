@@ -62,7 +62,6 @@ data object SettingsAppearanceScreen : SearchableSettings {
         val appTheme by appThemePref.collectAsState()
 
         val amoledPref = uiPreferences.themeDarkAmoled
-        val amoled by amoledPref.collectAsState()
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.pref_category_theme),
@@ -81,7 +80,6 @@ data object SettingsAppearanceScreen : SearchableSettings {
 
                         AppThemePreferenceWidget(
                             value = appTheme,
-                            amoled = amoled,
                             onItemClick = { appThemePref.set(it) },
                         )
                     }
