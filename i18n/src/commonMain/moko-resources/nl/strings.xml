@@ -340,7 +340,6 @@
     <string name="tapping_inverted_horizontal">Horizontaal</string>
     <string name="tapping_inverted_none">Niet omkeren</string>
     <string name="pref_read_with_tapping_inverted">Tikken omkeren</string>
-    <string name="unknown_author">Onbekende auteur</string>
     <string name="download_insufficient_space">Kon hoofdstukken niet downloaden omdat er te weinig opslagruimte is</string>
     <string name="action_global_search_query">Overal zoeken naar \"%1$s\"</string>
     <string name="whats_new">Wat is er nieuw</string>

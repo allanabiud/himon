@@ -405,7 +405,6 @@
     <string name="no_results_found">Нәтиже жоқ</string>
     <string name="local_source">Локал дереккөз</string>
     <string name="unknown">Белгісіз</string>
-    <string name="unknown_author">Белгісіз автор</string>
     <string name="licensed">Лицензаланған</string>
     <string name="on_hiatus">Үзілісте</string>
     <string name="pref_restore_backup">Сақтық көшірмеден қайтару</string>

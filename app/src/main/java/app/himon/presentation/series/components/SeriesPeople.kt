@@ -3,7 +3,6 @@ package app.himon.presentation.series.components
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.himon.domain.series.model.Creator
 import app.himon.domain.series.model.names
@@ -45,49 +44,97 @@ import app.himon.presentation.core.components.ListGroupHeader
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.clickableNoIndication
-import app.himon.presentation.core.util.secondaryItemAlpha
 import app.himon.source.model.CreatorRole
 import app.himon.util.system.copyToClipboard
 import dev.icerock.moko.resources.StringResource
 
 /**
- * Names a few writers and artists, as some series have dozens. Everyone is in a sheet.
+ * Rows of names for a series' creators and for its characters and teams. The sheets have the creators' roles.
  */
 @Composable
-internal fun SeriesCredits(
+internal fun SeriesPeople(
     creators: List<Creator>,
+    characters: List<String>,
+    teams: List<String>,
     onClick: (String) -> Unit,
-    horizontalAlignment: Alignment.Horizontal,
+    modifier: Modifier = Modifier,
 ) {
-    val lines = remember(creators) { getCreditLines(creators) }
-    val creatorCount = remember(creators) { creators.distinctBy { it.name }.size }
+    Column(modifier = modifier) {
+        NameRow(
+            icon = MaterialSymbols.Rounded.Person,
+            title = MR.strings.creators,
+            names = remember(creators) { creators.sortedBy { it.role }.map { it.name }.distinct() },
+            groups = CreatorRole.entries.map { NameGroup(it.icon, it.groupTitle, creators.names(it)) },
+            onClick = onClick,
+        )
+        NameRow(
+            icon = MaterialSymbols.Rounded.Group,
+            title = when {
+                teams.isEmpty() -> MR.strings.characters
+                characters.isEmpty() -> MR.strings.teams
+                else -> MR.strings.characters_and_teams
+            },
+            names = characters + teams,
+            groups = listOf(
+                NameGroup(MaterialSymbols.Rounded.Person, MR.strings.characters, characters),
+                NameGroup(MaterialSymbols.Rounded.Group, MR.strings.teams, teams),
+            ),
+            onClick = onClick,
+        )
+    }
+}
+
+private class NameGroup(val icon: ImageVector, val title: StringResource, val names: List<String>)
+
+@Composable
+private fun NameRow(
+    icon: ImageVector,
+    title: StringResource,
+    names: List<String>,
+    groups: List<NameGroup>,
+    onClick: (String) -> Unit,
+) {
+    if (names.isEmpty()) return
     var isListShown by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        horizontalAlignment = horizontalAlignment,
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = MaterialTheme.padding.medium)
+            .padding(top = MaterialTheme.padding.small),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (creators.isEmpty()) {
-            Text(
-                text = stringResource(MR.strings.unknown_author),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.secondaryItemAlpha(),
-            )
-        }
-        lines.forEach { CreditLine(it, onClick) }
-        if (lines.flatMap { it.names }.distinct().size < creatorCount) {
-            Text(
-                text = stringResource(MR.strings.creators_see_all, creatorCount),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clickableNoIndication { isListShown = true },
-            )
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = stringResource(title),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = stringResource(MR.strings.names_see_all, names.size),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier
+                .clickableNoIndication { isListShown = true }
+                .padding(vertical = MaterialTheme.padding.small),
+        )
+    }
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = MaterialTheme.padding.medium),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
+    ) {
+        items(names.take(MAX_NAMES)) { TagsChip(text = it, onClick = { onClick(it) }) }
     }
 
     if (isListShown) {
-        CreatorsSheet(
-            creators = creators,
+        NamesSheet(
+            groups = groups,
             onClick = {
                 isListShown = false
                 onClick(it)
@@ -97,97 +144,38 @@ internal fun SeriesCredits(
     }
 }
 
-internal data class CreditLine(val credit: Credit, val names: List<String>)
-
-internal enum class Credit(val label: StringResource) {
-    WRITTEN(MR.strings.creators_written_by),
-    DRAWN(MR.strings.creators_drawn_by),
-    WRITTEN_AND_DRAWN(MR.strings.creators_written_and_drawn_by),
-}
-
-internal fun getCreditLines(creators: List<Creator>): List<CreditLine> {
-    val writers = creators.names(CreatorRole.WRITER)
-    // Not every source tells who did what
-    val artists = creators.names(CreatorRole.PENCILLER).ifEmpty { creators.names(CreatorRole.INKER) }
-    val lines = when {
-        writers.isNotEmpty() && writers == artists -> listOf(CreditLine(Credit.WRITTEN_AND_DRAWN, writers))
-        else -> listOf(CreditLine(Credit.WRITTEN, writers), CreditLine(Credit.DRAWN, artists))
-    }
-    return lines
-        .filter { it.names.isNotEmpty() }
-        .map { it.copy(names = it.names.take(MAX_NAMES)) }
-}
-
-private const val MAX_NAMES = 3
+private const val MAX_NAMES = 12
 
 @Composable
-private fun CreditLine(
-    line: CreditLine,
-    onClick: (String) -> Unit,
-) {
-    val context = LocalContext.current
-    Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
-        val label = stringResource(line.credit.label)
-        line.credit.icons.forEachIndexed { index, icon ->
-            Icon(
-                imageVector = icon,
-                contentDescription = label.takeIf { index == 0 },
-                modifier = Modifier
-                    .padding(top = 2.dp)
-                    .size(16.dp)
-                    .secondaryItemAlpha(),
-            )
-        }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            line.names.forEachIndexed { index, name ->
-                Text(
-                    text = if (index < line.names.lastIndex) "$name," else name,
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.clickableNoIndication(
-                        onLongClick = { context.copyToClipboard(name, name) },
-                        onClick = { onClick(name) },
-                    ),
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CreatorsSheet(
-    creators: List<Creator>,
+private fun NamesSheet(
+    groups: List<NameGroup>,
     onClick: (String) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
         LazyColumn(contentPadding = PaddingValues(vertical = MaterialTheme.padding.small)) {
-            CreatorRole.entries.forEach { creatorGroup(it, creators.names(it), onClick) }
+            groups.forEach { nameGroup(it, onClick) }
         }
     }
 }
 
-private fun LazyListScope.creatorGroup(role: CreatorRole, names: List<String>, onClick: (String) -> Unit) {
-    if (names.isEmpty()) return
+private fun LazyListScope.nameGroup(group: NameGroup, onClick: (String) -> Unit) {
+    if (group.names.isEmpty()) return
     item {
         Row(
             modifier = Modifier.padding(start = MaterialTheme.padding.medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = role.icon,
+                imageVector = group.icon,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            ListGroupHeader(text = stringResource(role.groupTitle))
+            ListGroupHeader(text = stringResource(group.title))
         }
     }
-    items(names) { name ->
+    items(group.names) { name ->
         val context = LocalContext.current
         Text(
             text = name,
@@ -202,13 +190,6 @@ private fun LazyListScope.creatorGroup(role: CreatorRole, names: List<String>, o
         )
     }
 }
-
-private val Credit.icons: List<ImageVector>
-    get() = when (this) {
-        Credit.WRITTEN -> listOf(CreatorRole.WRITER.icon)
-        Credit.DRAWN -> listOf(CreatorRole.PENCILLER.icon)
-        Credit.WRITTEN_AND_DRAWN -> listOf(CreatorRole.WRITER.icon, CreatorRole.PENCILLER.icon)
-    }
 
 private val CreatorRole.icon: ImageVector
     get() = when (this) {

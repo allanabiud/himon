@@ -383,7 +383,6 @@
     <string name="restore_miui_warning">Zálohovanie/obnovenie nemusí fungovať správne, ak je vypnutá optimalizácia MIUI.</string>
     <string name="pref_disable_battery_optimization">Zakázať optimalizáciu batérie</string>
     <string name="local_source_help_guide">Príručka pre lokálne zdroje</string>
-    <string name="unknown_author">Neznámy autor</string>
     <string name="clipboard_copy_error">Nepodarilo sa skopírovať do schránky</string>
     <string name="channel_errors">Chyby</string>
     <string name="off">Vyp.</string>

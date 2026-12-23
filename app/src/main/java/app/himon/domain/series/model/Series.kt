@@ -85,6 +85,8 @@ fun getComicInfo(
         translator = issue.scanlator?.let { ComicInfo.Translator(it) },
         publisher = series.publisher?.let { ComicInfo.Publisher(it) },
         genre = series.genre?.let { ComicInfo.Genre(it.joinToString()) },
+        characters = series.characters.takeIf { it.isNotEmpty() }?.let { ComicInfo.Characters(it.joinToString()) },
+        teams = series.teams.takeIf { it.isNotEmpty() }?.let { ComicInfo.Teams(it.joinToString()) },
         format = when (issue.format) {
             IssueFormat.ISSUE -> null
             IssueFormat.ANNUAL -> ComicInfo.Format("Annual")

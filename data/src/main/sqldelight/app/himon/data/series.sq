@@ -13,6 +13,8 @@ CREATE TABLE series(
     remote_url TEXT NOT NULL,
     remote_title TEXT NOT NULL,
     remote_creators TEXT AS List<Creator> NOT NULL,
+    remote_characters TEXT AS List<String> NOT NULL,
+    remote_teams TEXT AS List<String> NOT NULL,
     remote_publisher TEXT,
     remote_start_year INTEGER AS Int,
     remote_description TEXT,
@@ -38,9 +40,9 @@ CREATE INDEX series_user_favorite_at_index ON series(user_favorite_at) WHERE use
 
 getSeriesById:
 SELECT
-    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -49,9 +51,9 @@ WHERE id = :id;
 
 getSeriesByUrlAndSource:
 SELECT
-    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -61,9 +63,9 @@ AND remote_url = :remoteUrl;
 
 getFavorites:
 SELECT
-    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -72,9 +74,9 @@ WHERE user_favorite_at IS NOT NULL;
 
 getReadSeriesNotInLibrary:
 SELECT
-    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -95,9 +97,9 @@ GROUP BY source_id;
 
 getFavoriteBySourceId:
 SELECT
-    id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
@@ -107,7 +109,8 @@ AND source_id = :sourceId;
 
 getDuplicateLibrarySeries:
 SELECT
-    M.id, M.source_id, M.remote_url, M.remote_title, M.remote_creators, M.remote_publisher,
+    M.id, M.source_id, M.remote_url, M.remote_title, M.remote_creators, M.remote_characters,
+    M.remote_teams, M.remote_publisher,
     M.remote_start_year, M.remote_description, M.remote_genre, M.remote_status, M.remote_cover,
     M.remote_issue_count, M.remote_reading_direction, M.remote_memo, M.user_favorite_at, M.user_notes,
     M.user_reader_flags, M.user_issue_flags, M.state_issue_last_update,
@@ -156,17 +159,17 @@ AND (
 
 insertReturningId:
 INSERT INTO series(
-    source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-    remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-    remote_reading_direction, remote_memo,
+    source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+    remote_publisher, remote_start_year, remote_description, remote_genre,
+    remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
     user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
     state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
     state_cover_last_modified, state_initialized
 )
 VALUES (
-    :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remotePublisher, :remoteStartYear,
-    :remoteDescription, :remoteGenre, :remoteStatus, :remoteCover, :remoteIssueCount,
-    :remoteReadingDirection, :remoteMemo,
+    :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remoteCharacters, :remoteTeams,
+    :remotePublisher, :remoteStartYear, :remoteDescription, :remoteGenre,
+    :remoteStatus, :remoteCover, :remoteIssueCount, :remoteReadingDirection, :remoteMemo,
     :userFavoriteAt, :userNotes, :userReaderFlags, :userIssueFlags,
     :stateIssueLastUpdate, :stateIssueNextUpdate, :stateIssueFetchInterval,
     :stateCoverLastModified, :stateInitialized
@@ -190,6 +193,8 @@ updateFromBackup:
 UPDATE series SET
     remote_title = coalesce(:remoteTitle, remote_title),
     remote_creators = coalesce(:remoteCreators, remote_creators),
+    remote_characters = coalesce(:remoteCharacters, remote_characters),
+    remote_teams = coalesce(:remoteTeams, remote_teams),
     remote_publisher = coalesce(:remotePublisher, remote_publisher),
     remote_start_year = coalesce(:remoteStartYear, remote_start_year),
     remote_description = coalesce(:remoteDescription, remote_description),
@@ -212,6 +217,8 @@ updateRemote:
 UPDATE series SET
     remote_title = coalesce(:remoteTitle, remote_title),
     remote_creators = :remoteCreators,
+    remote_characters = :remoteCharacters,
+    remote_teams = :remoteTeams,
     remote_publisher = :remotePublisher,
     remote_start_year = :remoteStartYear,
     remote_description = :remoteDescription,
@@ -229,17 +236,17 @@ insertNetworkSeries {
     -- A new entry is inserted as the source reported it. An existing one takes the fresh details
     -- only while it is outside the library, so a library entry keeps what the user already has.
     INSERT INTO series(
-        source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-        remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-        remote_reading_direction, remote_memo,
+        source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+        remote_publisher, remote_start_year, remote_description, remote_genre,
+        remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
         user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
         state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
         state_cover_last_modified, state_initialized
     )
     VALUES (
-        :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remotePublisher, :remoteStartYear,
-        :remoteDescription, :remoteGenre, :remoteStatus, :remoteCover, :remoteIssueCount,
-        :remoteReadingDirection, :remoteMemo,
+        :sourceId, :remoteUrl, :remoteTitle, :remoteCreators, :remoteCharacters, :remoteTeams,
+        :remotePublisher, :remoteStartYear, :remoteDescription, :remoteGenre,
+        :remoteStatus, :remoteCover, :remoteIssueCount, :remoteReadingDirection, :remoteMemo,
         :userFavoriteAt, '', :userReaderFlags, :userIssueFlags,
         :stateIssueLastUpdate, :stateIssueNextUpdate, :stateIssueFetchInterval,
         :stateCoverLastModified, :stateInitialized
@@ -248,6 +255,8 @@ insertNetworkSeries {
         remote_title = CASE WHEN :updateTitle THEN excluded.remote_title ELSE remote_title END,
         remote_cover = CASE WHEN :updateCover THEN excluded.remote_cover ELSE remote_cover END,
         remote_creators = CASE WHEN :updateDetails THEN excluded.remote_creators ELSE remote_creators END,
+        remote_characters = CASE WHEN :updateDetails THEN excluded.remote_characters ELSE remote_characters END,
+        remote_teams = CASE WHEN :updateDetails THEN excluded.remote_teams ELSE remote_teams END,
         remote_publisher = CASE WHEN :updateDetails THEN excluded.remote_publisher ELSE remote_publisher END,
         remote_start_year = CASE WHEN :updateDetails THEN excluded.remote_start_year ELSE remote_start_year END,
         remote_description = CASE WHEN :updateDetails THEN excluded.remote_description ELSE remote_description END,
@@ -263,9 +272,9 @@ insertNetworkSeries {
     WHERE user_favorite_at IS NULL;
 
     SELECT
-        id, source_id, remote_url, remote_title, remote_creators, remote_publisher, remote_start_year,
-        remote_description, remote_genre, remote_status, remote_cover, remote_issue_count,
-        remote_reading_direction, remote_memo,
+        id, source_id, remote_url, remote_title, remote_creators, remote_characters, remote_teams,
+        remote_publisher, remote_start_year, remote_description, remote_genre,
+        remote_status, remote_cover, remote_issue_count, remote_reading_direction, remote_memo,
         user_favorite_at, user_notes, user_reader_flags, user_issue_flags,
         state_issue_last_update, state_issue_next_update, state_issue_fetch_interval,
         state_cover_last_modified, state_initialized

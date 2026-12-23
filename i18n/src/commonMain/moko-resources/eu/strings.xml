@@ -120,7 +120,6 @@
     <string name="pinned_sources">Ainguratua</string>
     <string name="local_invalid_format">Kapituluaren formatu baliogabea</string>
     <string name="date">Data</string>
-    <string name="unknown_author">Egile ezezaguna</string>
     <string name="delete_downloads_for_series">Deskargatutako kapituluak ezabatu nahi dituzu?</string>
     <string name="copied_to_clipboard">Arbelean kopiatu da: \n%1$s</string>
     <string name="issue_paused">Gelditurik</string>

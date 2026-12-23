@@ -1,5 +1,6 @@
 package app.himon.presentation.series.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.himon.R
 import app.himon.di.appGraph
+import app.himon.domain.series.model.Creator
 import app.himon.domain.series.model.Series
 import app.himon.domain.series.model.SeriesStatus
 import app.himon.i18n.MR
@@ -87,6 +89,7 @@ import app.himon.presentation.components.SourceSymbol
 import app.himon.presentation.core.components.material.DISABLED_ALPHA
 import app.himon.presentation.core.components.material.TextButton
 import app.himon.presentation.core.components.material.padding
+import app.himon.presentation.core.i18n.pluralStringResource
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.clickableNoIndication
 import app.himon.presentation.core.util.secondaryItemAlpha
@@ -111,6 +114,8 @@ fun SeriesInfoBox(
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
+    issueCount: Int,
+    unreadCount: Int,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -149,6 +154,8 @@ fun SeriesInfoBox(
                     source = source,
                     sourceName = sourceName,
                     isStubSource = isStubSource,
+                    issueCount = issueCount,
+                    unreadCount = unreadCount,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -159,6 +166,8 @@ fun SeriesInfoBox(
                     source = source,
                     sourceName = sourceName,
                     isStubSource = isStubSource,
+                    issueCount = issueCount,
+                    unreadCount = unreadCount,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -213,8 +222,12 @@ fun SeriesActionRow(
 fun ExpandableSeriesDescription(
     defaultExpandState: Boolean,
     description: String?,
+    creators: List<Creator>,
+    characters: List<String>,
+    teams: List<String>,
     tagsProvider: () -> List<String>?,
     notes: String,
+    onNameSearch: (String) -> Unit,
     onTagSearch: (String) -> Unit,
     onCopyTagToClipboard: (tag: String) -> Unit,
     onEditNotes: () -> Unit,
@@ -237,6 +250,14 @@ fun ExpandableSeriesDescription(
                 .padding(horizontal = 16.dp)
                 .clickableNoIndication { onExpanded(!expanded) },
         )
+        AnimatedVisibility(visible = expanded) {
+            SeriesPeople(
+                creators = creators,
+                characters = characters,
+                teams = teams,
+                onClick = onNameSearch,
+            )
+        }
         val tags = tagsProvider()
         if (!tags.isNullOrEmpty()) {
             Box(
@@ -312,6 +333,8 @@ private fun SeriesAndSourceTitlesLarge(
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
+    issueCount: Int,
+    unreadCount: Int,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
@@ -336,6 +359,8 @@ private fun SeriesAndSourceTitlesLarge(
             source = source,
             sourceName = sourceName,
             isStubSource = isStubSource,
+            issueCount = issueCount,
+            unreadCount = unreadCount,
             doSearch = doSearch,
             horizontalAlignment = Alignment.CenterHorizontally,
             textAlign = TextAlign.Center,
@@ -350,6 +375,8 @@ private fun SeriesAndSourceTitlesSmall(
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
+    issueCount: Int,
+    unreadCount: Int,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
@@ -362,7 +389,7 @@ private fun SeriesAndSourceTitlesSmall(
     ) {
         SeriesCover.Book(
             modifier = Modifier
-                .sizeIn(maxWidth = 100.dp)
+                .sizeIn(maxWidth = 112.dp)
                 .align(Alignment.Top),
             data = ImageRequest.Builder(LocalContext.current)
                 .data(series)
@@ -376,6 +403,8 @@ private fun SeriesAndSourceTitlesSmall(
             source = source,
             sourceName = sourceName,
             isStubSource = isStubSource,
+            issueCount = issueCount,
+            unreadCount = unreadCount,
             doSearch = doSearch,
         )
     }
@@ -387,14 +416,18 @@ private fun SeriesContentInfo(
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
+    issueCount: Int,
+    unreadCount: Int,
     doSearch: (query: String, global: Boolean) -> Unit,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     textAlign: TextAlign? = LocalTextStyle.current.textAlign,
 ) {
     val context = LocalContext.current
     val title = series.title
+    // A long title takes the place of the issue count, so the text stays as high as the cover
+    var titleLines by remember(title) { mutableIntStateOf(LONG_TITLE_LINES) }
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         horizontalAlignment = horizontalAlignment,
     ) {
         Column(
@@ -416,6 +449,7 @@ private fun SeriesContentInfo(
                     onClick = { if (title.isNotBlank()) doSearch(title, true) },
                 ),
                 textAlign = textAlign,
+                onTextLayout = { titleLines = it.lineCount },
             )
 
             val published = listOfNotNull(series.publisher, series.startYear?.toString()).joinToString(" • ")
@@ -431,11 +465,20 @@ private fun SeriesContentInfo(
             }
         }
 
-        SeriesCredits(
-            creators = series.creators,
-            onClick = { doSearch(it, true) },
-            horizontalAlignment = horizontalAlignment,
-        )
+        if (issueCount > 0 && titleLines < LONG_TITLE_LINES) {
+            Text(
+                text = listOfNotNull(
+                    pluralStringResource(MR.plurals.series_num_issues, count = issueCount, issueCount),
+                    pluralStringResource(MR.plurals.series_num_unread, count = unreadCount, unreadCount)
+                        .takeIf { unreadCount > 0 },
+                ).joinToString(" • "),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.secondaryItemAlpha(),
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1,
+                textAlign = textAlign,
+            )
+        }
 
         Row(
             modifier = Modifier.secondaryItemAlpha(),
@@ -501,6 +544,8 @@ private fun SeriesContentInfo(
         }
     }
 }
+
+private const val LONG_TITLE_LINES = 3
 
 @Composable
 private fun SourceIcon(source: Source) {
@@ -660,7 +705,7 @@ private fun SeriesSummary(
 private val DefaultTagChipModifier = Modifier.padding(vertical = 4.dp)
 
 @Composable
-private fun TagsChip(
+internal fun TagsChip(
     text: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,

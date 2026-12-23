@@ -414,7 +414,6 @@
     <string name="library_errors_help">Lai uzzinātu, kā novērst bibliotēkas atjaunināšanas kļūdas, skatiet %1$s</string>
     <string name="transition_current">Pašreizējais:</string>
     <string name="page_list_empty_error">Lapas nav atrastas</string>
-    <string name="unknown_author">Nezināms autors</string>
     <string name="cancelled">Atcelta</string>
     <string name="in_library">Bibliotēkā</string>
     <string name="download_unread">Neizlasīto</string>

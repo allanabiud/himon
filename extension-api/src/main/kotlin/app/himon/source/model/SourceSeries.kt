@@ -18,6 +18,12 @@ class SourceSeries(val key: String, var title: String) {
 
     var creators: List<Creator> = emptyList()
 
+    /** Whoever appears the most comes first. Since version 2. */
+    var characters: List<String> = emptyList()
+
+    /** Since version 2. */
+    var teams: List<String> = emptyList()
+
     var genres: List<String> = emptyList()
 
     /** Leave it unknown unless the source really says so. */

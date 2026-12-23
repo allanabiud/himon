@@ -1046,6 +1046,10 @@ class SeriesViewModel(
                 issues.fastAny { it.issue.read }
             }
 
+            val unreadCount by lazy {
+                issues.count { !it.issue.read }
+            }
+
             val missingIssueCount by lazy {
                 if (hideMissingIssues) return@lazy 0
                 processedIssues.fastMap { it.issue }.missingIssuesCount()

@@ -743,13 +743,13 @@
     <!-- Series info -->
     <string name="ongoing">Ongoing</string>
     <string name="unknown">Unknown</string>
-    <string name="unknown_author">Unknown author</string>
     <string name="author">Author</string>
     <string name="artist">Artist</string>
-    <string name="creators_written_by">Written by</string>
-    <string name="creators_drawn_by">Drawn by</string>
-    <string name="creators_written_and_drawn_by">Written and drawn by</string>
-    <string name="creators_see_all">See all (%1$d)</string>
+    <string name="names_see_all">See all (%1$d)</string>
+    <string name="characters">Characters</string>
+    <string name="teams">Teams</string>
+    <string name="characters_and_teams">Characters and teams</string>
+    <string name="creators">Creators</string>
     <string name="creators_writers">Writers</string>
     <string name="creators_pencillers">Pencillers</string>
     <string name="creators_inkers">Inkers</string>

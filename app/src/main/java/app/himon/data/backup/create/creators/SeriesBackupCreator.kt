@@ -108,4 +108,6 @@ private fun Series.toBackupSeries() =
         startYear = this.startYear,
         issueCount = this.issueCount,
         readingDirection = this.readingDirection?.name,
+        characters = this.characters,
+        teams = this.teams,
     )

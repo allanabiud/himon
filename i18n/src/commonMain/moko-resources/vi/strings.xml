@@ -352,7 +352,6 @@
     <string name="series_info_collapse">Bớt</string>
     <string name="series_info_expand">Thêm</string>
     <string name="in_library">Trong thư viện</string>
-    <string name="unknown_author">Không rõ tác giả</string>
     <string name="pinned_sources">Đã ghim</string>
     <string name="local_source_help_guide">Hướng dẫn nguồn cục bộ</string>
     <string name="action_global_search_query">Tìm kiếm \"%1$s\" toàn bộ</string>

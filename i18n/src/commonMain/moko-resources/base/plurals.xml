@@ -55,6 +55,11 @@
         <item quantity="other">%1$s issues</item>
     </plurals>
 
+    <plurals name="series_num_unread">
+        <item quantity="one">%1$d unread</item>
+        <item quantity="other">%1$d unread</item>
+    </plurals>
+
     <plurals name="download_amount">
         <item quantity="one">Next issue</item>
         <item quantity="other">Next %d issues</item>

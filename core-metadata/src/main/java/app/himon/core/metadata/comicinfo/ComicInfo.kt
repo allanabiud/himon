@@ -30,8 +30,10 @@ fun ComicInfo.getCreators(): List<Creator> = buildList {
 }
 
 private fun MutableList<Creator>.addNames(names: String?, role: CreatorRole) {
-    names.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct().mapTo(this) { Creator(it, role) }
+    names.orEmpty().toNames().mapTo(this) { Creator(it, role) }
 }
+
+private fun String.toNames(): List<String> = split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
 
 fun SourceSeries.copyFromComicInfo(comicInfo: ComicInfo) {
     comicInfo.series?.let { title = it.value }
@@ -44,6 +46,8 @@ fun SourceSeries.copyFromComicInfo(comicInfo: ComicInfo) {
         readingDirection = ReadingDirection.RIGHT_TO_LEFT.takeIf { _ -> it.value == "YesAndRightToLeft" }
     }
     comicInfo.getCreators().takeIf { it.isNotEmpty() }?.let { creators = it }
+    comicInfo.characters?.let { characters = it.value.toNames() }
+    comicInfo.teams?.let { teams = it.value.toNames() }
 
     listOfNotNull(
         comicInfo.genre?.value,
@@ -119,6 +123,8 @@ data class ComicInfo(
     val publisher: Publisher? = null,
     val genre: Genre? = null,
     val tags: Tags? = null,
+    val characters: Characters? = null,
+    val teams: Teams? = null,
     val web: Web? = null,
     val pageCount: PageCount? = null,
     val format: Format? = null,
@@ -201,6 +207,14 @@ data class ComicInfo(
     @Serializable
     @XmlSerialName("Genre", "", "")
     data class Genre(@XmlValue(true) val value: String = "")
+
+    @Serializable
+    @XmlSerialName("Characters", "", "")
+    data class Characters(@XmlValue(true) val value: String = "")
+
+    @Serializable
+    @XmlSerialName("Teams", "", "")
+    data class Teams(@XmlValue(true) val value: String = "")
 
     @Serializable
     @XmlSerialName("Tags", "", "")

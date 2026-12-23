@@ -23,6 +23,8 @@ fun SourceSeries.toSeries(sourceId: Long): Series = Series.create().copy(
     publisher = publisher,
     startYear = startYear,
     creators = creators.map { Creator(it.name, it.role) },
+    characters = characters,
+    teams = teams,
     genre = genres,
     status = status.toSeriesStatus(),
     issueCount = issueCount,
@@ -36,6 +38,8 @@ fun Series.toSourceSeries(): SourceSeries = SourceSeries(url, title).also {
     it.publisher = publisher
     it.startYear = startYear
     it.creators = creators.map { creator -> SourceCreator(creator.name, creator.role) }
+    it.characters = characters
+    it.teams = teams
     it.genres = genre.orEmpty()
     it.status = when (status) {
         SeriesStatus.ONGOING -> SourceSeriesStatus.ONGOING

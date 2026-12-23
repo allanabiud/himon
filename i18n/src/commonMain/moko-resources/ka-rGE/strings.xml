@@ -337,7 +337,6 @@
     <string name="pref_read_with_tapping_inverted">დაჭერის ინვერსია</string>
     <string name="download_insufficient_space">შეუძლებელია თავების გადმოწერა დისკზე ადგილის უკმარისობის გამო</string>
     <string name="loader_not_implemented_error">წყარო ვერ მოიძებნა</string>
-    <string name="unknown_author">უცნობი ავტორი</string>
     <string name="action_global_search_query">მოიძებნოს \"%1$s\"-თვის გლობალურად</string>
     <string name="whats_new">რა არის ახალი</string>
     <string name="requires_app_restart">ასამოქმედებლად საჭიროა აპლიკაციის გადატვირთვა</string>

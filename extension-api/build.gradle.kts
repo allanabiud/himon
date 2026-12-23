@@ -33,7 +33,7 @@ publishing {
             groupId = "app.himon"
             artifactId = "extension-api"
             // The same number as ExtensionApi.VERSION
-            version = "1"
+            version = "2"
 
             afterEvaluate { from(components["release"]) }
         }

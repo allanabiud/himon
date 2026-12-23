@@ -199,7 +199,6 @@
     <string name="action_global_search_query">Søk etter «%1$s» globalt</string>
     <string name="browse">Utforsk</string>
     <string name="unknown">Ukjend</string>
-    <string name="unknown_author">Ukjend forfattar</string>
     <string name="cancelled">Kansellert</string>
     <string name="add_to_library">Legg til i bibliotek</string>
     <string name="ongoing">Pågåande</string>

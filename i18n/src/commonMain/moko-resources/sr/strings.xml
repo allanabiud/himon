@@ -414,7 +414,6 @@
     <string name="none">Ништа</string>
     <string name="date">Датум</string>
     <string name="pref_viewer_nav">Начин навигације</string>
-    <string name="unknown_author">Непознат аутор</string>
     <string name="file_picker_error">Није пронађен програм за бирање датотека</string>
     <string name="channel_errors">Грешке</string>
     <string name="issue_settings">Подешавања поглавља</string>

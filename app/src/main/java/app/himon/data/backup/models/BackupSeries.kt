@@ -57,6 +57,8 @@ class BackupSeries(
     @ProtoNumber(502) var startYear: Int? = null,
     @ProtoNumber(503) var issueCount: Int? = null,
     @ProtoNumber(504) var readingDirection: String? = null,
+    @ProtoNumber(505) var characters: List<String> = emptyList(),
+    @ProtoNumber(506) var teams: List<String> = emptyList(),
 ) {
     fun getSeriesImpl(): Series {
         return Series.create().copy(
@@ -66,6 +68,8 @@ class BackupSeries(
                 Creator.parse(this@BackupSeries.author, CreatorRole.WRITER) +
                     Creator.parse(this@BackupSeries.artist, CreatorRole.PENCILLER)
             },
+            characters = this@BackupSeries.characters,
+            teams = this@BackupSeries.teams,
             publisher = this@BackupSeries.publisher,
             startYear = this@BackupSeries.startYear,
             issueCount = this@BackupSeries.issueCount,

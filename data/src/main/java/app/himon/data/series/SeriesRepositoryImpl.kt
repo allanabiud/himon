@@ -178,6 +178,8 @@ class SeriesRepositoryImpl(
                     sourceId = it.source,
                     remoteUrl = it.url,
                     remoteCreators = it.creators,
+                    remoteCharacters = it.characters,
+                    remoteTeams = it.teams,
                     remotePublisher = it.publisher,
                     remoteStartYear = it.startYear,
                     remoteDescription = it.description,
@@ -210,6 +212,8 @@ class SeriesRepositoryImpl(
         return try {
             database.seriesQueries.updateRemote(
                 remoteCreators = update.creators,
+                remoteCharacters = update.characters,
+                remoteTeams = update.teams,
                 remotePublisher = update.publisher,
                 remoteStartYear = update.startYear,
                 remoteDescription = update.description,

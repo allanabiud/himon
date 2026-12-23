@@ -8,6 +8,8 @@ data class SeriesRemoteUpdate(
     val id: Long,
     val title: String?,
     val creators: List<Creator>,
+    val characters: List<String>,
+    val teams: List<String>,
     val publisher: String?,
     val startYear: Int?,
     val description: String?,

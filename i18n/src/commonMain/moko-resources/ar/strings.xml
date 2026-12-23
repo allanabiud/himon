@@ -350,7 +350,6 @@
     <string name="channel_progress">التقدّم</string>
     <string name="download_insufficient_space">تعذّر تنزيل الفصول بسبب انخفاض مساحة التخزين</string>
     <string name="loader_not_implemented_error">لم يتم العثور على المصدر</string>
-    <string name="unknown_author">مؤلّف غير معروف</string>
     <string name="action_global_search_query">إبحث عن \"%1$s\" بشكلٍ شامل</string>
     <string name="no_issues_error">لم يُعثر على فصول</string>
     <string name="share_page_info">%1$s: %2$s, صفحة %3$d</string>

@@ -336,7 +336,6 @@
     <string name="channel_progress">پیشرفت</string>
     <string name="download_insufficient_space">به دلیل فضای کم دیسک امکان دانلود قسمت ها وجود ندارد</string>
     <string name="loader_not_implemented_error">منبع یافت نشد</string>
-    <string name="unknown_author">نویسنده ناشناخته</string>
     <string name="action_global_search_query">«%1$s» در همه منابع جستجو شود</string>
     <string name="whats_new">موارد جدید</string>
     <string name="requires_app_restart">برای اعمال تغییرات، به راه اندازی مجدد برنامه نیاز است</string>

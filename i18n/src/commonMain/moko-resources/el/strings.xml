@@ -340,7 +340,6 @@
     <string name="tapping_inverted_horizontal">Οριζόντια</string>
     <string name="tapping_inverted_none">Κανένα</string>
     <string name="pref_read_with_tapping_inverted">Αντιστροφή ζωνών πατήματος</string>
-    <string name="unknown_author">Άγνωστος συγγραφέας</string>
     <string name="whats_new">Τι νέο υπάρχει</string>
     <string name="download_insufficient_space">Δεν ήταν δυνατή η λήψη κεφαλαίων λόγω χαμηλού αποθηκευτικού χώρου</string>
     <string name="action_global_search_query">Αναζήτηση του \"%1$s\" καθολικά</string>

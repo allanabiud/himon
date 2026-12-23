@@ -335,7 +335,6 @@
     <string name="pref_read_with_tapping_inverted">Inverteix les zones de toc</string>
     <string name="download_insufficient_space">No s’han pogut baixar els capítols perquè hi ha poc espai d’emmagatzematge</string>
     <string name="loader_not_implemented_error">No s’ha trobat la font</string>
-    <string name="unknown_author">Autor desconegut</string>
     <string name="action_global_search_query">Cerca «%1$s» globalment</string>
     <string name="whats_new">Novetats</string>
     <string name="requires_app_restart">Cal reiniciar l’aplicació perquè tingui efecte</string>

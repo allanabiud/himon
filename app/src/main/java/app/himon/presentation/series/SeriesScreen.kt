@@ -389,6 +389,8 @@ private fun SeriesScreenSmallImpl(
                             source = remember { state.source },
                             sourceName = state.sourceName,
                             isStubSource = remember { state.source is StubSource },
+                            issueCount = state.issues.size,
+                            unreadCount = state.unreadCount,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )
@@ -415,8 +417,12 @@ private fun SeriesScreenSmallImpl(
                         ExpandableSeriesDescription(
                             defaultExpandState = state.isFromSource,
                             description = state.series.description,
+                            creators = state.series.creators,
+                            characters = state.series.characters,
+                            teams = state.series.teams,
                             tagsProvider = { state.series.genre },
                             notes = state.series.notes,
+                            onNameSearch = { onSearch(it, true) },
                             onTagSearch = onTagSearch,
                             onCopyTagToClipboard = onCopyTagToClipboard,
                             onEditNotes = onEditNotesClicked,
@@ -615,6 +621,8 @@ fun SeriesScreenLargeImpl(
                             source = remember { state.source },
                             sourceName = state.sourceName,
                             isStubSource = remember { state.source is StubSource },
+                            issueCount = state.issues.size,
+                            unreadCount = state.unreadCount,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )
@@ -629,8 +637,12 @@ fun SeriesScreenLargeImpl(
                         ExpandableSeriesDescription(
                             defaultExpandState = true,
                             description = state.series.description,
+                            creators = state.series.creators,
+                            characters = state.series.characters,
+                            teams = state.series.teams,
                             tagsProvider = { state.series.genre },
                             notes = state.series.notes,
+                            onNameSearch = { onSearch(it, true) },
                             onTagSearch = onTagSearch,
                             onCopyTagToClipboard = onCopyTagToClipboard,
                             onEditNotes = onEditNotesClicked,

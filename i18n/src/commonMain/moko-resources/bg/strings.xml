@@ -343,7 +343,6 @@
     <string name="channel_complete">Готово</string>
     <string name="channel_progress">Прогрес</string>
     <string name="download_insufficient_space">Главите не можаха да бъдат изтеглени поради недостатъчно място</string>
-    <string name="unknown_author">Неизвестен автор</string>
     <string name="action_global_search_query">Търси „%1$s“ глобално</string>
     <string name="whats_new">Какво е новото</string>
     <string name="pref_remove_bookmarked_issues">Позволи изтриване на отметнати глави</string>

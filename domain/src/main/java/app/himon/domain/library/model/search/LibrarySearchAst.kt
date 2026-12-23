@@ -4,6 +4,7 @@ enum class SeriesField(vararg val aliases: String, val fieldOnly: Boolean = fals
     TITLE("title"),
     AUTHOR("author"),
     ARTIST("artist"),
+    CHARACTER("character", "characters", "team", "teams"),
     DESCRIPTION("description", "desc"),
     GENRE("genre", "tag"),
     SOURCE("source", "src"),

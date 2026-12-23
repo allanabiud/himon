@@ -10,6 +10,7 @@ import app.himon.domain.library.model.search.NotNode
 import app.himon.domain.library.model.search.OrNode
 import app.himon.domain.library.model.search.QueryNode
 import app.himon.domain.library.model.search.SeriesField
+import app.himon.domain.series.model.Series
 import app.himon.local.LocalSource
 import app.himon.ui.library.LibraryItem
 import kotlinx.datetime.LocalDate
@@ -40,6 +41,7 @@ private fun GeneralQueryNode.matches(item: LibraryItem): Boolean {
             SeriesField.TITLE -> series.title.contains(value, ignoreCase = true)
             SeriesField.AUTHOR -> series.author?.contains(value, ignoreCase = true) ?: false
             SeriesField.ARTIST -> series.artist?.contains(value, ignoreCase = true) ?: false
+            SeriesField.CHARACTER -> series.appearances.any { it.contains(value, ignoreCase = true) }
             SeriesField.DESCRIPTION -> series.description?.contains(value, ignoreCase = true) ?: false
             SeriesField.GENRE -> series.genre?.any { it.contains(value, ignoreCase = true) } ?: false
             SeriesField.SOURCE -> {
@@ -67,6 +69,14 @@ private fun FieldQueryNode.matches(item: LibraryItem): Boolean {
             }
         }
 
+        SeriesField.CHARACTER -> {
+            if (value.isEmpty()) {
+                series.appearances.isEmpty()
+            } else {
+                series.appearances.any { it.contains(value, ignoreCase = true) }
+            }
+        }
+
         SeriesField.SOURCE -> {
             if (value.isEmpty()) {
                 item.sourceName.isEmpty()
@@ -90,7 +100,8 @@ private fun FieldQueryNode.matches(item: LibraryItem): Boolean {
                 SeriesField.LANGUAGE -> item.sourceLanguage
 
                 // unreachable; added here to make `when` exhaustive
-                SeriesField.GENRE, SeriesField.SOURCE, SeriesField.SOURCE_ID -> error("How did we get here?")
+                SeriesField.GENRE, SeriesField.CHARACTER, SeriesField.SOURCE, SeriesField.SOURCE_ID ->
+                    error("How did we get here?")
             }
 
             if (value.isEmpty()) {
@@ -139,3 +150,6 @@ private fun ComparisonQueryNode.matches(item: LibraryItem): Boolean {
 
     return if (negated) !match else match
 }
+
+private val Series.appearances: List<String>
+    get() = characters + teams

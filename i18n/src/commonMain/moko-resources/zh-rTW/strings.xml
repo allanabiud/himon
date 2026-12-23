@@ -338,7 +338,6 @@
     <string name="notification_issues_multiple">第 %1$s 章</string>
     <string name="notification_issues_single_and_more">第 %1$s 章以及另外 %2$d 章</string>
     <string name="whats_new">更新日誌</string>
-    <string name="unknown_author">佚名</string>
     <string name="action_global_search_query">在所有範圍內搜尋「%1$s」</string>
     <string name="download_insufficient_space">由於儲存空間不足，無法下載章節</string>
     <string name="pref_category_reading_mode">閱讀模式</string>

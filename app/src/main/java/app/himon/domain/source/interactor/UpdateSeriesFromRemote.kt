@@ -122,6 +122,8 @@ class UpdateSeriesFromRemote(
                 title = title,
                 coverLastModified = coverLastModified,
                 creators = remoteSeries.creators,
+                characters = remoteSeries.characters,
+                teams = remoteSeries.teams,
                 publisher = remoteSeries.publisher,
                 startYear = remoteSeries.startYear,
                 description = remoteSeries.description,

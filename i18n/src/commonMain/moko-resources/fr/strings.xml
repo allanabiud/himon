@@ -340,7 +340,6 @@
     <string name="tapping_inverted_horizontal">Horizontal</string>
     <string name="tapping_inverted_none">Non</string>
     <string name="pref_read_with_tapping_inverted">Inverser les zones tactiles</string>
-    <string name="unknown_author">Auteur inconnu</string>
     <string name="whats_new">Quoi de neuf</string>
     <string name="download_insufficient_space">Impossible de télécharger les chapitres, l\'espace de stockage est insuffisant</string>
     <string name="action_global_search_query">Rechercher « %1$s » partout</string>

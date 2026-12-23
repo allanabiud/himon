@@ -78,6 +78,8 @@ object DatabaseBindings {
                 state_issue_next_updateAdapter = InstantColumnAdapter,
                 state_cover_last_modifiedAdapter = InstantColumnAdapter,
                 remote_creatorsAdapter = CreatorsColumnAdapter,
+                remote_charactersAdapter = StringListColumnAdapter,
+                remote_teamsAdapter = StringListColumnAdapter,
                 remote_start_yearAdapter = IntColumnAdapter,
                 remote_issue_countAdapter = IntColumnAdapter,
                 remote_reading_directionAdapter = EnumColumnAdapter(),

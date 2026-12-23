@@ -5,5 +5,5 @@ object ExtensionApi {
     /**
      * Raised whenever something is added. Extensions built for an older version keep working.
      */
-    const val VERSION = 1
+    const val VERSION = 2
 }

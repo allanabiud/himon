@@ -340,7 +340,6 @@
     <string name="tapping_inverted_horizontal">Горизонтально</string>
     <string name="tapping_inverted_none">Нет</string>
     <string name="pref_read_with_tapping_inverted">Зоны касания наоборот</string>
-    <string name="unknown_author">Неизвестный автор</string>
     <string name="whats_new">Что нового</string>
     <string name="download_insufficient_space">Не удалось загрузить главы из-за малого объема хранилища</string>
     <string name="action_global_search_query">Искать \"%1$s\" глобально</string>

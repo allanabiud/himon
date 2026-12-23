@@ -22,6 +22,8 @@ class SourceConversionsTest {
             publisher = "Image Comics"
             startYear = 2012
             creators = listOf(SourceCreator("Brian K. Vaughan", CreatorRole.WRITER))
+            characters = listOf("Alana", "Marko")
+            teams = listOf("The Freelancers")
             genres = listOf("Sci-Fi")
             status = SeriesStatus.ON_HIATUS
             issueCount = 108
@@ -37,6 +39,8 @@ class SourceConversionsTest {
         restored.publisher shouldBe "Image Comics"
         restored.startYear shouldBe 2012
         restored.creators.map { it.name to it.role } shouldBe listOf("Brian K. Vaughan" to CreatorRole.WRITER)
+        restored.characters shouldBe listOf("Alana", "Marko")
+        restored.teams shouldBe listOf("The Freelancers")
         restored.genres shouldBe listOf("Sci-Fi")
         restored.status shouldBe SeriesStatus.ON_HIATUS
         restored.issueCount shouldBe 108

@@ -339,7 +339,6 @@
     <string name="tapping_inverted_vertical">上下</string>
     <string name="tapping_inverted_horizontal">左右</string>
     <string name="tapping_inverted_none">无</string>
-    <string name="unknown_author">未知作者</string>
     <string name="whats_new">更新日志</string>
     <string name="download_insufficient_space">存储空间不足，无法下载章节</string>
     <string name="action_global_search_query">全局搜索 \"%1$s\"</string>

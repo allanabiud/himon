@@ -341,7 +341,6 @@
     <string name="tapping_inverted_none">Brak</string>
     <string name="pref_read_with_tapping_inverted">Odwróć strefy kliknięcia</string>
     <string name="download_insufficient_space">Nie udało się pobrać rozdziałów z powodu braku miejsca na urządzeniu</string>
-    <string name="unknown_author">Nieznany autor</string>
     <string name="action_global_search_query">Szukaj \"%1$s\" globalnie</string>
     <string name="whats_new">Co nowego</string>
     <string name="pref_category_reading_mode">Tryb czytania</string>
