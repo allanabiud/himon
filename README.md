@@ -5,7 +5,7 @@
 # Himon
 
 ### Comic reader for Android
-Made for comics first, and works with manga too. Based on [Mihon](https://github.com/mihonapp/mihon).
+Read comics on your device. Based on [Mihon](https://github.com/mihonapp/mihon).
 
 [![License: Apache-2.0](https://img.shields.io/github/license/allanabiud/himon?labelColor=27303D&color=0877d2)](/LICENSE)
 
@@ -51,6 +51,8 @@ contributors. It is not affiliated with or endorsed by the Mihon project.
 The developer(s) of this application does not have any affiliation with the content providers available, and this application hosts zero content.
 
 ### License
+
+Himon is a modified version of [Mihon](https://github.com/mihonapp/mihon). The Git history shows which files were changed.
 
 <pre>
 Copyright © 2015 Javier Tomás
