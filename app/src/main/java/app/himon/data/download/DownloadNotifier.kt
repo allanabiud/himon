@@ -101,11 +101,15 @@ class DownloadNotifier(
                 )
             }
 
-            val downloadingProgressText = context.stringResource(
-                MR.strings.issue_downloading_progress,
-                download.downloadedImages,
-                download.pages!!.size,
-            )
+            val downloadingProgressText = if (download.isSingleFile) {
+                "${download.progress}%"
+            } else {
+                context.stringResource(
+                    MR.strings.issue_downloading_progress,
+                    download.downloadedImages,
+                    download.pages!!.size,
+                )
+            }
 
             if (preferences.hideNotificationContent.get()) {
                 setContentTitle(downloadingProgressText)
@@ -121,7 +125,11 @@ class DownloadNotifier(
                 setContentText(downloadingProgressText)
             }
 
-            setProgress(download.pages!!.size, download.downloadedImages, false)
+            if (download.isSingleFile) {
+                setProgress(100, download.progress, false)
+            } else {
+                setProgress(download.pages!!.size, download.downloadedImages, false)
+            }
             setOngoing(true)
 
             show(Notifications.ID_DOWNLOAD_ISSUE_PROGRESS)

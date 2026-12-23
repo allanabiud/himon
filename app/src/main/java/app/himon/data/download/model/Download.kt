@@ -29,6 +29,10 @@ data class Download(
             _pagesFlow.value = pages
         }
 
+    /** Whether the issue is downloaded as one file, which [pages] then has as its only page. */
+    @Transient
+    var isSingleFile: Boolean = false
+
     val downloadedImages: Int
         get() = pages?.count { it.status == Page.State.Ready } ?: 0
 

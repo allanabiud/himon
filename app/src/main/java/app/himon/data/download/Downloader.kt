@@ -2,6 +2,7 @@ package app.himon.data.download
 
 import android.content.Context
 import app.himon.core.archive.ZipWriter
+import app.himon.core.archive.archiveReader
 import app.himon.core.common.i18n.stringResource
 import app.himon.core.common.util.system.ImageUtil
 import app.himon.core.common.util.system.logcat
@@ -24,6 +25,9 @@ import app.himon.domain.source.model.toSourceIssue
 import app.himon.domain.source.service.SourceManager
 import app.himon.i18n.MR
 import app.himon.network.HttpException
+import app.himon.network.awaitSuccess
+import app.himon.network.newCachelessCallWithProgress
+import app.himon.source.FileDownload
 import app.himon.source.Source
 import app.himon.util.storage.DiskUtil
 import app.himon.util.storage.DiskUtil.NOMEDIA_FILE
@@ -39,6 +43,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,9 +65,11 @@ import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import nl.adaptivity.xmlutil.serialization.XML
+import okhttp3.Request
 import okhttp3.Response
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -441,9 +448,29 @@ class Downloader(
             return
         }
 
-        val tmpDir = seriesDir.createDirectory(issueDirname + TMP_DIR_SUFFIX)!!
-
         try {
+            val fileRequest = (download.source as? FileDownload)
+                ?.takeIf { downloadPreferences.saveIssuesAsCBZ.get() }
+                ?.getFileRequest(download.issue.toSourceIssue())
+            if (fileRequest != null) {
+                slots.withPermit {
+                    pagesStarted.complete(Unit)
+                    downloadFile(fileRequest, download, seriesDir, issueDirname)
+                }
+                seriesDir.findFile(issueDirname + TMP_DIR_SUFFIX)?.delete()
+                cache.addIssue(issueDirname, seriesDir, download.series)
+                download.status = Download.State.DOWNLOADED
+                return
+            }
+
+            // A failed file download is retried by page if the settings changed since
+            if (download.isSingleFile) {
+                download.isSingleFile = false
+                download.pages = null
+            }
+
+            val tmpDir = seriesDir.createDirectory(issueDirname + TMP_DIR_SUFFIX)!!
+
             // If the page list already exists, start from the file
             val pageList = download.pages ?: run {
                 // Otherwise, pull page list from network and add them to download object
@@ -505,6 +532,71 @@ class Downloader(
     }
 
     /**
+     * Downloads the issue's own CBZ file, which already has its metadata.
+     */
+    private suspend fun downloadFile(
+        request: Request,
+        download: Download,
+        seriesDir: UniFile,
+        issueDirname: String,
+    ) = coroutineScope {
+        val progress = Page(0)
+        download.isSingleFile = true
+        download.pages = listOf(progress)
+        download.status = Download.State.DOWNLOADING
+        progress.status = Page.State.DownloadImage
+        val notifierJob = launch { progress.progressFlow.collect { notifier.onProgressChange(download) } }
+
+        val tmpName = "$issueDirname.cbz$TMP_DIR_SUFFIX"
+        seriesDir.findFile(tmpName)?.delete()
+        val file = seriesDir.createFile(tmpName)!!
+        try {
+            var etag: String? = null
+            withRetries {
+                // Only continued while the server still has the same file
+                val existingSize = if (etag != null) file.length() else 0L
+                val call = download.source.client.newCachelessCallWithProgress(
+                    request.newBuilder().apply { etag?.let { header("If-Range", it) } }.build(),
+                    progress,
+                    existingSize,
+                )
+                // Reading blocks, so a large file would go on downloading after it's paused or removed
+                val canceler = launch(start = CoroutineStart.UNDISPATCHED) {
+                    try {
+                        awaitCancellation()
+                    } finally {
+                        call.cancel()
+                    }
+                }
+                try {
+                    call.awaitSuccess().use {
+                        etag = it.header("ETag")
+                        it.body.source().saveTo(file.openOutputStream(it.code == 206))
+                    }
+                } finally {
+                    canceler.cancel()
+                }
+            }
+            if (!hasPages(file)) throw Exception(context.stringResource(MR.strings.page_list_empty_error))
+            check(file.renameTo("$issueDirname.cbz")) { "Failed to rename $tmpName" }
+        } catch (e: Throwable) {
+            file.delete()
+            throw e
+        } finally {
+            notifierJob.cancel()
+        }
+        progress.progress = 100
+        progress.status = Page.State.Ready
+        notifier.onProgressChange(download)
+    }
+
+    private fun hasPages(file: UniFile): Boolean = file.length() > 0 && file.archiveReader(context).use { reader ->
+        reader.useEntries { entries ->
+            entries.any { it.isFile && ImageUtil.isImage(it.name) { reader.getInputStream(it.name)!! } }
+        }
+    }
+
+    /**
      * Gets the image from the filesystem if it exists or downloads it otherwise.
      *
      * @param page the page to download.
@@ -557,7 +649,7 @@ class Downloader(
     private suspend fun downloadImage(page: Page, source: Source, tmpDir: UniFile, filename: String): UniFile {
         page.status = Page.State.DownloadImage
         page.progress = 0
-        return flow {
+        return withRetries {
             val file = tmpDir.findFile("$filename.tmp")
                 ?: tmpDir.createFile("$filename.tmp")!!
 
@@ -578,19 +670,23 @@ class Downloader(
                 }
                 throw e
             }
-            emit(file)
+            file
         }
-            // Retry 3 times, waiting 2, 4 and 8 seconds between attempts.
-            .retryWhen { _, attempt ->
-                if (attempt < 3) {
-                    delay((2L shl attempt.toInt()).seconds)
-                    true
-                } else {
-                    false
-                }
-            }
-            .first()
     }
+
+    /**
+     * Retries 3 times, waiting 2, 4 and 8 seconds between attempts.
+     */
+    private suspend fun <T> withRetries(block: suspend () -> T): T = flow { emit(block()) }
+        .retryWhen { _, attempt ->
+            if (attempt < 3) {
+                delay((2L shl attempt.toInt()).seconds)
+                true
+            } else {
+                false
+            }
+        }
+        .first()
 
     /**
      * Copies the image from cache to file in tmpDir, or returns null when it isn't cached.

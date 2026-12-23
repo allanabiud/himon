@@ -61,6 +61,7 @@ import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import sh.calvin.reorderable.rememberScroller
+import kotlin.math.roundToInt
 
 @Composable
 fun DownloadQueueList(
@@ -341,7 +342,11 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
                     )
                     progress?.let {
                         Text(
-                            text = "${it.downloadedPages}/${it.pageCount}",
+                            text = if (download.isSingleFile) {
+                                "${(it.fraction * 100).roundToInt()}%"
+                            } else {
+                                "${it.downloadedPages}/${it.pageCount}"
+                            },
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodySmall,
                         )
