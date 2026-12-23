@@ -21,6 +21,8 @@ data class Issue(
     val format: IssueFormat,
     val releaseDate: ReleaseDate?,
     val pageCount: Int?,
+    /** From 1 to 5, or 0 without one. */
+    val rating: Int,
     val coverUrl: String?,
     val scanlator: String?,
     val memo: JsonObject,
@@ -42,6 +44,7 @@ data class Issue(
             format = other.format,
             releaseDate = other.releaseDate,
             pageCount = other.pageCount,
+            rating = other.rating,
             coverUrl = other.coverUrl,
             scanlator = other.scanlator?.ifBlank { null },
         )
@@ -64,6 +67,7 @@ data class Issue(
             format = IssueFormat.ISSUE,
             releaseDate = null,
             pageCount = null,
+            rating = 0,
             coverUrl = null,
             scanlator = null,
             memo = JsonObject.EMPTY,

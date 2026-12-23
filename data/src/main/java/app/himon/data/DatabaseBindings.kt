@@ -92,6 +92,7 @@ object DatabaseBindings {
                 remote_formatAdapter = EnumColumnAdapter(),
                 remote_release_dateAdapter = ReleaseDateColumnAdapter,
                 remote_page_countAdapter = IntColumnAdapter,
+                remote_ratingAdapter = IntColumnAdapter,
             ),
         )
     }

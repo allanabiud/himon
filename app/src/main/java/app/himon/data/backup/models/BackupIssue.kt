@@ -37,6 +37,7 @@ class BackupIssue(
     @ProtoNumber(502) var releaseDate: String? = null,
     @ProtoNumber(503) var pageCount: Int? = null,
     @ProtoNumber(504) var coverUrl: String? = null,
+    @ProtoNumber(505) var rating: Int = 0,
 ) {
     fun toIssueImpl(): Issue {
         return Issue.create().copy(
@@ -57,6 +58,7 @@ class BackupIssue(
             releaseDate = this@BackupIssue.releaseDate?.let(ReleaseDate::parse),
             pageCount = this@BackupIssue.pageCount,
             coverUrl = this@BackupIssue.coverUrl,
+            rating = this@BackupIssue.rating,
         )
     }
 }
@@ -78,4 +80,5 @@ fun Issue.toBackupIssue() = BackupIssue(
     releaseDate = releaseDate?.toString(),
     pageCount = pageCount,
     coverUrl = coverUrl,
+    rating = rating,
 )

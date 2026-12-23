@@ -750,6 +750,11 @@
     <string name="teams">Teams</string>
     <string name="characters_and_teams">Characters and teams</string>
     <string name="creators">Creators</string>
+    <string name="rating_title">Your ratings</string>
+    <string name="rating_none">Not rated</string>
+    <string name="rating_description">Rated %1$s out of 5</string>
+    <string name="action_rate">Rate %1$d out of 5</string>
+    <string name="action_remove_rating">Remove rating</string>
     <string name="creators_writers">Writers</string>
     <string name="creators_pencillers">Pencillers</string>
     <string name="creators_inkers">Inkers</string>

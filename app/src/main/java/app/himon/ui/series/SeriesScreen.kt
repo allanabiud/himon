@@ -46,6 +46,7 @@ import app.himon.presentation.series.EditCoverAction
 import app.himon.presentation.series.IssueSettingsDialog
 import app.himon.presentation.series.SeriesScreen
 import app.himon.presentation.series.components.DeleteIssuesDialog
+import app.himon.presentation.series.components.IssueRatingsSheet
 import app.himon.presentation.series.components.ScanlatorFilterDialog
 import app.himon.presentation.series.components.SeriesCoverDialog
 import app.himon.presentation.series.components.issueGridColumnChoices
@@ -131,6 +132,7 @@ fun SeriesScreen(
         onMigrateClicked = {
             navigator.push(MigrationConfigRoute(successState.series.id))
         }.takeIf { successState.series.favorite },
+        onRatingClicked = viewModel::showRatingsDialog,
         onEditNotesClicked = { navigator.push(SeriesNotesRoute(seriesId = successState.series.id)) },
         onMultiBookmarkClicked = viewModel::bookmarkIssues,
         onMultiMarkAsReadClicked = viewModel::markIssuesRead,
@@ -212,6 +214,11 @@ fun SeriesScreen(
             onResetToDefault = viewModel::resetToDefaultSettings,
             scanlatorFilterActive = successState.scanlatorFilterActive,
             onScanlatorFilterClicked = { showScanlatorsDialog = true },
+        )
+        SeriesViewModel.Dialog.Ratings -> IssueRatingsSheet(
+            issues = remember(successState.processedIssues) { successState.processedIssues.map { it.issue } },
+            onRate = viewModel::rateIssue,
+            onDismissRequest = onDismissRequest,
         )
         SeriesViewModel.Dialog.FullCover -> {
             val vm =

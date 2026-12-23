@@ -116,6 +116,8 @@ fun SeriesInfoBox(
     isStubSource: Boolean,
     issueCount: Int,
     unreadCount: Int,
+    averageRating: Double?,
+    onRatingClick: () -> Unit,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -156,6 +158,8 @@ fun SeriesInfoBox(
                     isStubSource = isStubSource,
                     issueCount = issueCount,
                     unreadCount = unreadCount,
+                    averageRating = averageRating,
+                    onRatingClick = onRatingClick,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -168,6 +172,8 @@ fun SeriesInfoBox(
                     isStubSource = isStubSource,
                     issueCount = issueCount,
                     unreadCount = unreadCount,
+                    averageRating = averageRating,
+                    onRatingClick = onRatingClick,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -335,6 +341,8 @@ private fun SeriesAndSourceTitlesLarge(
     isStubSource: Boolean,
     issueCount: Int,
     unreadCount: Int,
+    averageRating: Double?,
+    onRatingClick: () -> Unit,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
@@ -361,6 +369,8 @@ private fun SeriesAndSourceTitlesLarge(
             isStubSource = isStubSource,
             issueCount = issueCount,
             unreadCount = unreadCount,
+            averageRating = averageRating,
+            onRatingClick = onRatingClick,
             doSearch = doSearch,
             horizontalAlignment = Alignment.CenterHorizontally,
             textAlign = TextAlign.Center,
@@ -377,6 +387,8 @@ private fun SeriesAndSourceTitlesSmall(
     isStubSource: Boolean,
     issueCount: Int,
     unreadCount: Int,
+    averageRating: Double?,
+    onRatingClick: () -> Unit,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
@@ -405,6 +417,8 @@ private fun SeriesAndSourceTitlesSmall(
             isStubSource = isStubSource,
             issueCount = issueCount,
             unreadCount = unreadCount,
+            averageRating = averageRating,
+            onRatingClick = onRatingClick,
             doSearch = doSearch,
         )
     }
@@ -418,6 +432,8 @@ private fun SeriesContentInfo(
     isStubSource: Boolean,
     issueCount: Int,
     unreadCount: Int,
+    averageRating: Double?,
+    onRatingClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     textAlign: TextAlign? = LocalTextStyle.current.textAlign,
@@ -478,6 +494,10 @@ private fun SeriesContentInfo(
                 maxLines = 1,
                 textAlign = textAlign,
             )
+        }
+
+        if (averageRating != null) {
+            AverageRating(rating = averageRating, onClick = onRatingClick)
         }
 
         Row(

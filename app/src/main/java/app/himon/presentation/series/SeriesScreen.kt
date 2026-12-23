@@ -119,6 +119,7 @@ fun SeriesScreen(
     onEditCategoryClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    onRatingClicked: () -> Unit,
 
     // For bottom action menu
     onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
@@ -170,6 +171,7 @@ fun SeriesScreen(
             onEditCategoryClicked = onEditCategoryClicked,
             onMigrateClicked = onMigrateClicked,
             onEditNotesClicked = onEditNotesClicked,
+            onRatingClicked = onRatingClicked,
             onMultiBookmarkClicked = onMultiBookmarkClicked,
             onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
             onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
@@ -205,6 +207,7 @@ fun SeriesScreen(
             onEditCategoryClicked = onEditCategoryClicked,
             onMigrateClicked = onMigrateClicked,
             onEditNotesClicked = onEditNotesClicked,
+            onRatingClicked = onRatingClicked,
             onMultiBookmarkClicked = onMultiBookmarkClicked,
             onMultiMarkAsReadClicked = onMultiMarkAsReadClicked,
             onMarkPreviousAsReadClicked = onMarkPreviousAsReadClicked,
@@ -250,6 +253,7 @@ private fun SeriesScreenSmallImpl(
     onEditCategoryClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    onRatingClicked: () -> Unit,
 
     // For bottom action menu
     onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
@@ -391,6 +395,8 @@ private fun SeriesScreenSmallImpl(
                             isStubSource = remember { state.source is StubSource },
                             issueCount = state.issues.size,
                             unreadCount = state.unreadCount,
+                            averageRating = state.averageRating,
+                            onRatingClick = onRatingClicked,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )
@@ -495,6 +501,7 @@ fun SeriesScreenLargeImpl(
     onEditCategoryClicked: (() -> Unit)?,
     onMigrateClicked: (() -> Unit)?,
     onEditNotesClicked: () -> Unit,
+    onRatingClicked: () -> Unit,
 
     // For bottom action menu
     onMultiBookmarkClicked: (List<Issue>, bookmarked: Boolean) -> Unit,
@@ -623,6 +630,8 @@ fun SeriesScreenLargeImpl(
                             isStubSource = remember { state.source is StubSource },
                             issueCount = state.issues.size,
                             unreadCount = state.unreadCount,
+                            averageRating = state.averageRating,
+                            onRatingClick = onRatingClicked,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )

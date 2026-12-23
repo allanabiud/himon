@@ -34,6 +34,7 @@ import app.himon.domain.category.interactor.SetSeriesCategories
 import app.himon.domain.category.model.Category
 import app.himon.domain.issue.interactor.FilterIssuesForDownload
 import app.himon.domain.issue.interactor.GetAvailableScanlators
+import app.himon.domain.issue.interactor.RateIssue
 import app.himon.domain.issue.interactor.SetReadStatus
 import app.himon.domain.issue.interactor.SetSeriesDefaultIssueFlags
 import app.himon.domain.issue.interactor.SyncReadingProgress
@@ -63,12 +64,15 @@ import app.himon.i18n.MR
 import app.himon.local.isLocal
 import app.himon.presentation.series.DownloadAction
 import app.himon.presentation.series.components.IssueDownloadAction
+import app.himon.presentation.series.components.averageRating
 import app.himon.presentation.util.formattedMessage
+import app.himon.source.IssueRating
 import app.himon.source.Source
 import app.himon.source.model.IssueFormat
 import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.util.issue.getNextUnread
 import app.himon.util.removeCovers
+import app.himon.util.system.toast
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -96,6 +100,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
+import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import kotlin.math.floor
 import kotlin.time.Duration.Companion.seconds
@@ -121,6 +126,7 @@ class SeriesViewModel(
     private val setSeriesDefaultIssueFlags: SetSeriesDefaultIssueFlags,
     private val setReadStatus: SetReadStatus,
     private val updateIssue: UpdateIssue,
+    private val rateIssue: RateIssue,
     private val updateSeries: UpdateSeries,
     private val getCategories: GetCategories,
     private val setSeriesCategories: SetSeriesCategories,
@@ -972,6 +978,7 @@ class SeriesViewModel(
         data object RemoveFromLibrary : Dialog
         data object SettingsSheet : Dialog
         data object FullCover : Dialog
+        data object Ratings : Dialog
     }
 
     fun dismissDialog() {
@@ -988,6 +995,25 @@ class SeriesViewModel(
 
     fun showCoverDialog() {
         dialog.value = Dialog.FullCover
+    }
+
+    fun showRatingsDialog() {
+        dialog.value = Dialog.Ratings
+    }
+
+    fun rateIssue(issue: Issue, rating: Int) {
+        val source = successState?.source as? IssueRating ?: return
+        // Saved even if the screen closes
+        appScope.launch {
+            try {
+                rateIssue.await(source, issue, rating)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e)
+                withContext(Dispatchers.Main) { context.toast(with(context) { e.formattedMessage }) }
+            }
+        }
     }
 
     fun showMigrateDialog(duplicate: Series) {
@@ -1048,6 +1074,11 @@ class SeriesViewModel(
 
             val unreadCount by lazy {
                 issues.count { !it.issue.read }
+            }
+
+            /** Null if the source has no ratings. */
+            val averageRating by lazy {
+                if (source is IssueRating) issues.fastMap { it.issue }.averageRating() else null
             }
 
             val missingIssueCount by lazy {

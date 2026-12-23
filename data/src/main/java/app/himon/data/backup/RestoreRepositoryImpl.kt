@@ -198,6 +198,7 @@ class RestoreRepositoryImpl(
                 remoteFormat = issue.format,
                 remoteReleaseDate = issue.releaseDate,
                 remotePageCount = issue.pageCount,
+                remoteRating = issue.rating,
                 remoteCover = issue.coverUrl,
                 remoteOrder = issue.sourceOrder,
                 stateDateFetch = issue.dateFetch,

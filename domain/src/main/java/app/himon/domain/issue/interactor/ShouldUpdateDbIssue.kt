@@ -15,6 +15,7 @@ class ShouldUpdateDbIssue {
             dbIssue.format != sourceIssue.format ||
             dbIssue.releaseDate != sourceIssue.releaseDate ||
             dbIssue.pageCount != sourceIssue.pageCount ||
+            dbIssue.rating != sourceIssue.rating ||
             dbIssue.coverUrl != sourceIssue.coverUrl ||
             dbIssue.sourceOrder != sourceIssue.sourceOrder ||
             dbIssue.memo != sourceIssue.memo

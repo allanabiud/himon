@@ -56,6 +56,7 @@ class SourceConversionsTest {
             format = IssueFormat.ANNUAL
             releaseDate = SourceReleaseDate(2020, 5)
             pageCount = 40
+            rating = 4
             extra = mapOf("hash" to "abc")
         }
 
@@ -67,6 +68,7 @@ class SourceConversionsTest {
         restored.format shouldBe IssueFormat.ANNUAL
         restored.releaseDate!!.run { Triple(year, month, day) } shouldBe Triple(2020, 5, null)
         restored.pageCount shouldBe 40
+        restored.rating shouldBe 4
         restored.extra shouldBe mapOf("hash" to "abc")
     }
 

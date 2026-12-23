@@ -120,6 +120,7 @@ class SyncIssuesWithSource(
                             format = issue.format,
                             releaseDate = issue.releaseDate,
                             pageCount = issue.pageCount,
+                            rating = issue.rating,
                             coverUrl = issue.coverUrl,
                             scanlator = issue.scanlator,
                             sourceOrder = issue.sourceOrder,

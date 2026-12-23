@@ -28,6 +28,9 @@ class SourceIssue(val key: String, var name: String) {
 
     var pageCount: Int? = null
 
+    /** The user's own, from 1 to 5. The source has to implement `IssueRating`. Since version 2. */
+    var rating: Int? = null
+
     /** Who made this version, to tell translations of the same issue apart. */
     var releaseGroup: String? = null
 

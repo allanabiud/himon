@@ -17,6 +17,7 @@ CREATE TABLE issue(
     remote_date_upload INTEGER AS Instant,
     remote_release_date TEXT AS ReleaseDate,
     remote_page_count INTEGER AS Int,
+    remote_rating INTEGER AS Int NOT NULL,
     remote_cover TEXT,
     remote_order INTEGER NOT NULL,
     remote_memo BLOB AS JsonObject NOT NULL,
@@ -35,7 +36,7 @@ CREATE INDEX issue_unread_state_date_fetch_index ON issue(state_date_fetch) WHER
 getIssueById:
 SELECT
     id, series_id, remote_url, remote_name, remote_scanlator, remote_issue_number,
-    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_rating, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM issue
@@ -45,7 +46,7 @@ getIssuesBySeriesId:
 SELECT
     C.id, C.series_id, C.remote_url, C.remote_name, C.remote_scanlator, C.remote_issue_number,
     C.remote_printed_number, C.remote_format, C.remote_release_date, C.remote_page_count,
-    C.remote_cover, C.remote_date_upload, C.remote_order, C.remote_memo, C.user_read, C.user_bookmark,
+    C.remote_rating, C.remote_cover, C.remote_date_upload, C.remote_order, C.remote_memo, C.user_read, C.user_bookmark,
     C.user_last_page_read, C.state_date_fetch
 FROM issue C
 LEFT JOIN excluded_scanlator ES
@@ -61,7 +62,7 @@ getIssuesBySeriesIds:
 -- The unique index's order, which getIssuesBySeriesId returns too, so backups keep their issue order
 SELECT
     id, series_id, remote_url, remote_name, remote_scanlator, remote_issue_number,
-    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_rating, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM issue
@@ -81,7 +82,7 @@ WHERE series_id = :seriesId;
 getBookmarkedIssuesBySeriesId:
 SELECT
     id, series_id, remote_url, remote_name, remote_scanlator, remote_issue_number,
-    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_rating, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM issue
@@ -91,7 +92,7 @@ AND user_bookmark;
 getIssueByUrlAndSeriesId:
 SELECT
     id, series_id, remote_url, remote_name, remote_scanlator, remote_issue_number,
-    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_rating, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 FROM issue
@@ -105,13 +106,13 @@ WHERE id IN :issueIds;
 insertReturningId:
 INSERT INTO issue(
     series_id, remote_url, remote_name, remote_scanlator, remote_issue_number,
-    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_cover,
+    remote_printed_number, remote_format, remote_release_date, remote_page_count, remote_rating, remote_cover,
     remote_date_upload, remote_order, remote_memo, user_read, user_bookmark,
     user_last_page_read, state_date_fetch
 )
 VALUES (
     :seriesId, :remoteUrl, :remoteName, :remoteScanlator, :remoteIssueNumber,
-    :remotePrintedNumber, :remoteFormat, :remoteReleaseDate, :remotePageCount, :remoteCover,
+    :remotePrintedNumber, :remoteFormat, :remoteReleaseDate, :remotePageCount, :remoteRating, :remoteCover,
     :remoteDateUpload, :remoteOrder, :remoteMemo, :userRead, :userBookmark,
     :userLastPageRead, :stateDateFetch
 )
@@ -125,6 +126,7 @@ UPDATE issue
 SET user_read = coalesce(:userRead, user_read),
     user_bookmark = coalesce(:userBookmark, user_bookmark),
     user_last_page_read = coalesce(:userLastPageRead, user_last_page_read),
+    remote_rating = coalesce(:remoteRating, remote_rating),
     state_date_fetch = coalesce(:stateDateFetch, state_date_fetch)
 WHERE id = :id;
 
@@ -145,6 +147,7 @@ SET remote_name = :remoteName,
     remote_format = :remoteFormat,
     remote_release_date = :remoteReleaseDate,
     remote_page_count = :remotePageCount,
+    remote_rating = :remoteRating,
     remote_cover = :remoteCover,
     remote_order = :remoteOrder,
     remote_date_upload = coalesce(:remoteDateUpload, remote_date_upload),

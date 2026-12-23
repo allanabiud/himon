@@ -71,6 +71,7 @@ fun SourceIssue.toIssue(): Issue = Issue.create().copy(
     releaseDate = releaseDate?.let { ReleaseDate(it.year, it.month, it.day) },
     dateUpload = addedAt,
     pageCount = pageCount,
+    rating = rating?.coerceIn(1, 5) ?: 0,
     scanlator = releaseGroup?.trim()?.ifEmpty { null },
     memo = extra.toJsonObject(),
 )
@@ -83,6 +84,7 @@ fun Issue.toSourceIssue(): SourceIssue = SourceIssue(url, name).also {
     it.releaseDate = releaseDate?.let { date -> SourceReleaseDate(date.year, date.month, date.day) }
     it.addedAt = dateUpload
     it.pageCount = pageCount
+    it.rating = rating.takeIf { rating -> rating > 0 }
     it.releaseGroup = scanlator
     it.extra = memo.toStringMap()
 }

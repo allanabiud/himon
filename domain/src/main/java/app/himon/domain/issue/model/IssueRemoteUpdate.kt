@@ -13,6 +13,7 @@ data class IssueRemoteUpdate(
     val format: IssueFormat,
     val releaseDate: ReleaseDate?,
     val pageCount: Int?,
+    val rating: Int,
     val coverUrl: String?,
     val dateUpload: Instant?,
     val sourceOrder: Long,
