@@ -10,6 +10,26 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [v0.2.0] - Unreleased
+### Added
+- Show the characters and teams of a series, and search the library for them
+- Rate issues, if the source supports it
+- Let extensions look for new comics on their server
+- Download issues as one file that continues after a pause, if the source supports it
+
+### Changed
+- Move the creators of a series to its opened description, and show its issue count and rating beside the cover
+- Offer the same display modes and up to 10 items per row in the library, on series pages and when browsing sources
+- Switch between what a source lists with tabs, and filter it and change how it's shown in one sheet, like in the library
+- Preview each theme with more of its colors
+- Lay out the statistics with progress bars and larger totals
+
+### Fixed
+- Send the read issues of a migrated series to its new server
+- Say when a series couldn't be migrated, and keep its downloads
+- Load the reading progress from the server when opening a series
+- Don't offer older versions as updates, or show an error if there is no release yet
+
 ## [v0.1.0] - Unreleased
 The first version of Himon, based on Mihon v0.21.3 and the unreleased changes listed below it.
 
@@ -42,8 +62,6 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Say which order the selected sort option gives, like "First to last"
 - Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
 - Name up to three writers and pencillers of a series, with everyone in a list
-- Preview each theme with more of its colors
-- Lay out the statistics with progress bars and larger totals
 - Lay out the onboarding steps with their own headings, progress and a way back
 - Show issue numbers as printed, like "½"
 - Don't count annuals, specials and collections as missing or duplicate issues
@@ -58,10 +76,6 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 
 ### Fixed
 - Fix years in file names being taken as issue numbers
-- Send the read issues of a migrated series to its new server
-- Say when a series couldn't be migrated, and keep its downloads
-- Load the reading progress from the server when opening a series
-- Don't offer older versions as updates, or show an error if there is no release yet
 
 # Mihon's changelog
 
