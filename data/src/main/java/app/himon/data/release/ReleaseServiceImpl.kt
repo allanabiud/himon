@@ -5,6 +5,7 @@ import app.himon.domain.release.interactor.GetApplicationRelease
 import app.himon.domain.release.model.Release
 import app.himon.domain.release.service.ReleaseService
 import app.himon.network.GET
+import app.himon.network.HttpException
 import app.himon.network.NetworkHelper
 import app.himon.network.awaitSuccess
 import app.himon.network.parseAs
@@ -27,12 +28,17 @@ class ReleaseServiceImpl(
     override suspend fun latest(arguments: GetApplicationRelease.Arguments): Release? {
         val release = withContext(Dispatchers.IO) {
             with(json) {
-                networkService.client
-                    .newCall(GET("https://api.github.com/repos/${arguments.repository}/releases/latest"))
-                    .awaitSuccess()
-                    .parseAs<GithubRelease>()
+                try {
+                    networkService.client
+                        .newCall(GET("https://api.github.com/repos/${arguments.repository}/releases/latest"))
+                        .awaitSuccess()
+                        .parseAs<GithubRelease>()
+                } catch (e: HttpException) {
+                    // There's no release yet, or only pre-releases
+                    if (e.code == 404) null else throw e
+                }
             }
-        }
+        } ?: return null
 
         val downloadLink = getDownloadLink(release = release, isFoss = arguments.isFoss) ?: return null
 
