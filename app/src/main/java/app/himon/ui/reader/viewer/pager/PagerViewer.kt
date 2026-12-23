@@ -90,8 +90,17 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     private val adapter = PagerViewerAdapter(this, pagerItems)
 
     private val tracker = PagerPageTracker(activity, pagerItems, ::setIssuesInternal) { page, forward ->
-        getPageHolder(page)?.onPageSelected(forward)
+        guidedReading.onPageSelected(page, forward)
+        if (!guidedReading.isActive) getPageHolder(page)?.onPageSelected(forward)
     }
+
+    /**
+     * Currently active item, either a page or an issue transition.
+     */
+    val currentPage: Any?
+        get() = tracker.currentPage
+
+    val guidedReading = GuidedReading(this, scope)
 
     private val pagerListener = object : ViewPager.SimpleOnPageChangeListener() {
         override fun onPageSelected(position: Int) {
@@ -125,6 +134,13 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
                 (event.rawY - viewPosition[1] + viewPositionRelativeToWindow[1]) / pager.height,
             )
             activity.onViewerTap(pos)
+        }
+        pager.isSwipeLocked = guidedReading::isSwipeLocked
+        pager.swipeListener = { toEnd ->
+            val holder = (currentPage as? ReaderPage)?.let(::getPageHolder)
+            if (holder?.isPinched != true) {
+                if (toEnd == isReversed) moveBackward() else moveForward()
+            }
         }
         pager.longTapListener = f@{
             if (activity.viewModel.state.value.menuVisible || general.longTapEnabled) {
@@ -160,6 +176,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     override fun destroy() {
         super.destroy()
         scope.cancel()
+        guidedReading.destroy()
     }
 
     /**
@@ -178,7 +195,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         SideEffect {
             pageColorFilter = pageFilter
             // The pager keeps every page it holds as a child.
-            pager.children.filterIsInstance<PagerPageHolder>().forEach { it.pageColorFilter = pageFilter }
+            pageHolders.forEach { it.pageColorFilter = pageFilter }
         }
         AndroidView(
             factory = { context -> DisallowInterceptBarrier(context).apply { addView(pager) } },
@@ -186,13 +203,13 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         )
     }
 
+    val pageHolders: Sequence<PagerPageHolder>
+        get() = pager.children.filterIsInstance<PagerPageHolder>()
+
     /**
      * Returns the PagerPageHolder for the provided page
      */
-    private fun getPageHolder(page: ReaderPage): PagerPageHolder? =
-        pager.children
-            .filterIsInstance(PagerPageHolder::class.java)
-            .firstOrNull { it.item == page }
+    fun getPageHolder(page: ReaderPage): PagerPageHolder? = pageHolders.firstOrNull { it.item == page }
 
     /**
      * Tells this viewer to set the given [issues] as active. If the pager is currently idle,
@@ -248,9 +265,18 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      */
     protected open val isReversed = false
 
-    override fun moveForward() = if (isReversed) moveLeft() else moveRight()
+    override fun moveForward() {
+        if (guidedReading.move(forward = true)) return
+        if (isReversed) moveLeft() else moveRight()
+    }
 
-    override fun moveBackward() = if (isReversed) moveRight() else moveLeft()
+    override fun moveBackward() {
+        if (guidedReading.move(forward = false)) return
+        if (isReversed) moveRight() else moveLeft()
+    }
+
+    private val canPanPages: Boolean
+        get() = paged.navigateToPan && !guidedReading.isActive
 
     /**
      * Moves to the page at the right.
@@ -258,7 +284,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     private fun moveRight() {
         if (pager.currentItem != adapter.count - 1) {
             val holder = (tracker.currentPage as? ReaderPage)?.let(::getPageHolder)
-            if (holder != null && paged.navigateToPan && holder.canPanRight()) {
+            if (holder != null && canPanPages && holder.canPanRight()) {
                 holder.panRight()
             } else {
                 pager.setCurrentItem(pager.currentItem + 1, general.usePageTransitions)
@@ -272,7 +298,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     private fun moveLeft() {
         if (pager.currentItem != 0) {
             val holder = (tracker.currentPage as? ReaderPage)?.let(::getPageHolder)
-            if (holder != null && paged.navigateToPan && holder.canPanLeft()) {
+            if (holder != null && canPanPages && holder.canPanLeft()) {
                 holder.panLeft()
             } else {
                 pager.setCurrentItem(pager.currentItem - 1, general.usePageTransitions)
@@ -289,6 +315,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         adapter.refresh()
         pager.adapter = adapter
         pager.setCurrentItem(currentItem, false)
+        guidedReading.onPagesRemade()
     }
 
     fun onPageSplit(currentPage: ReaderPage, newPage: InsertPage) {

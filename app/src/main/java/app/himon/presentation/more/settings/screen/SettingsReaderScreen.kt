@@ -70,6 +70,7 @@ data object SettingsReaderScreen : SearchableSettings {
             getEInkGroup(readerPreferences = readerPref),
             getReadingGroup(readerPreferences = readerPref),
             getPagedGroup(readerPreferences = readerPref),
+            getGuidedGroup(readerPreferences = readerPref),
             getWebtoonGroup(readerPreferences = readerPref),
             getNavigationGroup(readerPreferences = readerPref),
             getActionsGroup(readerPreferences = readerPref),
@@ -275,6 +276,62 @@ data object SettingsReaderScreen : SearchableSettings {
                     preference = readerPreferences.dualPageRotateToFitInvert,
                     title = stringResource(MR.strings.pref_page_rotate_invert),
                     visible = rotateToFit,
+                ),
+            ),
+        )
+    }
+
+    @Composable
+    private fun getGuidedGroup(readerPreferences: ReaderPreferences): Preference.PreferenceGroup {
+        val numberFormat = remember { NumberFormat.getPercentInstance() }
+        val guidedReading by readerPreferences.guidedReading.collectAsState()
+
+        return Preference.PreferenceGroup(
+            title = stringResource(MR.strings.pref_category_guided_reading),
+            preferenceItems = listOf(
+                Preference.PreferenceItem.ListPreference(
+                    preference = readerPreferences.guidedReading,
+                    entries = mapOf(
+                        true to stringResource(MR.strings.guided_double_tap_focus),
+                        false to stringResource(MR.strings.guided_double_tap_zoom),
+                    ),
+                    title = stringResource(MR.strings.pref_guided_double_tap),
+                ),
+                Preference.PreferenceItem.SliderPreference(
+                    preference = readerPreferences.guidedSpace,
+                    valueRange = ReaderPreferences.GUIDED_SPACE_RANGE,
+                    title = stringResource(MR.strings.pref_guided_space),
+                    valueText = { numberFormat.format(it / 100f) },
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SliderPreference(
+                    preference = readerPreferences.guidedDim,
+                    valueRange = ReaderPreferences.GUIDED_DIM_RANGE,
+                    steps = ReaderPreferences.GUIDED_DIM_STEPS,
+                    title = stringResource(MR.strings.pref_guided_dim),
+                    valueText = { numberFormat.format(it / 100f) },
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.ListPreference(
+                    preference = readerPreferences.guidedDimColor,
+                    entries = ReaderPreferences.DimColor.entries.associateWith { stringResource(it.titleRes) },
+                    title = stringResource(MR.strings.pref_guided_dim_color),
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedCenterPanels,
+                    title = stringResource(MR.strings.pref_guided_center_panels),
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedWholePageFirst,
+                    title = stringResource(MR.strings.pref_guided_whole_page_first),
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedWholePageAfter,
+                    title = stringResource(MR.strings.pref_guided_whole_page_after),
+                    visible = guidedReading,
                 ),
             ),
         )

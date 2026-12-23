@@ -16,6 +16,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Rate issues, if the source supports it
 - Let extensions look for new comics on their server
 - Download issues as one file that continues after a pause, if the source supports it
+- Read panel by panel with guided reading, by double tapping a panel once that's chosen in the reader's settings
 
 ### Changed
 - Move the creators of a series to its opened description, and show its issue count and rating beside the cover

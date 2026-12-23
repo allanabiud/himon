@@ -6,6 +6,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.viewpager.widget.DirectionalViewPager
 import app.himon.ui.reader.viewer.GestureDetectorWithLongTap
+import kotlin.math.abs
 
 /**
  * Pager implementation that listens for tap and long tap and allows temporarily disabling touch
@@ -14,7 +15,7 @@ import app.himon.ui.reader.viewer.GestureDetectorWithLongTap
  */
 open class Pager(
     context: Context,
-    isHorizontal: Boolean = true,
+    private val isHorizontal: Boolean = true,
 ) : DirectionalViewPager(context, isHorizontal) {
 
     /**
@@ -28,11 +29,28 @@ open class Pager(
     var longTapListener: ((MotionEvent) -> Boolean)? = null
 
     /**
+     * Whether pages can't be dragged for now, which leaves swipes to [swipeListener].
+     */
+    var isSwipeLocked: () -> Boolean = { false }
+
+    /**
+     * Listener of swipes while they are locked, told whether they go towards the page at the right or bottom.
+     */
+    var swipeListener: ((toEnd: Boolean) -> Unit)? = null
+
+    /**
      * Gesture listener that implements tap and long tap events.
      */
     private val gestureListener = object : GestureDetectorWithLongTap.Listener() {
         override fun onSingleTapConfirmed(ev: MotionEvent): Boolean {
             tapListener?.invoke(ev)
+            return true
+        }
+
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+            val isAlongPages = (abs(velocityX) > abs(velocityY)) == isHorizontal
+            if (!isAlongPages || !isSwipeLocked()) return false
+            swipeListener?.invoke((if (isHorizontal) velocityX else velocityY) < 0)
             return true
         }
 
@@ -70,6 +88,7 @@ open class Pager(
      * views manipulate [requestDisallowInterceptTouchEvent].
      */
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        if (isSwipeLocked()) return false
         return try {
             super.onInterceptTouchEvent(ev)
         } catch (e: IllegalArgumentException) {

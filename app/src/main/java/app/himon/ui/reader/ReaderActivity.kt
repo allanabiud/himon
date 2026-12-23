@@ -559,7 +559,7 @@ class ReaderActivity : BaseActivity() {
 
             seriesTitle = state.series?.title,
             issueTitle = state.currentIssue?.issue?.name,
-            navigateUp = onBackPressedDispatcher::onBackPressed,
+            navigateUp = ::finish,
             onClickTopAppBar = ::openSeriesScreen,
             bookmarked = state.bookmarked,
             onToggleBookmarked = viewModel::toggleIssueBookmark,

@@ -1,5 +1,6 @@
 package app.himon.ui.reader.setting
 
+import android.graphics.Color
 import android.os.Build
 import androidx.compose.ui.graphics.BlendMode
 import app.himon.core.common.preference.Preference
@@ -114,6 +115,24 @@ class ReaderPreferences(
     val skipDupe: Preference<Boolean> = preferenceStore.getBoolean("skip_dupe", false)
 
     val webtoonDisableZoomOut: Preference<Boolean> = preferenceStore.getBoolean("webtoon_disable_zoom_out", false)
+
+    // endregion
+
+    // region Guided reading
+
+    val guidedReading: Preference<Boolean> = preferenceStore.getBoolean("guided_reading", false)
+
+    val guidedSpace: Preference<Int> = preferenceStore.getInt("guided_space", 5)
+
+    val guidedDim: Preference<Int> = preferenceStore.getInt("guided_dim", 75)
+
+    val guidedDimColor: Preference<DimColor> = preferenceStore.getEnum("guided_dim_color", DimColor.BLACK)
+
+    val guidedCenterPanels: Preference<Boolean> = preferenceStore.getBoolean("guided_center_panels", true)
+
+    val guidedWholePageFirst: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_first", false)
+
+    val guidedWholePageAfter: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_after", false)
 
     // endregion
 
@@ -271,6 +290,12 @@ class ReaderPreferences(
         WHITE_BLACK,
     }
 
+    enum class DimColor(val titleRes: StringResource, val color: Int) {
+        BLACK(MR.strings.black_background, Color.BLACK),
+        GRAY(MR.strings.gray_background, Color.GRAY),
+        WHITE(MR.strings.white_background, Color.WHITE),
+    }
+
     enum class TappingInvertMode(
         val titleRes: StringResource,
         val shouldInvertHorizontal: Boolean = false,
@@ -397,6 +422,12 @@ class ReaderPreferences(
     }
 
     companion object {
+        val GUIDED_SPACE_RANGE = 0..25
+        val GUIDED_DIM_RANGE = 0..100
+
+        /** Steps between the ends of [GUIDED_DIM_RANGE], every 5%. */
+        const val GUIDED_DIM_STEPS = 19
+
         const val WEBTOON_PADDING_MIN = 0
         const val WEBTOON_PADDING_MAX = 25
 

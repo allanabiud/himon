@@ -281,6 +281,7 @@ dependencies {
     implementation(libs.image.decoder)
 
     implementation(libs.webgpuviewer)
+    implementation(libs.litert)
 
     // UI libraries
     implementation(libs.material)

@@ -2,6 +2,8 @@ package app.himon.ui.reader.viewer.pager
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.GestureDetector
+import android.view.MotionEvent
 import app.himon.core.common.util.system.ImageUtil
 import app.himon.core.common.util.system.logcat
 import app.himon.data.page.Page
@@ -54,6 +56,40 @@ class PagerPageHolder(
      */
     private var loadJob: Job? = null
 
+    /**
+     * Whether the page waits for its panels to be found, shown as loading.
+     */
+    var isFindingPanels = false
+        set(value) {
+            if (field == value) return
+            field = value
+            if (value) {
+                initProgressIndicator()
+                progressIndicator?.show()
+            } else if (page.status == Page.State.Ready) {
+                progressIndicator?.hide()
+            }
+        }
+
+    private var isFocusedOnPanel = false
+
+    /**
+     * Whether the page was pinched since it was last focused on a panel, which leaves dragging to it.
+     */
+    var isPinched = false
+        private set
+
+    private var isDoubleTap = false
+    private val doubleTapDetector = GestureDetector(
+        context,
+        object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDoubleTap(e: MotionEvent): Boolean {
+                isDoubleTap = viewer.guidedReading.onDoubleTap(this@PagerPageHolder, e.x, e.y)
+                return isDoubleTap
+            }
+        },
+    ).apply { setIsLongpressEnabled(false) }
+
     init {
         pageColorFilter = viewer.pageColorFilter
         loadJob = scope.launch { loadPageAndProcessStatus() }
@@ -67,6 +103,33 @@ class PagerPageHolder(
         super.onDetachedFromWindow()
         loadJob?.cancel()
         loadJob = null
+    }
+
+    override fun focusOn(focus: PanelFocus?, animate: Boolean) {
+        isFocusedOnPanel = focus != null
+        isPinched = false
+        super.focusOn(focus, animate)
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) isDoubleTap = false
+        doubleTapDetector.onTouchEvent(ev)
+        if (isDoubleTap) return true
+
+        if (isFocusedOnPanel && !isPinched) {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_POINTER_DOWN -> isPinched = !isMovingToPanel
+                // A finger swipes through the panels instead of dragging the page
+                MotionEvent.ACTION_MOVE -> return true
+                MotionEvent.ACTION_UP -> {
+                    val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                    super.dispatchTouchEvent(cancel)
+                    cancel.recycle()
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     private fun initProgressIndicator() {
@@ -182,7 +245,7 @@ class PagerPageHolder(
 
     override fun onImageLoaded() {
         super.onImageLoaded()
-        progressIndicator?.hide()
+        if (!isFindingPanels) progressIndicator?.hide()
     }
 
     /**

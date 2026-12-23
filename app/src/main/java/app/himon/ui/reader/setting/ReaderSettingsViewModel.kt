@@ -6,6 +6,7 @@ import app.himon.core.common.preference.Preference
 import app.himon.domain.base.BasePreferences
 import app.himon.domain.series.model.readingMode
 import app.himon.ui.reader.ReaderViewModel
+import app.himon.ui.reader.viewer.GuidedSettings
 import app.himon.ui.reader.viewer.LongStripSettings
 import app.himon.ui.reader.viewer.NavigationSettings
 import app.himon.ui.reader.viewer.PagedSettings
@@ -136,6 +137,29 @@ class ReaderSettingsViewModel(
                 ReaderPreferences.NavigationMode.fromValue(navigationModePager.get()),
                 pagerNavInverted.get(),
             ),
+        )
+    }
+
+    /**
+     * Settings of reading panel by panel, which the pager viewers can.
+     */
+    val guided = settings(
+        preferences.guidedReading,
+        preferences.guidedSpace,
+        preferences.guidedDim,
+        preferences.guidedDimColor,
+        preferences.guidedCenterPanels,
+        preferences.guidedWholePageFirst,
+        preferences.guidedWholePageAfter,
+    ) {
+        GuidedSettings(
+            isEnabled = guidedReading.get(),
+            spacePercent = guidedSpace.get(),
+            dimPercent = guidedDim.get(),
+            dimColor = guidedDimColor.get().color,
+            centerPanels = guidedCenterPanels.get(),
+            wholePageFirst = guidedWholePageFirst.get(),
+            wholePageAfter = guidedWholePageAfter.get(),
         )
     }
 

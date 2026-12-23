@@ -25,6 +25,7 @@ import androidx.core.view.isVisible
 import app.himon.data.coil.ImageDecoder
 import app.himon.data.coil.cropBorders
 import app.himon.data.coil.webtoonStrips
+import app.himon.ui.reader.panel.Panel
 import app.himon.ui.reader.viewer.webtoon.WebtoonStripImageView
 import app.himon.util.system.animatorDurationScale
 import app.himon.util.view.isVisibleOnScreen
@@ -101,10 +102,17 @@ open class ReaderPageImageView @JvmOverloads constructor(
      */
     var pageBackground: Drawable? = null
 
+    private var panelFocus: PanelFocus? = null
+    private var panelDimView: PanelDimView? = null
+
+    /** The most the page can be zoomed when not focused on a panel. */
+    private var pageMaxScale = 0F
+
     @CallSuper
     open fun onImageLoaded() {
         onImageLoaded?.invoke()
         background = pageBackground
+        if (panelFocus != null) applyPanelFocus(animate = false)
     }
 
     @CallSuper
@@ -145,8 +153,116 @@ open class ReaderPageImageView @JvmOverloads constructor(
         }
     }
 
+    /**
+     * The point of the page at [x] and [y] of this view, as fractions of the page. Null when it can't be zoomed.
+     */
+    fun pointOnPage(x: Float, y: Float): PointF? {
+        val view = pageView as? SubsamplingScaleImageView ?: return null
+        return view.viewToSourceCoord(x, y)?.let { PointF(it.x / view.sWidth, it.y / view.sHeight) }
+    }
+
+    /**
+     * Zooms to a panel and dims the rest, now or once the image is loaded. A null [focus] shows the whole page again.
+     */
+    open fun focusOn(focus: PanelFocus?, animate: Boolean) {
+        if (focus == null && panelFocus == null) return
+        panelFocus = focus
+        applyPanelFocus(animate)
+    }
+
+    private fun applyPanelFocus(animate: Boolean) {
+        val view = pageView as? SubsamplingScaleImageView ?: return
+        if (!view.isReady) return
+        val focus = panelFocus
+
+        val scale: Float
+        val center: PointF
+        val window: RectF?
+        if (focus != null) {
+            val panel = focus.panel
+            val panelShare = 1 - 2 * focus.space
+            val widthScale = view.width * panelShare / (panel.width * view.sWidth)
+            val heightScale = view.height * panelShare / (panel.height * view.sHeight)
+            scale = minOf(widthScale, heightScale).coerceAtLeast(view.minScale)
+            center = PointF(
+                (panel.left + panel.right) / 2 * view.sWidth,
+                (panel.top + panel.bottom) / 2 * view.sHeight,
+            )
+            if (!focus.isCentered) {
+                center.x = center.x.keepInside(view.sWidth, view.width / scale)
+                center.y = center.y.keepInside(view.sHeight, view.height / scale)
+            }
+            val space = focus.space * if (widthScale < heightScale) view.width else view.height
+            window = RectF(
+                view.width / 2F + (panel.left * view.sWidth - center.x) * scale - space,
+                view.height / 2F + (panel.top * view.sHeight - center.y) * scale - space,
+                view.width / 2F + (panel.right * view.sWidth - center.x) * scale + space,
+                view.height / 2F + (panel.bottom * view.sHeight - center.y) * scale + space,
+            )
+            view.setPanLimit(
+                if (focus.isCentered) {
+                    SubsamplingScaleImageView.PAN_LIMIT_CENTER
+                } else {
+                    SubsamplingScaleImageView.PAN_LIMIT_INSIDE
+                },
+            )
+            // Lowering it below the current scale would make the page jump before it moves
+            view.maxScale = maxOf(pageMaxScale, scale, view.scale)
+        } else {
+            scale = view.minScale
+            center = PointF(view.sWidth / 2F, view.sHeight / 2F)
+            window = null
+        }
+
+        val duration = if (animate) config!!.zoomDuration else 0
+        val animation = if (duration > 1) view.animateScaleAndCenter(scale, center) else null
+        if (animation != null) {
+            animation
+                .withDuration(duration.getSystemScaledDuration().toLong())
+                .withEasing(EASE_OUT_QUAD)
+                .withInterruptible(false)
+                .withOnAnimationEventListener(
+                    object : SubsamplingScaleImageView.OnAnimationEventListener {
+                        override fun onComplete() = view.resetLimitsWithoutFocus()
+                        override fun onInterruptedByUser() = view.resetLimitsWithoutFocus()
+                        override fun onInterruptedByNewAnim() = Unit
+                    },
+                )
+                .start()
+        } else {
+            view.setScaleAndCenter(scale, center)
+            view.resetLimitsWithoutFocus()
+        }
+
+        val dimView = panelDimView ?: PanelDimView(context).also {
+            panelDimView = it
+            addView(it, MATCH_PARENT, MATCH_PARENT)
+            it.layout(0, 0, width, height)
+        }
+        dimView.moveTo(window, focus?.dimColor ?: 0, if (animation != null) duration.toLong() else 0)
+    }
+
+    protected val isMovingToPanel: Boolean
+        get() = panelDimView?.isMoving == true
+
+    /** This center of the part of a page shown along one side, moved so that the part doesn't reach past the page. */
+    private fun Float.keepInside(pageSize: Int, shownSize: Float): Float =
+        if (shownSize >= pageSize) pageSize / 2F else coerceIn(shownSize / 2, pageSize - shownSize / 2)
+
+    private fun SubsamplingScaleImageView.resetLimitsWithoutFocus() {
+        if (panelFocus != null) return
+        setPanLimit(SubsamplingScaleImageView.PAN_LIMIT_INSIDE)
+        maxScale = pageMaxScale
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (panelFocus != null) post { applyPanelFocus(animate = false) }
+    }
+
     private fun SubsamplingScaleImageView.landscapeZoom(forward: Boolean) {
         if (
+            panelFocus == null &&
             config != null &&
             config!!.landscapeZoom &&
             config!!.minimumScaleType == SCALE_TYPE_CENTER_INSIDE &&
@@ -154,6 +270,7 @@ open class ReaderPageImageView @JvmOverloads constructor(
             scale == minScale
         ) {
             handler?.postDelayed(500) {
+                if (panelFocus != null) return@postDelayed
                 val point = when (config!!.zoomStartPosition) {
                     ZoomStartPosition.LEFT -> if (forward) PointF(0F, 0F) else PointF(sWidth.toFloat(), 0F)
                     ZoomStartPosition.RIGHT -> if (forward) PointF(sWidth.toFloat(), 0F) else PointF(0F, 0F)
@@ -290,6 +407,7 @@ open class ReaderPageImageView @JvmOverloads constructor(
     private fun SubsamplingScaleImageView.setupZoom(config: Config?) {
         // 5x zoom
         maxScale = scale * MAX_ZOOM_SCALE
+        pageMaxScale = maxScale
         setDoubleTapZoomScale(scale * 2)
 
         when (config?.zoomStartPosition) {
@@ -467,6 +585,16 @@ open class ReaderPageImageView @JvmOverloads constructor(
         val cropBorders: Boolean = false,
         val zoomStartPosition: ZoomStartPosition = ZoomStartPosition.CENTER,
         val landscapeZoom: Boolean = false,
+    )
+
+    /**
+     * A panel to zoom to, along with some [space] of the page around it as a fraction of the view.
+     */
+    data class PanelFocus(
+        val panel: Panel,
+        val space: Float,
+        val isCentered: Boolean,
+        val dimColor: Int,
     )
 
     enum class ZoomStartPosition {
