@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "mihon.core.archive"
+    namespace = "app.himon.core.archive"
 }
 
 dependencies {

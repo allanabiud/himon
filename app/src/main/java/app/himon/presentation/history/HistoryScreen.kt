@@ -1,0 +1,180 @@
+package app.himon.presentation.history
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import app.himon.di.appGraph
+import app.himon.domain.history.model.HistoryWithRelations
+import app.himon.domain.ui.UiPreferences
+import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.DeleteSweep
+import app.himon.presentation.components.AppBar
+import app.himon.presentation.components.AppBarActions
+import app.himon.presentation.components.AppBarTitle
+import app.himon.presentation.components.SearchToolbar
+import app.himon.presentation.components.relativeDateText
+import app.himon.presentation.core.components.FastScrollLazyColumn
+import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.material.Scaffold
+import app.himon.presentation.core.i18n.stringResource
+import app.himon.presentation.core.screens.EmptyScreen
+import app.himon.presentation.core.screens.LoadingScreen
+import app.himon.presentation.core.util.collectAsState
+import app.himon.presentation.history.components.HistoryItem
+import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.util.rememberIs24HourSystem
+import app.himon.ui.history.HistoryViewModel
+import kotlinx.datetime.LocalDate
+
+@Composable
+fun HistoryScreen(
+    state: HistoryViewModel.State,
+    snackbarHostState: SnackbarHostState,
+    navigateUp: () -> Unit,
+    onSearchQueryChange: (String?) -> Unit,
+    onClickCover: (seriesId: Long) -> Unit,
+    onClickResume: (seriesId: Long, issueId: Long) -> Unit,
+    onClickFavorite: (seriesId: Long) -> Unit,
+    onDialogChange: (HistoryViewModel.Dialog?) -> Unit,
+) {
+    Scaffold(
+        topBar = { scrollBehavior ->
+            SearchToolbar(
+                titleContent = { AppBarTitle(stringResource(MR.strings.history)) },
+                navigateUp = navigateUp,
+                searchQuery = state.searchQuery,
+                onChangeSearchQuery = onSearchQueryChange,
+                actions = {
+                    AppBarActions(
+                        listOf(
+                            AppBar.Action(
+                                title = stringResource(MR.strings.pref_clear_history),
+                                icon = MaterialSymbols.Rounded.DeleteSweep,
+                                onClick = {
+                                    onDialogChange(HistoryViewModel.Dialog.DeleteAll)
+                                },
+                            ),
+                        ),
+                    )
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+    ) { contentPadding ->
+        state.list.let {
+            if (it == null) {
+                LoadingScreen(Modifier.padding(contentPadding))
+            } else if (it.isEmpty()) {
+                val msg = if (!state.searchQuery.isNullOrEmpty()) {
+                    MR.strings.no_results_found
+                } else {
+                    MR.strings.information_no_recent_series
+                }
+                EmptyScreen(
+                    stringRes = msg,
+                    modifier = Modifier.padding(contentPadding),
+                )
+            } else {
+                HistoryScreenContent(
+                    history = it,
+                    contentPadding = contentPadding,
+                    onClickCover = { history -> onClickCover(history.seriesId) },
+                    onClickResume = { history -> onClickResume(history.seriesId, history.issueId) },
+                    onClickDelete = { item -> onDialogChange(HistoryViewModel.Dialog.Delete(item)) },
+                    onClickFavorite = { history -> onClickFavorite(history.seriesId) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryScreenContent(
+    history: List<HistoryUiModel>,
+    contentPadding: PaddingValues,
+    onClickCover: (HistoryWithRelations) -> Unit,
+    onClickResume: (HistoryWithRelations) -> Unit,
+    onClickDelete: (HistoryWithRelations) -> Unit,
+    onClickFavorite: (HistoryWithRelations) -> Unit,
+) {
+    val context = LocalContext.current
+    val locale = LocalLocale.current
+    val is24HourSystem = rememberIs24HourSystem()
+    val timeFormat by remember { context.appGraph.uiPreferences.timeFormat }.collectAsState()
+    val timeFormatter = remember(timeFormat, locale, is24HourSystem) {
+        UiPreferences.timeFormat(timeFormat, locale.platformLocale, is24HourSystem)
+    }
+
+    FastScrollLazyColumn(
+        contentPadding = contentPadding,
+    ) {
+        items(
+            items = history,
+            key = { "history-${it.hashCode()}" },
+            contentType = {
+                when (it) {
+                    is HistoryUiModel.Header -> "header"
+                    is HistoryUiModel.Item -> "item"
+                }
+            },
+        ) { item ->
+            when (item) {
+                is HistoryUiModel.Header -> {
+                    ListGroupHeader(
+                        modifier = Modifier.animateItem(),
+                        text = relativeDateText(item.date),
+                    )
+                }
+                is HistoryUiModel.Item -> {
+                    val value = item.item
+                    HistoryItem(
+                        modifier = Modifier.animateItem(),
+                        history = value,
+                        timeFormatter = timeFormatter,
+                        onClickCover = { onClickCover(value) },
+                        onClickResume = { onClickResume(value) },
+                        onClickDelete = { onClickDelete(value) },
+                        onClickFavorite = { onClickFavorite(value) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+sealed interface HistoryUiModel {
+    data class Header(val date: LocalDate) : HistoryUiModel
+    data class Item(val item: HistoryWithRelations) : HistoryUiModel
+}
+
+@PreviewLightDark
+@Composable
+internal fun HistoryScreenPreviews(
+    @PreviewParameter(HistoryviewModelStateProvider::class)
+    historyState: HistoryViewModel.State,
+) {
+    TachiyomiPreviewTheme {
+        HistoryScreen(
+            state = historyState,
+            snackbarHostState = SnackbarHostState(),
+            navigateUp = {},
+            onSearchQueryChange = {},
+            onClickCover = {},
+            onClickResume = { _, _ -> run {} },
+            onDialogChange = {},
+            onClickFavorite = {},
+        )
+    }
+}

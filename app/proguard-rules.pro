@@ -34,11 +34,11 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
--keep,includedescriptorclasses class eu.kanade.**$$serializer { *; }
--keepclassmembers class eu.kanade.** {
+-keep,includedescriptorclasses class app.himon.**$$serializer { *; }
+-keepclassmembers class app.himon.** {
     *** Companion;
 }
--keepclasseswithmembers class eu.kanade.** {
+-keepclasseswithmembers class app.himon.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
@@ -59,7 +59,7 @@
 -keep,allowoptimization class kotlinx.datetime.** { public protected *; }
 
 # Methods called by Shizuku only
--keepclassmembers class mihon.app.shizuku.ShellInterface {
+-keepclassmembers class app.himon.shizuku.ShellInterface {
     public <init>();
     public void destroy();
 }

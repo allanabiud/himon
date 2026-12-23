@@ -1,0 +1,274 @@
+package app.himon.presentation.library
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import app.himon.core.common.preference.TriState
+import app.himon.domain.category.model.Category
+import app.himon.domain.library.model.LibraryDisplayMode
+import app.himon.domain.library.model.LibrarySort
+import app.himon.domain.library.model.sort
+import app.himon.domain.library.service.LibraryPreferences
+import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.Refresh
+import app.himon.presentation.components.TabbedDialog
+import app.himon.presentation.components.TabbedDialogPaddings
+import app.himon.presentation.core.components.BaseSortItem
+import app.himon.presentation.core.components.CheckboxItem
+import app.himon.presentation.core.components.HeadingItem
+import app.himon.presentation.core.components.SettingsChipRow
+import app.himon.presentation.core.components.SliderItem
+import app.himon.presentation.core.components.SortItem
+import app.himon.presentation.core.components.TriStateItem
+import app.himon.presentation.core.i18n.stringResource
+import app.himon.presentation.core.util.collectAsState
+import app.himon.ui.library.LibrarySettingsViewModel
+import dev.icerock.moko.resources.StringResource
+
+@Composable
+fun LibrarySettingsDialog(
+    onDismissRequest: () -> Unit,
+    viewModel: LibrarySettingsViewModel,
+    category: Category?,
+) {
+    TabbedDialog(
+        onDismissRequest = onDismissRequest,
+        tabTitles = listOf(
+            stringResource(MR.strings.action_filter),
+            stringResource(MR.strings.action_sort),
+            stringResource(MR.strings.action_display),
+        ),
+    ) { page ->
+        Column(
+            modifier = Modifier
+                .padding(vertical = TabbedDialogPaddings.Vertical)
+                .verticalScroll(rememberScrollState()),
+        ) {
+            when (page) {
+                0 -> FilterPage(
+                    viewModel = viewModel,
+                )
+                1 -> SortPage(
+                    category = category,
+                    viewModel = viewModel,
+                )
+                2 -> DisplayPage(
+                    viewModel = viewModel,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.FilterPage(
+    viewModel: LibrarySettingsViewModel,
+) {
+    val filterDownloaded by viewModel.libraryPreferences.filterDownloaded.collectAsState()
+    val downloadedOnly by viewModel.preferences.downloadedOnly.collectAsState()
+
+    TriStateItem(
+        label = stringResource(MR.strings.label_downloaded),
+        state = if (downloadedOnly) {
+            TriState.ENABLED_IS
+        } else {
+            filterDownloaded
+        },
+        enabled = !downloadedOnly,
+        onClick = { viewModel.toggleFilter(LibraryPreferences::filterDownloaded) },
+    )
+    val filterUnread by viewModel.libraryPreferences.filterUnread.collectAsState()
+    TriStateItem(
+        label = stringResource(MR.strings.action_filter_unread),
+        state = filterUnread,
+        onClick = { viewModel.toggleFilter(LibraryPreferences::filterUnread) },
+    )
+    val filterStarted by viewModel.libraryPreferences.filterStarted.collectAsState()
+    TriStateItem(
+        label = stringResource(MR.strings.label_started),
+        state = filterStarted,
+        onClick = { viewModel.toggleFilter(LibraryPreferences::filterStarted) },
+    )
+    val filterBookmarked by viewModel.libraryPreferences.filterBookmarked.collectAsState()
+    TriStateItem(
+        label = stringResource(MR.strings.action_filter_bookmarked),
+        state = filterBookmarked,
+        onClick = { viewModel.toggleFilter(LibraryPreferences::filterBookmarked) },
+    )
+    val filterCompleted by viewModel.libraryPreferences.filterCompleted.collectAsState()
+    TriStateItem(
+        label = stringResource(MR.strings.completed),
+        state = filterCompleted,
+        onClick = { viewModel.toggleFilter(LibraryPreferences::filterCompleted) },
+    )
+}
+
+@Composable
+private fun ColumnScope.SortPage(
+    category: Category?,
+    viewModel: LibrarySettingsViewModel,
+) {
+    val sortingMode = category.sort.type
+    val sortDescending = !category.sort.isAscending
+
+    val options = remember {
+        listOf(
+            MR.strings.action_sort_alpha to LibrarySort.Type.Alphabetical,
+            MR.strings.action_sort_total to LibrarySort.Type.TotalIssues,
+            MR.strings.action_sort_last_read to LibrarySort.Type.LastRead,
+            MR.strings.action_sort_last_series_update to LibrarySort.Type.LastUpdate,
+            MR.strings.action_sort_unread_count to LibrarySort.Type.UnreadCount,
+            MR.strings.action_sort_latest_issue to LibrarySort.Type.LatestIssue,
+            MR.strings.action_sort_issue_fetch_date to LibrarySort.Type.IssueFetchDate,
+            MR.strings.action_sort_date_added to LibrarySort.Type.DateAdded,
+            MR.strings.action_sort_random to LibrarySort.Type.Random,
+        )
+    }
+
+    options.map { (titleRes, mode) ->
+        if (mode == LibrarySort.Type.Random) {
+            BaseSortItem(
+                label = stringResource(titleRes),
+                icon = MaterialSymbols.Rounded.Refresh
+                    .takeIf { sortingMode == LibrarySort.Type.Random },
+                onClick = {
+                    viewModel.setSort(category, mode, LibrarySort.Direction.Ascending)
+                },
+            )
+            return@map
+        }
+        SortItem(
+            label = stringResource(titleRes),
+            sortDescending = sortDescending.takeIf { sortingMode == mode },
+            orderDescription = mode.orderDescription(sortDescending)
+                ?.takeIf { sortingMode == mode }
+                ?.let { stringResource(it) },
+            onClick = {
+                val isTogglingDirection = sortingMode == mode
+                val direction = when {
+                    isTogglingDirection -> if (sortDescending) {
+                        LibrarySort.Direction.Ascending
+                    } else {
+                        LibrarySort.Direction.Descending
+                    }
+                    else -> if (sortDescending) {
+                        LibrarySort.Direction.Descending
+                    } else {
+                        LibrarySort.Direction.Ascending
+                    }
+                }
+                viewModel.setSort(category, mode, direction)
+            },
+        )
+    }
+}
+
+private fun LibrarySort.Type.orderDescription(descending: Boolean): StringResource? = when (this) {
+    LibrarySort.Type.Alphabetical ->
+        if (descending) MR.strings.sort_order_z_to_a else MR.strings.sort_order_a_to_z
+    LibrarySort.Type.TotalIssues,
+    LibrarySort.Type.UnreadCount,
+    ->
+        if (descending) MR.strings.sort_order_most_first else MR.strings.sort_order_fewest_first
+    LibrarySort.Type.LastRead,
+    LibrarySort.Type.LastUpdate,
+    LibrarySort.Type.LatestIssue,
+    LibrarySort.Type.IssueFetchDate,
+    LibrarySort.Type.DateAdded,
+    ->
+        if (descending) MR.strings.sort_order_newest_first else MR.strings.sort_order_oldest_first
+    LibrarySort.Type.Random -> null
+}
+
+private val displayModes = listOf(
+    MR.strings.action_display_grid to LibraryDisplayMode.CompactGrid,
+    MR.strings.action_display_comfortable_grid to LibraryDisplayMode.ComfortableGrid,
+    MR.strings.action_display_cover_only_grid to LibraryDisplayMode.CoverOnlyGrid,
+    MR.strings.action_display_list to LibraryDisplayMode.List,
+)
+
+@Composable
+private fun ColumnScope.DisplayPage(
+    viewModel: LibrarySettingsViewModel,
+) {
+    val displayMode by viewModel.libraryPreferences.displayMode.collectAsState()
+    SettingsChipRow(MR.strings.action_display_mode) {
+        displayModes.map { (titleRes, mode) ->
+            FilterChip(
+                selected = displayMode == mode,
+                onClick = { viewModel.setDisplayMode(mode) },
+                label = { Text(stringResource(titleRes)) },
+            )
+        }
+    }
+
+    if (displayMode != LibraryDisplayMode.List) {
+        val configuration = LocalConfiguration.current
+        val columnPreference = remember {
+            if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                viewModel.libraryPreferences.landscapeColumns
+            } else {
+                viewModel.libraryPreferences.portraitColumns
+            }
+        }
+
+        val columns by columnPreference.collectAsState()
+        SliderItem(
+            value = columns,
+            valueRange = 0..10,
+            label = stringResource(MR.strings.pref_library_columns),
+            valueString = if (columns > 0) {
+                columns.toString()
+            } else {
+                stringResource(MR.strings.label_auto)
+            },
+            onChange = columnPreference::set,
+            pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        )
+    }
+
+    HeadingItem(MR.strings.overlay_header)
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_download_badge),
+        pref = viewModel.libraryPreferences.downloadBadge,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_unread_badge),
+        pref = viewModel.libraryPreferences.unreadBadge,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_source_badge),
+        pref = viewModel.libraryPreferences.sourceBadge,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_language_badge),
+        pref = viewModel.libraryPreferences.languageBadge,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_show_continue_reading_button),
+        pref = viewModel.libraryPreferences.showContinueReadingButton,
+    )
+
+    HeadingItem(MR.strings.tabs_header)
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_show_tabs),
+        pref = viewModel.libraryPreferences.categoryTabs,
+    )
+    CheckboxItem(
+        label = stringResource(MR.strings.action_display_show_number_of_items),
+        pref = viewModel.libraryPreferences.categoryNumberOfItems,
+    )
+}

@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "eu.kanade.tachiyomi.core.common"
+    namespace = "app.himon.core.common"
 }
 
 kotlin {

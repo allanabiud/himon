@@ -1,4 +1,4 @@
-import mihon.gradle.Config
+import app.himon.gradle.Config
 
 plugins {
     alias(mihonx.plugins.android.library)
@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "mihon.telemetry"
+    namespace = "app.himon.telemetry"
 
     sourceSets {
         getByName("main") {

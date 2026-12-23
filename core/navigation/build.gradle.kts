@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "mihon.core.navigation"
+    namespace = "app.himon.core.navigation"
 }
 
 dependencies {

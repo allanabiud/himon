@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "mihon.baselineprofile"
+    namespace = "app.himon.baselineprofile"
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

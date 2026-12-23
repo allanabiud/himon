@@ -1,4 +1,4 @@
-import mihon.gradle.tasks.GenerateLocalesConfigTask
+import app.himon.gradle.tasks.GenerateLocalesConfigTask
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "tachiyomi.i18n"
+        namespace = "app.himon.i18n"
 
         // TODO(antsy): Remove when https://youtrack.jetbrains.com/issue/KT-83319 is resolved
         withHostTest { }
@@ -44,5 +44,5 @@ androidComponents {
 }
 
 multiplatformResources {
-    resourcesPackage.set("tachiyomi.i18n")
+    resourcesPackage.set("app.himon.i18n")
 }

@@ -1,7 +1,7 @@
-import mihon.gradle.extensions.alias
-import mihon.gradle.extensions.libs
-import mihon.gradle.extensions.mihonx
-import mihon.gradle.extensions.plugins
+import app.himon.gradle.extensions.alias
+import app.himon.gradle.extensions.libs
+import app.himon.gradle.extensions.mihonx
+import app.himon.gradle.extensions.plugins
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
