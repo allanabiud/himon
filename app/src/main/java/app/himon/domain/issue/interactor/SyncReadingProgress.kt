@@ -17,6 +17,8 @@ import app.himon.source.model.IssueProgress
 import app.himon.source.model.ReadingState
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
@@ -81,13 +83,14 @@ class SyncReadingProgress(
     /**
      * Updates the series' issues with the progress its source has. Progress that couldn't be sent yet is kept.
      */
-    suspend fun pull(series: Series) {
+    suspend fun pull(series: Series) = withContext(Dispatchers.IO) {
+        // On IO as extensions may block on the network
         try {
-            val source = sourceManager.get(series.source) as? ProgressSync ?: return
+            val source = sourceManager.get(series.source) as? ProgressSync ?: return@withContext
             push(series.id)
 
             val issues = issueRepository.getIssueBySeriesId(series.id)
-            if (issues.isEmpty()) return
+            if (issues.isEmpty()) return@withContext
 
             val progress = source.getProgress(series.toSourceSeries(), issues.map { it.toSourceIssue() })
                 .associateBy { it.issue.key }

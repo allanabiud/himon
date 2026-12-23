@@ -60,6 +60,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Fix years in file names being taken as issue numbers
 - Send the read issues of a migrated series to its new server
 - Say when a series couldn't be migrated, and keep its downloads
+- Load the reading progress from the server when opening a series
 
 # Mihon's changelog
 

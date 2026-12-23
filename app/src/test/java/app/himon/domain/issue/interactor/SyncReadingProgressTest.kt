@@ -13,6 +13,7 @@ import app.himon.source.model.IssueProgress
 import app.himon.source.model.ReadingState
 import app.himon.source.model.SourceIssue
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.shouldNotBe
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -63,6 +64,22 @@ class SyncReadingProgressTest {
             read shouldBe false
             lastPageRead shouldBe 7
         }
+    }
+
+    @Test
+    fun `the source is not asked on the calling thread`() = runTest {
+        val caller = Thread.currentThread()
+        var asked: Thread? = null
+        coEvery { issueRepository.getIssueBySeriesId(1) } returns listOf(issue(1))
+        coEvery { progressSync.getProgress(any(), any()) } answers {
+            asked = Thread.currentThread()
+            emptyList()
+        }
+
+        syncReadingProgress.pull(series)
+
+        asked shouldNotBe null
+        asked shouldNotBe caller
     }
 
     @Test
