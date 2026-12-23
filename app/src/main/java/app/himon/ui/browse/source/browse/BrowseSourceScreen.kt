@@ -3,6 +3,7 @@ package app.himon.ui.browse.source.browse
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.pager.HorizontalPager
@@ -171,6 +172,7 @@ fun BrowseSourceScreen(
 
         if (isBrowsing) {
             HorizontalPager(
+                modifier = Modifier.fillMaxSize(),
                 state = pagerState,
                 verticalAlignment = Alignment.Top,
                 key = { listings[it].key },
