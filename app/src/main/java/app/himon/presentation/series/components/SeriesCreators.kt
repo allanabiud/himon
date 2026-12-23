@@ -2,6 +2,7 @@ package app.himon.presentation.series.components
 
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -24,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.himon.domain.series.model.Creator
@@ -57,29 +57,32 @@ import dev.icerock.moko.resources.StringResource
 internal fun SeriesCredits(
     creators: List<Creator>,
     onClick: (String) -> Unit,
-    textAlign: TextAlign?,
+    horizontalAlignment: Alignment.Horizontal,
 ) {
     val lines = remember(creators) { getCreditLines(creators) }
     val creatorCount = remember(creators) { creators.distinctBy { it.name }.size }
     var isListShown by rememberSaveable { mutableStateOf(false) }
 
-    if (creators.isEmpty()) {
-        Text(
-            text = stringResource(MR.strings.unknown_author),
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.secondaryItemAlpha(),
-            textAlign = textAlign,
-        )
-    }
-    lines.forEach { CreditLine(it, onClick) }
-    if (lines.flatMap { it.names }.distinct().size < creatorCount) {
-        Text(
-            text = stringResource(MR.strings.creators_see_all, creatorCount),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.clickableNoIndication { isListShown = true },
-            textAlign = textAlign,
-        )
+    Column(
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = horizontalAlignment,
+    ) {
+        if (creators.isEmpty()) {
+            Text(
+                text = stringResource(MR.strings.unknown_author),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.secondaryItemAlpha(),
+            )
+        }
+        lines.forEach { CreditLine(it, onClick) }
+        if (lines.flatMap { it.names }.distinct().size < creatorCount) {
+            Text(
+                text = stringResource(MR.strings.creators_see_all, creatorCount),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickableNoIndication { isListShown = true },
+            )
+        }
     }
 
     if (isListShown) {
@@ -123,7 +126,7 @@ private fun CreditLine(
     onClick: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
         val label = stringResource(line.credit.label)
         line.credit.icons.forEachIndexed { index, icon ->
             Icon(
@@ -135,7 +138,10 @@ private fun CreditLine(
                     .secondaryItemAlpha(),
             )
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             line.names.forEachIndexed { index, name ->
                 Text(
                     text = if (index < line.names.lastIndex) "$name," else name,

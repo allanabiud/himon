@@ -10,7 +10,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -338,6 +337,7 @@ private fun SeriesAndSourceTitlesLarge(
             sourceName = sourceName,
             isStubSource = isStubSource,
             doSearch = doSearch,
+            horizontalAlignment = Alignment.CenterHorizontally,
             textAlign = TextAlign.Center,
         )
     }
@@ -371,126 +371,133 @@ private fun SeriesAndSourceTitlesSmall(
             contentDescription = stringResource(MR.strings.series_cover),
             onClick = onCoverClick,
         )
-        Column(
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            SeriesContentInfo(
-                series = series,
-                source = source,
-                sourceName = sourceName,
-                isStubSource = isStubSource,
-                doSearch = doSearch,
-            )
-        }
+        SeriesContentInfo(
+            series = series,
+            source = source,
+            sourceName = sourceName,
+            isStubSource = isStubSource,
+            doSearch = doSearch,
+        )
     }
 }
 
 @Composable
-private fun ColumnScope.SeriesContentInfo(
+private fun SeriesContentInfo(
     series: Series,
     source: Source,
     sourceName: String,
     isStubSource: Boolean,
     doSearch: (query: String, global: Boolean) -> Unit,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     textAlign: TextAlign? = LocalTextStyle.current.textAlign,
 ) {
     val context = LocalContext.current
     val title = series.title
-    Text(
-        text = title.ifBlank { stringResource(MR.strings.unknown_title) },
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.clickableNoIndication(
-            onLongClick = {
-                if (title.isNotBlank()) {
-                    context.copyToClipboard(
-                        title,
-                        title,
-                    )
-                }
-            },
-            onClick = { if (title.isNotBlank()) doSearch(title, true) },
-        ),
-        textAlign = textAlign,
-    )
-
-    Spacer(modifier = Modifier.height(2.dp))
-
-    val published = listOfNotNull(series.publisher, series.startYear?.toString()).joinToString(" • ")
-    if (published.isNotEmpty()) {
-        Text(
-            text = published,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.secondaryItemAlpha(),
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 1,
-            textAlign = textAlign,
-        )
-    }
-
-    SeriesCredits(creators = series.creators, onClick = { doSearch(it, true) }, textAlign = textAlign)
-
-    Spacer(modifier = Modifier.height(2.dp))
-
-    Row(
-        modifier = Modifier.secondaryItemAlpha(),
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalAlignment = horizontalAlignment,
     ) {
-        val statusIcon = when (series.status) {
-            SeriesStatus.ONGOING -> MaterialSymbols.Rounded.Schedule
-            SeriesStatus.COMPLETED -> MaterialSymbols.Rounded.DoneAll
-            SeriesStatus.LICENSED -> MaterialSymbols.Rounded.AttachMoney
-            SeriesStatus.PUBLISHING_FINISHED -> MaterialSymbols.Rounded.Check
-            SeriesStatus.CANCELLED -> MaterialSymbols.Rounded.Close
-            SeriesStatus.ON_HIATUS -> MaterialSymbols.RoundedFilled.Pause
-            else -> null
-        }
-        if (statusIcon != null) {
-            Icon(
-                imageVector = statusIcon,
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(end = 4.dp)
-                    .size(16.dp),
+        Column(
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
+            horizontalAlignment = horizontalAlignment,
+        ) {
+            Text(
+                text = title.ifBlank { stringResource(MR.strings.unknown_title) },
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.clickableNoIndication(
+                    onLongClick = {
+                        if (title.isNotBlank()) {
+                            context.copyToClipboard(
+                                title,
+                                title,
+                            )
+                        }
+                    },
+                    onClick = { if (title.isNotBlank()) doSearch(title, true) },
+                ),
+                textAlign = textAlign,
             )
+
+            val published = listOfNotNull(series.publisher, series.startYear?.toString()).joinToString(" • ")
+            if (published.isNotEmpty()) {
+                Text(
+                    text = published,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.secondaryItemAlpha(),
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    textAlign = textAlign,
+                )
+            }
         }
-        ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
-            val statusText = when (series.status) {
-                SeriesStatus.ONGOING -> stringResource(MR.strings.ongoing)
-                SeriesStatus.COMPLETED -> stringResource(MR.strings.completed)
-                SeriesStatus.LICENSED -> stringResource(MR.strings.licensed)
-                SeriesStatus.PUBLISHING_FINISHED -> stringResource(MR.strings.publishing_finished)
-                SeriesStatus.CANCELLED -> stringResource(MR.strings.cancelled)
-                SeriesStatus.ON_HIATUS -> stringResource(MR.strings.on_hiatus)
+
+        SeriesCredits(
+            creators = series.creators,
+            onClick = { doSearch(it, true) },
+            horizontalAlignment = horizontalAlignment,
+        )
+
+        Row(
+            modifier = Modifier.secondaryItemAlpha(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val statusIcon = when (series.status) {
+                SeriesStatus.ONGOING -> MaterialSymbols.Rounded.Schedule
+                SeriesStatus.COMPLETED -> MaterialSymbols.Rounded.DoneAll
+                SeriesStatus.LICENSED -> MaterialSymbols.Rounded.AttachMoney
+                SeriesStatus.PUBLISHING_FINISHED -> MaterialSymbols.Rounded.Check
+                SeriesStatus.CANCELLED -> MaterialSymbols.Rounded.Close
+                SeriesStatus.ON_HIATUS -> MaterialSymbols.RoundedFilled.Pause
                 else -> null
             }
-            if (statusText != null) {
+            if (statusIcon != null) {
+                Icon(
+                    imageVector = statusIcon,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .padding(end = MaterialTheme.padding.small)
+                        .size(16.dp),
+                )
+            }
+            ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
+                val statusText = when (series.status) {
+                    SeriesStatus.ONGOING -> stringResource(MR.strings.ongoing)
+                    SeriesStatus.COMPLETED -> stringResource(MR.strings.completed)
+                    SeriesStatus.LICENSED -> stringResource(MR.strings.licensed)
+                    SeriesStatus.PUBLISHING_FINISHED -> stringResource(MR.strings.publishing_finished)
+                    SeriesStatus.CANCELLED -> stringResource(MR.strings.cancelled)
+                    SeriesStatus.ON_HIATUS -> stringResource(MR.strings.on_hiatus)
+                    else -> null
+                }
+                if (statusText != null) {
+                    Text(
+                        text = statusText,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                    )
+                    DotSeparatorText()
+                }
+                if (isStubSource) {
+                    Icon(
+                        imageVector = MaterialSymbols.RoundedFilled.Warning,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(end = MaterialTheme.padding.small)
+                            .size(16.dp),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
+                } else {
+                    SourceIcon(source)
+                }
                 Text(
-                    text = statusText,
+                    text = sourceName,
+                    modifier = Modifier.clickableNoIndication {
+                        doSearch(source.query(), false)
+                    },
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
                 )
-                DotSeparatorText()
             }
-            if (isStubSource) {
-                Icon(
-                    imageVector = MaterialSymbols.RoundedFilled.Warning,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(end = 4.dp)
-                        .size(16.dp),
-                    tint = MaterialTheme.colorScheme.error,
-                )
-            } else {
-                SourceIcon(source)
-            }
-            Text(
-                text = sourceName,
-                modifier = Modifier.clickableNoIndication {
-                    doSearch(source.query(), false)
-                },
-                overflow = TextOverflow.Ellipsis,
-                maxLines = 1,
-            )
         }
     }
 }
@@ -498,7 +505,7 @@ private fun ColumnScope.SeriesContentInfo(
 @Composable
 private fun SourceIcon(source: Source) {
     val modifier = Modifier
-        .padding(end = 4.dp)
+        .padding(end = MaterialTheme.padding.small)
         .size(16.dp)
     if (source.isLocal()) {
         Icon(imageVector = MaterialSymbols.Rounded.Folder, contentDescription = null, modifier = modifier)
