@@ -139,6 +139,7 @@ fun BrowseSourceContent(
             BrowseSourceCompactGrid(
                 seriesList = seriesList,
                 columns = columns,
+                showTitle = displayMode == LibraryDisplayMode.CompactGrid,
                 contentPadding = contentPadding,
                 onSeriesClick = onSeriesClick,
                 onSeriesLongClick = onSeriesLongClick,

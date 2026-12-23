@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 fun BrowseSourceCompactGrid(
     seriesList: LazyPagingItems<StateFlow<Series>>,
     columns: GridCells,
+    showTitle: Boolean,
     contentPadding: PaddingValues,
     onSeriesClick: (Series) -> Unit,
     onSeriesLongClick: (Series) -> Unit,
@@ -42,6 +43,7 @@ fun BrowseSourceCompactGrid(
             val series by seriesList[index]?.collectAsState() ?: return@items
             BrowseSourceCompactGridItem(
                 series = series,
+                showTitle = showTitle,
                 onClick = { onSeriesClick(series) },
                 onLongClick = { onSeriesLongClick(series) },
             )
@@ -58,11 +60,12 @@ fun BrowseSourceCompactGrid(
 @Composable
 private fun BrowseSourceCompactGridItem(
     series: Series,
+    showTitle: Boolean,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
     SeriesCompactGridItem(
-        title = series.title,
+        title = series.title.takeIf { showTitle },
         coverData = SeriesCover(
             seriesId = series.id,
             sourceId = series.source,

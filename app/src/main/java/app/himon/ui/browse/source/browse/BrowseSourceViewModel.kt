@@ -1,15 +1,13 @@
 package app.himon.ui.browse.source.browse
 
-import android.content.res.Configuration
-import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.filter
 import androidx.paging.map
@@ -30,6 +28,7 @@ import app.himon.domain.series.interactor.UpdateSeries
 import app.himon.domain.series.model.Series
 import app.himon.domain.series.model.SeriesUpdate
 import app.himon.domain.series.model.SeriesWithIssueCount
+import app.himon.domain.source.repository.SourcePagingSource
 import app.himon.domain.source.repository.SourceRepository
 import app.himon.domain.source.service.SourceManager
 import app.himon.domain.source.service.SourcePreferences
@@ -47,15 +46,16 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -93,6 +93,9 @@ class BrowseSourceViewModel(
     }
 
     var displayMode by sourcePreferences.sourceDisplayMode.asState(viewModelScope)
+    val portraitColumns = sourcePreferences.portraitColumns
+    val landscapeColumns = sourcePreferences.landscapeColumns
+    val hideInLibraryItems = sourcePreferences.hideInLibraryItems
 
     private val source: Source? get() = state.value.source
 
@@ -100,14 +103,13 @@ class BrowseSourceViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val source = sourceManager.getOrStub(sourceId)
 
-            val listing = source.listings.firstOrNull()
-            if (searchQuery == null && listing != null) {
-                state.update { it.copy(source = source, content = Content.Browse(listing)) }
+            if (searchQuery == null && source.listings.isNotEmpty()) {
+                state.update { it.copy(source = source) }
                 state.update { it.copy(filters = loadFilters()) }
             } else {
-                state.update { it.copy(source = source, toolbarQuery = searchQuery) }
+                state.update { it.copy(source = source, toolbarQuery = searchQuery, isOpenedWithSearch = true) }
                 val filters = loadFilters()
-                state.update { it.copy(content = Content.Search(searchQuery, filters), filters = filters) }
+                state.update { it.copy(search = Search(searchQuery, filters), filters = filters) }
             }
         }
     }
@@ -124,55 +126,60 @@ class BrowseSourceViewModel(
         }
     }
 
-    /**
-     * Flow of Pager flow tied to [State.content]
-     */
-    private val hideInLibraryItems = sourcePreferences.hideInLibraryItems.get()
-    val seriesPagerFlowFlow = state.mapNotNull { it.content }
+    private val listingSeries = mutableMapOf<String, Flow<PagingData<StateFlow<Series>>>>()
+
+    /** Kept, so going back to a listing doesn't load it again. */
+    fun getSeries(listing: Listing): Flow<PagingData<StateFlow<Series>>> =
+        listingSeries.getOrPut(listing.key) { loadSeries { sourceRepository.browse(sourceId, listing) } }
+
+    val searchResults: StateFlow<Flow<PagingData<StateFlow<Series>>>> = state.map { it.search }
         .distinctUntilChanged()
-        .map { content ->
-            Pager(PagingConfig(pageSize = 25)) {
-                when (content) {
-                    is Content.Browse -> sourceRepository.browse(sourceId, content.listing)
-                    is Content.Search -> sourceRepository.search(sourceId, content.query.orEmpty(), content.filters)
-                }
-            }.flow.map { pagingData ->
+        .map { search ->
+            if (search == null) return@map emptyFlow()
+            loadSeries { sourceRepository.search(sourceId, search.query.orEmpty(), search.filters) }
+        }
+        .stateIn(viewModelScope, SharingStarted.Lazily, emptyFlow())
+
+    private fun loadSeries(pagingSource: () -> SourcePagingSource): Flow<PagingData<StateFlow<Series>>> =
+        Pager(PagingConfig(pageSize = 25), pagingSourceFactory = pagingSource).flow
+            .map { pagingData ->
                 pagingData.map { series ->
                     getSeries.subscribe(series.url, series.source)
                         .map { it ?: series }
                         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), series)
                 }
-                    .filter { !hideInLibraryItems || !it.value.favorite }
             }
-                .cachedIn(viewModelScope)
-        }
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyFlow())
+            .cachedIn(viewModelScope)
+            .combine(hideInLibraryItems.changes()) { pagingData, hideInLibraryItems ->
+                pagingData.filter { !hideInLibraryItems || !it.value.favorite }
+            }
+            .cachedIn(viewModelScope)
 
-    fun getColumnsPreference(orientation: Int): GridCells {
-        val isLandscape = orientation == Configuration.ORIENTATION_LANDSCAPE
-        val columns = if (isLandscape) {
-            libraryPreferences.landscapeColumns
-        } else {
-            libraryPreferences.portraitColumns
-        }.get()
-        return if (columns == 0) GridCells.Adaptive(128.dp) else GridCells.Fixed(columns)
+    /** Also stops filtering, but keeps searching for what the user typed. */
+    fun resetFilters() {
+        viewModelScope.launch {
+            val filters = loadFilters()
+            state.update {
+                val search = it.search?.takeUnless { search -> search.query == null && it.canBrowse }
+                it.copy(search = search?.let { Search(search.query, filters) }, filters = filters)
+            }
+        }
     }
 
-    fun resetFilters() {
+    /** Goes back to the listings. */
+    fun closeSearch() {
+        val hadSearch = state.value.search != null
+        state.update { it.copy(search = null, toolbarQuery = null) }
+        if (!hadSearch) return
         viewModelScope.launch {
             val filters = loadFilters()
             state.update { it.copy(filters = filters) }
         }
     }
 
-    fun browse(listing: Listing) {
-        state.update { it.copy(content = Content.Browse(listing), toolbarQuery = null) }
-        resetFilters()
-    }
-
     fun search(query: String) {
         state.update {
-            it.copy(content = Content.Search(query, it.filters), toolbarQuery = query)
+            it.copy(search = Search(query, it.filters, it.search?.isFiltered == true), toolbarQuery = query)
         }
     }
 
@@ -181,7 +188,7 @@ class BrowseSourceViewModel(
      */
     fun applyFilters() {
         state.update {
-            it.copy(content = Content.Search((it.content as? Content.Search)?.query, it.filters))
+            it.copy(search = Search(it.search?.query, it.filters, isFiltered = true))
         }
     }
 
@@ -190,7 +197,11 @@ class BrowseSourceViewModel(
             val filters = loadFilters()
             val query = genreName.takeUnless { filters.selectGenre(genreName) }
             state.update {
-                it.copy(content = Content.Search(query, filters), filters = filters, toolbarQuery = query)
+                it.copy(
+                    search = Search(query, filters, isFiltered = query == null),
+                    filters = filters,
+                    toolbarQuery = query,
+                )
             }
         }
     }
@@ -312,11 +323,12 @@ class BrowseSourceViewModel(
         state.update { it.copy(toolbarQuery = query) }
     }
 
-    /** What the source is asked for. */
-    sealed interface Content {
-        class Browse(val listing: Listing) : Content
-        class Search(val query: String?, val filters: List<Filter>) : Content
-    }
+    /**
+     * What the source is asked for.
+     *
+     * @property isFiltered whether the user chose any of the [filters].
+     */
+    class Search(val query: String?, val filters: List<Filter>, val isFiltered: Boolean = false)
 
     sealed interface Dialog {
         data object Filter : Dialog
@@ -332,11 +344,17 @@ class BrowseSourceViewModel(
     @Immutable
     data class State(
         val source: Source? = null,
-        val content: Content? = null,
+        val search: Search? = null,
         val filters: List<Filter> = emptyList(),
         val toolbarQuery: String? = null,
         val dialog: Dialog? = null,
+        private val isOpenedWithSearch: Boolean = false,
     ) {
-        val isUserQuery get() = content is Content.Search && !content.query.isNullOrEmpty()
+        val listings: List<Listing> get() = source?.listings.orEmpty()
+
+        /** Whether there are listings to go back to from a search. */
+        val canBrowse get() = !isOpenedWithSearch && listings.isNotEmpty()
+
+        val canCloseSearch get() = canBrowse && (search != null || toolbarQuery != null)
     }
 }

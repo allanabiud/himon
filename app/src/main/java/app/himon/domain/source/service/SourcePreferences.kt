@@ -27,6 +27,10 @@ class SourcePreferences(
         LibraryDisplayMode.Serializer::deserialize,
     )
 
+    val portraitColumns: Preference<Int> = preferenceStore.getInt("pref_source_columns_portrait", 0)
+
+    val landscapeColumns: Preference<Int> = preferenceStore.getInt("pref_source_columns_landscape", 0)
+
     val enabledLanguages: Preference<Set<String>> = preferenceStore.getStringSet(
         "source_languages",
         LocaleHelper.getDefaultEnabledLanguages(),

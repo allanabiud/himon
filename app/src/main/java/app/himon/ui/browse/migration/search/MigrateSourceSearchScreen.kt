@@ -1,5 +1,6 @@
 package app.himon.ui.browse.migration.search
 
+import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.SnackbarHost
@@ -12,9 +13,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.result.LocalResultEventBus
+import androidx.paging.compose.collectAsLazyPagingItems
 import app.himon.core.common.Constants
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.MigrationListRoute
@@ -29,12 +31,14 @@ import app.himon.icons.materialsymbols.rounded.FilterList
 import app.himon.local.LocalSource
 import app.himon.presentation.browse.BrowseSourceContent
 import app.himon.presentation.components.SearchToolbar
+import app.himon.presentation.components.columnsPreference
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.core.util.collectAsLazyPagingItems
+import app.himon.presentation.core.util.collectAsState
 import app.himon.ui.browse.source.browse.BrowseSourceViewModel
-import app.himon.ui.browse.source.browse.SourceFilterDialog
+import app.himon.ui.browse.source.browse.SourceSettingsDialog
 import app.himon.ui.home.TabEvent
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 @Composable
@@ -59,6 +63,7 @@ fun MigrateSourceSearchScreen(
         return
     }
 
+    val columns by columnsPreference(viewModel.portraitColumns, viewModel.landscapeColumns).collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
@@ -98,10 +103,16 @@ fun MigrateSourceSearchScreen(
                 navigator.popTo { screen -> screen is MigrationListRoute }
             }
         }
+        val listing = source.listings.firstOrNull()
+        val seriesList = if (state.search == null && listing != null) {
+            viewModel.getSeries(listing).collectAsLazyPagingItems()
+        } else {
+            viewModel.searchResults.collectAsLazyPagingItems()
+        }
         BrowseSourceContent(
             source = source,
-            seriesList = viewModel.seriesPagerFlowFlow.collectAsLazyPagingItems(),
-            columns = viewModel.getColumnsPreference(LocalConfiguration.current.orientation),
+            seriesList = seriesList,
+            columns = if (columns == 0) GridCells.Adaptive(128.dp) else GridCells.Fixed(columns),
             displayMode = viewModel.displayMode,
             snackbarHostState = snackbarHostState,
             contentPadding = paddingValues,
@@ -118,11 +129,10 @@ fun MigrateSourceSearchScreen(
     val onDismissRequest = { viewModel.setDialog(null) }
     when (val dialog = state.dialog) {
         is BrowseSourceViewModel.Dialog.Filter -> {
-            SourceFilterDialog(
-                onDismissRequest = onDismissRequest,
+            SourceSettingsDialog(
+                viewModel = viewModel,
                 filters = state.filters,
-                onReset = viewModel::resetFilters,
-                onFilter = viewModel::applyFilters,
+                onDismissRequest = onDismissRequest,
             )
         }
         is BrowseSourceViewModel.Dialog.Migrate -> {
