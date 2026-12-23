@@ -43,6 +43,9 @@ import app.himon.source.Extension as SourceExtension
 internal object ExtensionLoader {
 
     private const val EXTENSION_FEATURE = "app.himon.extension"
+
+    /** Tells extensions apart from the apps of the services they're for. */
+    private const val LABEL_PREFIX = "Himon: "
     private const val METADATA_CLASS = "app.himon.extension.class"
     private const val METADATA_API_VERSION = "app.himon.extension.apiVersion"
     private const val METADATA_CONTENT_WARNING = "app.himon.extension.contentWarning"
@@ -301,7 +304,8 @@ internal object ExtensionLoader {
         val metaData = appInfo?.metaData
         val pkgName = pkgInfo.packageName
 
-        val extName = appInfo?.let { pkgManager.getApplicationLabel(it).toString() } ?: pkgName
+        val extName = appInfo?.let { pkgManager.getApplicationLabel(it).toString().removePrefix(LABEL_PREFIX) }
+            ?: pkgName
         val versionName = pkgInfo.versionName
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
         val signatures = getSignatures(pkgInfo).orEmpty()
