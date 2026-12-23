@@ -67,8 +67,8 @@
     </plurals>
 
     <plurals name="notification_new_issues_summary">
-        <item quantity="one">For %d entry</item>
-        <item quantity="other">For %d entries</item>
+        <item quantity="one">For %d series</item>
+        <item quantity="other">For %d series</item>
     </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="one">%1$d new issue</item>
@@ -93,16 +93,16 @@
 
     <!--Migration-->
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
-        <item quantity="one">Migrate %1$d entry?</item>
-        <item quantity="other">Migrate %1$d entries?</item>
+        <item quantity="one">Migrate %1$d series?</item>
+        <item quantity="other">Migrate %1$d series?</item>
     </plurals>
     <plurals name="migrationListScreen.migrateDialog.copyTitle">
-        <item quantity="one">Copy %1$d entry?</item>
-        <item quantity="other">Copy %1$d entries?</item>
+        <item quantity="one">Copy %1$d series?</item>
+        <item quantity="other">Copy %1$d series?</item>
     </plurals>
     <plurals name="migrationListScreen.migrateDialog.skipText">
-        <item quantity="one">An entry was skipped</item>
-        <item quantity="other">%1$d entries were skipped</item>
+        <item quantity="one">A series was skipped</item>
+        <item quantity="other">%1$d series were skipped</item>
     </plurals>
 
     <plurals name="notification_update_error">

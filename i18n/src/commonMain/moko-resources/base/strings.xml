@@ -13,7 +13,7 @@
     <!-- Models -->
     <string name="name">Name</string>
     <string name="categories">Categories</string>
-    <string name="series">Library entries</string>
+    <string name="series">Library series</string>
     <string name="issues">Issues</string>
     <string name="delete_downloaded">Delete downloaded</string>
     <string name="history">History</string>
@@ -54,7 +54,7 @@
     <string name="action_filter_unread">Unread</string>
     <!-- reserved for #4048 -->
     <string name="action_sort_alpha">Alphabetically</string>
-    <string name="action_sort_count">Total entries</string>
+    <string name="action_sort_count">Total series</string>
     <string name="action_sort_total">Total issues</string>
     <string name="action_sort_last_read">Last read</string>
     <string name="action_sort_last_series_update">Last update check</string>
@@ -92,7 +92,7 @@
     <string name="action_edit">Edit</string>
     <string name="action_add">Add</string>
     <string name="action_update_category">Update category</string>
-    <string name="action_open_random_series">Open random entry</string>
+    <string name="action_open_random_series">Open random series</string>
     <string name="action_add_category">Add category</string>
     <string name="action_edit_categories">Edit categories</string>
     <string name="action_rename_category">Rename category</string>
@@ -110,7 +110,7 @@
     <string name="action_start">Start</string>
     <string name="action_resume">Resume</string>
     <string name="action_open_in_browser">Open in browser</string>
-    <string name="action_show_series">Show entry</string>
+    <string name="action_show_series">Show series</string>
     <string name="action_copy_to_clipboard">Copy to clipboard</string>
     <!-- Do not translate "WebView" -->
     <string name="action_open_in_web_view">Open in WebView</string>
@@ -305,9 +305,9 @@
     <string name="restrictions">Restrictions: %s</string>
 
     <string name="pref_library_update_smart_update">Smart update</string>
-    <string name="pref_update_only_completely_read">Skip entries with unread issue(s)</string>
-    <string name="pref_update_only_non_completed">Skip entries with \"Completed\" status</string>
-    <string name="pref_update_only_started">Skip unstarted entries</string>
+    <string name="pref_update_only_completely_read">Skip series with unread issue(s)</string>
+    <string name="pref_update_only_non_completed">Skip series with \"Completed\" status</string>
+    <string name="pref_update_only_started">Skip unstarted series</string>
     <string name="pref_library_update_show_tab_badge">Show new issue count on More icon</string>
 
     <string name="pref_library_update_refresh_metadata">Automatically refresh metadata</string>
@@ -316,7 +316,7 @@
     <string name="default_category">Default category</string>
     <string name="default_category_summary">Always ask</string>
     <string name="categorized_display_settings">Per-category settings for sort</string>
-    <string name="pref_library_update_categories_details">Entries in excluded categories will not be updated even if they are also in included categories.</string>
+    <string name="pref_library_update_categories_details">Series in excluded categories will not be updated even if they are also in included categories.</string>
     <string name="all">All</string>
     <string name="none">None</string>
     <string name="include">Include: %s</string>
@@ -463,7 +463,7 @@
     <string name="pref_reader_actions">Actions</string>
     <string name="pref_read_with_long_tap">Show actions on long tap</string>
     <string name="pref_create_folder_per_series">Save pages into separate folders</string>
-    <string name="pref_create_folder_per_series_summary">Creates folders according to entries\' title</string>
+    <string name="pref_create_folder_per_series_summary">Creates folders according to series title</string>
     <string name="pref_reader_theme">Background color</string>
     <string name="white_background">White</string>
     <string name="gray_background">Gray</string>
@@ -584,7 +584,7 @@
     <string name="pref_category_auto_download">Auto-download</string>
     <string name="pref_download_new">Download new issues</string>
     <string name="pref_download_new_unread_issues_only">Skip downloading duplicate read issues</string>
-    <string name="pref_download_new_categories_details">Entries in excluded categories will not be downloaded even if they are also in included categories.</string>
+    <string name="pref_download_new_categories_details">Series in excluded categories will not be downloaded even if they are also in included categories.</string>
     <string name="download_ahead">Download ahead</string>
     <string name="auto_download_while_reading">Auto download while reading</string>
     <string name="download_ahead_info">Only works if the current issue + the next one are already downloaded.</string>
@@ -597,7 +597,7 @@
     <string name="tracking_guide">Tracking guide</string>
 
       <!-- Browse section -->
-    <string name="pref_hide_in_library_items">Hide entries already in library</string>
+    <string name="pref_hide_in_library_items">Hide series already in library</string>
 
       <!-- Data and storage section -->
     <string name="pref_storage_location">Storage location</string>
@@ -619,10 +619,10 @@
     <string name="app_settings">App settings</string>
     <string name="source_settings">Source settings</string>
     <string name="private_settings">Include sensitive settings (e.g., tracker login tokens)</string>
-    <string name="non_library_settings">All read entries</string>
+    <string name="non_library_settings">All read series</string>
     <string name="creating_backup">Creating backup</string>
     <string name="creating_backup_error">Backup failed</string>
-    <string name="empty_backup_error">No library entries to back up</string>
+    <string name="empty_backup_error">No library series to back up</string>
     <string name="create_backup_file_error">Couldn\'t create a backup file</string>
     <string name="restore_miui_warning">Backup/restore may not function properly if MIUI Optimization is disabled.</string>
     <string name="restore_in_progress">Restore is already in progress</string>
@@ -660,12 +660,12 @@
     <string name="pref_invalidate_download_cache_summary">Force app to recheck downloaded issues</string>
     <string name="download_cache_invalidated">Recreating download index</string>
     <string name="pref_clear_database">Clear database</string>
-    <string name="pref_clear_database_summary">Delete history for entries that are not saved in your library</string>
-    <string name="clear_database_source_item_count">%1$d non-library entries in database</string>
-    <string name="clear_database_text">You’re about to remove entries from the database</string>
-    <string name="clear_database_history_warning">Read issues and progress of non-library entries will be lost</string>
-    <string name="clear_db_exclude_read">Keep entries with read issues</string>
-    <string name="clear_database_completed">Entries deleted</string>
+    <string name="pref_clear_database_summary">Delete history for series that are not saved in your library</string>
+    <string name="clear_database_source_item_count">%1$d non-library series in database</string>
+    <string name="clear_database_text">You’re about to remove series from the database</string>
+    <string name="clear_database_history_warning">Read issues and progress of non-library series will be lost</string>
+    <string name="clear_db_exclude_read">Keep series with read issues</string>
+    <string name="clear_database_completed">Series deleted</string>
     <string name="database_clean">Nothing to clear</string>
     <string name="pref_clear_webview_data">Clear WebView data</string>
     <string name="webview_data_deleted">WebView data cleared</string>
@@ -705,7 +705,7 @@
     <string name="pref_incognito_mode_summary">Pauses reading history</string>
     <string name="pref_incognito_mode_extension_summary">Pause reading history for extension</string>
     <string name="notification_incognito_text">Disable incognito mode</string>
-    <string name="downloaded_only_summary">Filters all entries in your library</string>
+    <string name="downloaded_only_summary">Filters all series in your library</string>
 
     <!-- Login dialog -->
     <string name="unknown_error">Unknown error</string>
@@ -769,7 +769,7 @@
     <!-- missing confirm menu after Compose rewrite #7901 -->
     <string name="unknown_title">Unknown title</string>
     <string name="possible_duplicates_title">Possible duplicates</string>
-    <string name="possible_duplicates_summary">You have entries in your library with a similar name.\n\nSelect an entry to migrate or add anyway.</string>
+    <string name="possible_duplicates_summary">You have series in your library with a similar name.\n\nSelect a series to migrate or add anyway.</string>
     <string name="series_info_expand">More</string>
     <string name="series_info_collapse">Less</string>
     <string name="delete_downloads_for_series">Delete downloaded issues?</string>
@@ -801,7 +801,7 @@
     <string name="confirm_delete_issues">Are you sure you want to delete the selected issues?</string>
     <string name="issue_settings">Issue settings</string>
     <string name="confirm_set_issue_settings">Are you sure you want to save these settings as default?</string>
-    <string name="also_set_issue_settings_for_library">Also apply to all entries in my library</string>
+    <string name="also_set_issue_settings_for_library">Also apply to all series in my library</string>
     <string name="set_issue_settings_as_default">Set as default</string>
     <string name="no_issues_error">No issues found</string>
     <string name="are_you_sure">Are you sure?</string>
@@ -822,7 +822,7 @@
 
     <!-- Dialog option with checkbox view -->
     <string name="dialog_with_checkbox_remove_description">This will remove the read date of this issue. Are you sure?</string>
-    <string name="dialog_with_checkbox_reset">Reset all issues for this entry</string>
+    <string name="dialog_with_checkbox_reset">Reset all issues for this series</string>
 
     <!-- Image notifier -->
     <string name="picture_saved">Picture saved</string>
@@ -915,7 +915,7 @@
     <string name="notification_issues_single_and_more">Issue %1$s and %2$d more</string>
     <string name="notification_issues_multiple">Issues %1$s</string>
     <string name="notification_cover_update_failed">Failed to update cover</string>
-    <string name="notification_first_add_to_library">Please add the entry to your library before doing this</string>
+    <string name="notification_first_add_to_library">Please add the series to your library before doing this</string>
     <string name="library_errors_help">For help on how to fix library update errors, see %1$s</string>
     <string name="skipped_reason_completed">Skipped because series is complete</string>
     <string name="skipped_reason_not_caught_up">Skipped because there are unread issues</string>
@@ -946,7 +946,7 @@
     <string name="information_no_recent_series">Nothing read recently</string>
     <string name="information_empty_library">Your library is empty</string>
     <string name="information_no_series_category">Category is empty</string>
-    <string name="information_no_entries_found">No entries found in this category</string>
+    <string name="information_no_entries_found">No series found in this category</string>
     <string name="getting_started_guide">Getting started guide</string>
     <string name="information_empty_category">You have no categories. Tap the plus button to create one for organizing your library.</string>
     <string name="information_empty_category_dialog">You don\'t have any categories yet.</string>
@@ -983,7 +983,7 @@
     <string name="spen_next_page">Next page</string>
 
     <!-- App widget -->
-    <string name="appwidget_updates_description">See your recently updated library entries</string>
+    <string name="appwidget_updates_description">See your recently updated library series</string>
     <string name="appwidget_unavailable_locked">Widget not available when app lock is enabled</string>
     <string name="remove_series">You are about to remove \"%s\" from your library</string>
 
@@ -1004,12 +1004,12 @@
     <string name="migrationConfigScreen.selectPinnedLabel">Select pinned sources</string>
     <string name="migrationConfigScreen.continueButtonText">Continue</string>
     <string name="migrationConfigScreen.dataToMigrateHeader">Data to migrate</string>
-    <string name="migrationConfigScreen.removeDownloadsTitle">Delete downloads of current entry after migration</string>
+    <string name="migrationConfigScreen.removeDownloadsTitle">Delete downloads of current series after migration</string>
     <string name="migrationConfigScreen.additionalSearchQueryLabel">Additional keywords (optional)</string>
     <string name="migrationConfigScreen.additionalSearchQuerySupportingText">Helps narrow down search results by adding additional keywords</string>
-    <string name="migrationConfigScreen.hideUnmatchedTitle">Hide entries without a match</string>
-    <string name="migrationConfigScreen.hideWithoutUpdatesTitle">Hide entries without newer issues</string>
-    <string name="migrationConfigScreen.hideWithoutUpdatesSubtitle">Only show entry if the match has additional issues</string>
+    <string name="migrationConfigScreen.hideUnmatchedTitle">Hide series without a match</string>
+    <string name="migrationConfigScreen.hideWithoutUpdatesTitle">Hide series without newer issues</string>
+    <string name="migrationConfigScreen.hideWithoutUpdatesSubtitle">Only show series if the match has additional issues</string>
     <string name="migrationConfigScreen.enhancedOptionsWarning">These options are slow and dangerous and may lead to restrictions from sources</string>
     <string name="migrationConfigScreen.deepSearchModeTitle">Advanced search mode</string>
     <string name="migrationConfigScreen.deepSearchModeSubtitle">Breaks down the title into keywords for a wider search</string>
@@ -1033,6 +1033,6 @@
     <string name="migrationListScreen.migrateDialog.migrateLabel">Migrate</string>
     <string name="migrationListScreen.migrateDialog.cancelLabel">Cancel</string>
     <string name="migrationListScreen.progressDialog.cancelLabel">Cancel</string>
-    <string name="migrationListScreen.matchWithoutIssueToast">No issues found, this entry cannot be used for migration</string>
+    <string name="migrationListScreen.matchWithoutIssueToast">No issues found, this series cannot be used for migration</string>
     <string name="migrationListScreen.migrationFailedToast">Series that couldn\'t be migrated: %1$d. Check the source and try again.</string>
 </resources>
