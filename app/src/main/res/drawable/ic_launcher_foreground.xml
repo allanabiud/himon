@@ -4,20 +4,20 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group
-        android:scaleX="0.36"
-        android:scaleY="0.36"
+        android:scaleX="0.37"
+        android:scaleY="0.37"
         android:translateX="54"
         android:translateY="54">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M-52,-50L-15,-37L-15,-13L15,-13L15,-37L52,-50L48.94,1L15,13L-15,13L-15,37L-46,50Z"
-            android:strokeWidth="3"
+            android:pathData="M-46,-48L-16,-31L-16,-7L16,-7L46,8L46,48L16,31L16,13L-16,13L-16,31L-46,48Z"
+            android:strokeWidth="8"
             android:strokeColor="#FFFFFF"
             android:strokeLineJoin="round" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M15,25L48.22,13L46,50L15,37Z"
-            android:strokeWidth="3"
+            android:pathData="M16,-31L46,-48L46,-12L16,-27Z"
+            android:strokeWidth="8"
             android:strokeColor="#FFFFFF"
             android:strokeLineJoin="round" />
     </group>

@@ -21,6 +21,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Move the creators of a series to its opened description, and show its issue count and rating beside the cover
 - Offer the same display modes and up to 10 items per row in the library, on series pages and when browsing sources
 - Switch between what a source lists with tabs, and filter it and change how it's shown in one sheet, like in the library
+- Redraw the app icon as an open book with a panel cut out
 - Preview each theme with more of its colors
 - Lay out the statistics with progress bars and larger totals
 
