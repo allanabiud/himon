@@ -96,4 +96,34 @@ class GetApplicationReleaseTest {
 
         result shouldBe GetApplicationRelease.Result.NoNewUpdate
     }
+
+    @Test
+    fun `versions are compared from the first number on`() = runTest {
+        isUpdate(from = "0.2.0", to = "v0.1.5") shouldBe false
+        isUpdate(from = "1.0.0", to = "v0.9.9") shouldBe false
+        isUpdate(from = "0.1.5", to = "v0.2.0") shouldBe true
+        isUpdate(from = "0.1.9", to = "v0.1.10") shouldBe true
+        isUpdate(from = "0.1.0", to = "v0.1.0") shouldBe false
+    }
+
+    @Test
+    fun `missing numbers count as zero`() = runTest {
+        isUpdate(from = "1.0.0", to = "v1.0") shouldBe false
+        isUpdate(from = "1.0", to = "v1.0.1") shouldBe true
+    }
+
+    private suspend fun isUpdate(from: String, to: String): Boolean {
+        coEvery { releaseService.latest(any()) } returns Release(to, "", "", "")
+
+        val result = getApplicationRelease.await(
+            GetApplicationRelease.Arguments(
+                isFoss = false,
+                isNightly = false,
+                commitCount = 0,
+                versionName = from,
+                repository = "test",
+            ),
+        )
+        return result is GetApplicationRelease.Result.NewUpdate
+    }
 }

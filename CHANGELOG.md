@@ -61,6 +61,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Send the read issues of a migrated series to its new server
 - Say when a series couldn't be migrated, and keep its downloads
 - Load the reading progress from the server when opening a series
+- Don't offer older versions as updates, or show an error if there is no release yet
 
 # Mihon's changelog
 
