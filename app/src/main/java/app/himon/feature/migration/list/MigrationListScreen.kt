@@ -8,6 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.result.ResultEffect
+import app.himon.core.common.i18n.stringResource
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.MigrateSearchRoute
 import app.himon.core.navigation.SeriesRoute
@@ -44,6 +45,14 @@ fun MigrationListScreen(
     LaunchedEffect(viewModel) {
         viewModel.navigateBackEvent.collect {
             navigator.pop()
+        }
+    }
+    LaunchedEffect(viewModel) {
+        viewModel.migrationFailedEvent.collect {
+            context.toast(
+                context.stringResource(MR.strings.migrationListScreen_migrationFailedToast, it),
+                Toast.LENGTH_LONG,
+            )
         }
     }
     MigrationListScreenContent(

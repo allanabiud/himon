@@ -1,13 +1,15 @@
 package app.himon.domain.migration.usecases
 
+import app.himon.core.common.util.system.logcat
 import app.himon.core.metro.AppCoroutineScope
 import app.himon.data.cache.CoverCache
 import app.himon.data.download.DownloadManager
 import app.himon.domain.category.interactor.GetCategories
 import app.himon.domain.category.interactor.SetSeriesCategories
 import app.himon.domain.issue.interactor.GetIssuesBySeriesId
-import app.himon.domain.issue.interactor.UpdateIssue
+import app.himon.domain.issue.interactor.SyncReadingProgress
 import app.himon.domain.issue.model.IssueUpdate
+import app.himon.domain.issue.repository.IssueRepository
 import app.himon.domain.migration.models.MigrationFlag
 import app.himon.domain.series.interactor.UpdateSeries
 import app.himon.domain.series.model.Series
@@ -21,6 +23,7 @@ import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import logcat.LogPriority
 import kotlin.time.Clock
 
 @Inject
@@ -31,14 +34,16 @@ class MigrateSeriesUseCase(
     private val downloadManager: DownloadManager,
     private val updateSeries: UpdateSeries,
     private val getIssuesBySeriesId: GetIssuesBySeriesId,
-    private val updateIssue: UpdateIssue,
+    private val issueRepository: IssueRepository,
+    private val syncReadingProgress: SyncReadingProgress,
     private val getCategories: GetCategories,
     private val setSeriesCategories: SetSeriesCategories,
     private val coverCache: CoverCache,
     private val updateSeriesFromRemote: UpdateSeriesFromRemote,
 ) {
-    suspend operator fun invoke(current: Series, target: Series, replace: Boolean) {
-        if (sourceManager.get(target.source) == null) return
+    /** @return whether [target] is in the library with the selected data of [current]. */
+    suspend operator fun invoke(current: Series, target: Series, replace: Boolean): Boolean {
+        if (sourceManager.get(target.source) == null) return false
         val currentSource = sourceManager.get(current.source)
         val flags = sourcePreferences.migrationFlags.get()
 
@@ -72,19 +77,16 @@ class MigrateSeriesUseCase(
                             if (isBeforeLastRead || prevIssue?.read == true) read = true
                         }
                     }
-                updateIssue.awaitAll(issueUpdates)
+                issueRepository.updateAll(issueUpdates)
+
+                val newlyReadIds = issueUpdates.filter { it.read == true }.map { it.id }.toSet()
+                syncReadingProgress.queue(seriesIssues.filter { !it.read && it.id in newlyReadIds })
             }
 
             // Update categories
             if (MigrationFlag.CATEGORY in flags) {
                 val categoryIds = getCategories.await(current.id).map { it.id }
                 setSeriesCategories.await(target.id, categoryIds)
-            }
-
-            // Delete downloaded
-            if (MigrationFlag.REMOVE_DOWNLOAD in flags && currentSource != null) {
-                // Not awaited, so a slow storage delete doesn't hold up the migration
-                scope.launch { downloadManager.deleteSeries(current, currentSource) }
             }
 
             // Update custom cover (recheck if custom cover exists)
@@ -105,11 +107,20 @@ class MigrateSeriesUseCase(
                 if (MigrationFlag.NOTES in flags) notes = current.notes
             }
 
-            updateSeries.awaitAll(listOfNotNull(currentSeriesUpdate, targetSeriesUpdate))
+            if (!updateSeries.awaitAll(listOfNotNull(currentSeriesUpdate, targetSeriesUpdate))) return false
+
+            // Delete downloaded
+            if (MigrationFlag.REMOVE_DOWNLOAD in flags && currentSource != null) {
+                // Not awaited, so a slow storage delete doesn't hold up the migration
+                scope.launch { downloadManager.deleteSeries(current, currentSource) }
+            }
+            return true
         } catch (e: Throwable) {
             if (e is CancellationException) {
                 throw e
             }
+            logcat(LogPriority.ERROR, e) { "Failed to migrate ${current.title}" }
+            return false
         }
     }
 }

@@ -78,6 +78,9 @@ class MigrationListViewModel(
     private val navigateBackChannel = Channel<Unit>()
     val navigateBackEvent = navigateBackChannel.receiveAsFlow()
 
+    private val migrationFailedChannel = Channel<Int>()
+    val migrationFailedEvent = migrationFailedChannel.receiveAsFlow()
+
     private var migrateJob: Job? = null
 
     init {
@@ -215,13 +218,17 @@ class MigrationListViewModel(
         }
     }
 
-    private suspend fun updateMigrationProgress() {
+    private fun updateFinishedCount() {
         state.update { state ->
             state.copy(
                 finishedCount = items.count { it.searchResult.value != SearchResult.Searching },
                 migrationComplete = migrationComplete(),
             )
         }
+    }
+
+    private suspend fun updateMigrationProgress() {
+        updateFinishedCount()
         if (items.isEmpty()) {
             navigateBack()
         }
@@ -268,6 +275,7 @@ class MigrationListViewModel(
         migrateJob = viewModelScope.launch(Dispatchers.IO) {
             state.update { it.copy(dialog = Dialog.Progress(0f)) }
             val items = items
+            var failedCount = 0
             try {
                 items.forEachIndexed { index, series ->
                     try {
@@ -280,7 +288,11 @@ class MigrationListViewModel(
                             }
                         }
                         if (target != null) {
-                            migrateSeries(current = series.series, target = target, replace = replace)
+                            if (migrateSeries(current = series.series, target = target, replace = replace)) {
+                                removeSeries(series)
+                            } else {
+                                failedCount++
+                            }
                         }
                     } catch (e: Exception) {
                         if (e is CancellationException) throw e
@@ -291,8 +303,10 @@ class MigrationListViewModel(
                     }
                 }
 
-                navigateBack()
+                // The failed ones stay in the list, to try them again
+                if (failedCount == 0) navigateBack() else migrationFailedChannel.send(failedCount)
             } finally {
+                updateFinishedCount()
                 state.update { it.copy(dialog = null) }
                 migrateJob = null
             }
@@ -312,9 +326,11 @@ class MigrationListViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val series = items.find { it.series.id == seriesId } ?: return@launch
             val target = (series.searchResult.value as? SearchResult.Success)?.series ?: return@launch
-            migrateSeries(current = series.series, target = target, replace = replace)
-
-            removeSeries(seriesId)
+            if (migrateSeries(current = series.series, target = target, replace = replace)) {
+                removeSeries(seriesId)
+            } else {
+                migrationFailedChannel.send(1)
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package app.himon.feature.migration.dialog
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.util.fastForEach
 import androidx.lifecycle.ViewModel
 import app.himon.data.cache.CoverCache
@@ -32,6 +34,7 @@ import app.himon.presentation.core.components.LabeledCheckbox
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.LoadingScreen
+import app.himon.util.system.toast
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -54,12 +57,26 @@ internal fun MigrateSeriesDialog(
     onComplete: () -> Unit = onDismissRequest,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     val viewModel = metroViewModel<MigrateDialogViewModel>()
     LaunchedEffect(current, target) {
         viewModel.init(current, target)
     }
     val state by viewModel.state.collectAsState()
+
+    fun migrate(replace: Boolean) {
+        scope.launch(Dispatchers.IO) {
+            val isMigrated = viewModel.migrateSeries(replace)
+            withContext(Dispatchers.Main) {
+                if (isMigrated) {
+                    onComplete()
+                } else {
+                    context.toast(MR.strings.migration_failed, Toast.LENGTH_LONG)
+                }
+            }
+        }
+    }
 
     if (state.isMigrated) return
 
@@ -104,22 +121,12 @@ internal fun MigrateSeriesDialog(
                 Spacer(modifier = Modifier.weight(1f))
 
                 TextButton(
-                    onClick = {
-                        scope.launch(Dispatchers.IO) {
-                            viewModel.migrateSeries(replace = false)
-                            withContext(Dispatchers.Main) { onComplete() }
-                        }
-                    },
+                    onClick = { migrate(replace = false) },
                 ) {
                     Text(text = stringResource(MR.strings.copy))
                 }
                 TextButton(
-                    onClick = {
-                        scope.launch(Dispatchers.IO) {
-                            viewModel.migrateSeries(replace = true)
-                            withContext(Dispatchers.Main) { onComplete() }
-                        }
-                    },
+                    onClick = { migrate(replace = true) },
                 ) {
                     Text(text = stringResource(MR.strings.migrate))
                 }
@@ -174,14 +181,15 @@ class MigrateDialogViewModel(
         }
     }
 
-    suspend fun migrateSeries(replace: Boolean) {
+    suspend fun migrateSeries(replace: Boolean): Boolean {
         val currentState = state.value
-        val current = currentState.current ?: return
-        val target = currentState.target ?: return
+        val current = currentState.current ?: return false
+        val target = currentState.target ?: return false
         sourcePreference.migrationFlags.set(currentState.selectedFlags)
         state.update { it.copy(isMigrating = true) }
-        migrateSeries(current, target, replace)
-        state.update { it.copy(isMigrating = false, isMigrated = true) }
+        val isMigrated = migrateSeries(current, target, replace)
+        state.update { it.copy(isMigrating = false, isMigrated = isMigrated) }
+        return isMigrated
     }
 
     data class State(
