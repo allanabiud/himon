@@ -36,12 +36,12 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - List each source once, pinned ones first, instead of in sections
 - Move History to the library toolbar and Updates to More
 - Keep Data and storage and About only in Settings
-- Move Categories and Notes on the series page from the menu to the row of buttons
+- Move Notes on the series page from the menu to the row of buttons
 - Search for each creator of a series on their own
 - Hide the status of a series when its source doesn't give one
 - Say which order the selected sort option gives, like "First to last"
 - Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
-- Name the main writer and penciller of a series, with the others in a list
+- Name a few writers and pencillers of a series, with everyone in a list
 - Show issue numbers as printed, like "½"
 - Don't count annuals, specials and collections as missing or duplicate issues
 - Mark read issues with a tick

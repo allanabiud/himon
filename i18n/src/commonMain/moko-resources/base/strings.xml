@@ -743,7 +743,7 @@
     <string name="creators_written_by">Written by</string>
     <string name="creators_drawn_by">Drawn by</string>
     <string name="creators_written_and_drawn_by">Written and drawn by</string>
-    <string name="creators_more">+%1$d</string>
+    <string name="creators_see_all">See all (%1$d)</string>
     <string name="creators_writers">Writers</string>
     <string name="creators_pencillers">Pencillers</string>
     <string name="creators_inkers">Inkers</string>
