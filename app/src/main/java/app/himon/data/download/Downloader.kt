@@ -25,8 +25,6 @@ import app.himon.domain.source.model.toSourceIssue
 import app.himon.domain.source.service.SourceManager
 import app.himon.i18n.MR
 import app.himon.network.HttpException
-import app.himon.network.awaitSuccess
-import app.himon.network.newCachelessCallWithProgress
 import app.himon.source.FileDownload
 import app.himon.source.Source
 import app.himon.util.storage.DiskUtil
@@ -43,7 +41,6 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -164,7 +161,7 @@ class Downloader(
     suspend fun clearQueue() = lock.withLock {
         cancelDownloaderJob()
 
-        internalClearQueue()
+        deletingPartialFiles { internalClearQueue() }
         notifier.dismissProgress()
     }
 
@@ -457,19 +454,22 @@ class Downloader(
                     pagesStarted.complete(Unit)
                     downloadFile(fileRequest, download, seriesDir, issueDirname)
                 }
-                seriesDir.findFile(issueDirname + TMP_DIR_SUFFIX)?.delete()
                 cache.addIssue(issueDirname, seriesDir, download.series)
                 download.status = Download.State.DOWNLOADED
                 return
             }
 
-            // A failed file download is retried by page if the settings changed since
+            val tmpDir = seriesDir.createDirectory(issueDirname + TMP_DIR_SUFFIX)!!
+
+            // An unfinished file is downloaded by page if the settings changed since
+            tmpDir.findFile(PartialFile.ETAG_FILE)?.let {
+                it.delete()
+                seriesDir.findFile("$issueDirname.cbz$TMP_DIR_SUFFIX")?.delete()
+            }
             if (download.isSingleFile) {
                 download.isSingleFile = false
                 download.pages = null
             }
-
-            val tmpDir = seriesDir.createDirectory(issueDirname + TMP_DIR_SUFFIX)!!
 
             // If the page list already exists, start from the file
             val pageList = download.pages ?: run {
@@ -547,44 +547,22 @@ class Downloader(
         progress.status = Page.State.DownloadImage
         val notifierJob = launch { progress.progressFlow.collect { notifier.onProgressChange(download) } }
 
+        val tmpDir = seriesDir.createDirectory(issueDirname + TMP_DIR_SUFFIX)!!
         val tmpName = "$issueDirname.cbz$TMP_DIR_SUFFIX"
-        seriesDir.findFile(tmpName)?.delete()
-        val file = seriesDir.createFile(tmpName)!!
+        val file = seriesDir.findFile(tmpName) ?: seriesDir.createFile(tmpName)!!
+        val partialFile = PartialFile(file, tmpDir)
         try {
-            var etag: String? = null
-            withRetries {
-                // Only continued while the server still has the same file
-                val existingSize = if (etag != null) file.length() else 0L
-                val call = download.source.client.newCachelessCallWithProgress(
-                    request.newBuilder().apply { etag?.let { header("If-Range", it) } }.build(),
-                    progress,
-                    existingSize,
-                )
-                // Reading blocks, so a large file would go on downloading after it's paused or removed
-                val canceler = launch(start = CoroutineStart.UNDISPATCHED) {
-                    try {
-                        awaitCancellation()
-                    } finally {
-                        call.cancel()
-                    }
-                }
-                try {
-                    call.awaitSuccess().use {
-                        etag = it.header("ETag")
-                        it.body.source().saveTo(file.openOutputStream(it.code == 206))
-                    }
-                } finally {
-                    canceler.cancel()
-                }
-            }
-            if (!hasPages(file)) throw Exception(context.stringResource(MR.strings.page_list_empty_error))
-            check(file.renameTo("$issueDirname.cbz")) { "Failed to rename $tmpName" }
-        } catch (e: Throwable) {
-            file.delete()
-            throw e
+            withRetries { download.source.client.download(request, partialFile, progress) }
         } finally {
             notifierJob.cancel()
         }
+        if (!hasPages(file)) {
+            file.delete()
+            tmpDir.delete()
+            throw Exception(context.stringResource(MR.strings.page_list_empty_error))
+        }
+        check(file.renameTo("$issueDirname.cbz")) { "Failed to rename $tmpName" }
+        tmpDir.delete()
         progress.progress = 100
         progress.status = Page.State.Ready
         notifier.onProgressChange(download)
@@ -862,7 +840,7 @@ class Downloader(
     }
 
     suspend fun removeFromQueue(series: Series) = lock.withLock {
-        removeFromQueueIf { it.series.id == series.id }
+        deletingPartialFiles { removeFromQueueIf { it.series.id == series.id } }
     }
 
     private fun internalClearQueue() {
@@ -907,11 +885,38 @@ class Downloader(
         removeFromQueue(issues)
     }
 
+    /**
+     * Files can be large, so the unfinished ones of the downloads that [edit] removes aren't kept.
+     */
+    private inline fun deletingPartialFiles(edit: () -> Unit) {
+        val before = queueState.value
+        edit()
+        val kept = queueState.value.mapTo(HashSet()) { it.issue.id }
+        val removed = before.filter { it.source is FileDownload && it.issue.id !in kept }
+        if (removed.isNotEmpty()) deletePartialFiles(removed)
+    }
+
+    private fun deletePartialFiles(downloads: List<Download>) {
+        val previousJob = downloaderJob
+        scope.launch(Dispatchers.IO) {
+            // Canceled by now, but it can still be writing
+            if (previousJob?.isCancelled == true) previousJob.join()
+            downloads.forEach { download ->
+                val issue = download.issue
+                if (queueState.value.any { it.issue.id == issue.id }) return@forEach
+                val seriesDir = provider.findSeriesDir(download.series.title, download.source) ?: return@forEach
+                val dirname = provider.getIssueDirName(issue.name, issue.scanlator, issue.url)
+                seriesDir.findFile("$dirname.cbz$TMP_DIR_SUFFIX")?.delete()
+                seriesDir.findFile(dirname + TMP_DIR_SUFFIX)?.delete()
+            }
+        }
+    }
+
     private suspend inline fun editQueue(edit: () -> Unit) = lock.withLock {
         val wasRunning = isRunning
         if (wasRunning) pauseLocked()
 
-        edit()
+        deletingPartialFiles(edit)
 
         if (wasRunning) {
             if (queueState.value.isEmpty()) stopLocked() else startLocked()
