@@ -1,6 +1,5 @@
 package app.himon.presentation.series.components
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -36,6 +35,7 @@ import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -253,10 +253,8 @@ fun ExpandableSeriesDescription(
             onEditNotesClicked = onEditNotes,
             modifier = Modifier
                 .padding(top = 8.dp)
-                .padding(horizontal = 16.dp)
                 .clickableNoIndication { onExpanded(!expanded) },
-        )
-        AnimatedVisibility(visible = expanded) {
+        ) {
             SeriesPeople(
                 creators = creators,
                 characters = characters,
@@ -638,6 +636,7 @@ private fun SeriesSummary(
     expanded: Boolean,
     onEditNotesClicked: () -> Unit,
     modifier: Modifier = Modifier,
+    expandedContent: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val preferences = remember { context.appGraph.uiPreferences }
@@ -646,6 +645,8 @@ private fun SeriesSummary(
         targetValue = if (expanded) 1f else 0f,
         label = "summary",
     )
+    // Left out when collapsed, as it would show below a short description
+    val showExpandedContent by remember { derivedStateOf { animProgress > 0f } }
     var infoHeight by remember { mutableIntStateOf(0) }
     Layout(
         modifier = modifier.clipToBounds(),
@@ -664,22 +665,25 @@ private fun SeriesSummary(
                         infoHeight = size.height
                     },
                 ) {
-                    SeriesNotesSection(
-                        content = notes,
-                        expanded = expanded,
-                        onEditNotes = onEditNotesClicked,
-                    )
-                    SelectionContainer {
-                        MarkdownRender(
-                            content = description,
-                            modifier = Modifier.secondaryItemAlpha(),
-                            annotator = descriptionAnnotator(
-                                loadImages = loadImages,
-                                linkStyle = getMarkdownLinkStyle().toSpanStyle(),
-                            ),
-                            loadImages = loadImages,
+                    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        SeriesNotesSection(
+                            content = notes,
+                            expanded = expanded,
+                            onEditNotes = onEditNotesClicked,
                         )
+                        SelectionContainer {
+                            MarkdownRender(
+                                content = description,
+                                modifier = Modifier.secondaryItemAlpha(),
+                                annotator = descriptionAnnotator(
+                                    loadImages = loadImages,
+                                    linkStyle = getMarkdownLinkStyle().toSpanStyle(),
+                                ),
+                                loadImages = loadImages,
+                            )
+                        }
                     }
+                    if (showExpandedContent) expandedContent()
                 }
             },
             {
