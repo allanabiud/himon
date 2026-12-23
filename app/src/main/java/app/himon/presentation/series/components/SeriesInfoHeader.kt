@@ -70,7 +70,6 @@ import app.himon.domain.series.model.Series
 import app.himon.domain.series.model.SeriesStatus
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
-import app.himon.icons.materialsymbols.automirroredrounded.Label
 import app.himon.icons.materialsymbols.rounded.AttachMoney
 import app.himon.icons.materialsymbols.rounded.Check
 import app.himon.icons.materialsymbols.rounded.Close
@@ -193,14 +192,6 @@ fun SeriesActionRow(
             onClick = onAddToLibraryClicked,
             onLongClick = onEditCategory,
         )
-        if (onEditCategory != null) {
-            SeriesActionButton(
-                title = stringResource(MR.strings.categories),
-                icon = MaterialSymbols.AutoMirroredRounded.Label,
-                color = defaultActionButtonColor,
-                onClick = onEditCategory,
-            )
-        }
         SeriesActionButton(
             title = stringResource(MR.strings.action_notes),
             icon = MaterialSymbols.Rounded.EditNote,

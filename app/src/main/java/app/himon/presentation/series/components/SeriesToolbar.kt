@@ -34,6 +34,7 @@ fun SeriesToolbar(
     onClickShare: (() -> Unit)?,
     onClickDownload: ((DownloadAction) -> Unit)?,
     onClickRefresh: () -> Unit,
+    onClickEditCategory: (() -> Unit)?,
     onClickMigrate: (() -> Unit)?,
 
     // For action mode
@@ -114,6 +115,14 @@ fun SeriesToolbar(
                             onClick = onClickRefresh,
                         ),
                     )
+                    if (onClickEditCategory != null) {
+                        add(
+                            AppBar.OverflowAction(
+                                title = stringResource(MR.strings.action_edit_categories),
+                                onClick = onClickEditCategory,
+                            ),
+                        )
+                    }
                     if (onClickMigrate != null) {
                         add(
                             AppBar.OverflowAction(
