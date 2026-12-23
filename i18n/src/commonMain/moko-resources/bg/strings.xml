@@ -495,7 +495,6 @@
     <string name="pref_reset_viewer_flags_summary">Нулирай режима на четене и ориентацията на всички поредици</string>
     <string name="are_you_sure">Сигурни ли сте?</string>
     <string name="popular">Популярни</string>
-    <string name="crash_screen_description">%s се сблъска с неочаквана грешка. Препоръчваме да заснемете това съобщение, да запазите записите от крашовете и да ги споделите в нашия канал за поддръжка в Discord.</string>
     <string name="updates_last_update_info">Последно обновяване на библиотеката: %s</string>
     <string name="source_empty_screen">Не беше намерен източник</string>
     <string name="crash_screen_restart_application">Рестартирай приложението</string>

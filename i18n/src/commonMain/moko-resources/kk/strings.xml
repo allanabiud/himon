@@ -493,7 +493,6 @@
     <string name="cover_updated">Мұқаба жаңартылды</string>
     <string name="skipped_reason_not_started">Оқитын тарау болмағандықтан өткізіп жіберілді</string>
     <string name="crash_screen_title">Ойбай!</string>
-    <string name="crash_screen_description">%s күтпеген қатеге ұшырады. Жаңылыс журналдарын Discord сайтындағы қолдау арнамызда ортақ пайдалануды ұсынамыз.</string>
     <string name="crash_screen_restart_application">Қолданбаны өшіріп қосу</string>
     <string name="download_insufficient_space">Жадта орын аз болғандықтан тараулар жүктелмейді</string>
     <string name="notification_issues_single_and_more">%1$s тарау мен %2$d</string>

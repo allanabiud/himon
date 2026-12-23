@@ -782,7 +782,6 @@
     <string name="pref_flash_with">فلاش با</string>
     <string name="transition_animation_stack_left">پشته (چپ)</string>
     <string name="exception_http">HTTP %d، وب‌سایت را در نمای‌وب بررسی کنید</string>
-    <string name="crash_screen_description">%s با خطای غیرمنتظره‌ای مواجه شد. پیشنهاد می‌کنیم گزارش‌های خرابی را در کانال پشتیبانی ما در دیسکورد به اشتراک بگذارید.</string>
     <string name="non_library_settings">همهٔ موارد خوانده‌شده</string>
     <string name="donationCampaign.paragraph1">سلام! من توسعه‌دهنده اصلی «می‌هون» هستم و می‌خواهم از شما درخواست کنم که حمایت مالی از توسعه آن را مد نظر قرار دهید. با حمایت کافی، می‌توانم به‌صورت تمام‌وقت روی «می‌هون» کار کنم و بر رفع مشکلات قدیمی و همچنین پیاده‌سازی قابلیت‌هایی که بسیار مورد تقاضا بوده‌اند، تمرکز کنم.</string>
     <string name="pref_mark_duplicate_read_issue_read">علامت‌گذاری چپتر تکراری خوانده شده به عنوان خوانده شده</string>
