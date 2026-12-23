@@ -731,6 +731,9 @@
     <string name="action_check_connection">Check connection</string>
     <string name="connection_checking">Checking…</string>
     <string name="connection_works">Connected</string>
+    <string name="action_scan_library">Scan for new comics</string>
+    <string name="library_scan_running">Scanning…</string>
+    <string name="library_scan_done">Done. Refresh your series to get their new issues.</string>
     <string name="popular">Popular</string>
     <string name="browse">Browse</string>
     <string name="has_results">Has results</string>

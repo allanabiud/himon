@@ -35,6 +35,7 @@ import app.himon.presentation.more.settings.widget.SwitchPreferenceWidget
 import app.himon.presentation.more.settings.widget.TextPreferenceWidget
 import app.himon.presentation.util.formattedMessage
 import app.himon.source.ConnectionCheck
+import app.himon.source.LibraryScan
 import app.himon.source.Setting
 import app.himon.source.SettingsStore
 import app.himon.source.Source
@@ -69,7 +70,24 @@ fun SourcePreferencesScreen(sourceId: Long) {
         ScrollbarLazyColumn(contentPadding = contentPadding) {
             items(source.settings, key = { it.key }) { SettingItem(it, store) }
             if (source is ConnectionCheck) {
-                item { ConnectionCheckItem(source) }
+                item {
+                    SourceActionItem(
+                        title = stringResource(MR.strings.action_check_connection),
+                        running = stringResource(MR.strings.connection_checking),
+                        done = stringResource(MR.strings.connection_works),
+                        action = source::checkConnection,
+                    )
+                }
+            }
+            if (source is LibraryScan) {
+                item {
+                    SourceActionItem(
+                        title = stringResource(MR.strings.action_scan_library),
+                        running = stringResource(MR.strings.library_scan_running),
+                        done = stringResource(MR.strings.library_scan_done),
+                        action = source::scanLibrary,
+                    )
+                }
             }
         }
     }
@@ -178,23 +196,27 @@ private fun TextSettingDialog(
     )
 }
 
+/** A button that shows the outcome of [action] below its title. */
 @Composable
-private fun ConnectionCheckItem(source: ConnectionCheck) {
+private fun SourceActionItem(
+    title: String,
+    running: String,
+    done: String,
+    action: suspend () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val checking = stringResource(MR.strings.connection_checking)
-    val works = stringResource(MR.strings.connection_works)
     var result by remember { mutableStateOf<String?>(null) }
     TextPreferenceWidget(
-        title = stringResource(MR.strings.action_check_connection),
+        title = title,
         subtitle = result,
-        enabled = result != checking,
+        enabled = result != running,
         onPreferenceClick = {
-            result = checking
+            result = running
             scope.launch {
                 result = try {
-                    withContext(Dispatchers.IO) { source.checkConnection() }
-                    works
+                    withContext(Dispatchers.IO) { action() }
+                    done
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
