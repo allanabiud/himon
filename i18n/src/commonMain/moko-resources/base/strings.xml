@@ -181,25 +181,31 @@
     <string name="onboarding_description">Let\'s set some things up first. You can always change these in the settings later too.</string>
     <string name="onboarding_action_next">Next</string>
     <string name="onboarding_action_finish">Get started</string>
-    <string name="onboarding_storage_info">Select a folder where %1$s will store issue downloads, backups, and more.\n\nA dedicated folder is recommended.\n\nSelected folder: %2$s</string>
+    <string name="onboarding_storage_heading">Storage</string>
+    <string name="onboarding_storage_description">Select a folder where %1$s will store issue downloads, backups, and more. A dedicated folder is recommended.</string>
     <string name="onboarding_storage_action_select">Select a folder</string>
-    <string name="onboarding_storage_help_info">Updating from an older version and not sure what to select? Refer to the storage guide for more information.</string>
+    <string name="onboarding_storage_help_info">For anyone updating from an older version.</string>
     <string name="onboarding_storage_help_action">Storage guide</string>
     <string name="app_migrating_title">Finishing the update</string>
     <string name="app_migrating_summary">Getting things ready after the update. This can take a few minutes, so keep the app open.</string>
-    <string name="onboarding_permission_install_apps">Install apps permission</string>
+    <string name="onboarding_permission_heading">Permissions</string>
+    <string name="onboarding_permission_description">These help %s work smoothly. You can change them at any time.</string>
+    <string name="onboarding_permission_granted">Granted</string>
+    <string name="onboarding_permission_install_apps">Install apps</string>
     <string name="onboarding_permission_install_apps_description">To install source extensions.</string>
-    <string name="onboarding_permission_notifications">Notification permission</string>
+    <string name="onboarding_permission_notifications">Notifications</string>
     <string name="onboarding_permission_notifications_description">Get notified for library updates and more.</string>
-    <string name="onboarding_permission_ignore_battery_opts">Background battery usage</string>
+    <string name="onboarding_permission_ignore_battery_opts">Background usage</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Avoid interruptions to long-running library updates, downloads, and backup restores.</string>
     <string name="onboarding_permission_crashlytics">Send crash logs</string>
     <string name="onboarding_permission_crashlytics_description">Send anonymized crash logs to the developers.</string>
     <string name="onboarding_permission_analytics">Allow analytics</string>
     <string name="onboarding_permission_analytics_description">Send anonymized usage data to improve app features.</string>
     <string name="onboarding_permission_action_grant">Grant</string>
+    <string name="onboarding_guides_heading">Ready to read</string>
+    <string name="onboarding_guides_description">Here are two ways to begin.</string>
     <string name="onboarding_guides_new_user">New to %s? We recommend checking out the getting started guide.</string>
-    <string name="onboarding_guides_returning_user">Reinstalling %s?</string>
+    <string name="onboarding_guides_returning_user">Reinstalling %s? Bring back your library.</string>
 
     <!-- Preferences -->
       <!-- Subsections -->

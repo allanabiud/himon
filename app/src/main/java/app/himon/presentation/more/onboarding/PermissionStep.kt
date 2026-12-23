@@ -9,12 +9,11 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -26,7 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
@@ -38,6 +37,12 @@ import app.himon.di.appGraph
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Check
+import app.himon.icons.materialsymbols.rounded.Download
+import app.himon.icons.materialsymbols.rounded.Info
+import app.himon.icons.materialsymbols.rounded.Notifications
+import app.himon.icons.materialsymbols.rounded.Sync
+import app.himon.icons.materialsymbols.rounded.VerifiedUser
+import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.core.util.secondaryItemAlpha
@@ -50,7 +55,16 @@ internal class PermissionStep : OnboardingStep {
     private var notificationGranted by mutableStateOf(false)
     private var batteryGranted by mutableStateOf(false)
 
+    override val icon: ImageVector = MaterialSymbols.Rounded.VerifiedUser
+
     override val isComplete: Boolean = true
+
+    @Composable
+    override fun title(): String = stringResource(MR.strings.onboarding_permission_heading)
+
+    @Composable
+    override fun description(): String =
+        stringResource(MR.strings.onboarding_permission_description, stringResource(MR.strings.app_name))
 
     @Composable
     override fun Content() {
@@ -79,8 +93,9 @@ internal class PermissionStep : OnboardingStep {
             }
         }
 
-        Column {
-            PermissionCheckbox(
+        OnboardingRowGroup {
+            PermissionRow(
+                icon = MaterialSymbols.Rounded.Download,
                 title = stringResource(MR.strings.onboarding_permission_install_apps),
                 subtitle = stringResource(MR.strings.onboarding_permission_install_apps_description),
                 granted = installGranted,
@@ -96,7 +111,8 @@ internal class PermissionStep : OnboardingStep {
                         // no-op. resulting checks is being done on resume
                     },
                 )
-                PermissionCheckbox(
+                PermissionRow(
+                    icon = MaterialSymbols.Rounded.Notifications,
                     title = stringResource(MR.strings.onboarding_permission_notifications),
                     subtitle = stringResource(MR.strings.onboarding_permission_notifications_description),
                     granted = notificationGranted,
@@ -104,7 +120,8 @@ internal class PermissionStep : OnboardingStep {
                 )
             }
 
-            PermissionCheckbox(
+            PermissionRow(
+                icon = MaterialSymbols.Rounded.Sync,
                 title = stringResource(MR.strings.onboarding_permission_ignore_battery_opts),
                 subtitle = stringResource(MR.strings.onboarding_permission_ignore_battery_opts_description),
                 granted = batteryGranted,
@@ -116,85 +133,61 @@ internal class PermissionStep : OnboardingStep {
                     context.startActivity(intent)
                 },
             )
+        }
 
-            if (!telemetryIncluded) return@Column
+        if (!telemetryIncluded) return
 
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-
+        OnboardingRowGroup(modifier = Modifier.padding(top = MaterialTheme.padding.medium)) {
             val crashlyticsPref = privacyPreferences.crashlytics
             val crashlytics by crashlyticsPref.collectAsState()
-            PermissionSwitch(
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.Info,
                 title = stringResource(MR.strings.onboarding_permission_crashlytics),
                 subtitle = stringResource(MR.strings.onboarding_permission_crashlytics_description),
-                granted = crashlytics,
-                onToggleChange = crashlyticsPref::set,
-            )
+            ) {
+                Switch(checked = crashlytics, onCheckedChange = crashlyticsPref::set)
+            }
 
             val analyticsPref = privacyPreferences.analytics
             val analytics by analyticsPref.collectAsState()
-            PermissionSwitch(
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.Info,
                 title = stringResource(MR.strings.onboarding_permission_analytics),
                 subtitle = stringResource(MR.strings.onboarding_permission_analytics_description),
-                granted = analytics,
-                onToggleChange = analyticsPref::set,
-            )
+            ) {
+                Switch(checked = analytics, onCheckedChange = analyticsPref::set)
+            }
         }
     }
 
     @Composable
-    private fun PermissionCheckbox(
+    private fun PermissionRow(
+        icon: ImageVector,
         title: String,
         subtitle: String,
         granted: Boolean,
-        modifier: Modifier = Modifier,
         onButtonClick: () -> Unit,
     ) {
-        ListItem(
-            modifier = modifier,
-            trailingContent = {
-                OutlinedButton(
-                    enabled = !granted,
-                    onClick = onButtonClick,
-                ) {
-                    if (granted) {
-                        Icon(
-                            imageVector = MaterialSymbols.Rounded.Check,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    } else {
-                        Text(stringResource(MR.strings.onboarding_permission_action_grant))
-                    }
-                }
-            },
-            supportingContent = { Text(text = subtitle) },
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            content = { Text(text = title) },
-        )
-    }
-
-    @Composable
-    private fun PermissionSwitch(
-        title: String,
-        subtitle: String,
-        granted: Boolean,
-        modifier: Modifier = Modifier,
-        onToggleChange: (Boolean) -> Unit,
-    ) {
-        ListItem(
-            modifier = modifier,
-            trailingContent = {
-                Switch(
-                    checked = granted,
-                    onCheckedChange = onToggleChange,
+        OnboardingRow(
+            icon = icon,
+            title = title,
+            subtitle = subtitle,
+        ) {
+            if (granted) {
+                Icon(
+                    imageVector = MaterialSymbols.Rounded.Check,
+                    contentDescription = stringResource(MR.strings.onboarding_permission_granted),
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
+                        .padding(horizontal = 24.dp, vertical = 9.dp)
+                        .size(18.dp),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
-            },
-            supportingContent = { Text(text = subtitle) },
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            content = { Text(text = title) },
-        )
+            } else {
+                OutlinedButton(onClick = onButtonClick) {
+                    Text(stringResource(MR.strings.onboarding_permission_action_grant))
+                }
+            }
+        }
     }
 }

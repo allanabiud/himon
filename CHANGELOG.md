@@ -43,6 +43,7 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
 - Name up to three writers and pencillers of a series, with everyone in a list
 - Pick a theme from its colors, with a preview of the library
+- Lay out the onboarding steps with their own headings, progress and a way back
 - Show issue numbers as printed, like "½"
 - Don't count annuals, specials and collections as missing or duplicate issues
 - Mark read issues with a tick

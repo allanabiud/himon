@@ -1,20 +1,16 @@
 package app.himon.presentation.more.onboarding
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
-import app.himon.presentation.core.components.material.padding
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.automirroredrounded.OpenInNew
+import app.himon.icons.materialsymbols.rounded.Book
+import app.himon.icons.materialsymbols.rounded.History
+import app.himon.icons.materialsymbols.rounded.KeyboardArrowRight
+import app.himon.icons.materialsymbols.rounded.LocalLibrary
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.theme.TachiyomiPreviewTheme
 
@@ -22,35 +18,42 @@ internal class GuidesStep(
     private val onRestoreBackup: () -> Unit,
 ) : OnboardingStep {
 
+    override val icon: ImageVector = MaterialSymbols.Rounded.LocalLibrary
+
     override val isComplete: Boolean = true
+
+    @Composable
+    override fun title(): String = stringResource(MR.strings.onboarding_guides_heading)
+
+    @Composable
+    override fun description(): String = stringResource(MR.strings.onboarding_guides_description)
 
     @Composable
     override fun Content() {
         val handler = LocalUriHandler.current
 
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-        ) {
-            Text(stringResource(MR.strings.onboarding_guides_new_user, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
+        OnboardingRowGroup {
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.Book,
+                title = stringResource(MR.strings.getting_started_guide),
+                subtitle = stringResource(
+                    MR.strings.onboarding_guides_new_user,
+                    stringResource(MR.strings.app_name),
+                ),
                 onClick = { handler.openUri(GETTING_STARTED_URL) },
             ) {
-                Text(stringResource(MR.strings.getting_started_guide))
+                OnboardingRowIcon(MaterialSymbols.AutoMirroredRounded.OpenInNew)
             }
-
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-
-            Text(stringResource(MR.strings.onboarding_guides_returning_user, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.History,
+                title = stringResource(MR.strings.pref_restore_backup),
+                subtitle = stringResource(
+                    MR.strings.onboarding_guides_returning_user,
+                    stringResource(MR.strings.app_name),
+                ),
                 onClick = onRestoreBackup,
             ) {
-                Text(stringResource(MR.strings.pref_restore_backup))
+                OnboardingRowIcon(MaterialSymbols.Rounded.KeyboardArrowRight)
             }
         }
     }

@@ -1,27 +1,23 @@
 package app.himon.presentation.more.onboarding
 
 import android.content.ActivityNotFoundException
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.unit.dp
 import app.himon.di.appGraph
 import app.himon.i18n.MR
-import app.himon.presentation.core.components.material.Button
-import app.himon.presentation.core.components.material.padding
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.automirroredrounded.OpenInNew
+import app.himon.icons.materialsymbols.rounded.Check
+import app.himon.icons.materialsymbols.rounded.Folder
+import app.himon.icons.materialsymbols.rounded.Info
+import app.himon.icons.materialsymbols.rounded.KeyboardArrowRight
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.more.settings.screen.SettingsDataScreen
 import app.himon.util.system.toast
@@ -31,8 +27,17 @@ internal class StorageStep : OnboardingStep {
 
     private var _isComplete by mutableStateOf(false)
 
+    override val icon: ImageVector = MaterialSymbols.Rounded.Folder
+
     override val isComplete: Boolean
         get() = _isComplete
+
+    @Composable
+    override fun title(): String = stringResource(MR.strings.onboarding_storage_heading)
+
+    @Composable
+    override fun description(): String =
+        stringResource(MR.strings.onboarding_storage_description, stringResource(MR.strings.app_name))
 
     @Composable
     override fun Content() {
@@ -42,20 +47,11 @@ internal class StorageStep : OnboardingStep {
         val storagePref = remember { context.appGraph.storagePreferences.baseStorageDirectory }
         val pickStorageLocation = SettingsDataScreen.storageLocationPicker(storagePref)
 
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-        ) {
-            Text(
-                stringResource(
-                    MR.strings.onboarding_storage_info,
-                    stringResource(MR.strings.app_name),
-                    SettingsDataScreen.storageLocationText(storagePref),
-                ),
-            )
-
-            Button(
-                modifier = Modifier.fillMaxWidth(),
+        OnboardingRowGroup {
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.Folder,
+                title = stringResource(MR.strings.onboarding_storage_action_select),
+                subtitle = SettingsDataScreen.storageLocationText(storagePref),
                 onClick = {
                     try {
                         pickStorageLocation.launch(null)
@@ -64,20 +60,17 @@ internal class StorageStep : OnboardingStep {
                     }
                 },
             ) {
-                Text(stringResource(MR.strings.onboarding_storage_action_select))
+                OnboardingRowIcon(
+                    if (isComplete) MaterialSymbols.Rounded.Check else MaterialSymbols.Rounded.KeyboardArrowRight,
+                )
             }
-
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-
-            Text(stringResource(MR.strings.onboarding_storage_help_info, stringResource(MR.strings.app_name)))
-            Button(
-                modifier = Modifier.fillMaxWidth(),
+            OnboardingRow(
+                icon = MaterialSymbols.Rounded.Info,
+                title = stringResource(MR.strings.onboarding_storage_help_action),
+                subtitle = stringResource(MR.strings.onboarding_storage_help_info),
                 onClick = { handler.openUri(SettingsDataScreen.HELP_URL) },
             ) {
-                Text(stringResource(MR.strings.onboarding_storage_help_action))
+                OnboardingRowIcon(MaterialSymbols.AutoMirroredRounded.OpenInNew)
             }
         }
 

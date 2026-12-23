@@ -622,7 +622,6 @@
     <string name="onboarding_heading">Üdvözöljük!</string>
     <string name="onboarding_action_next">Következő</string>
     <string name="onboarding_action_finish">Kezdjünk hozzá</string>
-    <string name="onboarding_storage_info">Válasszon ki egy mappát, ahol a(z) %1$s a fejezetek letöltéseit, biztonsági mentéseket és egyebeket tárolja. \n \nAjánlott egy külön mappa használata. \n \nKiválasztott mappa: %2$s</string>
     <string name="onboarding_storage_action_select">Válasszon ki egy mappát</string>
     <string name="onboarding_storage_help_info">Régebbi verzióról frissít, és nem tudja, mit válasszon? További információkért olvassa el a tárolási útmutatót.</string>
     <string name="onboarding_storage_help_action">Tárolási útmutató</string>

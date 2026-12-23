@@ -3,24 +3,41 @@ package app.himon.presentation.more.onboarding
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
-import app.himon.icons.materialsymbols.MaterialSymbols
-import app.himon.icons.materialsymbols.rounded.RocketLaunch
+import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.core.screens.InfoScreen
 import soup.compose.material.motion.animation.materialSharedAxisX
 import soup.compose.material.motion.animation.rememberSlideDistance
 
@@ -46,33 +63,60 @@ fun OnboardingScreen(
         currentStep--
     }
 
-    InfoScreen(
-        icon = MaterialSymbols.Rounded.RocketLaunch,
-        headingText = stringResource(MR.strings.onboarding_heading),
-        subtitleText = stringResource(MR.strings.onboarding_description),
-        acceptText = stringResource(
-            if (isLastStep) {
-                MR.strings.onboarding_action_finish
-            } else {
-                MR.strings.onboarding_action_next
-            },
-        ),
-        canAccept = steps[currentStep].isComplete,
-        onAcceptClick = {
-            if (isLastStep) {
-                onComplete()
-            } else {
-                currentStep++
+    Scaffold(
+        bottomBar = {
+            Row(
+                modifier = Modifier
+                    .background(MaterialTheme.colorScheme.background)
+                    .windowInsetsPadding(NavigationBarDefaults.windowInsets)
+                    .padding(
+                        horizontal = MaterialTheme.padding.large,
+                        vertical = MaterialTheme.padding.medium,
+                    ),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (currentStep != 0) {
+                    OutlinedButton(onClick = { currentStep-- }) {
+                        Text(text = stringResource(MR.strings.action_webview_back))
+                    }
+                }
+                Button(
+                    modifier = Modifier.weight(1f),
+                    enabled = steps[currentStep].isComplete,
+                    onClick = {
+                        if (isLastStep) {
+                            onComplete()
+                        } else {
+                            currentStep++
+                        }
+                    },
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (isLastStep) {
+                                MR.strings.onboarding_action_finish
+                            } else {
+                                MR.strings.onboarding_action_next
+                            },
+                        ),
+                    )
+                }
             }
         },
-    ) {
-        Box(
+    ) { paddingValues ->
+        Column(
             modifier = Modifier
-                .padding(vertical = MaterialTheme.padding.small)
-                .clip(MaterialTheme.shapes.small)
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .padding(paddingValues),
         ) {
+            StepProgress(
+                current = currentStep,
+                count = steps.size,
+                modifier = Modifier.padding(
+                    horizontal = MaterialTheme.padding.large,
+                    vertical = MaterialTheme.padding.medium,
+                ),
+            )
             AnimatedContent(
                 targetState = currentStep,
                 transitionSpec = {
@@ -83,8 +127,80 @@ fun OnboardingScreen(
                 },
                 label = "stepContent",
             ) {
-                steps[it].Content()
+                StepPage(step = steps[it])
             }
         }
+    }
+}
+
+@Composable
+private fun StepProgress(
+    current: Int,
+    count: Int,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(
+                    current = current + 1f,
+                    range = 0f..count.toFloat(),
+                    steps = count - 1,
+                )
+            },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        repeat(count) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(5.dp)
+                    .background(
+                        color = if (it <= current) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        },
+                        shape = CircleShape,
+                    ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun StepPage(step: OnboardingStep) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = MaterialTheme.padding.small),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = MaterialTheme.padding.large),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = step.icon,
+                contentDescription = null,
+                modifier = Modifier.size(34.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = step.title(),
+                style = MaterialTheme.typography.headlineMedium,
+            )
+        }
+        Text(
+            text = step.description(),
+            modifier = Modifier
+                .padding(horizontal = MaterialTheme.padding.large)
+                .padding(top = 12.dp, bottom = MaterialTheme.padding.large),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        step.Content()
     }
 }
