@@ -1,10 +1,14 @@
 package app.himon.presentation.more.stats
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.MaterialTheme
@@ -20,8 +24,10 @@ import app.himon.icons.materialsymbols.rounded.Schedule
 import app.himon.presentation.core.components.SectionCard
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.more.stats.components.StatsItem
-import app.himon.presentation.more.stats.components.StatsOverviewItem
+import app.himon.presentation.more.stats.components.StatsProgress
+import app.himon.presentation.more.stats.components.StatsRow
+import app.himon.presentation.more.stats.components.StatsTile
+import app.himon.presentation.more.stats.components.formatCount
 import app.himon.presentation.more.stats.data.StatsData
 import app.himon.presentation.util.toDurationString
 import kotlin.time.DurationUnit
@@ -37,10 +43,10 @@ fun StatsScreenContent(
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
     ) {
         item {
-            OverviewSection(state.overview)
+            OverviewSection(state.overview, state.issues)
         }
         item {
-            TitlesStats(state.titles)
+            TitlesStats(state.titles, state.overview)
         }
         item {
             IssueStats(state.issues)
@@ -49,34 +55,51 @@ fun StatsScreenContent(
 }
 
 @Composable
-private fun LazyItemScope.OverviewSection(
-    data: StatsData.Overview,
+private fun OverviewSection(
+    overview: StatsData.Overview,
+    issues: StatsData.Issues,
 ) {
     val none = stringResource(MR.strings.none)
     val context = LocalContext.current
-    val readDurationString = remember(data.totalReadDuration) {
-        data.totalReadDuration
+    val readDurationString = remember(overview.totalReadDuration) {
+        overview.totalReadDuration
             .toDuration(DurationUnit.MILLISECONDS)
             .toDurationString(context, fallback = none)
     }
-    SectionCard(MR.strings.label_overview_section) {
+    Column(
+        modifier = Modifier.padding(
+            horizontal = MaterialTheme.padding.medium,
+            vertical = MaterialTheme.padding.small,
+        ),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+    ) {
+        StatsTile(
+            value = readDurationString,
+            label = stringResource(MR.strings.label_read_duration),
+            icon = MaterialSymbols.Rounded.Schedule,
+            modifier = Modifier.fillMaxWidth(),
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            valueStyle = MaterialTheme.typography.headlineMedium,
+        )
         Row(
             modifier = Modifier.height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
         ) {
-            StatsOverviewItem(
-                title = data.librarySeriesCount.toString(),
-                subtitle = stringResource(MR.strings.in_library),
+            StatsTile(
+                value = formatCount(overview.librarySeriesCount),
+                label = stringResource(MR.strings.in_library),
                 icon = MaterialSymbols.Rounded.CollectionsBookmark,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
             )
-            StatsOverviewItem(
-                title = readDurationString,
-                subtitle = stringResource(MR.strings.label_read_duration),
-                icon = MaterialSymbols.Rounded.Schedule,
-            )
-            StatsOverviewItem(
-                title = data.completedSeriesCount.toString(),
-                subtitle = stringResource(MR.strings.label_completed_titles),
+            StatsTile(
+                value = formatCount(issues.totalIssueCount),
+                label = stringResource(MR.strings.issues),
                 icon = MaterialSymbols.Rounded.LocalLibrary,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
             )
         }
     }
@@ -84,23 +107,28 @@ private fun LazyItemScope.OverviewSection(
 
 @Composable
 private fun LazyItemScope.TitlesStats(
-    data: StatsData.Titles,
+    titles: StatsData.Titles,
+    overview: StatsData.Overview,
 ) {
     SectionCard(MR.strings.label_titles_section) {
-        Row {
-            StatsItem(
-                data.globalUpdateItemCount.toString(),
-                stringResource(MR.strings.label_titles_in_global_update),
-            )
-            StatsItem(
-                data.startedSeriesCount.toString(),
-                stringResource(MR.strings.label_started),
-            )
-            StatsItem(
-                data.localSeriesCount.toString(),
-                stringResource(MR.strings.label_local),
-            )
-        }
+        StatsProgress(
+            label = stringResource(MR.strings.label_started),
+            count = titles.startedSeriesCount,
+            total = overview.librarySeriesCount,
+        )
+        StatsProgress(
+            label = stringResource(MR.strings.label_completed_titles),
+            count = overview.completedSeriesCount,
+            total = overview.librarySeriesCount,
+        )
+        StatsRow(
+            label = stringResource(MR.strings.label_titles_in_global_update),
+            value = formatCount(titles.globalUpdateItemCount),
+        )
+        StatsRow(
+            label = stringResource(MR.strings.label_local),
+            value = formatCount(titles.localSeriesCount),
+        )
     }
 }
 
@@ -109,19 +137,14 @@ private fun LazyItemScope.IssueStats(
     data: StatsData.Issues,
 ) {
     SectionCard(MR.strings.issues) {
-        Row {
-            StatsItem(
-                data.totalIssueCount.toString(),
-                stringResource(MR.strings.label_total_issues),
-            )
-            StatsItem(
-                data.readIssueCount.toString(),
-                stringResource(MR.strings.label_read_issues),
-            )
-            StatsItem(
-                data.downloadCount.toString(),
-                stringResource(MR.strings.label_downloaded),
-            )
-        }
+        StatsProgress(
+            label = stringResource(MR.strings.label_read_issues),
+            count = data.readIssueCount,
+            total = data.totalIssueCount,
+        )
+        StatsRow(
+            label = stringResource(MR.strings.label_downloaded),
+            value = formatCount(data.downloadCount),
+        )
     }
 }

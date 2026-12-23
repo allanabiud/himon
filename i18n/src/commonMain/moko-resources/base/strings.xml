@@ -890,9 +890,9 @@
 
     <!-- Stats screen -->
     <string name="label_overview_section">Overview</string>
-    <string name="label_completed_titles">Completed entries</string>
+    <string name="label_completed_titles">Completed</string>
     <string name="label_read_duration">Read duration</string>
-    <string name="label_titles_section">Entries</string>
+    <string name="label_titles_section">Series</string>
     <string name="label_titles_in_global_update">In global update</string>
     <string name="label_total_issues">Total</string>
     <string name="label_read_issues">Read</string>
