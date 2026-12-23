@@ -10,28 +10,6 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
-## [v0.2.0] - Unreleased
-### Added
-- Show the publisher, first year and every creator of a series by role, such as inkers and letterers
-- Show how many issues of a series were published, if its source knows
-- Show the release dates of issues, even if only the month or year is known
-- Open manga from right to left, and web comics as a long strip, if the source says so
-- Check the connection to a server in its extension's settings
-- Read creators, formats, page counts, the number of issues and the reading direction from `ComicInfo.xml`
-
-### Changed
-- Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
-- Name the main writer and penciller of a series, with the others in a list
-- Show issue numbers as printed, like "½"
-- Don't count annuals, specials and collections as missing or duplicate issues
-- Mark read issues with a tick
-- Show the source's icon on the series page
-- Use an app icon without the bubble
-- Start with an empty library and default settings: restore a backup to bring back your series and progress
-
-### Removed
-- Remove support for Mihon extensions and for `details.json` files of local series
-
 ## [v0.1.0] - Unreleased
 The first version of Himon, based on Mihon v0.21.3 and the unreleased changes listed below it.
 
@@ -40,6 +18,12 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Add settings for the covers per row in the cover grid and for loading issue covers only on Wi-Fi
 - Let extensions sync reading progress with their server and link to issue covers
 - Include the store with Himon's own extensions
+- Show the publisher, first year and every creator of a series by role, such as inkers and letterers
+- Show how many issues of a series were published, if its source knows
+- Show the release dates of issues, even if only the month or year is known
+- Open manga from right to left, and web comics as a long strip, if the source says so
+- Check the connection to a server in its extension's settings
+- Read creators, formats, page counts, the number of issues and the reading direction from `ComicInfo.xml`
 
 ### Changed
 - Rename the app to Himon, with its own icon
@@ -56,11 +40,18 @@ The first version of Himon, based on Mihon v0.21.3 and the unreleased changes li
 - Search for each creator of a series on their own
 - Hide the status of a series when its source doesn't give one
 - Say which order the selected sort option gives, like "First to last"
+- Use Himon's own extensions instead of Mihon's, with the ways to browse, filters and settings each of them has
+- Name the main writer and penciller of a series, with the others in a list
+- Show issue numbers as printed, like "½"
+- Don't count annuals, specials and collections as missing or duplicate issues
+- Mark read issues with a tick
+- Show the source's icon on the series page
 
 ### Removed
 - Remove the built-in trackers, which are left to extensions
 - Remove Mihon's donation prompts
 - Remove release predictions, with the upcoming calendar and the custom update frequency
+- Remove support for Mihon extensions and for `details.json` files of local series
 
 ### Fixed
 - Fix years in file names being taken as issue numbers
