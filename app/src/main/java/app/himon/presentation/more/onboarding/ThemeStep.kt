@@ -2,13 +2,11 @@ package app.himon.presentation.more.onboarding
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -23,9 +21,8 @@ import app.himon.icons.materialsymbols.rounded.RocketLaunch
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
+import app.himon.presentation.more.settings.widget.AppThemeList
 import app.himon.presentation.more.settings.widget.AppThemeModePreferenceWidget
-import app.himon.presentation.more.settings.widget.AppThemePreview
-import app.himon.presentation.more.settings.widget.AppThemeSwatches
 
 internal class ThemeStep : OnboardingStep {
 
@@ -52,11 +49,6 @@ internal class ThemeStep : OnboardingStep {
         val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
 
         Column {
-            AppThemePreview(
-                // Leaves room for the rest of the step, so that it doesn't scroll on most phones
-                height = (windowHeight - 510.dp).coerceIn(160.dp, 300.dp),
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
             // The widget has its own, narrower padding
             Box(modifier = Modifier.padding(horizontal = MaterialTheme.padding.small)) {
                 AppThemeModePreferenceWidget(
@@ -67,11 +59,13 @@ internal class ThemeStep : OnboardingStep {
                     },
                 )
             }
-            AppThemeSwatches(
+            AppThemeList(
                 value = appTheme,
                 onItemClick = { appThemePref.set(it) },
+                // Leaves room for the rest of the step, so that it doesn't scroll on most phones
+                previewHeight = (windowHeight - 440.dp).coerceIn(200.dp, 300.dp),
                 horizontalPadding = MaterialTheme.padding.large,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.padding(top = MaterialTheme.padding.small),
             )
         }
     }
