@@ -50,6 +50,7 @@ import androidx.compose.ui.util.fastMap
 import app.himon.data.download.model.Download
 import app.himon.data.source.getNameForSeriesInfo
 import app.himon.domain.issue.model.Issue
+import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.service.LibraryPreferences
 import app.himon.domain.series.model.Series
 import app.himon.domain.source.model.StubSource
@@ -77,7 +78,6 @@ import app.himon.presentation.series.components.SeriesBottomActionMenu
 import app.himon.presentation.series.components.SeriesInfoBox
 import app.himon.presentation.series.components.SeriesIssueListItem
 import app.himon.presentation.series.components.SeriesToolbar
-import app.himon.presentation.series.components.issueGridColumnChoices
 import app.himon.presentation.series.components.issueGridColumns
 import app.himon.presentation.series.components.toIssueGridRows
 import app.himon.presentation.util.formatIssueNumber
@@ -143,7 +143,6 @@ fun SeriesScreen(
     }
 
     val preferredIssueColumns = issueGridColumns.takeIf { it > 0 }
-        ?.coerceAtMost(issueGridColumnChoices(isTabletUi).last)
 
     if (!isTabletUi) {
         SeriesScreenSmallImpl(
@@ -766,7 +765,7 @@ private fun LazyListScope.sharedIssueItems(
     onIssueSelected: (IssueList.Item, Boolean, Boolean) -> Unit,
     onIssueSwipe: (IssueList.Item, LibraryPreferences.IssueSwipeAction) -> Unit,
 ) {
-    if (series.issueLayout == Series.ISSUE_LAYOUT_GRID) {
+    if (series.issueDisplayMode != LibraryDisplayMode.List) {
         issueGridItems(
             series = series,
             rows = rows,
@@ -863,6 +862,7 @@ private fun LazyListScope.issueGridItems(
 
         IssueGridRow(items = row.filterIsInstance<IssueList.Item>(), columns = columns) { item ->
             IssueGridItem(
+                displayMode = series.issueDisplayMode,
                 cover = { modifier -> IssueCover(series = series, issue = item.issue, modifier = modifier) },
                 title = issueTitle(series, item.issue),
                 readProgress = issueReadProgress(item.issue),

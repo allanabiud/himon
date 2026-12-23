@@ -45,6 +45,7 @@ import app.himon.domain.issue.model.NoIssuesException
 import app.himon.domain.issue.service.calculateIssueGap
 import app.himon.domain.issue.service.getIssueSort
 import app.himon.domain.issue.service.missingIssuesCount
+import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.service.LibraryPreferences
 import app.himon.domain.series.interactor.GetDuplicateLibrarySeries
 import app.himon.domain.series.interactor.GetExcludedScanlators
@@ -191,7 +192,8 @@ class SeriesViewModel(
         states.filterKeys { it in queuedIssueIds }
     }
 
-    val issueGridColumns = libraryPreferences.issueGridColumns
+    val portraitIssueColumns = libraryPreferences.portraitIssueColumns
+    val landscapeIssueColumns = libraryPreferences.landscapeIssueColumns
 
     private val hideMissingIssues = libraryPreferences.hideMissingIssues.get()
 
@@ -858,11 +860,11 @@ class SeriesViewModel(
         }
     }
 
-    fun setIssueLayout(layout: Long) {
+    fun setIssueDisplayMode(mode: LibraryDisplayMode) {
         val series = successState?.series ?: return
 
         appScope.launch {
-            setSeriesIssueFlags.awaitSetIssueLayout(series, layout)
+            setSeriesIssueFlags.awaitSetIssueLayout(series, Series.issueLayoutOf(mode))
         }
     }
 

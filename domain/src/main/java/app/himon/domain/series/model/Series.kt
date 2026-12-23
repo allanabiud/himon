@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import androidx.compose.runtime.Immutable
 import app.himon.core.common.extensions.EMPTY
 import app.himon.core.common.preference.TriState
+import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.source.model.CreatorRole
 import app.himon.source.model.ReadingDirection
 import kotlinx.serialization.Serializable
@@ -63,6 +64,14 @@ data class Series(
 
     val issueLayout: Long
         get() = issueFlags and ISSUE_LAYOUT_MASK
+
+    val issueDisplayMode: LibraryDisplayMode
+        get() = when (issueLayout) {
+            ISSUE_LAYOUT_COMFORTABLE_GRID -> LibraryDisplayMode.ComfortableGrid
+            ISSUE_LAYOUT_COMPACT_GRID -> LibraryDisplayMode.CompactGrid
+            ISSUE_LAYOUT_COVER_ONLY_GRID -> LibraryDisplayMode.CoverOnlyGrid
+            else -> LibraryDisplayMode.List
+        }
 
     val unreadFilterRaw: Long
         get() = issueFlags and ISSUE_UNREAD_MASK
@@ -130,8 +139,17 @@ data class Series(
         const val ISSUE_DISPLAY_MASK = 0x00100000L
 
         const val ISSUE_LAYOUT_LIST = 0x00000000L
-        const val ISSUE_LAYOUT_GRID = 0x00200000L
-        const val ISSUE_LAYOUT_MASK = 0x00200000L
+        const val ISSUE_LAYOUT_COMFORTABLE_GRID = 0x00200000L
+        const val ISSUE_LAYOUT_COMPACT_GRID = 0x00400000L
+        const val ISSUE_LAYOUT_COVER_ONLY_GRID = 0x00600000L
+        const val ISSUE_LAYOUT_MASK = 0x00600000L
+
+        fun issueLayoutOf(displayMode: LibraryDisplayMode): Long = when (displayMode) {
+            LibraryDisplayMode.ComfortableGrid -> ISSUE_LAYOUT_COMFORTABLE_GRID
+            LibraryDisplayMode.CompactGrid -> ISSUE_LAYOUT_COMPACT_GRID
+            LibraryDisplayMode.CoverOnlyGrid -> ISSUE_LAYOUT_COVER_ONLY_GRID
+            LibraryDisplayMode.List -> ISSUE_LAYOUT_LIST
+        }
 
         /**
          * [favoriteAt] of an entry added to the library before the time it was added was recorded.

@@ -100,7 +100,19 @@ fun SeriesCompactGridItem(
                 if (title != null) {
                     CoverTextOverlay(
                         title = title,
-                        onClickContinueReading = onClickContinueReading,
+                        action = onClickContinueReading?.let { onClick ->
+                            {
+                                ContinueReadingButton(
+                                    size = ContinueReadingButtonSizeSmall,
+                                    iconSize = ContinueReadingButtonIconSizeSmall,
+                                    onClick = onClick,
+                                    modifier = Modifier.padding(
+                                        end = ContinueReadingButtonGridPadding,
+                                        bottom = ContinueReadingButtonGridPadding,
+                                    ),
+                                )
+                            }
+                        },
                     )
                 } else if (onClickContinueReading != null) {
                     ContinueReadingButton(
@@ -121,9 +133,9 @@ fun SeriesCompactGridItem(
  * Title overlay for [SeriesCompactGridItem]
  */
 @Composable
-private fun BoxScope.CoverTextOverlay(
+internal fun BoxScope.CoverTextOverlay(
     title: String,
-    onClickContinueReading: (() -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
 ) {
     Box(
         modifier = Modifier
@@ -156,17 +168,7 @@ private fun BoxScope.CoverTextOverlay(
             ),
             minLines = 1,
         )
-        if (onClickContinueReading != null) {
-            ContinueReadingButton(
-                size = ContinueReadingButtonSizeSmall,
-                iconSize = ContinueReadingButtonIconSizeSmall,
-                onClick = onClickContinueReading,
-                modifier = Modifier.padding(
-                    end = ContinueReadingButtonGridPadding,
-                    bottom = ContinueReadingButtonGridPadding,
-                ),
-            )
-        }
+        action?.invoke()
     }
 }
 

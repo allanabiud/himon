@@ -1,36 +1,30 @@
 package app.himon.presentation.library
 
-import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import app.himon.core.common.preference.TriState
 import app.himon.domain.category.model.Category
-import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.model.LibrarySort
 import app.himon.domain.library.model.sort
 import app.himon.domain.library.service.LibraryPreferences
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Refresh
+import app.himon.presentation.components.DisplayModeItems
 import app.himon.presentation.components.TabbedDialog
 import app.himon.presentation.components.TabbedDialogPaddings
+import app.himon.presentation.components.columnsPreference
 import app.himon.presentation.core.components.BaseSortItem
 import app.himon.presentation.core.components.CheckboxItem
 import app.himon.presentation.core.components.HeadingItem
-import app.himon.presentation.core.components.SettingsChipRow
-import app.himon.presentation.core.components.SliderItem
 import app.himon.presentation.core.components.SortItem
 import app.himon.presentation.core.components.TriStateItem
 import app.himon.presentation.core.i18n.stringResource
@@ -193,52 +187,22 @@ private fun LibrarySort.Type.orderDescription(descending: Boolean): StringResour
     LibrarySort.Type.Random -> null
 }
 
-private val displayModes = listOf(
-    MR.strings.action_display_grid to LibraryDisplayMode.CompactGrid,
-    MR.strings.action_display_comfortable_grid to LibraryDisplayMode.ComfortableGrid,
-    MR.strings.action_display_cover_only_grid to LibraryDisplayMode.CoverOnlyGrid,
-    MR.strings.action_display_list to LibraryDisplayMode.List,
-)
-
 @Composable
 private fun ColumnScope.DisplayPage(
     viewModel: LibrarySettingsViewModel,
 ) {
     val displayMode by viewModel.libraryPreferences.displayMode.collectAsState()
-    SettingsChipRow(MR.strings.action_display_mode) {
-        displayModes.map { (titleRes, mode) ->
-            FilterChip(
-                selected = displayMode == mode,
-                onClick = { viewModel.setDisplayMode(mode) },
-                label = { Text(stringResource(titleRes)) },
-            )
-        }
-    }
-
-    if (displayMode != LibraryDisplayMode.List) {
-        val configuration = LocalConfiguration.current
-        val columnPreference = remember {
-            if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-                viewModel.libraryPreferences.landscapeColumns
-            } else {
-                viewModel.libraryPreferences.portraitColumns
-            }
-        }
-
-        val columns by columnPreference.collectAsState()
-        SliderItem(
-            value = columns,
-            valueRange = 0..10,
-            label = stringResource(MR.strings.pref_library_columns),
-            valueString = if (columns > 0) {
-                columns.toString()
-            } else {
-                stringResource(MR.strings.label_auto)
-            },
-            onChange = columnPreference::set,
-            pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-        )
-    }
+    val columnsPreference = columnsPreference(
+        portrait = viewModel.libraryPreferences.portraitColumns,
+        landscape = viewModel.libraryPreferences.landscapeColumns,
+    )
+    val columns by columnsPreference.collectAsState()
+    DisplayModeItems(
+        displayMode = displayMode,
+        onDisplayModeChange = viewModel::setDisplayMode,
+        columns = columns,
+        onColumnsChange = columnsPreference::set,
+    )
 
     HeadingItem(MR.strings.overlay_header)
     CheckboxItem(

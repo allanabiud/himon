@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -26,16 +25,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.himon.core.common.preference.TriState
+import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.series.model.Series
 import app.himon.domain.series.model.downloadedFilter
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Group
+import app.himon.presentation.components.DisplayModeItems
 import app.himon.presentation.components.TabbedDialog
 import app.himon.presentation.components.TabbedDialogPaddings
 import app.himon.presentation.core.components.LabeledCheckbox
 import app.himon.presentation.core.components.RadioItem
-import app.himon.presentation.core.components.SettingsChipRow
 import app.himon.presentation.core.components.SortItem
 import app.himon.presentation.core.components.TriStateItem
 import app.himon.presentation.core.i18n.stringResource
@@ -54,9 +54,8 @@ fun IssueSettingsDialog(
     onScanlatorFilterClicked: (() -> Unit),
     onSortModeChanged: (Long) -> Unit,
     onDisplayModeChanged: (Long) -> Unit,
-    onIssueLayoutChanged: (Long) -> Unit,
+    onIssueDisplayModeChanged: (LibraryDisplayMode) -> Unit,
     issueGridColumns: Int,
-    issueGridColumnChoices: IntRange,
     onIssueGridColumnsChanged: (Int) -> Unit,
     onSetAsDefault: (applyToExistingSeries: Boolean) -> Unit,
     onResetToDefault: () -> Unit,
@@ -123,10 +122,9 @@ fun IssueSettingsDialog(
                     DisplayPage(
                         displayMode = series?.displayMode ?: 0,
                         onItemSelected = onDisplayModeChanged,
-                        issueLayout = series?.issueLayout ?: Series.ISSUE_LAYOUT_LIST,
-                        onIssueLayoutSelected = onIssueLayoutChanged,
+                        issueDisplayMode = series?.issueDisplayMode ?: LibraryDisplayMode.List,
+                        onIssueDisplayModeSelected = onIssueDisplayModeChanged,
                         gridColumns = issueGridColumns,
-                        gridColumnChoices = issueGridColumnChoices,
                         onGridColumnsSelected = onIssueGridColumnsChanged,
                     )
                 }
@@ -235,35 +233,18 @@ private fun sortOrderDescription(sortingMode: Long, descending: Boolean): String
 private fun ColumnScope.DisplayPage(
     displayMode: Long,
     onItemSelected: (Long) -> Unit,
-    issueLayout: Long,
-    onIssueLayoutSelected: (Long) -> Unit,
+    issueDisplayMode: LibraryDisplayMode,
+    onIssueDisplayModeSelected: (LibraryDisplayMode) -> Unit,
     gridColumns: Int,
-    gridColumnChoices: IntRange,
     onGridColumnsSelected: (Int) -> Unit,
 ) {
-    SettingsChipRow(MR.strings.action_display_mode) {
-        listOf(
-            MR.strings.action_display_list to Series.ISSUE_LAYOUT_LIST,
-            MR.strings.action_display_issue_grid to Series.ISSUE_LAYOUT_GRID,
-        ).map { (titleRes, layout) ->
-            FilterChip(
-                selected = issueLayout == layout,
-                onClick = { onIssueLayoutSelected(layout) },
-                label = { Text(stringResource(titleRes)) },
-            )
-        }
-    }
-    if (issueLayout == Series.ISSUE_LAYOUT_GRID) {
-        SettingsChipRow(MR.strings.pref_library_columns) {
-            (listOf(0) + gridColumnChoices).map { columns ->
-                FilterChip(
-                    selected = gridColumns.coerceAtMost(gridColumnChoices.last) == columns,
-                    onClick = { onGridColumnsSelected(columns) },
-                    label = { Text(if (columns > 0) "$columns" else stringResource(MR.strings.label_auto)) },
-                )
-            }
-        }
-    }
+    DisplayModeItems(
+        displayMode = issueDisplayMode,
+        onDisplayModeChange = onIssueDisplayModeSelected,
+        columns = gridColumns,
+        onColumnsChange = onGridColumnsSelected,
+    )
+    if (issueDisplayMode == LibraryDisplayMode.CoverOnlyGrid) return
     listOf(
         MR.strings.show_title to Series.ISSUE_DISPLAY_NAME,
         MR.strings.show_issue_number to Series.ISSUE_DISPLAY_NUMBER,

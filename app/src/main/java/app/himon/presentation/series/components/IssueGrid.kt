@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.himon.data.download.model.Download
+import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Check
@@ -32,6 +33,7 @@ import app.himon.icons.materialsymbols.roundedfilled.Circle
 import app.himon.presentation.core.components.material.DISABLED_ALPHA
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.selectedBackground
+import app.himon.presentation.library.components.CoverTextOverlay
 import app.himon.ui.series.IssueList
 
 private val IssueGridMinCellWidth = 116.dp
@@ -39,11 +41,6 @@ private const val READ_COVER_ALPHA = 0.5f
 private const val DOWNLOAD_BACKGROUND_ALPHA = 0.8f
 
 private const val ISSUE_GRID_MIN_COLUMNS = 2
-private const val ISSUE_GRID_MAX_COLUMNS = 4
-private const val ISSUE_GRID_MAX_COLUMNS_TABLET = 5
-
-internal fun issueGridColumnChoices(isTabletUi: Boolean): IntRange =
-    ISSUE_GRID_MIN_COLUMNS..(if (isTabletUi) ISSUE_GRID_MAX_COLUMNS_TABLET else ISSUE_GRID_MAX_COLUMNS)
 
 internal fun issueGridColumns(width: Dp): Int = (width / IssueGridMinCellWidth).toInt().coerceAtLeast(
     ISSUE_GRID_MIN_COLUMNS,
@@ -89,6 +86,7 @@ fun <T> IssueGridRow(
 
 @Composable
 fun IssueGridItem(
+    displayMode: LibraryDisplayMode,
     cover: @Composable (Modifier) -> Unit,
     title: String,
     readProgress: String?,
@@ -153,23 +151,29 @@ fun IssueGridItem(
                     )
                 }
             }
-            if (onDownloadClick != null) {
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(4.dp),
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = DOWNLOAD_BACKGROUND_ALPHA),
-                ) {
-                    IssueDownloadIndicator(
-                        enabled = downloadIndicatorEnabled,
-                        downloadStateProvider = downloadStateProvider,
-                        downloadProgressProvider = downloadProgressProvider,
-                        onClick = onDownloadClick,
-                    )
+            val downloadIndicator: (@Composable () -> Unit)? = onDownloadClick?.let { onClick ->
+                {
+                    Surface(
+                        modifier = Modifier.padding(4.dp),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = DOWNLOAD_BACKGROUND_ALPHA),
+                    ) {
+                        IssueDownloadIndicator(
+                            enabled = downloadIndicatorEnabled,
+                            downloadStateProvider = downloadStateProvider,
+                            downloadProgressProvider = downloadProgressProvider,
+                            onClick = onClick,
+                        )
+                    }
                 }
             }
+            if (displayMode == LibraryDisplayMode.CompactGrid) {
+                CoverTextOverlay(title = title, action = downloadIndicator)
+            } else {
+                Box(modifier = Modifier.align(Alignment.BottomEnd)) { downloadIndicator?.invoke() }
+            }
         }
+        if (displayMode != LibraryDisplayMode.ComfortableGrid) return@Column
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),

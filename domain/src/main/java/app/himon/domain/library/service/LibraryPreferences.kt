@@ -166,11 +166,12 @@ class LibraryPreferences(
 
     val issueLayout: Preference<Long> = preferenceStore.getLong(
         "default_issue_layout",
-        Series.ISSUE_LAYOUT_GRID,
+        Series.ISSUE_LAYOUT_COMFORTABLE_GRID,
     )
 
-    /** 0 fits as many as the screen has room for. */
-    val issueGridColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
+    val portraitIssueColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
+
+    val landscapeIssueColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns_landscape", 0)
 
     val sortIssueByAscendingOrDescending: Preference<Long> = preferenceStore.getLong(
         "default_issue_sort_by_ascending_or_descending",

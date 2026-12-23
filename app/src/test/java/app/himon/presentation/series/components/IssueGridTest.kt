@@ -31,12 +31,6 @@ class IssueGridTest {
         emptyList<IssueList>().toIssueGridRows(3) shouldBe emptyList()
     }
 
-    @Test
-    fun `five columns are only offered on tablets`() {
-        issueGridColumnChoices(isTabletUi = false).toList() shouldBe listOf(2, 3, 4)
-        issueGridColumnChoices(isTabletUi = true).toList() shouldBe listOf(2, 3, 4, 5)
-    }
-
     private fun issue(id: Int) = IssueList.Item(
         issue = Issue.create().copy(id = id.toLong()),
         downloadState = Download.State.NOT_DOWNLOADED,

@@ -38,6 +38,7 @@ import app.himon.domain.source.model.toSourceSeries
 import app.himon.feature.migration.dialog.MigrateSeriesDialog
 import app.himon.presentation.browse.components.RemoveSeriesDialog
 import app.himon.presentation.category.components.ChangeCategoryDialog
+import app.himon.presentation.components.columnsPreference
 import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.core.util.isTabletUi
@@ -49,7 +50,6 @@ import app.himon.presentation.series.components.DeleteIssuesDialog
 import app.himon.presentation.series.components.IssueRatingsSheet
 import app.himon.presentation.series.components.ScanlatorFilterDialog
 import app.himon.presentation.series.components.SeriesCoverDialog
-import app.himon.presentation.series.components.issueGridColumnChoices
 import app.himon.source.Source
 import app.himon.ui.browse.source.browse.BrowseSearchEvent
 import app.himon.ui.home.TabEvent
@@ -95,7 +95,8 @@ fun SeriesScreen(
         if (seriesUrl != null) setAssistUrl(seriesUrl)
     }
 
-    val issueGridColumns by viewModel.issueGridColumns.collectAsState()
+    val issueColumnsPreference = columnsPreference(viewModel.portraitIssueColumns, viewModel.landscapeIssueColumns)
+    val issueGridColumns by issueColumnsPreference.collectAsState()
 
     SeriesScreen(
         state = successState,
@@ -206,10 +207,9 @@ fun SeriesScreen(
             onBookmarkedFilterChanged = viewModel::setBookmarkedFilter,
             onSortModeChanged = viewModel::setSorting,
             onDisplayModeChanged = viewModel::setDisplayMode,
-            onIssueLayoutChanged = viewModel::setIssueLayout,
+            onIssueDisplayModeChanged = viewModel::setIssueDisplayMode,
             issueGridColumns = issueGridColumns,
-            issueGridColumnChoices = issueGridColumnChoices(isTabletUi()),
-            onIssueGridColumnsChanged = viewModel.issueGridColumns::set,
+            onIssueGridColumnsChanged = issueColumnsPreference::set,
             onSetAsDefault = viewModel::setCurrentSettingsAsDefault,
             onResetToDefault = viewModel::resetToDefaultSettings,
             scanlatorFilterActive = successState.scanlatorFilterActive,
