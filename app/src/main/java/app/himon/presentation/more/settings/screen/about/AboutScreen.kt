@@ -26,8 +26,8 @@ import app.himon.core.navigation.LocalBackButtonVisibility
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.NewUpdateRoute
 import app.himon.core.navigation.OpenSourceLicensesRoute
+import app.himon.data.updater.CHANGELOG_URL
 import app.himon.data.updater.GITHUB_REPO
-import app.himon.data.updater.RELEASE_URL
 import app.himon.di.appGraph
 import app.himon.domain.release.interactor.GetApplicationRelease
 import app.himon.domain.ui.UiPreferences
@@ -147,7 +147,7 @@ fun AboutScreen() {
                 item {
                     TextPreferenceWidget(
                         title = stringResource(MR.strings.whats_new),
-                        onPreferenceClick = { uriHandler.openUri(RELEASE_URL) },
+                        onPreferenceClick = { uriHandler.openUri(CHANGELOG_URL) },
                     )
                 }
             }
