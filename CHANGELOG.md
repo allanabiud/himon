@@ -10,13 +10,25 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [v0.3.0] - Unreleased
+### Added
+- Read panel by panel with guided reading, by double tapping a panel once that's chosen in the reader's settings
+- Show a page whole in guided reading when its panels are unclear, with a setting for how careful to be
+- Move through the text in large panels with guided reading, if it would be too small to read
+
+### Changed
+- Always collapse a series' description at first
+- Show 2 issues per row in the grid by default
+
+### Fixed
+- Fix a crash when leaving a comic while its pages are still read from an archive
+
 ## [v0.2.0] - Unreleased
 ### Added
 - Show the characters and teams of a series, and search the library for them
 - Rate issues, if the source supports it
 - Let extensions look for new comics on their server
 - Download issues as one file that continues after a pause, if the source supports it
-- Read panel by panel with guided reading, by double tapping a panel once that's chosen in the reader's settings
 
 ### Changed
 - Move the creators of a series to its opened description, and show its issue count and rating beside the cover
