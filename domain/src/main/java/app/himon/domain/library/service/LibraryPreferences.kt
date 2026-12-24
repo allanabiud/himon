@@ -169,7 +169,7 @@ class LibraryPreferences(
         Series.ISSUE_LAYOUT_COMFORTABLE_GRID,
     )
 
-    val portraitIssueColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 0)
+    val portraitIssueColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns", 2)
 
     val landscapeIssueColumns: Preference<Int> = preferenceStore.getInt("pref_issue_grid_columns_landscape", 0)
 
