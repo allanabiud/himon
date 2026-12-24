@@ -52,6 +52,15 @@ class PanelLayoutTest {
     }
 
     @Test
+    fun `keeps a panel at the end of a picture that was found with and without it`() {
+        val picture = Panel(0f, 0f, 1f, 0.912f)
+        val whole = Panel(0f, 0f, 1f, 0.976f)
+        val last = Panel(0.026f, 0.838f, 0.975f, 0.974f)
+
+        panelsOf(picture, whole, last) shouldBe listOf(picture, last)
+    }
+
+    @Test
     fun `reads the left page of a spread before the right one`() = expectOrder(
         Panel(0.02f, 0.03f, 0.18f, 0.4f),
         Panel(0.02f, 0.45f, 0.17f, 0.87f),

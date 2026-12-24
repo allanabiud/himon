@@ -79,6 +79,7 @@ object PanelLayout {
         val panels = joinParts(
             separateSides(separateLowerPanels(likely, sure, text), sure),
             candidates.map { it.area },
+            sure,
         )
         // A lone panel is a full page picture, part of a title page or the only one found
         if (panels.size < 2) return emptyList()
@@ -134,12 +135,14 @@ object PanelLayout {
 
     /**
      * Joins two overlapping panels where the model also found one that is hardly larger than both, unless another
-     * panel would then lie on it as well.
+     * panel would then lie on it as well or it's [sure] of the smaller one and there are no others.
      */
-    private fun joinParts(panels: List<Panel>, candidates: List<Panel>): List<Panel> {
+    private fun joinParts(panels: List<Panel>, candidates: List<Panel>, sure: List<Panel>): List<Panel> {
         for (panel in panels) {
             for (part in panels) {
                 if (part == panel || part.area > panel.area) continue
+                // The page would be shown whole, without the smaller one ever getting a step
+                if (panels.size == 2 && part in sure) continue
                 if (part.overlap(panel) < MIN_PART_OVERLAP * part.area || part.isOn(panel)) continue
                 val whole = candidates.find {
                     val overlap = it.overlap(panel)
@@ -148,7 +151,7 @@ object PanelLayout {
                         overlap >= WHOLE_COVER * panel.area &&
                         it.overlap(part) >= WHOLE_COVER * part.area
                 } ?: continue
-                return joinParts(panels - setOf(panel, part) + whole, candidates)
+                return joinParts(panels - setOf(panel, part) + whole, candidates, sure)
             }
         }
         return panels
