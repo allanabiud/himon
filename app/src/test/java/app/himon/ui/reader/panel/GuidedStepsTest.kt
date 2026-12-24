@@ -103,6 +103,26 @@ class GuidedStepsTest {
     }
 
     @Test
+    fun `doesn't go to what may be a part of the picture`() {
+        val text = TextBlock(Panel(0.4f, 0.4f, 0.6f, 0.495f), lineHeight = 0.01f, rows = 5)
+        val strokes = TextBlock(Panel(0.1f, 0.1f, 0.13f, 0.12f), lineHeight = 0.01f, rows = 2, isSure = false)
+
+        GuidedPage(emptyList(), listOf(strokes), 1.3f).areas() shouldBe listOf(null)
+        GuidedPage(emptyList(), listOf(strokes, text), 1.3f).steps().filter { it.part != null }.single().let {
+            text.area.isOn(it.part!!) shouldBe true
+        }
+    }
+
+    @Test
+    fun `shows some of the picture around very little text`() {
+        val word = Panel(0.5f, 0.3f, 0.52f, 0.32f)
+        val part = page(text = listOf(word), ratio = 1.3f, rows = 2).steps().first().part!!
+
+        word.isOn(part) shouldBe true
+        (part.width >= 5 * word.width) shouldBe true
+    }
+
+    @Test
     fun `goes closer to a lone balloon`() {
         val steps = page(listOf(large, bottom), listOf(Panel(0.4f, 0.1f, 0.6f, 0.2f))).steps()
 

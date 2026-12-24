@@ -75,8 +75,15 @@ object TextLayout {
             if (group != null) group += line else groups += mutableListOf(line)
         }
         val others = groups
-            .filter { it.size > 1 || it[0].isSureAlone(ratio) }
-            .map { group -> TextBlock(group.map { it.area }.reduce(Panel::union), group.lineHeight(), group.rows()) }
+            .filter { if (it.size > 1) it.bestScore() >= MIN_BLOCK_SCORE else it[0].isSureAlone(ratio) }
+            .map { group ->
+                TextBlock(
+                    area = group.map { it.area }.reduce(Panel::union),
+                    lineHeight = group.lineHeight(),
+                    rows = group.rows(),
+                    isSure = group.bestScore() >= SURE_BLOCK_SCORE || group.any { it.area.isLong(ratio) },
+                )
+            }
         return withPageLettering(spoken + others)
     }
 
@@ -104,7 +111,11 @@ object TextLayout {
 
     /** Lone lines are often signs or patterns taken for text. */
     private fun TextLine.isSureAlone(ratio: Float): Boolean =
-        score >= MIN_LONE_SCORE && area.width * ratio >= MIN_LONE_RATIO * area.height
+        score >= MIN_LONE_SCORE && area.isLong(ratio)
+
+    private fun Panel.isLong(ratio: Float): Boolean = width * ratio >= MIN_LONG_RATIO * height
+
+    private fun List<TextLine>.bestScore(): Float = maxOf { it.score }
 
     private fun List<TextLine>.lineHeight(): Float {
         val heights = map { it.area.height }.sorted()
@@ -142,8 +153,12 @@ object TextLayout {
     private const val MIN_SURE_ROWS = 9
     private val USUAL_SIZES = 0.6f..1.6f
     private val MISMEASURED_SIZES = 0.45f..1.6f
+
+    /** Strokes of a drawing next to each other are often taken for lines, but hardly ever for sure ones. */
+    private const val MIN_BLOCK_SCORE = 0.8f
+    private const val SURE_BLOCK_SCORE = 0.9f
     private const val MIN_LONE_SCORE = 0.95f
-    private const val MIN_LONE_RATIO = 4f
+    private const val MIN_LONG_RATIO = 4f
     private const val MIN_ROW_DISTANCE = 0.6f
     private const val MAX_HEIGHT_DIFFERENCE = 1.8f
     private const val MAX_LINE_GAP = 0.8f

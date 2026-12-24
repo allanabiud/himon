@@ -31,6 +31,6 @@ data class TextLine(val area: Panel, val score: Float)
 
 /**
  * A speech balloon, caption or other piece of text. It has [rows] of text, whose [lineHeight] is a
- * fraction of the page's height.
+ * fraction of the page's height. One that isn't sure may be a part of the picture.
  */
-data class TextBlock(val area: Panel, val lineHeight: Float, val rows: Int)
+data class TextBlock(val area: Panel, val lineHeight: Float, val rows: Int, val isSure: Boolean = true)

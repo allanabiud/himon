@@ -95,7 +95,9 @@ private fun GuidedPage.partsOf(
     // In dp for the height of the page
     val maxTextZoom = maxTextZoom(viewWidth, viewHeight)
     val panelScale = minOf(viewWidth / (whole.width * ratio), viewHeight / whole.height) * panelShare
-    val needsCloseUp = text.any {
+    // The rest may be a part of the picture, and is still there in the whole panel
+    val sureText = text.filter { it.isSure }
+    val needsCloseUp = sureText.any {
         val lineHeight = it.lineHeight * panelScale
         when {
             // Often something else taken for a balloon
@@ -105,11 +107,11 @@ private fun GuidedPage.partsOf(
         }
     }
     val isLargeWithMuchText = whole.area >= LARGE_AREA &&
-        text.filter { it.lineHeight * panelScale < LARGE_LINE_HEIGHT }.sumOf { it.rows } >= MANY_ROWS
+        sureText.filter { it.lineHeight * panelScale < LARGE_LINE_HEIGHT }.sumOf { it.rows } >= MANY_ROWS
     if (!needsCloseUp && !isLargeWithMuchText) return emptyList()
 
     // Going to only some of the text would seem to skip the rest, but sound effects are fine from afar
-    val blocks = text.filter { it.rows > 0 && it.lineHeight * panelScale < LARGE_LINE_HEIGHT }
+    val blocks = sureText.filter { it.rows > 0 && it.lineHeight * panelScale < LARGE_LINE_HEIGHT }
 
     // Some text reaches out of its panel
     fun viewOf(block: TextBlock): Panel {
@@ -130,7 +132,12 @@ private fun GuidedPage.partsOf(
         if (fits) groups.dropLast(1) + joined else groups + block
     }
     return groups.fold(emptyList()) { parts, group ->
-        val part = viewOf(group)
+        // Little text would be a speck in an empty view, as the zoom is limited
+        val part = viewOf(group).widenTo(
+            width = MIN_PART_SHARE * viewWidth / (maxTextZoom * ratio),
+            height = MIN_PART_SHARE * viewWidth / maxTextZoom / PART_RATIO,
+            bounds = whole.union(group.area),
+        )
         val partScale = minOf(viewWidth / (part.width * ratio), viewHeight / part.height, maxTextZoom)
         val isShown = parts.any { group.area.isOn(it) }
         if (isShown || partScale < MIN_GAIN * panelScale) parts else parts + part
@@ -143,6 +150,13 @@ private fun Panel.widenBy(x: Float, y: Float, bounds: Panel) = Panel(
     right = minOf(right + x, bounds.right),
     bottom = minOf(bottom + y, bounds.bottom),
 )
+
+/** At least [width] and [height] around the middle, or as much of it as there is in [bounds]. */
+private fun Panel.widenTo(width: Float, height: Float, bounds: Panel): Panel {
+    val x = maxOf(width - this.width, 0f) / 2
+    val y = maxOf(height - this.height, 0f) / 2
+    return widenBy(x, y, bounds)
+}
 
 private fun Panel.squaredDistanceTo(x: Float, y: Float): Float {
     val dx = maxOf(left - x, 0f, x - right)
@@ -172,3 +186,7 @@ private const val TEXT_PAGE_ZOOM = 1.5f
 private const val MAX_TEXT_SHARE = 0.6f
 private const val TEXT_MARGIN_ROWS = 2
 private const val MIN_GAIN = 1.25f
+
+/** The least of the view's width that a part takes up, and the shape of the smallest one. */
+private const val MIN_PART_SHARE = 0.6f
+private const val PART_RATIO = 1.5f

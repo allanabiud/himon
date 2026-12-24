@@ -63,6 +63,25 @@ class TextLayoutTest {
     }
 
     @Test
+    fun `leaves out strokes of a drawing that lie together`() {
+        val strokes = listOf(Panel(0.397f, 0.155f, 0.416f, 0.165f), Panel(0.397f, 0.164f, 0.418f, 0.174f))
+
+        TextLayout.blocksOf(lines(strokes, score = 0.77f), emptyList(), 1.3f).shouldBeEmpty()
+    }
+
+    @Test
+    fun `is only sure of blocks with a likely or long line`() {
+        val short = listOf(Panel(0.4f, 0.1f, 0.43f, 0.11f), Panel(0.4f, 0.112f, 0.43f, 0.122f))
+        val long = listOf(Panel(0.4f, 0.1f, 0.6f, 0.11f), Panel(0.4f, 0.112f, 0.6f, 0.122f))
+        fun isSure(areas: List<Panel>, score: Float) =
+            TextLayout.blocksOf(lines(areas, score), emptyList(), 0.65f).single().isSure
+
+        isSure(short, 0.85f) shouldBe false
+        isSure(short, 0.95f) shouldBe true
+        isSure(long, 0.85f) shouldBe true
+    }
+
+    @Test
     fun `counts words side by side as one row`() {
         val words = listOf(
             Panel(0.12f, 0.12f, 0.2f, 0.14f),
