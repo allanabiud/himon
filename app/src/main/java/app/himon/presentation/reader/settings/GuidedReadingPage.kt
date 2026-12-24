@@ -1,12 +1,15 @@
 package app.himon.presentation.reader.settings
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
 import app.himon.presentation.core.components.CheckboxItem
 import app.himon.presentation.core.components.SettingsChipRow
@@ -15,6 +18,7 @@ import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
 import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.ui.reader.setting.ReaderSettingsViewModel
+import app.himon.ui.reader.viewer.GuidedCare
 import java.text.NumberFormat
 
 @Composable
@@ -36,6 +40,17 @@ internal fun ColumnScope.GuidedReadingPage(viewModel: ReaderSettingsViewModel) {
         }
     }
     if (!guidedReading) return
+
+    val care by preferences.guidedCare.collectAsState()
+    SettingsChipRow(MR.strings.pref_guided_care) {
+        GuidedCare.entries.map {
+            FilterChip(
+                selected = care == it,
+                onClick = { preferences.guidedCare.set(it) },
+                label = { Text(stringResource(it.titleRes)) },
+            )
+        }
+    }
 
     val space by preferences.guidedSpace.collectAsState()
     SliderItem(
@@ -74,6 +89,23 @@ internal fun ColumnScope.GuidedReadingPage(viewModel: ReaderSettingsViewModel) {
         pref = preferences.guidedCenterPanels,
     )
     CheckboxItem(
+        label = stringResource(MR.strings.pref_guided_move_through_text),
+        pref = preferences.guidedMoveThroughText,
+    )
+    val moveThroughText by preferences.guidedMoveThroughText.collectAsState()
+    if (moveThroughText) {
+        CheckboxItem(
+            label = stringResource(MR.strings.pref_guided_panel_before_text),
+            pref = preferences.guidedPanelBeforeText,
+            modifier = Modifier.padding(start = NestedPadding),
+        )
+        CheckboxItem(
+            label = stringResource(MR.strings.pref_guided_panel_after_text),
+            pref = preferences.guidedPanelAfterText,
+            modifier = Modifier.padding(start = NestedPadding),
+        )
+    }
+    CheckboxItem(
         label = stringResource(MR.strings.pref_guided_whole_page_first),
         pref = preferences.guidedWholePageFirst,
     )
@@ -82,3 +114,6 @@ internal fun ColumnScope.GuidedReadingPage(viewModel: ReaderSettingsViewModel) {
         pref = preferences.guidedWholePageAfter,
     )
 }
+
+// Puts the checkbox below the label of the one it depends on
+private val NestedPadding = 48.dp

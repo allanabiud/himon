@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test
 class PanelLayoutTest {
 
     private val blank = PageArtwork(1, 1) { _, _ -> false }
+    private val noGutters = SlantedGutters(1, 1, IntArray(1))
 
     @Test
     fun `reads a column of small panels before the tall one beside it`() = expectOrder(
@@ -33,6 +34,22 @@ class PanelLayoutTest {
         Panel(0.34f, 0.72f, 0.64f, 0.95f),
         Panel(0.65f, 0.72f, 0.96f, 0.95f),
     )
+
+    @Test
+    fun `joins two parts of a picture that was also found whole`() {
+        val below = Panel(0.04f, 0.4f, 0.95f, 0.9f)
+        val whole = Panel(0f, 0f, 1f, 0.36f)
+        val parts = listOf(Panel(0.13f, 0f, 1f, 0.36f), Panel(0f, 0.05f, 0.22f, 0.35f))
+
+        PanelLayout.panelsOf(
+            found = (listOf(below) + parts + whole).map { FoundPanel(it, SURE) },
+            balloons = emptyList(),
+            artwork = blank,
+            gutters = noGutters,
+            isRightToLeft = false,
+            isSpread = false,
+        ) shouldBe listOf(whole, below)
+    }
 
     @Test
     fun `reads the left page of a spread before the right one`() = expectOrder(
@@ -191,8 +208,10 @@ class PanelLayoutTest {
         val top = Panel(0.03f, 0f, 0.99f, 0.86f)
         val middle = Panel(0.07f, 0.57f, 0.9f, 0.86f)
         val bottom = Panel(0f, 0.75f, 1f, 1f)
+        val text = Panel(0.2f, 0.6f, 0.4f, 0.65f)
 
-        panelsOf(top, bottom, unsure = listOf(middle)) shouldBe listOf(top.copy(bottom = 0.57f), middle, bottom)
+        panelsOf(top, bottom, unsure = listOf(middle), balloons = listOf(text)) shouldBe
+            listOf(top.copy(bottom = 0.57f), middle, bottom)
     }
 
     @Test
@@ -216,6 +235,27 @@ class PanelLayoutTest {
     }
 
     @Test
+    fun `leaves out an unsure corner of a picture`() {
+        val top = Panel(0f, 0f, 1f, 0.45f)
+        val picture = Panel(0f, 0.5f, 1f, 1f)
+        val corner = Panel(0f, 0.8f, 0.78f, 1f)
+        val inset = Panel(0.8f, 0.8f, 0.99f, 1f)
+        val balloon = Panel(0.2f, 0.85f, 0.3f, 0.9f)
+
+        panelsOf(top, picture, inset, unsure = listOf(corner)) shouldBe listOf(top, picture, inset)
+        panelsOf(top, picture, inset, unsure = listOf(corner), balloons = listOf(balloon)).size shouldBe 4
+    }
+
+    @Test
+    fun `keeps panels in a row below a picture apart from it`() {
+        val picture = Panel(0f, 0.19f, 1f, 0.98f)
+        val left = Panel(0.06f, 0.77f, 0.5f, 0.97f)
+        val right = Panel(0.51f, 0.79f, 0.96f, 0.98f)
+
+        panelsOf(picture, left, right).drop(1) shouldBe listOf(left, right)
+    }
+
+    @Test
     fun `widens a panel to its balloons`() {
         val left = Panel(0f, 0f, 0.57f, 0.98f)
         val inset = Panel(0.61f, 0.12f, 0.86f, 0.25f)
@@ -228,6 +268,15 @@ class PanelLayoutTest {
     }
 
     @Test
+    fun `gives a balloon where panels overlap to the smaller one`() {
+        val tall = Panel(0f, 0f, 0.5f, 0.6f)
+        val wide = Panel(0.35f, 0.05f, 0.8f, 0.2f)
+        val balloon = Panel(0.36f, 0.06f, 0.48f, 0.12f)
+
+        with(PanelLayout) { balloon.ownerAmong(listOf(tall, wide)) } shouldBe wide
+    }
+
+    @Test
     fun `joins panels that are nearly the same once widened`() {
         val top = Panel(0f, 0f, 1f, 0.4f)
         val left = Panel(0f, 0.5f, 0.5f, 0.9f)
@@ -237,8 +286,108 @@ class PanelLayoutTest {
         panelsOf(top, left, right, balloons = listOf(balloon)).size shouldBe 2
     }
 
+    @Test
+    fun `reads a tall inset at the start before the picture it's on`() = expectOrder(
+        Panel(0f, 0f, 1f, 0.4f),
+        Panel(0f, 0.43f, 0.3f, 0.98f),
+        Panel(0f, 0.42f, 1f, 1f),
+    )
+
+    @Test
+    fun `joins strips without text to the panel beside them`() {
+        val top = Panel(0f, 0f, 1f, 0.4f)
+        val strip = Panel(0.05f, 0.42f, 0.09f, 0.9f)
+        val bottom = Panel(0.1f, 0.42f, 0.95f, 0.9f)
+
+        panelsOf(top, strip, bottom) shouldBe listOf(top, bottom.copy(left = 0.05f))
+        panelsOf(top, strip, bottom, balloons = listOf(Panel(0.05f, 0.5f, 0.09f, 0.6f))) shouldBe
+            listOf(top, strip, bottom)
+    }
+
+    @Test
+    fun `searches spreads and very large pictures again`() {
+        val large = Panel(0f, 0f, 1f, 0.6f)
+        val small = Panel(0f, 0.6f, 1f, 1f)
+
+        PanelLayout.areasToSearchAgain(listOf(small, large), isSpread = false) shouldBe listOf(large)
+        PanelLayout.areasToSearchAgain(listOf(small), isSpread = false).shouldBeEmpty()
+        PanelLayout.areasToSearchAgain(emptyList(), isSpread = true) shouldBe
+            listOf(Panel(0f, 0f, 0.5f, 1f), Panel(0.5f, 0f, 1f, 1f))
+    }
+
+    @Test
+    fun `only takes new panels from searching again`() {
+        val large = Panel(0f, 0f, 1f, 0.6f)
+        val small = Panel(0f, 0.6f, 1f, 1f)
+        val missed = Panel(0.1f, 0.4f, 0.9f, 0.58f)
+        val found = listOf(missed, large, Panel(0f, 0.5f, 1f, 0.55f), Panel(0f, 0.45f, 1f, 0.9f))
+
+        PanelLayout.missedPanels(found, large, listOf(large, small), isSpread = false) shouldBe listOf(missed)
+        // The part of another panel that reaches into the searched one
+        val column = Panel(0f, 0f, 0.6f, 1f)
+        val row = Panel(0.3f, 0.1f, 1f, 0.35f)
+        PanelLayout.missedPanels(listOf(Panel(0.3f, 0.1f, 0.6f, 0.35f)), column, listOf(column, row), isSpread = false)
+            .shouldBeEmpty()
+        PanelLayout.missedPanels(
+            found = listOf(Panel(0.1f, 0f, 0.5f, 0.5f), Panel(0.1f, 0f, 0.4f, 0.5f)),
+            area = Panel(0f, 0f, 0.5f, 1f),
+            panels = emptyList(),
+            isSpread = true,
+        ) shouldBe listOf(Panel(0.1f, 0f, 0.4f, 0.5f))
+    }
+
+    @Test
+    fun `ends a panel beside one filling its side`() {
+        val row = Panel(0.05f, 0f, 1f, 0.52f)
+        val side = Panel(0.05f, 0f, 0.35f, 0.51f)
+        val bottom = Panel(0f, 0.54f, 1f, 1f)
+
+        panelsOf(row, side, bottom) shouldBe listOf(side, row.copy(left = 0.35f), bottom)
+    }
+
+    @Test
+    fun `drops an unsure panel reaching over the edge of a sure one unless it has text`() {
+        val top = Panel(0f, 0f, 1f, 0.5f)
+        val right = Panel(0.32f, 0.53f, 1f, 1f)
+        val cape = Panel(0f, 0.45f, 0.3f, 1f)
+        val text = Panel(0.1f, 0.7f, 0.2f, 0.8f)
+
+        panelsOf(top, right, unsure = listOf(cape), unsureScore = 0.46f) shouldBe listOf(top, right)
+        panelsOf(top, right, unsure = listOf(cape), unsureScore = 0.46f, balloons = listOf(text)) shouldBe
+            listOf(top, cape, right)
+    }
+
+    @Test
+    fun `takes a hint of a small panel only with text on it`() {
+        val top = Panel(0f, 0f, 1f, 0.6f)
+        val bottom = Panel(0f, 0.62f, 1f, 1f)
+        val inset = Panel(0.7f, 0.35f, 1f, 0.55f)
+        val text = Panel(0.75f, 0.4f, 0.85f, 0.45f)
+
+        panelsOf(top, bottom, unsure = listOf(inset), unsureScore = 0.13f) shouldBe listOf(top, bottom)
+        panelsOf(top, bottom, unsure = listOf(inset), unsureScore = 0.13f, balloons = listOf(text)) shouldBe
+            listOf(top, inset, bottom)
+    }
+
+    @Test
+    fun `is less certain the more panels are doubtful`() {
+        val panels = (0..<8).map { Panel(it / 8f, 0f, (it + 1) / 8f, 1f) }
+        fun certainty(count: Int, score: Float, of: Int = 8) = PanelLayout.certaintyOf(
+            panels.take(of),
+            panels.take(of).mapIndexed { index, panel -> FoundPanel(panel, if (index < count) score else SURE) },
+        )
+
+        certainty(count = 0, score = 0.5f) shouldBe Certainty.SURE
+        certainty(count = 1, score = 0.5f) shouldBe Certainty.SURE
+        certainty(count = 1, score = 0.5f, of = 4) shouldBe Certainty.DOUBTFUL
+        certainty(count = 1, score = 0.65f, of = 4) shouldBe Certainty.SURE
+        certainty(count = 3, score = 0.65f) shouldBe Certainty.UNCLEAR
+        PanelLayout.certaintyOf(panels, emptyList()) shouldBe Certainty.SURE
+    }
+
     private fun expectOrder(vararg panels: Panel, isRightToLeft: Boolean = false, isSpread: Boolean = false) {
-        PanelLayout.panelsOf(panels.reversed(), emptyList(), emptyList(), blank, isRightToLeft, isSpread) shouldBe
+        val found = panels.reversed().map { FoundPanel(it, SURE) }
+        PanelLayout.panelsOf(found, emptyList(), blank, noGutters, isRightToLeft, isSpread) shouldBe
             panels.toList()
     }
 
@@ -247,6 +396,14 @@ class PanelLayoutTest {
         unsure: List<Panel> = emptyList(),
         balloons: List<Panel> = emptyList(),
         isSpread: Boolean = false,
-    ): List<Panel> =
-        PanelLayout.panelsOf(candidates.toList(), unsure, balloons, blank, isRightToLeft = false, isSpread)
+        unsureScore: Float = 0.2f,
+        artwork: PageArtwork = blank,
+    ): List<Panel> {
+        val found = candidates.map { FoundPanel(it, SURE) } + unsure.map { FoundPanel(it, unsureScore) }
+        return PanelLayout.panelsOf(found, balloons, artwork, noGutters, isRightToLeft = false, isSpread)
+    }
+
+    private companion object {
+        const val SURE = 0.9f
+    }
 }

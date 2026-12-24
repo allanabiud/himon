@@ -6,10 +6,14 @@ import app.himon.core.common.util.system.ImageUtil
 import app.himon.core.common.util.system.logcat
 import app.himon.data.page.Page
 import app.himon.ui.reader.model.ReaderPage
-import app.himon.ui.reader.panel.Panel
+import app.himon.ui.reader.panel.GuidedPage
+import app.himon.ui.reader.panel.GuidedStep
 import app.himon.ui.reader.panel.PanelDetector
 import app.himon.ui.reader.panel.guidedSteps
+import app.himon.ui.reader.panel.maxTextZoom
+import app.himon.ui.reader.panel.maxZoom
 import app.himon.ui.reader.panel.stepAt
+import app.himon.ui.reader.panel.stepLike
 import app.himon.ui.reader.viewer.GuidedSettings
 import app.himon.ui.reader.viewer.ReaderPageImageView.PanelFocus
 import app.himon.ui.reader.viewer.collectChanges
@@ -43,7 +47,7 @@ class GuidedReading(
         get() = settingsFlow.value
 
     private val detector = PanelDetector(viewer.activity.applicationContext)
-    private val panels = WeakHashMap<ReaderPage, Deferred<List<Panel>>>()
+    private val panels = WeakHashMap<ReaderPage, Deferred<GuidedPage>>()
     private var lookAheadJob: Job? = null
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -61,9 +65,16 @@ class GuidedReading(
     /**
      * What to show of [page] one after the other. Null while its panels are being found.
      */
-    private var steps: List<Panel?>? = null
+    private var steps: List<GuidedStep>? = null
     private var step = 0
+
+    /** In px for the height of the page. */
+    private var maxZoom = Float.POSITIVE_INFINITY
+    private var maxTextZoom = Float.POSITIVE_INFINITY
     private var openJob: Job? = null
+
+    /** What was shown before the screen was rotated, until it's shown again. */
+    private var lastShown: GuidedStep? = viewer.activity.viewModel.guidedStep
 
     /**
      * Whether swiping goes through the panels of the page instead of dragging it away.
@@ -73,6 +84,7 @@ class GuidedReading(
 
     init {
         viewer.activity.onBackPressedDispatcher.addCallback(viewer.activity, backCallback)
+        if (settings.isEnabled && lastShown != null) isActive = true
         settingsFlow.collectChanges(scope) { old, new ->
             if (old == null) return@collectChanges
             when {
@@ -100,7 +112,15 @@ class GuidedReading(
         if (!settings.isEnabled) return
         lookAhead(page)
         if (isActive) {
-            open(page, animate = false) { if (isPageBefore) it.lastIndex else 0 }
+            if (previous != null && previous !== page) lastShown = null
+            open(page, animate = false) {
+                val lastShown = lastShown
+                when {
+                    lastShown != null -> it.stepLike(lastShown)
+                    isPageBefore -> it.lastIndex
+                    else -> 0
+                }
+            }
         }
     }
 
@@ -120,19 +140,28 @@ class GuidedReading(
     }
 
     /**
-     * Starts from the panel double tapped on [holder], or goes back to the whole page. Returns false to zoom instead.
+     * Goes to the panel double tapped on [holder], or from a panel back to the whole page. Returns false to zoom
+     * instead, on a page without panels.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun onDoubleTap(holder: PagerPageHolder, x: Float, y: Float): Boolean {
+        val page = holder.page
         if (isActive) {
-            stop()
+            val steps = steps
+            if (page !== this.page || steps == null || steps[step].area != null) {
+                stop()
+                return true
+            }
+            if (steps.all { it.area == null }) return false
+            val point = holder.pointOnPage(x, y) ?: return false
+            step = steps.stepAt(point.x, point.y)
+            show(page, animate = true)
             return true
         }
-        val page = holder.page
         if (!settings.isEnabled || page !== this.page) return false
         val point = holder.pointOnPage(x, y) ?: return false
         val found = panelsOf(page)
-        if (found.isCompleted && found.getCompleted().isEmpty()) return false
+        if (found.isCompleted && stepsOf(found.getCompleted()).all { it.area == null }) return false
 
         isActive = true
         open(page, animate = true) { it.stepAt(point.x, point.y) }
@@ -164,11 +193,13 @@ class GuidedReading(
 
     private fun stop() {
         isActive = false
+        viewer.activity.viewModel.guidedStep = null
+        lastShown = null
         openJob?.cancel()
         viewer.pageHolders.forEach { it.focusOn(null, animate = it.page === page) }
     }
 
-    private fun open(page: ReaderPage, animate: Boolean, firstStep: (List<Panel?>) -> Int) {
+    private fun open(page: ReaderPage, animate: Boolean, firstStep: (List<GuidedStep>) -> Int) {
         openJob?.cancel()
         steps = null
         openJob = scope.launch(Dispatchers.Main.immediate) {
@@ -177,23 +208,43 @@ class GuidedReading(
             val isWaiting = !found.isCompleted
             holder?.isFindingPanels = isWaiting
             val steps = try {
-                found.await().guidedSteps(settings)
+                val guidedPage = found.await()
+                setMaxZoom(guidedPage)
+                stepsOf(guidedPage)
             } finally {
                 holder?.isFindingPanels = false
             }
             this@GuidedReading.steps = steps
             step = firstStep(steps)
+            lastShown = null
             // The whole page was showing until now
             show(page, animate || isWaiting)
         }
     }
 
+    private fun stepsOf(page: GuidedPage): List<GuidedStep> {
+        val density = viewer.pager.resources.displayMetrics.density
+        return page.guidedSteps(settings, viewer.pager.width / density, viewer.pager.height / density)
+    }
+
+    private fun setMaxZoom(page: GuidedPage) {
+        val density = viewer.pager.resources.displayMetrics.density
+        val width = viewer.pager.width / density
+        val height = viewer.pager.height / density
+        maxZoom = page.maxZoom(width, height) * density
+        maxTextZoom = page.maxTextZoom(width, height) * density
+    }
+
     private fun show(page: ReaderPage, animate: Boolean) {
-        val focus = steps?.getOrNull(step)?.let {
+        val shown = steps?.getOrNull(step)
+        viewer.activity.viewModel.guidedStep = shown
+        val focus = shown?.area?.let {
             PanelFocus(
                 panel = it,
-                space = settings.spacePercent / 100f,
+                // The picture goes on around a part of it
+                space = if (shown.part != null) 0f else settings.spacePercent / 100f,
                 isCentered = settings.centerPanels,
+                maxPageHeight = if (shown.part != null) maxTextZoom else maxZoom,
                 dimColor = ColorUtils.setAlphaComponent(settings.dimColor, settings.dimPercent * 255 / 100),
             )
         }
@@ -218,7 +269,7 @@ class GuidedReading(
         }
     }
 
-    private fun panelsOf(page: ReaderPage): Deferred<List<Panel>> = panels.getOrPut(page) {
+    private fun panelsOf(page: ReaderPage): Deferred<GuidedPage> = panels.getOrPut(page) {
         scope.async {
             try {
                 // Not to start on every page passed while scrubbing, as a search can't be stopped midway
@@ -227,20 +278,27 @@ class GuidedReading(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to find the panels of page ${page.number}" }
-                emptyList()
+                onPanelsNotFound(page, e)
+            } catch (e: OutOfMemoryError) {
+                onPanelsNotFound(page, e)
             }
         }
     }
 
-    private suspend fun findPanels(page: ReaderPage): List<Panel> {
+    /** Leaves [page] to be shown whole. */
+    private fun onPanelsNotFound(page: ReaderPage, error: Throwable): GuidedPage {
+        logcat(LogPriority.ERROR, error) { "Failed to find the panels of page ${page.number}" }
+        return GuidedPage.Unknown
+    }
+
+    private suspend fun findPanels(page: ReaderPage): GuidedPage {
         page.statusFlow.first { it == Page.State.Ready }
-        val streamFn = page.stream ?: return emptyList()
+        val streamFn = page.stream ?: return GuidedPage.Unknown
         val image = withContext(Dispatchers.IO) {
             val buffer = streamFn().use { Buffer().readFrom(it) }
             viewer.simplePaged.processPagedImage(page, buffer, viewer is L2RPagerViewer) {}
         }
-        if (ImageUtil.isAnimatedAndSupported(image)) return emptyList()
+        if (ImageUtil.isAnimatedAndSupported(image)) return GuidedPage.Unknown
         return detector.detect(image, viewer.paged.page.cropBorders, isRightToLeft = viewer is R2LPagerViewer)
     }
 }

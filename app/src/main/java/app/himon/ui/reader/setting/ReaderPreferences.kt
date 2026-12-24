@@ -8,6 +8,7 @@ import app.himon.core.common.preference.PreferenceStore
 import app.himon.core.common.preference.getEnum
 import app.himon.core.common.preference.getEnumSet
 import app.himon.i18n.MR
+import app.himon.ui.reader.viewer.GuidedCare
 import app.himon.ui.reader.viewer.webgpu.WebGpuShader
 import app.himon.ui.reader.viewer.webgpu.WebGpuShaders
 import dev.icerock.moko.resources.StringResource
@@ -122,6 +123,8 @@ class ReaderPreferences(
 
     val guidedReading: Preference<Boolean> = preferenceStore.getBoolean("guided_reading", false)
 
+    val guidedCare: Preference<GuidedCare> = preferenceStore.getEnum("guided_care", GuidedCare.CAREFUL)
+
     val guidedSpace: Preference<Int> = preferenceStore.getInt("guided_space", 5)
 
     val guidedDim: Preference<Int> = preferenceStore.getInt("guided_dim", 75)
@@ -129,6 +132,12 @@ class ReaderPreferences(
     val guidedDimColor: Preference<DimColor> = preferenceStore.getEnum("guided_dim_color", DimColor.BLACK)
 
     val guidedCenterPanels: Preference<Boolean> = preferenceStore.getBoolean("guided_center_panels", true)
+
+    val guidedMoveThroughText: Preference<Boolean> = preferenceStore.getBoolean("guided_move_through_text", false)
+
+    val guidedPanelBeforeText: Preference<Boolean> = preferenceStore.getBoolean("guided_panel_before_text", false)
+
+    val guidedPanelAfterText: Preference<Boolean> = preferenceStore.getBoolean("guided_panel_after_text", true)
 
     val guidedWholePageFirst: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_first", false)
 

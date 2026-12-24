@@ -45,6 +45,9 @@ import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.EASE_OUT_QU
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.SCALE_TYPE_CENTER_INSIDE
 import com.github.chrisbanes.photoview.PhotoView
 import okio.BufferedSource
+import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.log2
 
 /**
  * A wrapper view for showing page image.
@@ -183,7 +186,7 @@ open class ReaderPageImageView @JvmOverloads constructor(
             val panelShare = 1 - 2 * focus.space
             val widthScale = view.width * panelShare / (panel.width * view.sWidth)
             val heightScale = view.height * panelShare / (panel.height * view.sHeight)
-            scale = minOf(widthScale, heightScale).coerceAtLeast(view.minScale)
+            scale = minOf(widthScale, heightScale, focus.maxPageHeight / view.sHeight).coerceAtLeast(view.minScale)
             center = PointF(
                 (panel.left + panel.right) / 2 * view.sWidth,
                 (panel.top + panel.bottom) / 2 * view.sHeight,
@@ -214,7 +217,7 @@ open class ReaderPageImageView @JvmOverloads constructor(
             window = null
         }
 
-        val duration = if (animate) config!!.zoomDuration else 0
+        val duration = if (animate) (config!!.zoomDuration * view.distanceTo(scale, center)).toInt() else 0
         val animation = if (duration > 1) view.animateScaleAndCenter(scale, center) else null
         if (animation != null) {
             animation
@@ -240,6 +243,15 @@ open class ReaderPageImageView @JvmOverloads constructor(
             it.layout(0, 0, width, height)
         }
         dimView.moveTo(window, focus?.dimColor ?: 0, if (animation != null) duration.toLong() else 0)
+    }
+
+    /** How long the way to a panel is compared to a usual one, so that a short one doesn't drag on. */
+    private fun SubsamplingScaleImageView.distanceTo(scale: Float, center: PointF): Float {
+        val current = this.center ?: return 1f
+        val shownScale = minOf(scale, this.scale)
+        val moved = hypot((center.x - current.x) * shownScale / width, (center.y - current.y) * shownScale / height)
+        val zoomed = abs(log2(scale / this.scale))
+        return (MIN_DISTANCE + moved / 2 + zoomed / 4).coerceAtMost(MAX_DISTANCE)
     }
 
     protected val isMovingToPanel: Boolean
@@ -588,12 +600,14 @@ open class ReaderPageImageView @JvmOverloads constructor(
     )
 
     /**
-     * A panel to zoom to, along with some [space] of the page around it as a fraction of the view.
+     * A panel to zoom to, along with some [space] of the page around it as a fraction of the view. The page isn't
+     * zoomed to more than [maxPageHeight].
      */
     data class PanelFocus(
         val panel: Panel,
         val space: Float,
         val isCentered: Boolean,
+        val maxPageHeight: Float,
         val dimColor: Int,
     )
 
@@ -605,3 +619,5 @@ open class ReaderPageImageView @JvmOverloads constructor(
 }
 
 private const val MAX_ZOOM_SCALE = 5F
+private const val MIN_DISTANCE = 0.7F
+private const val MAX_DISTANCE = 1.3F

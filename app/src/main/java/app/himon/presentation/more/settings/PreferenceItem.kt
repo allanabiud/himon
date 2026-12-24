@@ -66,6 +66,7 @@ internal fun PreferenceItem(
             is Preference.PreferenceItem.SwitchPreference -> {
                 val value by item.preference.collectAsState()
                 SwitchPreferenceWidget(
+                    modifier = if (item.isNested) Modifier.padding(start = PrefsHorizontalPadding) else Modifier,
                     title = item.title,
                     subtitle = item.subtitle,
                     icon = item.icon,

@@ -30,6 +30,12 @@ if (Config.includeTelemetry) {
 
 val keystorePropertiesFile = layout.settingsDirectory.file("keystore.properties").asFile
 
+aboutLibraries {
+    collect {
+        configPath = file("aboutlibraries")
+    }
+}
+
 android {
     namespace = "app.himon"
 

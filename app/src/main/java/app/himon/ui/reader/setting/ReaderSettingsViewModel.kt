@@ -145,19 +145,27 @@ class ReaderSettingsViewModel(
      */
     val guided = settings(
         preferences.guidedReading,
+        preferences.guidedCare,
         preferences.guidedSpace,
         preferences.guidedDim,
         preferences.guidedDimColor,
         preferences.guidedCenterPanels,
+        preferences.guidedMoveThroughText,
+        preferences.guidedPanelBeforeText,
+        preferences.guidedPanelAfterText,
         preferences.guidedWholePageFirst,
         preferences.guidedWholePageAfter,
     ) {
         GuidedSettings(
             isEnabled = guidedReading.get(),
+            care = guidedCare.get(),
             spacePercent = guidedSpace.get(),
             dimPercent = guidedDim.get(),
             dimColor = guidedDimColor.get().color,
             centerPanels = guidedCenterPanels.get(),
+            moveThroughText = guidedMoveThroughText.get(),
+            panelBeforeText = guidedPanelBeforeText.get(),
+            panelAfterText = guidedPanelAfterText.get(),
             wholePageFirst = guidedWholePageFirst.get(),
             wholePageAfter = guidedWholePageAfter.get(),
         )

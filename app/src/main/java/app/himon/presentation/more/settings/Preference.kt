@@ -39,6 +39,8 @@ sealed class Preference {
             override val title: String,
             override val subtitle: String? = null,
             override val visible: Boolean = true,
+            /** Whether it depends on the preference above it, which is shown by indenting it. */
+            val isNested: Boolean = false,
             override val onValueChanged: suspend (value: Boolean) -> Boolean = { true },
         ) : PreferenceItem<Boolean, Boolean>() {
             override val icon: ImageVector? = null

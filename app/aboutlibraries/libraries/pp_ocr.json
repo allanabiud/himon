@@ -1,0 +1,14 @@
+{
+  "uniqueId": "paddleocr:pp-ocrv3-detection",
+  "name": "PP-OCRv3 text detection model",
+  "description": "Finds the text on pages for guided reading. Converted to LiteRT.",
+  "website": "https://github.com/PaddlePaddle/PaddleOCR",
+  "developers": [
+    {
+      "name": "PaddlePaddle Authors"
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ]
+}

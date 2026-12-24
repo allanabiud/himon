@@ -34,4 +34,7 @@ data class Panel(
     fun isOn(other: Panel): Boolean = overlap(other) >= MIN_SHARE_INSIDE * area
 }
 
+/** What the model took for a panel, and how sure it is of it from 0 to 1. */
+data class FoundPanel(val area: Panel, val score: Float)
+
 private const val MIN_SHARE_INSIDE = 0.8f

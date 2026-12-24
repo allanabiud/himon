@@ -52,6 +52,7 @@ import app.himon.ui.reader.model.InsertPage
 import app.himon.ui.reader.model.ReaderIssue
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
+import app.himon.ui.reader.panel.GuidedStep
 import app.himon.ui.reader.setting.ReaderOrientation
 import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.ui.reader.setting.ReadingMode
@@ -181,6 +182,11 @@ class ReaderViewModel(
             savedState["page_index"] = value
             field = value
         }
+
+    /**
+     * What guided reading last showed, to go on from there once the screen was rotated. Null while it isn't active.
+     */
+    var guidedStep: GuidedStep? = null
 
     /**
      * The issue loader for the loaded series. It'll be null until [series] is set.

@@ -74,7 +74,7 @@ class PagerPageHolder(
     private var isFocusedOnPanel = false
 
     /**
-     * Whether the page was pinched since it was last focused on a panel, which leaves dragging to it.
+     * Whether the page was pinched since the last step of guided reading, which leaves dragging to it.
      */
     var isPinched = false
         private set
@@ -116,9 +116,9 @@ class PagerPageHolder(
         doubleTapDetector.onTouchEvent(ev)
         if (isDoubleTap) return true
 
+        if (ev.actionMasked == MotionEvent.ACTION_POINTER_DOWN && !isMovingToPanel) isPinched = true
         if (isFocusedOnPanel && !isPinched) {
             when (ev.actionMasked) {
-                MotionEvent.ACTION_POINTER_DOWN -> isPinched = !isMovingToPanel
                 // A finger swipes through the panels instead of dragging the page
                 MotionEvent.ACTION_MOVE -> return true
                 MotionEvent.ACTION_UP -> {

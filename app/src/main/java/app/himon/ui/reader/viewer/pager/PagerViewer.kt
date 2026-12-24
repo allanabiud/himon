@@ -287,7 +287,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             if (holder != null && canPanPages && holder.canPanRight()) {
                 holder.panRight()
             } else {
-                pager.setCurrentItem(pager.currentItem + 1, general.usePageTransitions)
+                turnPage(1)
             }
         }
     }
@@ -301,8 +301,24 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             if (holder != null && canPanPages && holder.canPanLeft()) {
                 holder.panLeft()
             } else {
-                pager.setCurrentItem(pager.currentItem - 1, general.usePageTransitions)
+                turnPage(-1)
             }
+        }
+    }
+
+    /**
+     * Moves by [pages], fading between them in guided reading as it moves around each page on its own.
+     */
+    private fun turnPage(pages: Int) {
+        if (!guidedReading.isActive || !general.usePageTransitions) {
+            pager.setCurrentItem(pager.currentItem + pages, general.usePageTransitions)
+            return
+        }
+        val page = currentPage
+        pager.animate().alpha(0f).setDuration(FADE_MILLIS).withEndAction {
+            // Another page may have been opened meanwhile
+            if (currentPage === page) pager.setCurrentItem(pager.currentItem + pages, false)
+            pager.animate().alpha(1f).setDuration(FADE_MILLIS)
         }
     }
 
@@ -329,6 +345,8 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         adapter.cleanupPageSplit()
     }
 }
+
+private const val FADE_MILLIS = 200L
 
 /**
  * Keeps [requestDisallowInterceptTouchEvent] from reaching Compose. Its interop filter cancels the

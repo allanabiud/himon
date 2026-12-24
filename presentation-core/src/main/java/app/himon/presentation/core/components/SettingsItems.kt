@@ -133,17 +133,18 @@ fun BaseSortItem(
 }
 
 @Composable
-fun CheckboxItem(label: String, pref: Preference<Boolean>) {
+fun CheckboxItem(label: String, pref: Preference<Boolean>, modifier: Modifier = Modifier) {
     val checked by pref.collectAsState()
     CheckboxItem(
         label = label,
         checked = checked,
         onClick = { pref.toggle() },
+        modifier = modifier,
     )
 }
 
 @Composable
-fun CheckboxItem(label: String, checked: Boolean, onClick: () -> Unit) {
+fun CheckboxItem(label: String, checked: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     BaseSettingsItem(
         label = label,
         widget = {
@@ -153,6 +154,7 @@ fun CheckboxItem(label: String, checked: Boolean, onClick: () -> Unit) {
             )
         },
         onClick = onClick,
+        modifier = modifier,
     )
 }
 
@@ -434,10 +436,11 @@ private fun BaseSettingsItem(
     label: String,
     widget: @Composable RowScope.() -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     description: String? = null,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clickable(onClick = onClick)
             .fillMaxWidth()
             .padding(

@@ -15,6 +15,7 @@ import app.himon.presentation.more.settings.Preference
 import app.himon.ui.reader.setting.ReaderOrientation
 import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.ui.reader.setting.ReadingMode
+import app.himon.ui.reader.viewer.GuidedCare
 import app.himon.util.system.hasDisplayCutout
 import kotlinx.serialization.Serializable
 import java.text.NumberFormat
@@ -285,6 +286,7 @@ data object SettingsReaderScreen : SearchableSettings {
     private fun getGuidedGroup(readerPreferences: ReaderPreferences): Preference.PreferenceGroup {
         val numberFormat = remember { NumberFormat.getPercentInstance() }
         val guidedReading by readerPreferences.guidedReading.collectAsState()
+        val moveThroughText by readerPreferences.guidedMoveThroughText.collectAsState()
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.pref_category_guided_reading),
@@ -296,6 +298,12 @@ data object SettingsReaderScreen : SearchableSettings {
                         false to stringResource(MR.strings.guided_double_tap_zoom),
                     ),
                     title = stringResource(MR.strings.pref_guided_double_tap),
+                ),
+                Preference.PreferenceItem.ListPreference(
+                    preference = readerPreferences.guidedCare,
+                    entries = GuidedCare.entries.associateWith { stringResource(it.titleRes) },
+                    title = stringResource(MR.strings.pref_guided_care),
+                    visible = guidedReading,
                 ),
                 Preference.PreferenceItem.SliderPreference(
                     preference = readerPreferences.guidedSpace,
@@ -322,6 +330,24 @@ data object SettingsReaderScreen : SearchableSettings {
                     preference = readerPreferences.guidedCenterPanels,
                     title = stringResource(MR.strings.pref_guided_center_panels),
                     visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedMoveThroughText,
+                    title = stringResource(MR.strings.pref_guided_move_through_text),
+                    subtitle = stringResource(MR.strings.pref_guided_move_through_text_summary),
+                    visible = guidedReading,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedPanelBeforeText,
+                    title = stringResource(MR.strings.pref_guided_panel_before_text),
+                    visible = guidedReading && moveThroughText,
+                    isNested = true,
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.guidedPanelAfterText,
+                    title = stringResource(MR.strings.pref_guided_panel_after_text),
+                    visible = guidedReading && moveThroughText,
+                    isNested = true,
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.guidedWholePageFirst,
