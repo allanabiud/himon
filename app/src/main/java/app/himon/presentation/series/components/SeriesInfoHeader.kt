@@ -226,7 +226,6 @@ fun SeriesActionRow(
 
 @Composable
 fun ExpandableSeriesDescription(
-    defaultExpandState: Boolean,
     description: String?,
     creators: List<Creator>,
     characters: List<String>,
@@ -241,7 +240,7 @@ fun ExpandableSeriesDescription(
 ) {
     Column(modifier = modifier) {
         val (expanded, onExpanded) = rememberSaveable {
-            mutableStateOf(defaultExpandState)
+            mutableStateOf(false)
         }
         val desc =
             description.takeIf { !it.isNullOrBlank() } ?: stringResource(MR.strings.description_placeholder)

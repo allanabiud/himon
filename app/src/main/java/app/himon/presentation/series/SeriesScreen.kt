@@ -420,7 +420,6 @@ private fun SeriesScreenSmallImpl(
                         contentType = SeriesScreenItem.DESCRIPTION_WITH_TAG,
                     ) {
                         ExpandableSeriesDescription(
-                            defaultExpandState = state.isFromSource,
                             description = state.series.description,
                             creators = state.series.creators,
                             characters = state.series.characters,
@@ -643,7 +642,6 @@ fun SeriesScreenLargeImpl(
                             onEditNotes = onEditNotesClicked,
                         )
                         ExpandableSeriesDescription(
-                            defaultExpandState = true,
                             description = state.series.description,
                             creators = state.series.creators,
                             characters = state.series.characters,

@@ -66,7 +66,6 @@ import logcat.LogPriority
 @Composable
 fun SeriesScreen(
     seriesId: Long,
-    fromSource: Boolean,
 ) {
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
@@ -76,7 +75,7 @@ fun SeriesScreen(
     val isTabletUi = isTabletUi()
     val viewModel =
         assistedMetroViewModel<SeriesViewModel, SeriesViewModel.Factory> {
-            create(seriesId = seriesId, isFromSource = fromSource)
+            create(seriesId = seriesId)
         }
 
     val state by viewModel.state.collectAsStateWithLifecycle()

@@ -61,7 +61,7 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<SeriesRoute> { route ->
         LocalAssistContentManager.current.Provide(route) {
-            SeriesScreen(route.seriesId, route.fromSource)
+            SeriesScreen(route.seriesId)
         }
     }
 

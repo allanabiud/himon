@@ -109,7 +109,6 @@ import kotlin.time.Duration.Companion.seconds
 @AssistedInject
 class SeriesViewModel(
     @Assisted private val seriesId: Long,
-    @Assisted private val isFromSource: Boolean,
     @AppCoroutineScope private val appScope: CoroutineScope,
     private val context: Context,
     private val basePreferences: BasePreferences,
@@ -144,7 +143,7 @@ class SeriesViewModel(
     @ManualViewModelAssistedFactoryKey
     @ContributesIntoMap(AppScope::class)
     interface Factory : ManualViewModelAssistedFactory {
-        fun create(seriesId: Long, isFromSource: Boolean): SeriesViewModel
+        fun create(seriesId: Long): SeriesViewModel
     }
 
     val snackbarHostState: SnackbarHostState = SnackbarHostState()
@@ -246,7 +245,6 @@ class SeriesViewModel(
             series = seriesAndIssues.series,
             source = seriesAndIssues.source,
             sourceName = seriesAndIssues.sourceName,
-            isFromSource = isFromSource,
             issues = seriesAndIssues.issues.map { item ->
                 val downloadState = downloads[item.id]
                 val selected = item.id in selectedIds
@@ -1045,7 +1043,6 @@ class SeriesViewModel(
             val series: Series,
             val source: Source,
             val sourceName: String,
-            val isFromSource: Boolean,
             val issues: List<IssueList.Item>,
             val availableScanlators: Set<String>,
             val excludedScanlators: Set<String>,
