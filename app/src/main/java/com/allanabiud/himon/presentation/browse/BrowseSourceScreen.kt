@@ -49,6 +49,7 @@ fun BrowseSourceContent(
     onLocalSourceHelpClick: () -> Unit,
     onSeriesClick: (Series) -> Unit,
     onSeriesLongClick: (Series) -> Unit,
+    selection: Set<Long> = emptySet(),
 ) {
     val context = LocalContext.current
 
@@ -79,39 +80,17 @@ fun BrowseSourceContent(
     }
 
     if (seriesList.itemCount == 0) {
-        EmptyScreen(
-            modifier = Modifier.padding(contentPadding),
+        SourceEmptyScreen(
+            source = source,
             message = when (errorState) {
                 is LoadState.Error -> getErrorMessage(errorState)
                 else -> stringResource(MR.strings.no_results_found)
             },
-            actions = if (source is LocalSource) {
-                listOf(
-                    EmptyScreenAction(
-                        stringRes = MR.strings.local_source_help_guide,
-                        icon = MaterialSymbols.AutoMirroredRounded.Help,
-                        onClick = onLocalSourceHelpClick,
-                    ),
-                )
-            } else {
-                listOf(
-                    EmptyScreenAction(
-                        stringRes = MR.strings.action_retry,
-                        icon = MaterialSymbols.Rounded.Refresh,
-                        onClick = seriesList::refresh,
-                    ),
-                    EmptyScreenAction(
-                        stringRes = MR.strings.action_open_in_browser,
-                        icon = MaterialSymbols.Rounded.Public,
-                        onClick = onOpenInBrowser,
-                    ),
-                    EmptyScreenAction(
-                        stringRes = MR.strings.label_help,
-                        icon = MaterialSymbols.AutoMirroredRounded.Help,
-                        onClick = onHelpClick,
-                    ),
-                )
-            },
+            onRetry = seriesList::refresh,
+            onOpenInBrowser = onOpenInBrowser,
+            onHelpClick = onHelpClick,
+            onLocalSourceHelpClick = onLocalSourceHelpClick,
+            modifier = Modifier.padding(contentPadding),
         )
 
         return
@@ -123,6 +102,7 @@ fun BrowseSourceContent(
                 seriesList = seriesList,
                 columns = columns,
                 contentPadding = contentPadding,
+                selection = selection,
                 onSeriesClick = onSeriesClick,
                 onSeriesLongClick = onSeriesLongClick,
             )
@@ -131,6 +111,7 @@ fun BrowseSourceContent(
             BrowseSourceList(
                 seriesList = seriesList,
                 contentPadding = contentPadding,
+                selection = selection,
                 onSeriesClick = onSeriesClick,
                 onSeriesLongClick = onSeriesLongClick,
             )
@@ -141,11 +122,55 @@ fun BrowseSourceContent(
                 columns = columns,
                 showTitle = displayMode == LibraryDisplayMode.CompactGrid,
                 contentPadding = contentPadding,
+                selection = selection,
                 onSeriesClick = onSeriesClick,
                 onSeriesLongClick = onSeriesLongClick,
             )
         }
     }
+}
+
+@Composable
+internal fun SourceEmptyScreen(
+    source: Source?,
+    message: String,
+    onRetry: () -> Unit,
+    onOpenInBrowser: () -> Unit,
+    onHelpClick: () -> Unit,
+    onLocalSourceHelpClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    EmptyScreen(
+        modifier = modifier,
+        message = message,
+        actions = if (source is LocalSource) {
+            listOf(
+                EmptyScreenAction(
+                    stringRes = MR.strings.local_source_help_guide,
+                    icon = MaterialSymbols.AutoMirroredRounded.Help,
+                    onClick = onLocalSourceHelpClick,
+                ),
+            )
+        } else {
+            listOf(
+                EmptyScreenAction(
+                    stringRes = MR.strings.action_retry,
+                    icon = MaterialSymbols.Rounded.Refresh,
+                    onClick = onRetry,
+                ),
+                EmptyScreenAction(
+                    stringRes = MR.strings.action_open_in_browser,
+                    icon = MaterialSymbols.Rounded.Public,
+                    onClick = onOpenInBrowser,
+                ),
+                EmptyScreenAction(
+                    stringRes = MR.strings.label_help,
+                    icon = MaterialSymbols.AutoMirroredRounded.Help,
+                    onClick = onHelpClick,
+                ),
+            )
+        },
+    )
 }
 
 @Composable

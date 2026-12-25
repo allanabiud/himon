@@ -109,6 +109,18 @@
         <item quantity="one">%1$s library</item>
         <item quantity="other">%1$s libraries</item>
     </plurals>
+    <plurals name="downloading_issues">
+        <item quantity="one">Downloading %1$d issue</item>
+        <item quantity="other">Downloading %1$d issues</item>
+    </plurals>
+    <plurals name="remove_several_series">
+        <item quantity="one">You are about to remove %1$d series from your library</item>
+        <item quantity="other">You are about to remove %1$d series from your library</item>
+    </plurals>
+    <plurals name="num_series">
+        <item quantity="one">%1$s series</item>
+        <item quantity="other">%1$s series</item>
+    </plurals>
     <plurals name="num_comics">
         <item quantity="one">%1$s comic</item>
         <item quantity="other">%1$s comics</item>

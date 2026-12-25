@@ -4,6 +4,7 @@ import android.content.Context
 import com.allanabiud.himon.core.archive.archiveReader
 import com.allanabiud.himon.core.archive.epubReader
 import com.allanabiud.himon.core.common.i18n.stringResource
+import com.allanabiud.himon.core.common.preference.Preference
 import com.allanabiud.himon.core.common.storage.extension
 import com.allanabiud.himon.core.common.storage.nameWithoutExtension
 import com.allanabiud.himon.core.common.util.system.ImageUtil
@@ -12,6 +13,7 @@ import com.allanabiud.himon.core.metadata.comicinfo.COMIC_INFO_FILE
 import com.allanabiud.himon.core.metadata.comicinfo.ComicInfo
 import com.allanabiud.himon.core.metadata.comicinfo.copyFromComicInfo
 import com.allanabiud.himon.domain.series.model.Series
+import com.allanabiud.himon.domain.source.model.LocalOrder
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.local.image.LocalCoverManager
 import com.allanabiud.himon.local.io.Archive
@@ -21,10 +23,14 @@ import com.allanabiud.himon.local.metadata.fillMetadata
 import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.source.SourceSymbol
 import com.allanabiud.himon.source.model.Filter
+import com.allanabiud.himon.source.model.HomeItem
+import com.allanabiud.himon.source.model.HomeRow
 import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
 import com.allanabiud.himon.source.model.SeriesPage
 import com.allanabiud.himon.source.model.SeriesUpdate
+import com.allanabiud.himon.source.model.Shelf
+import com.allanabiud.himon.source.model.SourceHome
 import com.allanabiud.himon.source.model.SourceIssue
 import com.allanabiud.himon.source.model.SourceSeries
 import com.allanabiud.himon.util.lang.compareToCaseInsensitiveNaturalOrder
@@ -49,6 +55,7 @@ class LocalSource internal constructor(
     private val fileSystem: LocalSourceFileSystem,
     private val coverManager: LocalCoverManager,
     private val xml: XML,
+    private val orderPreference: Preference<LocalOrder>,
     override val id: Long,
     name: String,
     /** Of the folder, if it's one that was added to the one in the storage location. */
@@ -67,34 +74,31 @@ class LocalSource internal constructor(
 
     override val listings: List<Listing> = listOf(all, recent)
 
+    override suspend fun getHome(): SourceHome {
+        val recentlyAdded = browse(recent, 1).series.take(MAX_RECENT)
+        return SourceHome(
+            everything = Shelf(all, withContext(Dispatchers.IO) { getSeriesDirectories().size }),
+            recentlyAdded = HomeRow(recent, recentlyAdded.map { HomeItem(it) }),
+        )
+    }
+
     override suspend fun browse(listing: Listing, page: Int): SeriesPage = withContext(Dispatchers.IO) {
         val directories = getSeriesDirectories()
         if (listing.key == recent.key) {
             val limit = System.currentTimeMillis() - LATEST_THRESHOLD
             directories.filter { it.lastModified() >= limit }.sortedByDescending(UniFile::lastModified)
         } else {
-            directories.sortedByName()
+            directories.inOrder()
         }
             .toSeriesPage()
     }
 
-    override suspend fun getFilters(): List<Filter> = listOf(
-        Filter.Sort(
-            context.stringResource(MR.strings.local_filter_order_by),
-            listOf(context.stringResource(MR.strings.title), context.stringResource(MR.strings.date)),
-        ),
-    )
-
-    override suspend fun search(query: String, filters: List<Filter>, page: Int): SeriesPage =
+    override suspend fun search(query: String, filters: List<Filter>, page: Int, within: Listing?): SeriesPage =
         withContext(Dispatchers.IO) {
-            val directories = getSeriesDirectories().filter { it.name.orEmpty().contains(query, ignoreCase = true) }
-            val sort = filters.firstNotNullOfOrNull { it as? Filter.Sort }
-            val sorted = if (sort?.selected == 1) {
-                directories.sortedBy(UniFile::lastModified)
-            } else {
-                directories.sortedByName()
-            }
-            (if (sort?.isAscending == false) sorted.reversed() else sorted).toSeriesPage()
+            getSeriesDirectories()
+                .filter { it.name.orEmpty().contains(query, ignoreCase = true) }
+                .inOrder()
+                .toSeriesPage()
         }
 
     private fun checkFolder() {
@@ -111,8 +115,15 @@ class LocalSource internal constructor(
             .distinctBy { it.name }
     }
 
-    private fun List<UniFile>.sortedByName() =
-        sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
+    private fun List<UniFile>.inOrder(): List<UniFile> {
+        val order = orderPreference.get()
+        val sorted = if (order.byDate) {
+            sortedBy(UniFile::lastModified)
+        } else {
+            sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
+        }
+        return if (order.isDescending) sorted.reversed() else sorted
+    }
 
     private suspend fun List<UniFile>.toSeriesPage(): SeriesPage = coroutineScope {
         val series = map { directory ->
@@ -300,6 +311,8 @@ class LocalSource internal constructor(
     companion object {
         const val ID = 0L
         const val HELP_URL = "https://github.com/allanabiud/himon/wiki/Getting-started#add-comics-from-your-device"
+
+        private const val MAX_RECENT = 20
 
         private val LATEST_THRESHOLD = 7.days.inWholeMilliseconds
     }

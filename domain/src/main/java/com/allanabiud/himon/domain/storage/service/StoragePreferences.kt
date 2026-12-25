@@ -2,7 +2,9 @@ package com.allanabiud.himon.domain.storage.service
 
 import com.allanabiud.himon.core.common.preference.Preference
 import com.allanabiud.himon.core.common.preference.PreferenceStore
+import com.allanabiud.himon.core.common.preference.getEnum
 import com.allanabiud.himon.core.common.storage.FolderProvider
+import com.allanabiud.himon.domain.source.model.LocalOrder
 import com.allanabiud.himon.source.SourceSymbol
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -36,4 +38,6 @@ class StoragePreferences(
         serializer = { Json.encodeToString(it) },
         deserializer = { Json.decodeFromString(it) },
     )
+
+    val localOrder: Preference<LocalOrder> = preferenceStore.getEnum("local_source_order", LocalOrder.TITLE)
 }

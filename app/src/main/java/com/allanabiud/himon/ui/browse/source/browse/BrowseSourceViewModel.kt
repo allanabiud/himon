@@ -17,9 +17,12 @@ import com.allanabiud.himon.core.common.util.system.logcat
 import com.allanabiud.himon.core.metro.AppCoroutineScope
 import com.allanabiud.himon.core.preference.asState
 import com.allanabiud.himon.data.cache.CoverCache
+import com.allanabiud.himon.data.download.DownloadManager
 import com.allanabiud.himon.domain.category.interactor.GetCategories
 import com.allanabiud.himon.domain.category.interactor.SetSeriesCategories
 import com.allanabiud.himon.domain.category.model.Category
+import com.allanabiud.himon.domain.issue.interactor.GetIssuesBySeriesId
+import com.allanabiud.himon.domain.issue.interactor.SetReadStatus
 import com.allanabiud.himon.domain.issue.interactor.SetSeriesDefaultIssueFlags
 import com.allanabiud.himon.domain.library.service.LibraryPreferences
 import com.allanabiud.himon.domain.series.interactor.GetDuplicateLibrarySeries
@@ -28,10 +31,12 @@ import com.allanabiud.himon.domain.series.interactor.UpdateSeries
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.series.model.SeriesUpdate
 import com.allanabiud.himon.domain.series.model.SeriesWithIssueCount
+import com.allanabiud.himon.domain.source.interactor.UpdateSeriesFromRemote
 import com.allanabiud.himon.domain.source.repository.SourcePagingSource
 import com.allanabiud.himon.domain.source.repository.SourceRepository
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
+import com.allanabiud.himon.domain.storage.service.StoragePreferences
 import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.source.model.Filter
 import com.allanabiud.himon.source.model.Listing
@@ -46,6 +51,7 @@ import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactoryKey
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -55,7 +61,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -68,9 +76,11 @@ import kotlin.time.Duration.Companion.seconds
 class BrowseSourceViewModel(
     @Assisted private val sourceId: Long,
     @Assisted searchQuery: String?,
+    @Assisted private val listing: Listing?,
     @AppCoroutineScope private val appScope: CoroutineScope,
     private val sourceManager: SourceManager,
     sourcePreferences: SourcePreferences,
+    storagePreferences: StoragePreferences,
     private val libraryPreferences: LibraryPreferences,
     private val coverCache: CoverCache,
     private val sourceRepository: SourceRepository,
@@ -80,6 +90,10 @@ class BrowseSourceViewModel(
     private val setSeriesDefaultIssueFlags: SetSeriesDefaultIssueFlags,
     private val getSeries: GetSeries,
     private val updateSeries: UpdateSeries,
+    private val updateSeriesFromRemote: UpdateSeriesFromRemote,
+    private val getIssuesBySeriesId: GetIssuesBySeriesId,
+    private val downloadManager: DownloadManager,
+    private val setReadStatus: SetReadStatus,
 ) : ViewModel() {
 
     val state: StateFlow<BrowseSourceViewModel.State>
@@ -89,15 +103,20 @@ class BrowseSourceViewModel(
     @ManualViewModelAssistedFactoryKey
     @ContributesIntoMap(AppScope::class)
     interface Factory : ManualViewModelAssistedFactory {
-        fun create(sourceId: Long, searchQuery: String?): BrowseSourceViewModel
+        fun create(sourceId: Long, searchQuery: String?, listing: Listing?): BrowseSourceViewModel
     }
 
     var displayMode by sourcePreferences.sourceDisplayMode.asState(viewModelScope)
+    val continueReadingStyle = sourcePreferences.continueReadingStyle
     val portraitColumns = sourcePreferences.portraitColumns
     val landscapeColumns = sourcePreferences.landscapeColumns
     val hideInLibraryItems = sourcePreferences.hideInLibraryItems
+    val localOrder = storagePreferences.localOrder
 
     private val source: Source? get() = state.value.source
+
+    private val eventChannel = Channel<Event>(Channel.BUFFERED)
+    val events = eventChannel.receiveAsFlow()
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
@@ -136,12 +155,13 @@ class BrowseSourceViewModel(
         .distinctUntilChanged()
         .map { search ->
             if (search == null) return@map emptyFlow()
-            loadSeries { sourceRepository.search(sourceId, search.query.orEmpty(), search.filters) }
+            loadSeries { sourceRepository.search(sourceId, search.query.orEmpty(), search.filters, listing) }
         }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyFlow())
 
     private fun loadSeries(pagingSource: () -> SourcePagingSource): Flow<PagingData<StateFlow<Series>>> =
-        Pager(PagingConfig(pageSize = 25), pagingSourceFactory = pagingSource).flow
+        localOrder.changes()
+            .flatMapLatest { Pager(PagingConfig(pageSize = 25), pagingSourceFactory = pagingSource).flow }
             .map { pagingData ->
                 pagingData.map { series ->
                     getSeries.subscribe(series.url, series.source)
@@ -240,7 +260,83 @@ class BrowseSourceViewModel(
         }
     }
 
-    fun addFavorite(series: Series) {
+    fun toggleSelection(series: Series) {
+        viewModelScope.launch {
+            // With whether it's in the library by now
+            val current = getSeries.await(series.id) ?: series
+            state.update {
+                it.copy(
+                    selection = if (series.id in it.selection) {
+                        it.selection - series.id
+                    } else {
+                        it.selection + (series.id to current)
+                    },
+                )
+            }
+        }
+    }
+
+    fun clearSelection() {
+        state.update { it.copy(selection = emptyMap()) }
+    }
+
+    fun addSelectionToLibrary() {
+        val series = state.value.selection.values.filterNot { it.favorite }
+        clearSelection()
+        viewModelScope.launch {
+            val single = series.singleOrNull()
+            val duplicates = single?.let { getDuplicateLibrarySeries(it) }.orEmpty()
+            if (single != null && duplicates.isNotEmpty()) {
+                setDialog(Dialog.AddDuplicateSeries(single, duplicates))
+            } else {
+                addFavorites(series)
+            }
+        }
+    }
+
+    fun openRemoveSelectionDialog() {
+        setDialog(Dialog.RemoveSeries(state.value.selection.values.toList()))
+        clearSelection()
+    }
+
+    /** Downloads the issues of the selected series that aren't downloaded yet. */
+    fun downloadSelection() {
+        val selected = state.value.selection.values.toList()
+        clearSelection()
+        appScope.launch {
+            var count = 0
+            var error: Throwable? = null
+            selected.forEach { series ->
+                loadIssues(series).onFailure { error = it }
+                val current = getSeries.await(series.id) ?: series
+                val issues = getIssuesBySeriesId.await(series.id)
+                downloadManager.downloadIssues(current, downloadManager.filterMissing(current, issues))
+                count += issues.size - downloadManager.getDownloadedIssueIds(issues, current).size
+            }
+            // Those that are still in the queue, as after an error, start again as well
+            if (count > 0) downloadManager.startDownloads()
+            eventChannel.send(error?.let(Event::Failed) ?: Event.Downloading(count))
+        }
+    }
+
+    fun markSelectionRead(read: Boolean) {
+        val selected = state.value.selection.values.toList()
+        clearSelection()
+        appScope.launch {
+            var error: Throwable? = null
+            selected.forEach { series ->
+                loadIssues(series).onFailure { error = it }
+                setReadStatus.await(series, read)
+            }
+            error?.let { eventChannel.send(Event.Failed(it)) }
+        }
+    }
+
+    /** The series may never have been opened, so Himon doesn't always know its issues. */
+    private suspend fun loadIssues(series: Series) =
+        updateSeriesFromRemote(series, fetchDetails = true, fetchIssues = true)
+
+    fun addFavorites(seriesList: List<Series>) {
         viewModelScope.launch {
             val categories = getCategories()
             val defaultCategoryId = libraryPreferences.defaultCategory.get()
@@ -249,24 +345,29 @@ class BrowseSourceViewModel(
             when {
                 // Default category set
                 defaultCategory != null -> {
-                    moveSeriesToCategories(series, defaultCategory)
-
-                    changeSeriesFavorite(series)
+                    seriesList.forEach {
+                        moveSeriesToCategories(it, defaultCategory)
+                        changeSeriesFavorite(it)
+                    }
                 }
 
                 // Automatic 'Default' or no categories
                 defaultCategoryId == 0 || categories.isEmpty() -> {
-                    moveSeriesToCategories(series)
-
-                    changeSeriesFavorite(series)
+                    seriesList.forEach {
+                        moveSeriesToCategories(it)
+                        changeSeriesFavorite(it)
+                    }
                 }
 
                 // Choose a category
                 else -> {
-                    val preselectedIds = getCategories.await(series.id).map { it.id }
+                    val preselectedIds = seriesList.singleOrNull()
+                        ?.let { getCategories.await(it.id) }
+                        .orEmpty()
+                        .map { it.id }
                     setDialog(
                         Dialog.ChangeSeriesCategory(
-                            series,
+                            seriesList,
                             categories.mapAsCheckboxState { it.id in preselectedIds },
                         ),
                     )
@@ -332,15 +433,21 @@ class BrowseSourceViewModel(
 
     sealed interface Dialog {
         data object Filter : Dialog
-        data class RemoveSeries(val series: Series) : Dialog
+        data class RemoveSeries(val series: List<Series>) : Dialog
         data class AddDuplicateSeries(val series: Series, val duplicates: List<SeriesWithIssueCount>) : Dialog
         data class ChangeSeriesCategory(
-            val series: Series,
+            val series: List<Series>,
             val initialSelection: List<CheckboxState.State<Category>>,
         ) : Dialog
         data class Migrate(val target: Series, val current: Series) : Dialog
     }
 
+    sealed interface Event {
+        data class Downloading(val issueCount: Int) : Event
+        data class Failed(val error: Throwable) : Event
+    }
+
+    /** @property selection the selected series by their ids. */
     @Immutable
     data class State(
         val source: Source? = null,
@@ -348,6 +455,7 @@ class BrowseSourceViewModel(
         val filters: List<Filter> = emptyList(),
         val toolbarQuery: String? = null,
         val dialog: Dialog? = null,
+        val selection: Map<Long, Series> = emptyMap(),
         private val isOpenedWithSearch: Boolean = false,
     ) {
         val listings: List<Listing> get() = source?.listings.orEmpty()

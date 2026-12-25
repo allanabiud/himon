@@ -2,6 +2,7 @@ package com.allanabiud.himon.yacreader
 
 import com.allanabiud.himon.source.ConnectionCheck
 import com.allanabiud.himon.source.FileDownload
+import com.allanabiud.himon.source.FolderBrowsing
 import com.allanabiud.himon.source.IssueRating
 import com.allanabiud.himon.source.LibraryScan
 import com.allanabiud.himon.source.ProgressSync
@@ -9,11 +10,16 @@ import com.allanabiud.himon.source.ServerContent
 import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.source.SourceSymbol
 import com.allanabiud.himon.source.model.Filter
+import com.allanabiud.himon.source.model.FolderContent
+import com.allanabiud.himon.source.model.HomeItem
+import com.allanabiud.himon.source.model.HomeRow
 import com.allanabiud.himon.source.model.IssueProgress
 import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
 import com.allanabiud.himon.source.model.SeriesPage
 import com.allanabiud.himon.source.model.SeriesUpdate
+import com.allanabiud.himon.source.model.Shelf
+import com.allanabiud.himon.source.model.SourceHome
 import com.allanabiud.himon.source.model.SourceIssue
 import com.allanabiud.himon.source.model.SourceSeries
 import kotlinx.coroutines.async
@@ -48,6 +54,7 @@ class YacReader(
     ConnectionCheck,
     LibraryScan,
     IssueRating,
+    FolderBrowsing,
     FileDownload {
 
     override val homeUrl = "$address/webui"
@@ -80,7 +87,92 @@ class YacReader(
         Listing(LISTS, "Lists"),
     )
 
+    override suspend fun getHome(): SourceHome {
+        val contents = api.getLibraries().mapInParallel { library ->
+            LibraryContent(
+                library = library,
+                folders = api.getFolders(library).sortedWith(byTitle),
+                reading = api.getReading(library),
+                favorites = api.getFavorites(library).size,
+                lists = api.getLists(library).toSeries().size,
+            )
+        }
+        val folders = contents.flatMap { it.folders }
+        return SourceHome(
+            everything = Shelf(listing(ALL), folders.size),
+            reading = HomeRow(listing(READING), contents.flatMap { it.getUnfinished() }.sortedByLastOpened()),
+            recentlyAdded = HomeRow(
+                listing(RECENT),
+                folders.map { folder -> folder to folder.comics.maxBy { it.added } }
+                    .sortedByDescending { (_, comic) -> comic.added }
+                    .take(MAX_RECENT)
+                    .map { (folder, comic) -> HomeItem(folder.toSeries(), comic.toIssue(folder.path)) },
+            ),
+            libraries = contents.filter { it.folders.isNotEmpty() }
+                .map { it.folders.toShelf(Listing(it.library.path, it.library.name)) },
+            favorites = Shelf(listing(FAVORITES), contents.sumOf { it.favorites }),
+            lists = Shelf(listing(LISTS), contents.sumOf { it.lists }),
+        )
+    }
+
+    private fun listing(key: String) = listings.first { it.key == key }
+
+    private class LibraryContent(
+        val library: Library,
+        val folders: List<Folder>,
+        val reading: List<Item>,
+        val favorites: Int,
+        val lists: Int,
+    ) {
+        fun getUnfinished(): List<Pair<Folder, Item>> {
+            val foldersById = folders.associateBy { it.id }
+            return reading.mapNotNull { comic -> foldersById[comic.parentId]?.let { it to comic } }
+        }
+    }
+
+    private fun List<Pair<Folder, Item>>.sortedByLastOpened(): List<HomeItem> =
+        sortedByDescending { (_, comic) -> comic.lastTimeOpened }
+            .map { (folder, comic) -> HomeItem(folder.toSeries(), comic.toIssue(folder.path), comic.pageIndex) }
+
+    private fun List<Folder>.toShelf(listing: Listing) = Shelf(
+        listing = listing,
+        count = size,
+        covers = take(SHELF_COVERS).map { coverPath(it.path, it.comics.first()) },
+        hasFolders = levelAt(listing.location).folders.isNotEmpty(),
+    )
+
+    /** Of a library or a folder in it, whose key is the library's path followed by the location. */
+    private val Listing.location: String
+        get() = key.split('/').drop(LIBRARY_PATH_PARTS).joinToString("") { "/$it" }
+
+    private val Listing.isInLibrary: Boolean get() = key.startsWith("/library/")
+
+    private suspend fun getLibrary(listing: Listing): Library? {
+        val libraryPath = listing.key.split('/').take(LIBRARY_PATH_PARTS).joinToString("/")
+        return api.getLibraries().find { it.path == libraryPath }
+    }
+
+    private suspend fun getFoldersIn(listing: Listing): List<Folder> {
+        val library = getLibrary(listing) ?: return emptyList()
+        return api.getFolders(library).sortedWith(byTitle).under(listing.location)
+    }
+
+    override suspend fun getFolder(listing: Listing): FolderContent {
+        val level = getFoldersIn(listing).levelAt(listing.location)
+        val libraryPath = listing.key.removeSuffix(listing.location)
+        return FolderContent(
+            folders = level.folders
+                .map { (location, folders) ->
+                    folders.toShelf(Listing(libraryPath + location, location.substringAfterLast('/')))
+                }
+                .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.listing.name }),
+            series = level.series.map { it.toSeries() },
+        )
+    }
+
     override suspend fun browse(listing: Listing, page: Int): SeriesPage {
+        if (listing.isInLibrary) return getFoldersIn(listing).toPage()
+
         val libraries = api.getLibraries()
         return when (listing.key) {
             READING -> libraries.flatMap { api.getFoldersOf(it, api.getReading(it)) }
@@ -116,14 +208,14 @@ class YacReader(
         SourceSeries(list.path, list.title).apply { cover = coverPath(key, first) }
     }.filterNotNull()
 
-    override suspend fun getFilters(): List<Filter> = listOf(LibraryFilter(api.getLibraries()))
-
-    override suspend fun search(query: String, filters: List<Filter>, page: Int): SeriesPage {
-        val library = filters.firstNotNullOfOrNull { (it as? LibraryFilter)?.library }
+    override suspend fun search(query: String, filters: List<Filter>, page: Int, within: Listing?): SeriesPage {
         val text = query.trim()
-        return api.getLibraries()
-            .filter { library == null || it.id == library.id }
-            .flatMap { api.findFolders(it, text) }
+        val folders = if (within != null && within.isInLibrary) {
+            getLibrary(within)?.let { api.findFolders(it, text) }.orEmpty().under(within.location)
+        } else {
+            api.getLibraries().flatMap { api.findFolders(it, text) }
+        }
+        return folders
             .sortedWith(compareByDescending<Folder> { it.matches(text) }.then(byTitle))
             .toPage()
     }
@@ -141,11 +233,11 @@ class YacReader(
 
     /** The server lists everything at once. */
     private fun List<Folder>.toPage() = SeriesPage(
-        series = map { folder ->
-            SourceSeries(folder.path, folder.title).apply { cover = coverPath(key, folder.comics.first()) }
-        },
+        series = map { it.toSeries() },
         hasNextPage = false,
     )
+
+    private fun Folder.toSeries() = SourceSeries(path, title).apply { cover = coverPath(key, comics.first()) }
 
     override suspend fun getSeries(series: SourceSeries, known: List<SourceIssue>): SeriesUpdate {
         val comics = api.getComics(series.key)
@@ -205,13 +297,6 @@ class YacReader(
 
     override fun getWebUrl(issue: SourceIssue): String = homeUrl + issue.key
 
-    private class LibraryFilter(private val libraries: List<Library>) :
-        Filter.Choice("Library", listOf("All") + libraries.map { it.name }) {
-
-        val library: Library?
-            get() = libraries.getOrNull(selected - 1)
-    }
-
     private companion object {
         const val ALL = "all"
         const val RECENT = "recent"
@@ -219,6 +304,11 @@ class YacReader(
         const val FAVORITES = "favorites"
         const val LISTS = "lists"
         const val MAX_REQUESTS = 4
+        const val MAX_RECENT = 20
+        const val SHELF_COVERS = 3
+
+        // An empty one, "library" and its id
+        const val LIBRARY_PATH_PARTS = 3
         val SCAN_POLL_INTERVAL = 2.seconds
 
         val byTitle = compareBy(String.CASE_INSENSITIVE_ORDER, Folder::title)

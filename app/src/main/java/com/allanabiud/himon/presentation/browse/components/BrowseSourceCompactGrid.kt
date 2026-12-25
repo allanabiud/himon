@@ -23,6 +23,7 @@ fun BrowseSourceCompactGrid(
     columns: GridCells,
     showTitle: Boolean,
     contentPadding: PaddingValues,
+    selection: Set<Long>,
     onSeriesClick: (Series) -> Unit,
     onSeriesLongClick: (Series) -> Unit,
 ) {
@@ -43,6 +44,7 @@ fun BrowseSourceCompactGrid(
             BrowseSourceCompactGridItem(
                 series = series,
                 showTitle = showTitle,
+                isSelected = series.id in selection,
                 onClick = { onSeriesClick(series) },
                 onLongClick = { onSeriesLongClick(series) },
             )
@@ -57,9 +59,10 @@ fun BrowseSourceCompactGrid(
 }
 
 @Composable
-private fun BrowseSourceCompactGridItem(
+internal fun BrowseSourceCompactGridItem(
     series: Series,
     showTitle: Boolean,
+    isSelected: Boolean = false,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
@@ -76,6 +79,7 @@ private fun BrowseSourceCompactGridItem(
         coverBadgeStart = {
             InLibraryBadge(enabled = series.favorite)
         },
+        isSelected = isSelected,
         onLongClick = onLongClick,
         onClick = onClick,
     )

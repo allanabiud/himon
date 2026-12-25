@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProgressIndicatorDefaults
@@ -86,11 +88,12 @@ internal fun ContinueReadingSection(
 }
 
 @Composable
-private fun IssueCoverItem(
+internal fun IssueCoverItem(
     unfinished: UnfinishedIssue,
     isSelected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    isOpening: Boolean = false,
 ) {
     val (series, issue) = unfinished
     GridItemSelectable(
@@ -124,11 +127,18 @@ private fun IssueCoverItem(
                         textColor = Color.White,
                         trackColor = Color.White.copy(alpha = 0.3f),
                     )
-                    ContinueReadingButton(
-                        size = ContinueReadingButtonSizeSmall,
-                        iconSize = ContinueReadingButtonIconSizeSmall,
-                        onClick = onClick,
-                    )
+                    if (isOpening) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(ContinueReadingButtonSizeSmall).padding(4.dp),
+                            color = Color.White,
+                        )
+                    } else {
+                        ContinueReadingButton(
+                            size = ContinueReadingButtonSizeSmall,
+                            iconSize = ContinueReadingButtonIconSizeSmall,
+                            onClick = onClick,
+                        )
+                    }
                 }
             }
             Column(modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) {
@@ -151,12 +161,13 @@ private fun IssueCoverItem(
 }
 
 @Composable
-private fun IssueCard(
+internal fun IssueCard(
     unfinished: UnfinishedIssue,
     isSelected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isOpening: Boolean = false,
 ) {
     val (series, issue) = unfinished
     Row(
@@ -206,11 +217,15 @@ private fun IssueCard(
                 verticalAlignment = Alignment.Bottom,
             ) {
                 ReadingProgress(issue = issue, modifier = Modifier.weight(1f))
-                ContinueReadingButton(
-                    size = ContinueReadingButtonSizeLarge,
-                    iconSize = ContinueReadingButtonIconSizeLarge,
-                    onClick = onClick,
-                )
+                if (isOpening) {
+                    CircularProgressIndicator(modifier = Modifier.size(ContinueReadingButtonSizeLarge).padding(4.dp))
+                } else {
+                    ContinueReadingButton(
+                        size = ContinueReadingButtonSizeLarge,
+                        iconSize = ContinueReadingButtonIconSizeLarge,
+                        onClick = onClick,
+                    )
+                }
             }
         }
     }
@@ -256,5 +271,5 @@ private fun ReadingProgress(
 internal val ContinueReadingBottomGap = 20.dp
 
 private val CoverWidth = 124.dp
-private val CardWidth = 296.dp
+internal val CardWidth = 296.dp
 private val CardCoverWidth = 84.dp

@@ -125,6 +125,7 @@ fun MigrationConfigScreenSheet(
                 OutlinedTextField(
                     value = extraSearchQuery,
                     onValueChange = { extraSearchQuery = it },
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     label = { Text(stringResource(MR.strings.migrationConfigScreen_additionalSearchQueryLabel)) },
                     supportingText = {
                         Text(stringResource(MR.strings.migrationConfigScreen_additionalSearchQuerySupportingText))

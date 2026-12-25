@@ -82,6 +82,10 @@ class Folder(
 ) {
     val path: String
         get() = "/library/$libraryId/folder/$id"
+
+    /** Where it is in the library, like `/DC/Batman`. Empty for the library itself. */
+    val location: String
+        get() = comics.first().path.substringBeforeLast('/', "")
 }
 
 /**

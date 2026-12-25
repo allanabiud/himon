@@ -20,7 +20,7 @@ interface SourceRepository {
 
     fun getSourcesWithNonLibrarySeries(): Flow<List<SourceWithCount>>
 
-    fun search(sourceId: Long, query: String, filters: List<Filter>): SourcePagingSource
+    fun search(sourceId: Long, query: String, filters: List<Filter>, within: Listing?): SourcePagingSource
 
     fun browse(sourceId: Long, listing: Listing): SourcePagingSource
 }

@@ -4,6 +4,7 @@ import com.allanabiud.himon.core.common.preference.Preference
 import com.allanabiud.himon.core.common.preference.PreferenceStore
 import com.allanabiud.himon.core.common.preference.getEnum
 import com.allanabiud.himon.core.common.preference.getLongArray
+import com.allanabiud.himon.domain.library.model.ContinueReadingStyle
 import com.allanabiud.himon.domain.library.model.LibraryDisplayMode
 import com.allanabiud.himon.domain.migration.models.MigrationFlag
 import com.allanabiud.himon.domain.source.interactor.SetMigrateSorting
@@ -24,6 +25,12 @@ class SourcePreferences(
         LibraryDisplayMode.default,
         LibraryDisplayMode.Serializer::serialize,
         LibraryDisplayMode.Serializer::deserialize,
+    )
+
+    /** On the page a source opens with. */
+    val continueReadingStyle: Preference<ContinueReadingStyle> = preferenceStore.getEnum(
+        "source_continue_reading_style",
+        ContinueReadingStyle.CARDS,
     )
 
     val portraitColumns: Preference<Int> = preferenceStore.getInt("pref_source_columns_portrait", 0)

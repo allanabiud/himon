@@ -30,7 +30,17 @@ data object HistoryRoute : NavKey
 data class BrowseSourceRoute(
     val sourceId: Long,
     val searchQuery: String? = null,
+    val shelf: ShelfRoute? = null,
 ) : NavKey
+
+/** A list of a source, opened from its home page or a folder. */
+@Serializable
+data class ShelfRoute(
+    val key: String,
+    val name: String,
+    val hasFolders: Boolean = false,
+    val showsFolders: Boolean = false,
+)
 
 @Serializable
 data class MigrateSeriesRoute(val sourceId: Long) : NavKey

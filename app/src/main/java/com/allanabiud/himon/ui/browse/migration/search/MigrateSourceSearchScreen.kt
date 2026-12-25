@@ -6,13 +6,10 @@ import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
@@ -28,6 +25,7 @@ import com.allanabiud.himon.feature.migration.list.MatchOverrideEvent
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.icons.materialsymbols.MaterialSymbols
 import com.allanabiud.himon.icons.materialsymbols.rounded.FilterList
+import com.allanabiud.himon.icons.materialsymbols.rounded.GridView
 import com.allanabiud.himon.local.LocalSource
 import com.allanabiud.himon.presentation.browse.BrowseSourceContent
 import com.allanabiud.himon.presentation.components.SearchToolbar
@@ -55,7 +53,7 @@ fun MigrateSourceSearchScreen(
 
     val viewModel =
         assistedMetroViewModel<BrowseSourceViewModel, BrowseSourceViewModel.Factory> {
-            create(sourceId = sourceId, searchQuery = query)
+            create(sourceId = sourceId, searchQuery = query, listing = null)
         }
     val state by viewModel.state.collectAsState()
 
@@ -79,14 +77,15 @@ fun MigrateSourceSearchScreen(
             )
         },
         floatingActionButton = {
+            val (label, icon) = if (state.filters.isNotEmpty()) {
+                MR.strings.action_filter to MaterialSymbols.Rounded.FilterList
+            } else {
+                MR.strings.action_display to MaterialSymbols.Rounded.GridView
+            }
             SmallExtendedFloatingActionButton(
-                text = { Text(text = stringResource(MR.strings.action_filter)) },
-                icon = { Icon(MaterialSymbols.Rounded.FilterList, contentDescription = null) },
+                text = { Text(stringResource(label)) },
+                icon = { Icon(icon, contentDescription = null) },
                 onClick = viewModel::openFilterSheet,
-                modifier = Modifier.animateFloatingActionButton(
-                    visible = state.filters.isNotEmpty(),
-                    alignment = Alignment.BottomEnd,
-                ),
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },

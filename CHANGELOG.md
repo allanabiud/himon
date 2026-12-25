@@ -15,6 +15,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Long press an issue in Continue reading for the same actions as on the series page
 
 ### Changed
+- Open sources on a page of their own, with the issues to continue, what was added last, and libraries with their folders
 - Download guided reading separately, which makes the app about half the size
 
 ### Improved
@@ -24,6 +25,10 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Show the whole page before and after its panels in guided reading, unless changed in the settings
 - Make it easier to see that guided reading is finding panels
 - Number the names of added local folders
+- Search only the open library or folder of a server
+- Long press series of a source to select them, then add them to the library, mark them as read or download their issues
+- Replace the filters of sources with their display options, which now include the order of local series and how Continue reading looks
+- Enlarge the icon of the source on library covers
 
 ### Fixed
 - Fix the progress bar missing in Continue reading for some comics

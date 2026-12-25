@@ -15,7 +15,7 @@ import com.allanabiud.himon.presentation.core.components.PictureColors
 import com.allanabiud.himon.presentation.core.components.SettingsGroup
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 
-/** Chooses how the library shows the issues left partway, if at all. */
+/** Chooses how the library or a source shows the issues left partway, if at all. */
 @Composable
 internal fun ContinueReadingStyleItem(
     style: ContinueReadingStyle,

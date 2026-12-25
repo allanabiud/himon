@@ -116,6 +116,7 @@ class LocalSources(
             fileSystem = fileSystem,
             coverManager = LocalCoverManager(context, fileSystem),
             xml = xml,
+            orderPreference = storagePreferences.localOrder,
             id = id,
             name = name,
             path = path,

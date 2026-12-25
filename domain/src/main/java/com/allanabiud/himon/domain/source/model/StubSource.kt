@@ -6,6 +6,7 @@ import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
 import com.allanabiud.himon.source.model.SeriesPage
 import com.allanabiud.himon.source.model.SeriesUpdate
+import com.allanabiud.himon.source.model.SourceHome
 import com.allanabiud.himon.source.model.SourceIssue
 import com.allanabiud.himon.source.model.SourceSeries
 import okhttp3.OkHttpClient
@@ -24,9 +25,11 @@ data class StubSource(
 
     override val listings: List<Listing> = emptyList()
 
+    override suspend fun getHome(): SourceHome = throw SourceNotFoundException()
+
     override suspend fun browse(listing: Listing, page: Int): SeriesPage = throw SourceNotFoundException()
 
-    override suspend fun search(query: String, filters: List<Filter>, page: Int): SeriesPage =
+    override suspend fun search(query: String, filters: List<Filter>, page: Int, within: Listing?): SeriesPage =
         throw SourceNotFoundException()
 
     override suspend fun getSeries(series: SourceSeries, known: List<SourceIssue>): SeriesUpdate =

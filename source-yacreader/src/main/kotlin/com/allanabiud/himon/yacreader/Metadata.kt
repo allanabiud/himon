@@ -59,15 +59,21 @@ internal fun Item.toListIssue(listPath: String, metadata: ComicMetadata, index: 
         format = IssueFormat.ISSUE
     }
 
-internal fun Item.toIssue(folderPath: String, metadata: ComicMetadata): SourceIssue {
+/** What is known without asking for its metadata. */
+internal fun Item.toIssue(folderPath: String): SourceIssue {
     val item = this
     return SourceIssue(comicPath(folderPath, item), displayName).apply {
         cover = coverPath(folderPath, item)
         number = item.number?.ifBlank { null }
-        format = metadata.format.toIssueFormat()
-        releaseDate = metadata.date?.toReleaseDate()
         addedAt = added.takeIf { it > 0 }?.let { Instant.fromEpochSeconds(it) }
         pageCount = numPages.takeIf { it > 0 }
+    }
+}
+
+internal fun Item.toIssue(folderPath: String, metadata: ComicMetadata): SourceIssue {
+    return toIssue(folderPath).apply {
+        format = metadata.format.toIssueFormat()
+        releaseDate = metadata.date?.toReleaseDate()
         rating = metadata.rating.takeIf { it > 0 }
     }
 }

@@ -34,12 +34,14 @@ fun TabbedDialog(
         val scope = rememberCoroutineScope()
 
         Column {
-            IconTabs(
-                tabs = tabs,
-                selectedIndex = pagerState.currentPage,
-                onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
-                modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 4.dp),
-            )
+            if (tabs.size > 1) {
+                IconTabs(
+                    tabs = tabs,
+                    selectedIndex = pagerState.currentPage,
+                    onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
+                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 4.dp),
+                )
+            }
 
             HorizontalPager(
                 modifier = Modifier.animateContentSize(),

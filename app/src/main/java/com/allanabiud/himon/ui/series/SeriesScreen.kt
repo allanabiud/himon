@@ -154,7 +154,7 @@ fun SeriesScreen(
                 onConfirm = {
                     if (successState.series.favorite) viewModel.toggleFavorite()
                 },
-                seriesToRemove = successState.series,
+                seriesToRemove = listOf(successState.series),
             )
         }
         is SeriesViewModel.Dialog.ChangeCategory -> {

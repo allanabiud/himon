@@ -51,9 +51,11 @@ import com.allanabiud.himon.icons.materialsymbols.rounded.BookmarkRemove
 import com.allanabiud.himon.icons.materialsymbols.rounded.Delete
 import com.allanabiud.himon.icons.materialsymbols.rounded.DoneAll
 import com.allanabiud.himon.icons.materialsymbols.rounded.Download
+import com.allanabiud.himon.icons.materialsymbols.rounded.Favorite
 import com.allanabiud.himon.icons.materialsymbols.rounded.MoreVert
 import com.allanabiud.himon.icons.materialsymbols.rounded.RemoveDone
 import com.allanabiud.himon.icons.materialsymbols.rounded.SwapCalls
+import com.allanabiud.himon.icons.materialsymbols.roundedfilled.Favorite
 import com.allanabiud.himon.presentation.components.DownloadDropdownMenu
 import com.allanabiud.himon.presentation.components.DropdownMenu
 import com.allanabiud.himon.presentation.core.i18n.stringResource
@@ -68,6 +70,8 @@ import kotlin.time.Duration.Companion.seconds
 fun SeriesBottomActionMenu(
     visible: Boolean,
     modifier: Modifier = Modifier,
+    onAddToLibraryClicked: (() -> Unit)? = null,
+    onRemoveFromLibraryClicked: (() -> Unit)? = null,
     onBookmarkClicked: (() -> Unit)? = null,
     onRemoveBookmarkClicked: (() -> Unit)? = null,
     onMarkAsReadClicked: (() -> Unit)? = null,
@@ -92,7 +96,7 @@ fun SeriesBottomActionMenu(
             shadowElevation = 6.dp,
         ) {
             val haptic = LocalHapticFeedback.current
-            val confirm = remember { mutableStateListOf(false, false, false, false, false, false, false) }
+            val confirm = remember { mutableStateListOf(*Array(9) { false }) }
             var resetJob by remember { mutableStateOf<Job?>(null) }
             val onLongClickItem: (Int) -> Unit = { toConfirmIndex ->
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -106,6 +110,24 @@ fun SeriesBottomActionMenu(
             Row(
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
             ) {
+                if (onAddToLibraryClicked != null) {
+                    Button(
+                        title = stringResource(MR.strings.add_to_library),
+                        icon = MaterialSymbols.Rounded.Favorite,
+                        toConfirm = confirm[7],
+                        onLongClick = { onLongClickItem(7) },
+                        onClick = onAddToLibraryClicked,
+                    )
+                }
+                if (onRemoveFromLibraryClicked != null) {
+                    Button(
+                        title = stringResource(MR.strings.remove_from_library),
+                        icon = MaterialSymbols.RoundedFilled.Favorite,
+                        toConfirm = confirm[8],
+                        onLongClick = { onLongClickItem(8) },
+                        onClick = onRemoveFromLibraryClicked,
+                    )
+                }
                 if (onBookmarkClicked != null) {
                     Button(
                         title = stringResource(MR.strings.action_bookmark),

@@ -67,7 +67,7 @@ fun EntryProviderScope<NavKey>.appEntries() {
 
     entry<BrowseSourceRoute> { route ->
         LocalAssistContentManager.current.Provide(route) {
-            BrowseSourceScreen(route.sourceId, route.searchQuery)
+            BrowseSourceScreen(route.sourceId, route.searchQuery, route.shelf)
         }
     }
     entry<MigrateSeriesRoute> { route ->

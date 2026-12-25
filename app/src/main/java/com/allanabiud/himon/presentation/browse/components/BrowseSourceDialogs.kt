@@ -6,13 +6,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.i18n.MR
+import com.allanabiud.himon.presentation.core.i18n.pluralStringResource
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 
 @Composable
 fun RemoveSeriesDialog(
     onDismissRequest: () -> Unit,
     onConfirm: () -> Unit,
-    seriesToRemove: Series,
+    seriesToRemove: List<Series>,
 ) {
     AlertDialog(
         onDismissRequest = onDismissRequest,
@@ -35,7 +36,11 @@ fun RemoveSeriesDialog(
             Text(text = stringResource(MR.strings.are_you_sure))
         },
         text = {
-            Text(text = stringResource(MR.strings.remove_series, seriesToRemove.title))
+            val count = seriesToRemove.size
+            Text(
+                text = seriesToRemove.singleOrNull()?.let { stringResource(MR.strings.remove_series, it.title) }
+                    ?: pluralStringResource(MR.plurals.remove_several_series, count, count),
+            )
         },
     )
 }

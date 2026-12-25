@@ -24,6 +24,7 @@ import com.allanabiud.himon.icons.materialsymbols.MaterialSymbols
 import com.allanabiud.himon.icons.materialsymbols.rounded.CollectionsBookmark
 import com.allanabiud.himon.icons.materialsymbols.rounded.FilterList
 import com.allanabiud.himon.icons.materialsymbols.rounded.GridView
+import com.allanabiud.himon.local.LocalSource
 import com.allanabiud.himon.presentation.components.DisplayModeItems
 import com.allanabiud.himon.presentation.components.TabbedDialog
 import com.allanabiud.himon.presentation.components.TabbedDialogPage
@@ -41,6 +42,7 @@ import com.allanabiud.himon.presentation.core.components.groupedRow
 import com.allanabiud.himon.presentation.core.components.material.Button
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.core.util.collectAsState
+import com.allanabiud.himon.presentation.library.components.ContinueReadingStyleItem
 import com.allanabiud.himon.source.model.Filter
 
 /**
@@ -51,6 +53,8 @@ fun SourceSettingsDialog(
     viewModel: BrowseSourceViewModel,
     filters: List<Filter>,
     onDismissRequest: () -> Unit,
+    isHome: Boolean = false,
+    listsSeries: Boolean = true,
 ) {
     val filterTab = IconTab(stringResource(MR.strings.action_filter), MaterialSymbols.Rounded.FilterList)
     val displayTab = IconTab(stringResource(MR.strings.action_display), MaterialSymbols.Rounded.GridView)
@@ -70,17 +74,37 @@ fun SourceSettingsDialog(
                 },
             )
         } else {
-            DisplayPage(viewModel)
+            DisplayPage(viewModel, isHome, listsSeries)
         }
     }
 }
 
 @Composable
-private fun DisplayPage(viewModel: BrowseSourceViewModel) {
+private fun DisplayPage(viewModel: BrowseSourceViewModel, isHome: Boolean, listsSeries: Boolean) {
     val columnsPreference = columnsPreference(viewModel.portraitColumns, viewModel.landscapeColumns)
     val columns by columnsPreference.collectAsState()
 
     TabbedDialogPage {
+        if (isHome) {
+            val style by viewModel.continueReadingStyle.collectAsState()
+            ContinueReadingStyleItem(style = style, onStyleChange = viewModel.continueReadingStyle::set)
+        }
+        if (!listsSeries) return@TabbedDialogPage
+        if (viewModel.state.value.source is LocalSource) {
+            val order by viewModel.localOrder.collectAsState()
+            SettingsGroup(
+                title = stringResource(MR.strings.local_filter_order_by),
+                modifier = Modifier.padding(bottom = GroupedRows.GroupGap),
+            ) {
+                listOf(false to MR.strings.title, true to MR.strings.date).forEach { (byDate, name) ->
+                    SortItem(
+                        label = stringResource(name),
+                        sortDescending = order.isDescending.takeIf { order.byDate == byDate },
+                        onClick = { viewModel.localOrder.set(order.choose(byDate)) },
+                    )
+                }
+            }
+        }
         DisplayModeItems(
             displayMode = viewModel.displayMode,
             onDisplayModeChange = { viewModel.displayMode = it },

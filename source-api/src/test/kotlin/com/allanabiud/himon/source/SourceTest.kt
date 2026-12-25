@@ -5,6 +5,8 @@ import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
 import com.allanabiud.himon.source.model.SeriesPage
 import com.allanabiud.himon.source.model.SeriesUpdate
+import com.allanabiud.himon.source.model.Shelf
+import com.allanabiud.himon.source.model.SourceHome
 import com.allanabiud.himon.source.model.SourceIssue
 import com.allanabiud.himon.source.model.SourceSeries
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -29,8 +31,9 @@ class SourceTest {
         override val name = "Minimal"
         override val client = OkHttpClient()
         override val listings = listOf(Listing("all", "All"))
+        override suspend fun getHome() = SourceHome(everything = Shelf(listings.first(), count = 0))
         override suspend fun browse(listing: Listing, page: Int) = SeriesPage(emptyList(), hasNextPage = false)
-        override suspend fun search(query: String, filters: List<Filter>, page: Int) =
+        override suspend fun search(query: String, filters: List<Filter>, page: Int, within: Listing?) =
             SeriesPage(emptyList(), hasNextPage = false)
         override suspend fun getSeries(series: SourceSeries, known: List<SourceIssue>) = SeriesUpdate(series, known)
         override suspend fun getPages(issue: SourceIssue) = emptyList<Page>()

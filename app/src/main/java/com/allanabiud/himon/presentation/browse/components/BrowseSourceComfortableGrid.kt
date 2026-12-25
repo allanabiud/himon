@@ -22,6 +22,7 @@ fun BrowseSourceComfortableGrid(
     seriesList: LazyPagingItems<StateFlow<Series>>,
     columns: GridCells,
     contentPadding: PaddingValues,
+    selection: Set<Long>,
     onSeriesClick: (Series) -> Unit,
     onSeriesLongClick: (Series) -> Unit,
 ) {
@@ -41,6 +42,7 @@ fun BrowseSourceComfortableGrid(
             val series by seriesList[index]?.collectAsState() ?: return@items
             BrowseSourceComfortableGridItem(
                 series = series,
+                isSelected = series.id in selection,
                 onClick = { onSeriesClick(series) },
                 onLongClick = { onSeriesLongClick(series) },
             )
@@ -55,8 +57,9 @@ fun BrowseSourceComfortableGrid(
 }
 
 @Composable
-private fun BrowseSourceComfortableGridItem(
+internal fun BrowseSourceComfortableGridItem(
     series: Series,
+    isSelected: Boolean = false,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
@@ -73,6 +76,7 @@ private fun BrowseSourceComfortableGridItem(
         coverBadgeStart = {
             InLibraryBadge(enabled = series.favorite)
         },
+        isSelected = isSelected,
         onLongClick = onLongClick,
         onClick = onClick,
     )

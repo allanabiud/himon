@@ -5,6 +5,7 @@ import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
 import com.allanabiud.himon.source.model.SeriesPage
 import com.allanabiud.himon.source.model.SeriesUpdate
+import com.allanabiud.himon.source.model.SourceHome
 import com.allanabiud.himon.source.model.SourceIssue
 import com.allanabiud.himon.source.model.SourceSeries
 import okhttp3.OkHttpClient
@@ -41,8 +42,10 @@ abstract class Source {
      */
     abstract val client: OkHttpClient
 
-    /** The ways to browse the source. It opens on the first. */
+    /** The ways to browse the source, starting with everything it has. */
     abstract val listings: List<Listing>
+
+    abstract suspend fun getHome(): SourceHome
 
     /**
      * @param page starts from 1.
@@ -53,8 +56,15 @@ abstract class Source {
      * @param query empty if the user only set filters.
      * @param filters the result of [getFilters], with the user's choices.
      * @param page starts from 1.
+     * @param within what the user is looking at, if it's a listing. Only a library or a folder in it has to limit the
+     * search.
      */
-    abstract suspend fun search(query: String, filters: List<Filter>, page: Int): SeriesPage
+    abstract suspend fun search(
+        query: String,
+        filters: List<Filter>,
+        page: Int,
+        within: Listing? = null,
+    ): SeriesPage
 
     open suspend fun getFilters(): List<Filter> = emptyList()
 

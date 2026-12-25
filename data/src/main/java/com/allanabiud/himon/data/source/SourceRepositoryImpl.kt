@@ -72,9 +72,14 @@ class SourceRepositoryImpl(
             }
     }
 
-    override fun search(sourceId: Long, query: String, filters: List<Filter>): SourcePagingSource {
+    override fun search(
+        sourceId: Long,
+        query: String,
+        filters: List<Filter>,
+        within: Listing?,
+    ): SourcePagingSource {
         return RemotePagingSource({ sourceManager.getOrStub(sourceId) }, networkToLocalSeries) { source, page ->
-            source.search(query, filters, page)
+            source.search(query, filters, page, within)
         }
     }
 

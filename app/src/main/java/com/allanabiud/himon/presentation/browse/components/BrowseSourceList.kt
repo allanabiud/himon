@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 fun BrowseSourceList(
     seriesList: LazyPagingItems<StateFlow<Series>>,
     contentPadding: PaddingValues,
+    selection: Set<Long>,
     onSeriesClick: (Series) -> Unit,
     onSeriesLongClick: (Series) -> Unit,
 ) {
@@ -37,6 +38,7 @@ fun BrowseSourceList(
                 index = index,
                 count = seriesList.itemCount,
                 series = series,
+                isSelected = series.id in selection,
                 onClick = { onSeriesClick(series) },
                 onLongClick = { onSeriesLongClick(series) },
             )
@@ -55,6 +57,7 @@ private fun BrowseSourceListItem(
     index: Int,
     count: Int,
     series: Series,
+    isSelected: Boolean = false,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
@@ -73,6 +76,7 @@ private fun BrowseSourceListItem(
         badge = {
             InLibraryBadge(enabled = series.favorite)
         },
+        isSelected = isSelected,
         onLongClick = onLongClick,
         onClick = onClick,
     )
