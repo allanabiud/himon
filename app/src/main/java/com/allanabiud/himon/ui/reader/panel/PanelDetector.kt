@@ -31,6 +31,18 @@ class PanelDetector(private val context: Context, private val getFolder: () -> F
     private val pixels = IntArray(SIZE * SIZE)
     private val values = FloatArray(SIZE * SIZE * 3)
 
+    /** Loads the models ahead, as they may take longer to load than to search a page. */
+    suspend fun load() = withContext(Dispatchers.Default) {
+        mutex.withLock {
+            val start = TimeSource.Monotonic.markNow()
+            listOf(model::load, borderlessDetector::load, textDetector::load).forEach { load ->
+                ensureActive()
+                load()
+            }
+            logcat { "Loaded the models in ${start.elapsedNow()}" }
+        }
+    }
+
     /**
      * Finds the panels and text of the page [image].
      */

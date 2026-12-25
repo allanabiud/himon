@@ -19,10 +19,15 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ### Improved
 - Follow the order of panels better in guided reading where they overlap, and find small ones with a caption
+- Find the panels of earlier pages ahead as well when going back in guided reading
+- Load the models of guided reading ahead, so the first page takes less time
+- Show the whole page before and after its panels in guided reading, unless changed in the settings
+- Make it easier to see that guided reading is finding panels
 - Number the names of added local folders
 
 ### Fixed
 - Fix the progress bar missing in Continue reading for some comics
+- Fix guided reading not showing that it's finding panels after jumping to another page
 - Fix a single issue in Continue reading never showing as a cover
 
 ## [v0.4.0] - Unreleased

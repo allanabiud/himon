@@ -6,12 +6,19 @@ import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import androidx.annotation.IntRange
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.unit.dp
 import androidx.core.view.isVisible
 import com.allanabiud.himon.presentation.core.components.CombinedCircularProgressIndicator
 import com.allanabiud.himon.presentation.theme.HimonTheme
@@ -35,10 +42,23 @@ class ReaderProgressIndicator @JvmOverloads constructor(
 
     private var progress by mutableFloatStateOf(0f)
 
+    /** Whether it's shown over a page, where it needs a background to stand out. */
+    var isOverPage by mutableStateOf(false)
+
     @Composable
     override fun Content() {
         HimonTheme {
-            CombinedCircularProgressIndicator(progress = { progress })
+            if (isOverPage) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    shadowElevation = 6.dp,
+                ) {
+                    CombinedCircularProgressIndicator(progress = { progress }, modifier = Modifier.padding(12.dp))
+                }
+            } else {
+                CombinedCircularProgressIndicator(progress = { progress })
+            }
         }
     }
 

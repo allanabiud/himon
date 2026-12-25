@@ -11,7 +11,8 @@ import java.nio.FloatBuffer
 import java.nio.channels.FileChannel
 
 /**
- * A model that takes a picture of [width] and [height] and runs on the device. Its file is loaded when it's first used.
+ * A model that takes a picture of [width] and [height] and runs on the device. Its file is loaded with [load] or when
+ * it's first used.
  */
 internal class OnnxModel(
     private val getFile: () -> File,
@@ -29,7 +30,7 @@ internal class OnnxModel(
         input.rewind()
         input.put(values)
         input.rewind()
-        val session = session ?: load().also { session = it }
+        val session = load()
         val shape = longArrayOf(1, 3, height.toLong(), width.toLong())
         return OnnxTensor.createTensor(OrtEnvironment.getEnvironment(), input, shape).use { tensor ->
             session.run(mapOf(session.inputNames.single() to tensor)).use { result ->
@@ -43,7 +44,9 @@ internal class OnnxModel(
         session = null
     }
 
-    private fun load(): OrtSession {
+    fun load(): OrtSession = session ?: createSession().also { session = it }
+
+    private fun createSession(): OrtSession {
         val model = FileInputStream(getFile()).use {
             it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.channel.size())
         }

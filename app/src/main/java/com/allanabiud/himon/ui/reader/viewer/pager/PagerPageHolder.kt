@@ -70,6 +70,7 @@ class PagerPageHolder(
             field = value
             if (value) {
                 initProgressIndicator()
+                progressIndicator?.isOverPage = true
                 progressIndicator?.show()
             } else if (pages.all { it.status == Page.State.Ready }) {
                 progressIndicator?.hide()
@@ -140,7 +141,10 @@ class PagerPageHolder(
 
     private fun initProgressIndicator() {
         if (progressIndicator == null) {
-            progressIndicator = ReaderProgressIndicator(context)
+            progressIndicator = ReaderProgressIndicator(context).apply {
+                // The page's image is added later, which would cover it
+                translationZ = 1f
+            }
             addView(progressIndicator)
         }
     }

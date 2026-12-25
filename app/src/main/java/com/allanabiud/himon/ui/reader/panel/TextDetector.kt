@@ -28,6 +28,10 @@ class TextDetector(getFile: () -> File) : AutoCloseable {
             detect(page, Rect(middle, 0, page.width, page.height))
     }
 
+    fun load() {
+        model.load()
+    }
+
     override fun close() = model.close()
 
     private fun detect(page: Bitmap, part: Rect): List<TextLine> {

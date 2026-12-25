@@ -34,7 +34,8 @@ import java.util.WeakHashMap
 
 /**
  * Reads the pages of a [viewer] panel by panel while its setting is on, except for a page that was double tapped to
- * show it whole. The panels of the page being read and the next ones are found ahead, so they are usually known by then.
+ * show it whole. The panels of the page being read and the ones around it are found ahead, so they are usually known by
+ * then.
  */
 class GuidedReading(
     private val viewer: PagerViewer,
@@ -50,6 +51,7 @@ class GuidedReading(
     }
     private val panels = WeakHashMap<ReaderPage, Deferred<GuidedPage>>()
     private var lookAheadJob: Job? = null
+    private var isMovingForward = true
 
     var isActive = settings.isEnabled
         private set
@@ -77,6 +79,7 @@ class GuidedReading(
         get() = isActive && page === viewer.currentPage && (steps?.size ?: 0) > 1
 
     init {
+        scope.launch { loadModelsAhead() }
         settingsFlow.collectChanges(scope) { old, new ->
             if (old == null) return@collectChanges
             when {
@@ -107,6 +110,7 @@ class GuidedReading(
         val isPageBefore = !forward &&
             (previous == null || previous.issue != page.issue || previous.number - page.number <= 1)
         this.page = page
+        isMovingForward = forward
         if (!settings.isEnabled) return
         lookAhead(page)
         if (previous !== page) isActive = true
@@ -189,6 +193,19 @@ class GuidedReading(
         CoroutineScope(Dispatchers.Default).launch { detector.close() }
     }
 
+    /** Loads the models right away, or when opening the menu, which is where guided reading is turned on. */
+    private suspend fun loadModelsAhead() {
+        if (!settings.isEnabled) viewer.activity.viewModel.state.first { it.menuVisible }
+        if (viewer.activity.panelModels.folder.value == null) return
+        try {
+            detector.load()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.ERROR, e) { "Failed to load the models" }
+        }
+    }
+
     private fun showWholePage() {
         isActive = false
         viewer.activity.viewModel.guidedStep = null
@@ -250,11 +267,11 @@ class GuidedReading(
     }
 
     /**
-     * Finds the panels of [page] and the ones after it, one at a time so the page being read never waits for many.
+     * Finds the panels of [page] and the ones around it, one at a time so the page being read never waits for many.
      */
     private fun lookAhead(page: ReaderPage) {
         lookAheadJob?.cancel()
-        val pagesAhead = page.issue.pages.orEmpty().drop(page.index + 1).take(PAGES_AHEAD)
+        val pagesAhead = page.issue.pages.orEmpty().pagesToLookAhead(page.index, isMovingForward)
         // Pages passed on the way here would be searched before this one
         panels.filter { (other, found) -> !found.isCompleted && other !== page && other !in pagesAhead }
             .forEach { (other, found) ->
@@ -304,6 +321,16 @@ class GuidedReading(
         val pageCount = page.issue.pages.orEmpty().size
         return if (found.isBeforeStory(page.index, pageCount)) GuidedPage.Unknown else found
     }
+}
+
+/**
+ * The pages to read next from the one at [index], closest first. That includes one the other way, for turning around.
+ * It comes before the pages further away, as those may take long to load.
+ */
+internal fun <T> List<T>.pagesToLookAhead(index: Int, forward: Boolean): List<T> {
+    val direction = if (forward) 1 else -1
+    val ahead = (1..PAGES_AHEAD).map { index + it * direction }
+    return (ahead.take(1) + (index - direction) + ahead.drop(1)).mapNotNull(::getOrNull)
 }
 
 private const val PAGES_AHEAD = 3

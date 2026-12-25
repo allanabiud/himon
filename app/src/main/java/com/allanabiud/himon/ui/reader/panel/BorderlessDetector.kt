@@ -32,6 +32,10 @@ class BorderlessDetector(getFile: () -> File) : AutoCloseable {
         )
     }
 
+    fun load() {
+        model.load()
+    }
+
     override fun close() = model.close()
 
     /** Fits [page] into the model's square input and returns the area it takes there. */

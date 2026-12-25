@@ -151,9 +151,9 @@ class ReaderPreferences(
 
     val guidedPanelAfterText: Preference<Boolean> = preferenceStore.getBoolean("guided_panel_after_text", true)
 
-    val guidedWholePageFirst: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_first", false)
+    val guidedWholePageFirst: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_first", true)
 
-    val guidedWholePageAfter: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_after", false)
+    val guidedWholePageAfter: Preference<Boolean> = preferenceStore.getBoolean("guided_whole_page_after", true)
 
     // endregion
 
