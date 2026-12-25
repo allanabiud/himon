@@ -50,7 +50,6 @@
     <string name="pref_category_downloads">Preuzimanja</string>
     <string name="pref_category_reader">Čitač</string>
     <string name="pref_category_library">Biblioteka</string>
-    <string name="pref_category_general">Opće</string>
     <string name="app_not_available">Aplikacija nije dostupna</string>
     <string name="loading">Učitavanje …</string>
     <string name="action_webview_refresh">Osvježi</string>
@@ -92,7 +91,6 @@
     <string name="action_pin">Prikvači</string>
     <string name="action_display_download_badge">Preuzeta poglavlja</string>
     <string name="action_display_list">Popis</string>
-    <string name="action_display_grid">Kompaktno</string>
     <string name="action_display">Prikaz</string>
     <string name="action_display_mode">Modus prikaza</string>
     <string name="action_open_in_web_view">Otvori u WebView</string>
@@ -150,7 +148,6 @@
     <string name="pref_remove_after_read">Automatski izbriši nakon čitanja</string>
     <string name="pref_remove_after_marked_as_read">Nakon ručnog označivanja kao pročitano</string>
     <string name="pref_webtoon_side_padding">Odmak od ruba</string>
-    <string name="pref_category_reading">Čitanje</string>
     <string name="pref_always_show_issue_transition">Uvijek prikaži prijelaze između poglavlja</string>
     <string name="color_filter_a_value">Alpha</string>
     <string name="color_filter_b_value">Plava</string>
@@ -175,13 +172,11 @@
     <string name="scale_type_stretch">Rastegni</string>
     <string name="scale_type_fit_screen">Prilagodi ekranu</string>
     <string name="pref_image_scale_type">Vrsta skaliranja</string>
-    <string name="pager_viewer">Stranice</string>
     <string name="vertical_plus_viewer">Kontinuirano listanje s razmacima</string>
     <string name="webtoon_viewer">Kontinuirano listanje</string>
     <string name="vertical_viewer">Stranica (okomito)</string>
     <string name="right_to_left_viewer">Stranica (s desna na lijevo)</string>
     <string name="left_to_right_viewer">Stranica (s lijeva na desno)</string>
-    <string name="pref_viewer_type">Standardni modus čitanja</string>
     <string name="black_background">Crna</string>
     <string name="gray_background">Siva</string>
     <string name="white_background">Bijela</string>
@@ -193,7 +188,6 @@
     <string name="filter_mode_overlay">Prekrij</string>
     <string name="pref_color_filter_mode">Modus stapanja filtra boja</string>
     <string name="pref_custom_color_filter">Prilagođeni filtar boja</string>
-    <string name="pref_custom_brightness">Prilagođena svjetlina</string>
     <string name="pref_crop_borders">Odreži rubove</string>
     <string name="pref_show_page_number">Prikaži broj stranice</string>
     <string name="pref_double_tap_anim_speed">Brzina animacije dvostrukim dodirom</string>
@@ -203,7 +197,6 @@
     <string name="pref_read_with_long_tap">Prikaži radnje pri dugom dodiru</string>
     <string name="pref_read_with_volume_keys_inverted">Preokreni tipke za glasnoću</string>
     <string name="pref_read_with_volume_keys">Tipke za glasnoću</string>
-    <string name="pref_reader_navigation">Navigacija</string>
     <string name="pref_skip_filtered_issues">Preskoči filtrirana poglavlja</string>
     <string name="pref_skip_read_issues">Preskoči pročitana poglavlja</string>
     <string name="update_check_notification_update_available">Dostupna je nova verzija!</string>
@@ -229,15 +222,12 @@
     <string name="transition_next">Sljedeće:</string>
     <string name="transition_current">Trenutačno:</string>
     <string name="transition_finished">Završeno:</string>
-    <string name="viewer">Modus čitanja</string>
-    <string name="pref_category_for_this_series">Za ovu seriju</string>
     <string name="confirm_set_image_as_cover">Ovu sliku koristiti kao naslovnicu?</string>
     <string name="decode_image_error">Nije bilo moguće učitati sliku</string>
     <string name="no_next_issue">Sljedeće poglavlje nije pronađeno</string>
     <string name="issue_progress">Stranica: %1$d</string>
     <string name="cover_updated">Naslovnica aktualizirana</string>
     <string name="set_as_cover">Postavi kao naslovnicu</string>
-    <string name="custom_filter">Prilagođeni filtar</string>
     <string name="picture_saved">Slika spremljena</string>
     <string name="dialog_with_checkbox_reset">Obnovi sva poglavlja za ovaj unos</string>
     <string name="dialog_with_checkbox_remove_description">Ovo će ukloniti datum čitanja ovog poglavlja. Je li to stvarno želiš?</string>
@@ -329,7 +319,6 @@
     <string name="pref_show_reading_mode_summary">Nakratko prikaži trenutačni modus kad se čitač otvori</string>
     <string name="pref_show_reading_mode">Prikaži modus čitanja</string>
     <string name="action_display_show_tabs">Prikaži kartice kategorija</string>
-    <string name="action_display_comfortable_grid">Mreža</string>
     <string name="action_start">Pokreni</string>
     <string name="action_disable">Deaktiviraj</string>
     <string name="loader_not_implemented_error">Izvor nije pronađen</string>
@@ -343,7 +332,6 @@
     <string name="whats_new">Što je novo</string>
     <string name="download_insufficient_space">Neuspjelo preuzimanje poglavlja zbog nedovoljne memorije</string>
     <string name="action_global_search_query">Traži „%1$s” globalno</string>
-    <string name="pref_category_reading_mode">Modus čitanja</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Datum dodavanja</string>
     <string name="channel_complete">Gotovo</string>
@@ -385,7 +373,6 @@
     <string name="backup_restore_content_full">Možda ćeš morati instalirati sva nedostajuća proširenja i naknadno se prijaviti na usluge praćenja za njihovo korištenje.</string>
     <string name="pref_dual_page_invert_summary">Ako se položaj rastavljenih širokih stranica ne podudara sa smjerom čitanja</string>
     <string name="pref_dual_page_invert">Obrni položaj rastavljene stranice</string>
-    <string name="pref_dual_page_split">Rastavi široke stranice</string>
     <string name="pref_show_navigation_mode_summary">Kratko prikaži kada je čitač otvoren</string>
     <string name="nav_zone_right">Desno</string>
     <string name="nav_zone_left">Lijevo</string>
@@ -411,7 +398,6 @@
     <string name="automatic_background">Automatski</string>
     <string name="pref_create_folder_per_series_summary">Stvara mape na osnovi naslova unosa</string>
     <string name="pref_create_folder_per_series">Spremi stranice u zasebne mape</string>
-    <string name="pref_reader_actions">Radnje</string>
     <string name="cancel_all_for_series">Prekini sve za ovu seriju</string>
     <string name="issue_not_found">Poglavlje nije pronađeno</string>
     <string name="unread">Nepročitano</string>
@@ -426,7 +412,6 @@
     <string name="local_invalid_format">Nevažeći format poglavlja</string>
     <string name="tracking_guide">Vodič za praćenje</string>
     <string name="off">Isključeno</string>
-    <string name="on">Uključeno</string>
     <string name="categorized_display_settings">Postavke kategorija za sortiranje</string>
     <string name="restrictions">Ograničenja: %s</string>
     <string name="action_start_downloading_now">Pokreni preuzimanje sada</string>
@@ -484,8 +469,6 @@
     <string name="library_errors_help">Za pomoć o tome kako popraviti greške aktualiziranja biblioteke, pogledaj %1$s</string>
     <string name="save_issue_as_cbz">Spremi kao CBZ arhivu</string>
     <string name="action_show_series">Prikaži unos</string>
-    <string name="action_display_cover_only_grid">Samo naslovnice</string>
-    <string name="pref_navigate_pan">Panoramski prikaz širokih slika</string>
     <string name="pref_landscape_zoom">Automatski zumiraj u široke slike</string>
     <string name="pref_update_only_started">Preskoči nepokrenute unose</string>
     <string name="skipped_reason_completed">Preskočeno, jer je serija kompletna</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Kopiraj u međuspremnik</string>
     <string name="action_update_category">Aktualiziraj katogoriju</string>
     <string name="overlay_header">Oznake</string>
-    <string name="pref_page_rotate">Prilagodi prikaz širokih stranica okretanjem</string>
     <string name="pref_page_rotate_invert">Preokreni položaj širokih stranica</string>
     <string name="pref_debug_info">Informacije o otklanjanju grešaka</string>
     <string name="pref_issue_swipe_start">Poglavlje pri povlačenju ulijevo</string>
@@ -613,8 +595,6 @@
     <string name="last_auto_backup_info">Zadnja automatska sigurnosna kopija: %s</string>
     <string name="pref_flash_page">Zabljesni prilikom listanja</string>
     <string name="action_create">Stvori</string>
-    <string name="action_apply">Primijeni</string>
-    <string name="action_revert_to_default">Obnovi standardne vrijednosti</string>
     <string name="no_scanlators_found">Nije pronađen nijedan amaterski prevoditelj</string>
     <string name="scanlator">Amaterski prevoditelj</string>
     <string name="pref_storage_usage">Korištenje spremišta</string>

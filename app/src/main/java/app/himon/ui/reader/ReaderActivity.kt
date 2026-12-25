@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
@@ -21,10 +22,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -42,6 +45,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -77,16 +82,20 @@ import app.himon.i18n.MR
 import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.reader.DisplayRefreshHost
-import app.himon.presentation.reader.OrientationSelectDialog
 import app.himon.presentation.reader.ReaderContentOverlay
 import app.himon.presentation.reader.ReaderNavigationOverlay
 import app.himon.presentation.reader.ReaderNavigationOverlayState
 import app.himon.presentation.reader.ReaderPageActionsDialog
+import app.himon.presentation.reader.ReaderPageFrame
 import app.himon.presentation.reader.ReaderPageIndicator
-import app.himon.presentation.reader.ReadingModeSelectDialog
 import app.himon.presentation.reader.appbars.ReaderAppBars
+import app.himon.presentation.reader.appbars.ReaderBottomBar
+import app.himon.presentation.reader.appbars.ReaderTopBar
+import app.himon.presentation.reader.components.IssueNavigator
 import app.himon.presentation.reader.components.IssueNavigatorType
-import app.himon.presentation.reader.settings.ReaderSettingsDialog
+import app.himon.presentation.reader.components.ReaderFilmstrip
+import app.himon.presentation.reader.settings.ReaderOptionsCard
+import app.himon.presentation.reader.settings.ReaderOptionsTab
 import app.himon.ui.base.activity.BaseActivity
 import app.himon.ui.main.MainActivity
 import app.himon.ui.reader.ReaderViewModel.SetAsCoverResult.AddToLibraryFirst
@@ -111,6 +120,8 @@ import app.himon.util.system.toast
 import app.himon.util.view.setComposeContent
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -120,6 +131,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import logcat.LogPriority
+
+/** How long a page takes to turn at most. */
+private const val PAGE_TURN_MILLIS = 400L
 
 class ReaderActivity : BaseActivity() {
 
@@ -145,7 +159,7 @@ class ReaderActivity : BaseActivity() {
     }
     private var assistUrl: String? = null
 
-    private var menuToggleToast: Toast? = null
+    private var keepMenuJob: Job? = null
     private var readingModeToast: Toast? = null
     private val displayRefreshHost by lazy { DisplayRefreshHost(readerPreferences) }
     private val navigationOverlayState = ReaderNavigationOverlayState()
@@ -231,10 +245,16 @@ class ReaderActivity : BaseActivity() {
                     }
                     .then(if (general.keepScreenOn) Modifier.keepScreenOn() else Modifier),
             ) {
-                ReaderViewer()
+                val showFilmstrip by readerPreferences.showFilmstrip.collectAsState()
+                var freeArea by remember { mutableStateOf(Rect.Zero) }
+                ReaderViewer(
+                    freeArea = freeArea.takeIf { state.menuVisible && (state.optionsVisible || showFilmstrip) },
+                )
 
                 if (isLoadingViewer) {
                     LoadingScreen()
+                    // The bars stay while another viewer takes over
+                    if (state.viewerIssues != null) AppBars(state = state, onFreeAreaChange = { freeArea = it })
                     return@Box
                 }
 
@@ -260,7 +280,7 @@ class ReaderActivity : BaseActivity() {
 
                 ReaderNavigationOverlay(state = navigationOverlayState)
 
-                AppBars(state = state)
+                AppBars(state = state, onFreeAreaChange = { freeArea = it })
             }
 
             if (state.isLoadingAdjacentIssue) {
@@ -281,36 +301,6 @@ class ReaderActivity : BaseActivity() {
 
             val onDismissRequest = viewModel::closeDialog
             when (state.dialog) {
-                is ReaderViewModel.Dialog.Settings -> {
-                    ReaderSettingsDialog(
-                        onDismissRequest = onDismissRequest,
-                        onShowMenus = { setMenuVisibility(true) },
-                        onHideMenus = { setMenuVisibility(false) },
-                        viewModel = settingsViewModel,
-                    )
-                }
-                is ReaderViewModel.Dialog.ReadingModeSelect -> {
-                    ReadingModeSelectDialog(
-                        onDismissRequest = onDismissRequest,
-                        viewModel = settingsViewModel,
-                        onChange = { stringRes ->
-                            menuToggleToast?.cancel()
-                            if (!readerPreferences.showReadingMode.get()) {
-                                menuToggleToast = toast(stringRes)
-                            }
-                        },
-                    )
-                }
-                is ReaderViewModel.Dialog.OrientationModeSelect -> {
-                    OrientationSelectDialog(
-                        onDismissRequest = onDismissRequest,
-                        viewModel = settingsViewModel,
-                        onChange = { stringRes ->
-                            menuToggleToast?.cancel()
-                            menuToggleToast = toast(stringRes)
-                        },
-                    )
-                }
                 is ReaderViewModel.Dialog.PageActions -> {
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
@@ -398,7 +388,6 @@ class ReaderActivity : BaseActivity() {
     override fun onDestroy() {
         super.onDestroy()
         viewer?.destroy()
-        menuToggleToast?.cancel()
         readingModeToast?.cancel()
     }
 
@@ -453,7 +442,7 @@ class ReaderActivity : BaseActivity() {
     }
 
     @Composable
-    private fun ReaderViewer() {
+    private fun ReaderViewer(freeArea: Rect?) {
         val viewer by viewerFlow.collectAsState()
         val general by settingsViewModel.general.collectAsState()
         val insets = when {
@@ -468,11 +457,19 @@ class ReaderActivity : BaseActivity() {
         // Each viewer filters its page images alone: transition, loading and error pages keep their colours.
         CompositionLocalProvider(LocalPageColorFilter provides colorFilter) {
             key(viewer) {
-                viewer?.Content(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .windowInsetsPadding(insets),
-                )
+                viewer?.let { viewer ->
+                    ReaderPageFrame(
+                        freeArea = freeArea.takeIf { viewer.shownArea != null },
+                        shownArea = { viewer.shownArea ?: Rect(Offset.Zero, Size(1f, 1f)) },
+                        onTap = ::onViewerTap,
+                        onSwipe = ::onFramedPageSwipe,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .windowInsetsPadding(insets),
+                    ) {
+                        viewer.Content(modifier = Modifier.fillMaxSize())
+                    }
+                }
             }
         }
     }
@@ -531,6 +528,10 @@ class ReaderActivity : BaseActivity() {
      * Called from the viewer when it's tapped at [pos], given as a fraction of its size.
      */
     fun onViewerTap(pos: Offset) {
+        if (viewModel.state.value.optionsVisible) {
+            viewModel.showOptions(false)
+            return
+        }
         val action = settingsViewModel.navigation.value?.getAction(pos) ?: Action.MENU
         when (action) {
             Action.MENU -> toggleMenu()
@@ -539,78 +540,139 @@ class ReaderActivity : BaseActivity() {
         }
     }
 
+    /**
+     * Turns the page swiped by [distance] while menus make it smaller.
+     */
+    private fun onFramedPageSwipe(distance: Offset) {
+        val navigation = settingsViewModel.navigation.value ?: return
+        val action = if (settingsViewModel.readingMode.value.direction == ReadingMode.Direction.Vertical) {
+            if (distance.y < 0) Action.FORWARD else Action.BACKWARD
+        } else {
+            navigation.actionOf(if (distance.x < 0) NavigationRegion.RIGHT else NavigationRegion.LEFT)
+        }
+        keepingMenu { if (action == Action.FORWARD) viewer?.moveForward() else viewer?.moveBackward() }
+    }
+
+    /**
+     * Runs [action] without the pages it turns hiding the menu.
+     */
+    private fun keepingMenu(action: () -> Unit) {
+        isScrollingThroughPages = true
+        action()
+        keepMenuJob?.cancel()
+        keepMenuJob = lifecycleScope.launch {
+            delay(PAGE_TURN_MILLIS)
+            isScrollingThroughPages = false
+        }
+    }
+
     @Composable
-    fun AppBars(state: ReaderViewModel.State) {
+    private fun AppBars(state: ReaderViewModel.State, onFreeAreaChange: (Rect) -> Unit) {
         val hasUrl = state.source?.isOnline() == true
-        val readingMode = ReadingMode.fromPreference(viewModel.getSeriesReadingMode())
-
-        val cropBorderPaged by readerPreferences.cropBorders.collectAsState()
-        val cropBorderWebtoon by readerPreferences.cropBordersWebtoon.collectAsState()
-        val isPagerType = ReadingMode.isPagerType(viewModel.getSeriesReadingMode())
-        val cropEnabled = if (isPagerType) cropBorderPaged else cropBorderWebtoon
-
-        val verticalNavigatorModes by readerPreferences.verticalNavigator.collectAsState()
-        val verticalNavigator = verticalNavigatorModes.contains(readingMode)
-        val verticalNavigatorOnLeft by readerPreferences.verticalNavigatorOnLeft.collectAsState()
+        val readingMode by settingsViewModel.readingMode.collectAsState()
+        val readerMode by settingsViewModel.readerMode.collectAsState()
+        val pagedReadingMode by settingsViewModel.pagedReadingMode.collectAsState()
+        val showFilmstrip by readerPreferences.showFilmstrip.collectAsState()
+        val sliderPreference = remember(readingMode) { readerPreferences.pageSliderPosition(readingMode) }
+        val sliderPosition by sliderPreference.collectAsState()
         val verticalNavigatorHeight by readerPreferences.verticalNavigatorHeight.collectAsState()
+        val optionsPagerState = rememberPagerState { ReaderOptionsTab.entries.size }
+
+        BackHandler(enabled = state.menuVisible && state.optionsVisible) { viewModel.showOptions(false) }
+
+        val navigatorType = when (sliderPosition) {
+            ReaderPreferences.PageSliderPosition.LEFT -> IssueNavigatorType.VERTICAL_LEFT
+            ReaderPreferences.PageSliderPosition.RIGHT -> IssueNavigatorType.VERTICAL_RIGHT
+            ReaderPreferences.PageSliderPosition.BOTTOM -> if (readingMode == ReadingMode.RIGHT_TO_LEFT) {
+                IssueNavigatorType.HORIZONTAL_RTL
+            } else {
+                IssueNavigatorType.HORIZONTAL_LTR
+            }
+        }
 
         ReaderAppBars(
             visible = state.menuVisible,
-
-            seriesTitle = state.series?.title,
-            issueTitle = state.currentIssue?.issue?.name,
-            navigateUp = ::finish,
-            onClickTopAppBar = ::openSeriesScreen,
-            bookmarked = state.bookmarked,
-            onToggleBookmarked = viewModel::toggleIssueBookmark,
-            onOpenInWebView = ::openIssueInWebView.takeIf { hasUrl },
-            onOpenInBrowser = ::openIssueInBrowser.takeIf { hasUrl },
-            onShare = ::shareIssue.takeIf { hasUrl },
-
-            issueNavigatorType = if (!verticalNavigator) {
-                if (readingMode == ReadingMode.RIGHT_TO_LEFT) {
-                    IssueNavigatorType.HORIZONTAL_RTL
-                } else {
-                    IssueNavigatorType.HORIZONTAL_LTR
+            areOptionsShown = state.optionsVisible,
+            navigatorType = navigatorType,
+            onFreeAreaChange = onFreeAreaChange,
+            topBar = {
+                ReaderTopBar(
+                    seriesTitle = state.series?.title,
+                    issueTitle = state.currentIssue?.issue?.name,
+                    navigateUp = ::finish,
+                    onClickTitle = ::openSeriesScreen,
+                    bookmarked = state.bookmarked,
+                    onToggleBookmarked = viewModel::toggleIssueBookmark,
+                    onOpenPageActions = ::openPageActions,
+                    onOpenInWebView = ::openIssueInWebView.takeIf { hasUrl },
+                    onOpenInBrowser = ::openIssueInBrowser.takeIf { hasUrl },
+                    onShare = ::shareIssue.takeIf { hasUrl },
+                )
+            },
+            navigator = { modifier ->
+                IssueNavigator(
+                    type = navigatorType,
+                    onNextIssue = ::loadNextIssue,
+                    enabledNext = state.viewerIssues?.nextIssue != null,
+                    onPreviousIssue = ::loadPreviousIssue,
+                    enabledPrevious = state.viewerIssues?.prevIssue != null,
+                    currentPage = state.currentPage,
+                    totalPages = state.totalPages,
+                    onPageIndexChange = {
+                        isScrollingThroughPages = true
+                        moveToPageIndex(it)
+                    },
+                    onPageIndexChangeFinished = { isScrollingThroughPages = false },
+                    modifier = if (navigatorType.isHorizontal()) {
+                        modifier
+                    } else {
+                        modifier.fillMaxHeight(verticalNavigatorHeight / 100f)
+                    },
+                )
+            },
+            filmstrip = {
+                val pages = state.currentIssue?.pages
+                if (showFilmstrip && !pages.isNullOrEmpty()) {
+                    // Another issue starts at its own page
+                    key(state.currentIssue) {
+                        ReaderFilmstrip(
+                            pages = pages,
+                            currentPage = state.currentPage,
+                            isReversed = readingMode == ReadingMode.RIGHT_TO_LEFT,
+                            onClickPage = { keepingMenu { moveToPageIndex(it) } },
+                        )
+                    }
                 }
-            } else {
-                if (verticalNavigatorOnLeft) {
-                    IssueNavigatorType.VERTICAL_LEFT
-                } else {
-                    IssueNavigatorType.VERTICAL_RIGHT
-                }
             },
-            verticalNavigatorHeight = verticalNavigatorHeight / 100f,
-            onNextIssue = ::loadNextIssue,
-            enabledNext = state.viewerIssues?.nextIssue != null,
-            onPreviousIssue = ::loadPreviousIssue,
-            enabledPrevious = state.viewerIssues?.prevIssue != null,
-            currentPage = state.currentPage,
-            totalPages = state.totalPages,
-            onPageIndexChange = {
-                isScrollingThroughPages = true
-                moveToPageIndex(it)
+            options = { modifier ->
+                ReaderOptionsCard(
+                    viewModel = settingsViewModel,
+                    pagerState = optionsPagerState,
+                    modifier = modifier,
+                )
             },
-            onPageIndexChangeFinished = {
-                isScrollingThroughPages = false
+            bottomBar = { modifier ->
+                ReaderBottomBar(
+                    modes = settingsViewModel.readerModes,
+                    selectedMode = readerMode,
+                    pagedReadingMode = pagedReadingMode,
+                    onSelectMode = settingsViewModel::setReaderMode,
+                    isFilmstripShown = showFilmstrip && !state.optionsVisible,
+                    onToggleFilmstrip = {
+                        readerPreferences.showFilmstrip.set(!showFilmstrip || state.optionsVisible)
+                        viewModel.showOptions(false)
+                    },
+                    areOptionsShown = state.optionsVisible,
+                    onToggleOptions = { viewModel.showOptions(!state.optionsVisible) },
+                    modifier = modifier,
+                )
             },
-
-            readingMode = ReadingMode.fromPreference(
-                viewModel.getSeriesReadingMode(resolveDefault = false),
-            ),
-            onClickReadingMode = viewModel::openReadingModeSelectDialog,
-            orientation = ReaderOrientation.fromPreference(
-                viewModel.getSeriesOrientation(resolveDefault = false),
-            ),
-            onClickOrientation = viewModel::openOrientationModeSelectDialog,
-            cropEnabled = cropEnabled,
-            onClickCropBorder = {
-                val enabled = viewModel.toggleCropBorders()
-                menuToggleToast?.cancel()
-                menuToggleToast = toast(if (enabled) MR.strings.on else MR.strings.off)
-            },
-            onClickSettings = viewModel::openSettingsDialog,
         )
+    }
+
+    private fun openPageActions() {
+        val state = viewModel.state.value
+        state.currentIssue?.pages?.getOrNull(state.currentPage - 1)?.let(viewModel::openPageDialog)
     }
 
     /**
@@ -640,7 +702,8 @@ class ReaderActivity : BaseActivity() {
         prevViewer?.destroy()
         viewerFlow.value = newViewer
 
-        if (readerPreferences.showReadingMode.get()) {
+        // The bars show it too
+        if (readerPreferences.showReadingMode.get() && !viewModel.state.value.menuVisible) {
             showReadingModeToast(viewModel.getSeriesReadingMode())
         }
 
@@ -793,7 +856,9 @@ class ReaderActivity : BaseActivity() {
      * Called from the viewer to hide the menu.
      */
     fun hideMenu() {
-        if (viewModel.state.value.menuVisible) {
+        val state = viewModel.state.value
+        // The page moves as options change
+        if (state.menuVisible && !state.optionsVisible) {
             setMenuVisibility(false)
         }
     }

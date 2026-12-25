@@ -2,9 +2,6 @@ package app.himon.ui.library
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.himon.core.common.preference.Preference
-import app.himon.core.common.preference.TriState
-import app.himon.core.common.preference.getAndSet
 import app.himon.domain.base.BasePreferences
 import app.himon.domain.category.interactor.SetDisplayMode
 import app.himon.domain.category.interactor.SetSortModeForCategory
@@ -27,12 +24,6 @@ class LibrarySettingsViewModel(
     private val setDisplayMode: SetDisplayMode,
     private val setSortModeForCategory: SetSortModeForCategory,
 ) : ViewModel() {
-
-    fun toggleFilter(preference: (LibraryPreferences) -> Preference<TriState>) {
-        preference(libraryPreferences).getAndSet {
-            it.next()
-        }
-    }
 
     fun setDisplayMode(mode: LibraryDisplayMode) {
         setDisplayMode.await(mode)

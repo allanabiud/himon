@@ -2,7 +2,6 @@ package app.himon.presentation.series
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -48,7 +48,6 @@ import androidx.compose.ui.util.fastAll
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
 import app.himon.data.download.model.Download
-import app.himon.data.source.getNameForSeriesInfo
 import app.himon.domain.issue.model.Issue
 import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.service.LibraryPreferences
@@ -62,10 +61,12 @@ import app.himon.presentation.components.relativeDateText
 import app.himon.presentation.components.releaseDateText
 import app.himon.presentation.core.components.TwoPanelBox
 import app.himon.presentation.core.components.VerticalFastScroller
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.PullRefresh
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.shouldExpandFAB
+import app.himon.presentation.library.components.CommonSeriesItemDefaults
 import app.himon.presentation.series.components.ExpandableSeriesDescription
 import app.himon.presentation.series.components.IssueCover
 import app.himon.presentation.series.components.IssueDownloadAction
@@ -75,6 +76,7 @@ import app.himon.presentation.series.components.IssueHeader
 import app.himon.presentation.series.components.MissingIssueCountListItem
 import app.himon.presentation.series.components.SeriesActionRow
 import app.himon.presentation.series.components.SeriesBottomActionMenu
+import app.himon.presentation.series.components.SeriesCoverState
 import app.himon.presentation.series.components.SeriesInfoBox
 import app.himon.presentation.series.components.SeriesIssueListItem
 import app.himon.presentation.series.components.SeriesToolbar
@@ -110,7 +112,8 @@ fun SeriesScreen(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
 
-    // For cover dialog
+    // For the full cover
+    coverState: SeriesCoverState,
     onCoverClicked: () -> Unit,
 
     // For top action menu
@@ -164,6 +167,7 @@ fun SeriesScreen(
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
             onSearch = onSearch,
+            coverState = coverState,
             onCoverClicked = onCoverClicked,
             onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
@@ -200,6 +204,7 @@ fun SeriesScreen(
             onRefresh = onRefresh,
             onContinueReading = onContinueReading,
             onSearch = onSearch,
+            coverState = coverState,
             onCoverClicked = onCoverClicked,
             onShareClicked = onShareClicked,
             onDownloadActionClicked = onDownloadActionClicked,
@@ -243,7 +248,8 @@ private fun SeriesScreenSmallImpl(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
 
-    // For cover dialog
+    // For the full cover
+    coverState: SeriesCoverState,
     onCoverClicked: () -> Unit,
 
     // For top action menu
@@ -340,7 +346,7 @@ private fun SeriesScreenSmallImpl(
                 text = {
                     Text(
                         text = stringResource(
-                            if (state.hasReadIssues) MR.strings.action_resume else MR.strings.action_start,
+                            if (state.hasStarted) MR.strings.action_resume else MR.strings.action_start,
                         ),
                     )
                 },
@@ -396,6 +402,7 @@ private fun SeriesScreenSmallImpl(
                             unreadCount = state.unreadCount,
                             averageRating = state.averageRating,
                             onRatingClick = onRatingClicked,
+                            coverState = coverState,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )
@@ -490,7 +497,8 @@ fun SeriesScreenLargeImpl(
     onContinueReading: () -> Unit,
     onSearch: (query: String, global: Boolean) -> Unit,
 
-    // For cover dialog
+    // For the full cover
+    coverState: SeriesCoverState,
     onCoverClicked: () -> Unit,
 
     // For top action menu
@@ -584,7 +592,7 @@ fun SeriesScreenLargeImpl(
                 text = {
                     Text(
                         text = stringResource(
-                            if (state.hasReadIssues) MR.strings.action_resume else MR.strings.action_start,
+                            if (state.hasStarted) MR.strings.action_resume else MR.strings.action_start,
                         ),
                     )
                 },
@@ -630,6 +638,7 @@ fun SeriesScreenLargeImpl(
                             unreadCount = state.unreadCount,
                             averageRating = state.averageRating,
                             onRatingClick = onRatingClicked,
+                            coverState = coverState,
                             onCoverClick = onCoverClicked,
                             doSearch = onSearch,
                         )
@@ -777,11 +786,11 @@ private fun LazyListScope.sharedIssueItems(
         return
     }
 
-    items(
+    itemsIndexed(
         items = issues,
-        key = { it.key },
-        contentType = { SeriesScreenItem.ISSUE },
-    ) { item ->
+        key = { _, item -> item.key },
+        contentType = { _, _ -> SeriesScreenItem.ISSUE },
+    ) { index, item ->
         val haptic = LocalHapticFeedback.current
 
         when (item) {
@@ -794,7 +803,7 @@ private fun LazyListScope.sharedIssueItems(
                         IssueCover(
                             series = series,
                             issue = item.issue,
-                            modifier = Modifier.height(64.dp),
+                            modifier = Modifier.height(60.dp),
                         )
                     },
                     title = issueTitle(series, item.issue),
@@ -829,6 +838,10 @@ private fun LazyListScope.sharedIssueItems(
                     onIssueSwipe = {
                         onIssueSwipe(item, it)
                     },
+                    modifier = Modifier.groupedRow(
+                        isFirst = issues.getOrNull(index - 1) !is IssueList.Item,
+                        isLast = issues.getOrNull(index + 1) !is IssueList.Item,
+                    ),
                 )
             }
         }
@@ -861,7 +874,14 @@ private fun LazyListScope.issueGridItems(
         IssueGridRow(items = row.filterIsInstance<IssueList.Item>(), columns = columns) { item ->
             IssueGridItem(
                 displayMode = series.issueDisplayMode,
-                cover = { modifier -> IssueCover(series = series, issue = item.issue, modifier = modifier) },
+                cover = { modifier ->
+                    IssueCover(
+                        series = series,
+                        issue = item.issue,
+                        modifier = modifier,
+                        shape = CommonSeriesItemDefaults.CoverShape,
+                    )
+                },
                 title = issueTitle(series, item.issue),
                 readProgress = issueReadProgress(item.issue),
                 read = item.issue.read,
@@ -899,7 +919,7 @@ private val IssueList.key: String
     }
 
 @Composable
-private fun issueTitle(series: Series, issue: Issue): String {
+internal fun issueTitle(series: Series, issue: Issue): String {
     val showNumber = series.displayMode == Series.ISSUE_DISPLAY_NUMBER && issue.format == IssueFormat.ISSUE
     return if (showNumber) {
         stringResource(MR.strings.display_mode_issue, formatIssueNumber(issue))

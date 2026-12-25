@@ -99,10 +99,8 @@
     <string name="action_filter">Filter</string>
     <string name="action_order_by_issue_number">Sipas numrit të kapitullit</string>
     <string name="action_display_download_badge">Kapitujt e shkarkuar</string>
-    <string name="action_display_comfortable_grid">Rrjetë e rehatshme</string>
     <string name="action_display_show_tabs">Shfaq skedat e kategorive</string>
     <string name="action_display_list">Lista</string>
-    <string name="action_display_cover_only_grid">Rrjetë vetëm me mbulesë</string>
     <string name="action_display_language_badge">Gjuha</string>
     <string name="action_display_show_continue_reading_button">Shfaq butonin për të vazhduar leximin</string>
     <string name="action_display_show_number_of_items">Trego numrin e artikujve</string>
@@ -129,7 +127,6 @@
     <string name="internal_error">Gabim i brendshëm: Kontrolloni regjistrat e përplasjeve për informacione të mëtejshme</string>
     <string name="pref_security_summary">Kyçja e aplikacionit, ekran i sigurt</string>
     <string name="theme_tealturquoise">Blu në Jeshile</string>
-    <string name="pref_category_general">të përgjithshme</string>
     <string name="pref_category_appearance">Paraqitja</string>
     <string name="pref_library_summary">Kategoritë, përditësimi global</string>
     <string name="pref_category_library">Biblioteka</string>
@@ -166,7 +163,6 @@
     <string name="categorized_display_settings">Cilësimet sipas kategorisë për renditjen dhe shfaqjen</string>
     <string name="ext_update_all">Përditëso të gjitha</string>
     <string name="ext_updates_pending">Përditësimet në pritje</string>
-    <string name="on">Aktiv</string>
     <string name="off">Fikur</string>
     <string name="categories">Kategoritë</string>
     <string name="series">Elementet e bibliotekës</string>
@@ -218,7 +214,6 @@
     <string name="action_migrate">Migroni</string>
     <string name="action_display">Ekrani</string>
     <string name="action_display_mode">Modaliteti i ekranit</string>
-    <string name="action_display_grid">Rrjetë kompakte</string>
     <string name="appwidget_updates_description">Shiko përditësimin e fundit të elementeve të bibliotekes tuaj</string>
     <string name="remove_series">Ju jeni gati të hiqni \"%s\" nga biblioteka juaj</string>
     <string name="appwidget_unavailable_locked">Miniaplikacioni nuk ofrohet kur kyçja e aplikacionit është aktivizuar</string>
@@ -234,14 +229,12 @@
     <string name="pref_fullscreen">Ekran i plotë</string>
     <string name="pref_show_navigation_mode">Shfaq mbivendosjen e zonave të prekjes</string>
     <string name="pref_show_navigation_mode_summary">Trego shkurtimisht kur hapet lexuesi</string>
-    <string name="pref_dual_page_split">Ndani faqet e gjera</string>
     <string name="pref_dual_page_invert">Inverto vendosjen e faqeve të ndara</string>
     <string name="pref_dual_page_invert_summary">Nëse vendosja e faqeve të ndara gjerësisht nuk përputhet me drejtimin e leximit</string>
     <string name="pref_cutout_short">Shfaq përmbajtjen në zonën e prerjes</string>
     <string name="pref_double_tap_anim_speed">Prekni dy herë shpejtësia e animacionit</string>
     <string name="pref_show_page_number">Shfaq numrin e faqes</string>
     <string name="pref_show_reading_mode">Shfaq modalitetin e leximit</string>
-    <string name="pref_custom_brightness">Shkëlqimi i personalizuar</string>
     <string name="pref_grayscale">Shkallëgri</string>
     <string name="pref_inverted_colors">I përmbysur</string>
     <string name="pref_custom_color_filter">Filtër me ngjyra të personalizuara</string>
@@ -249,12 +242,10 @@
     <string name="pref_keep_screen_on">Mbaje ekranin të ndezur</string>
     <string name="filter_mode_darken">Djeg / Errëson</string>
     <string name="pref_skip_filtered_issues">Kapërceni kapitujt e filtruar</string>
-    <string name="pref_reader_navigation">Navigimi</string>
     <string name="pref_read_with_volume_keys_inverted">Inverto tastet e volumit</string>
     <string name="pref_read_with_tapping_inverted">Inverto zonat e trokitjes</string>
     <string name="tapping_inverted_none">Asnje</string>
     <string name="tapping_inverted_vertical">Vertikale</string>
-    <string name="pref_reader_actions">Veprimet</string>
     <string name="pref_read_with_long_tap">Shfaq në trokitje të gjatë</string>
     <string name="pref_crop_borders">Kufijtë e prerjeve</string>
     <string name="filter_mode_multiply">Shumohen</string>
@@ -287,7 +278,6 @@
     <string name="nav_zone_prev">e mëparshme</string>
     <string name="right_to_left_viewer">Nga e djathta në të majtë</string>
     <string name="vertical_plus_viewer">Vertikale e vazhdueshme</string>
-    <string name="pager_viewer">Faqe</string>
     <string name="pref_viewer_nav">Prekni zonat</string>
     <string name="pref_image_scale_type">Lloji i shkallës</string>
     <string name="scale_type_stretch">Shtrirje</string>
@@ -295,7 +285,6 @@
     <string name="scale_type_fit_width">Gjerësia e përshtatshme</string>
     <string name="scale_type_original_size">Madhësia origjinale</string>
     <string name="scale_type_smart_fit">Përshtatje e zgjuar</string>
-    <string name="pref_navigate_pan">Paneli i gjerë i imazheve kur prekni</string>
     <string name="zoom_start_automatic">Automatik</string>
     <string name="zoom_start_left">Majtas</string>
     <string name="zoom_start_right">Djathtas</string>
@@ -308,7 +297,6 @@
     <string name="rotation_portrait">Portret</string>
     <string name="rotation_force_landscape">Peizazh i mbyllur</string>
     <string name="color_filter_g_value">G</string>
-    <string name="pref_category_reading_mode">Modaliteti i leximit</string>
     <string name="pref_highest">Më e larta</string>
     <string name="pref_low">E ulët</string>
     <string name="pref_category_delete_issues">Fshi kapitujt</string>
@@ -325,7 +313,6 @@
     <string name="transition_no_next">Nuk ka kapitull tjetër</string>
     <string name="pref_create_folder_per_series_summary">Krijon dosje sipas titullit të elementeve</string>
     <string name="black_background">E zezë</string>
-    <string name="pref_viewer_type">Modaliteti i parazgjedhur i leximit</string>
     <string name="l_nav">Në formë L</string>
     <string name="edge_nav">Skaji</string>
     <string name="nav_zone_next">Tjetra</string>
@@ -345,7 +332,6 @@
     <string name="pref_webtoon_side_padding">Mbushje anësore</string>
     <string name="rotation_landscape">Peizazh</string>
     <string name="color_filter_r_value">R</string>
-    <string name="pref_category_reading">Duke lexuar</string>
     <string name="pref_hide_threshold">Ndjeshmëria për fshehjen e menysë në lëvizje</string>
     <string name="pref_high">E lartë</string>
     <string name="pref_lowest">Më e ulëta</string>
@@ -379,7 +365,6 @@
     <string name="error_no_match">Nuk u gjet asnjë përputhje</string>
     <string name="dialog_with_checkbox_reset">Rivendos të gjithë kapitujt për këtë hyrje</string>
     <string name="set_as_cover">Vendos si kopertinë</string>
-    <string name="viewer">Mënyra e leximit</string>
     <string name="transition_next">Tjetra:</string>
     <string name="pref_clear_history">Pastro historinë</string>
     <string name="skipped_reason_completed">U anashkalua sepse seria ka përfunduar</string>
@@ -506,9 +491,7 @@
     <string name="title">Titulli</string>
     <string name="picture_saved">Fotografia u ruajt</string>
     <string name="error_saving_picture">Gabim gjatë ruajtjes së fotografisë</string>
-    <string name="custom_filter">Filtri i personalizuar</string>
     <string name="cover_updated">Kopertina u përditësua</string>
-    <string name="pref_category_for_this_series">Për këtë seri</string>
     <string name="transition_pages_loading">Po ngarkon faqet…</string>
     <string name="transition_pages_error">Ngarkimi i faqeve dështoi: %1$s</string>
     <string name="page_list_empty_error">Nuk u gjet asnjë faqe</string>

@@ -4,7 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallExtendedFloatingActionButton
@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.MigrationConfigRoute
@@ -26,11 +27,12 @@ import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.automirroredrounded.ArrowForward
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.core.components.FastScrollLazyColumn
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.screens.LoadingScreen
-import app.himon.presentation.core.util.selectedBackground
+import app.himon.presentation.core.util.plus
 import app.himon.presentation.core.util.shouldExpandFAB
 import app.himon.presentation.series.components.BaseSeriesListItem
 import app.himon.util.system.toast
@@ -128,12 +130,16 @@ private fun MigrateSeriesContent(
 ) {
     FastScrollLazyColumn(
         state = lazyListState,
-        contentPadding = contentPadding,
+        contentPadding = contentPadding + PaddingValues(vertical = 12.dp),
     ) {
-        items(state.titles) { series ->
+        itemsIndexed(state.titles) { index, series ->
             MigrateSeriesItem(
                 series = series,
-                isSelected = series.id in state.selection,
+                modifier = Modifier.groupedRow(
+                    index = index,
+                    count = state.titles.size,
+                    isSelected = series.id in state.selection,
+                ),
                 onClickItem = onClickItem,
                 onClickCover = onClickCover,
             )
@@ -144,13 +150,12 @@ private fun MigrateSeriesContent(
 @Composable
 private fun MigrateSeriesItem(
     series: Series,
-    isSelected: Boolean,
     onClickItem: (Series) -> Unit,
     onClickCover: (Series) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BaseSeriesListItem(
-        modifier = modifier.selectedBackground(isSelected),
+        modifier = modifier,
         series = series,
         onClickItem = { onClickItem(series) },
         onClickCover = { onClickCover(series) },

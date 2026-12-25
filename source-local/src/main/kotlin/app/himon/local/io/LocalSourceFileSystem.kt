@@ -1,20 +1,12 @@
 package app.himon.local.io
 
-import app.himon.domain.storage.service.StorageManager
 import com.hippo.unifile.UniFile
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.SingleIn
 
-@Inject
-@SingleIn(AppScope::class)
-class LocalSourceFileSystem(
-    private val storageManager: StorageManager,
+internal class LocalSourceFileSystem(
+    private val getFolder: () -> UniFile?,
 ) {
 
-    fun getBaseDirectory(): UniFile? {
-        return storageManager.getLocalSourceDirectory()
-    }
+    fun getBaseDirectory(): UniFile? = getFolder()
 
     fun getFilesInBaseDirectory(): List<UniFile> {
         return getBaseDirectory()?.listFiles().orEmpty().toList()

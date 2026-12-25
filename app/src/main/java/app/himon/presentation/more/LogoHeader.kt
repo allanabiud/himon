@@ -1,11 +1,10 @@
 package app.himon.presentation.more
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -19,9 +18,9 @@ import app.himon.R
 fun LogoHeader(
     iconPadding: PaddingValues = PaddingValues(),
 ) {
-    Column(
+    Box(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_mihon),
@@ -31,7 +30,5 @@ fun LogoHeader(
                 .padding(iconPadding)
                 .size(64.dp),
         )
-
-        HorizontalDivider()
     }
 }

@@ -15,6 +15,8 @@ import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.WebViewRoute
 import app.himon.extension.model.Extension
 import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.PhotoAlbum
 import app.himon.presentation.browse.ExtensionScreen
 import app.himon.presentation.browse.PrivateExtensionUninstallDialog
 import app.himon.presentation.components.AppBar
@@ -34,6 +36,7 @@ fun extensionsTab(
 
     return TabContent(
         titleRes = MR.strings.label_extensions,
+        icon = MaterialSymbols.Rounded.PhotoAlbum,
         badgeNumber = updatesCount.takeIf { it > 0 },
         searchEnabled = true,
         actions = listOf(

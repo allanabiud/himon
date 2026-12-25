@@ -6,9 +6,9 @@ import androidx.compose.ui.graphics.BlendMode
 import app.himon.core.common.preference.Preference
 import app.himon.core.common.preference.PreferenceStore
 import app.himon.core.common.preference.getEnum
-import app.himon.core.common.preference.getEnumSet
 import app.himon.i18n.MR
 import app.himon.ui.reader.viewer.GuidedCare
+import app.himon.ui.reader.viewer.ZoomPath
 import app.himon.ui.reader.viewer.webgpu.WebGpuShader
 import app.himon.ui.reader.viewer.webgpu.WebGpuShaders
 import dev.icerock.moko.resources.StringResource
@@ -43,15 +43,18 @@ class ReaderPreferences(
 
     val showPageNumber: Preference<Boolean> = preferenceStore.getBoolean("pref_show_page_number_key", true)
 
-    val verticalNavigator: Preference<Set<ReadingMode>> = preferenceStore.getEnumSet(
-        "pref_vertical_navigator",
-        emptySet(),
+    val pageSliderPaged: Preference<PageSliderPosition> = preferenceStore.getEnum(
+        "reader_page_slider",
+        PageSliderPosition.BOTTOM,
     )
 
-    val verticalNavigatorOnLeft: Preference<Boolean> = preferenceStore.getBoolean(
-        "pref_vertical_navigator_on_left",
-        false,
+    val pageSliderStrip: Preference<PageSliderPosition> = preferenceStore.getEnum(
+        "reader_page_slider_strip",
+        PageSliderPosition.BOTTOM,
     )
+
+    fun pageSliderPosition(readingMode: ReadingMode): Preference<PageSliderPosition> =
+        if (readingMode.type is ReadingMode.ViewerType.Webtoon) pageSliderStrip else pageSliderPaged
 
     val verticalNavigatorHeight: Preference<Int> = preferenceStore.getInt(
         "pref_vertical_navigator_height",
@@ -94,7 +97,16 @@ class ReaderPreferences(
 
     val cropBorders: Preference<Boolean> = preferenceStore.getBoolean("crop_borders", false)
 
-    val navigateToPan: Preference<Boolean> = preferenceStore.getBoolean("navigate_pan", true)
+    val tapThroughZoomed: Preference<Boolean> = preferenceStore.getBoolean("navigate_pan", true)
+
+    val zoomPath: Preference<ZoomPath> = preferenceStore.getEnum("zoom_path", ZoomPath.ACROSS_FROM_LEFT)
+
+    val zoomPathRightToLeft: Preference<ZoomPath> = preferenceStore.getEnum(
+        "zoom_path_right_to_left",
+        ZoomPath.ACROSS_FROM_RIGHT,
+    )
+
+    val showFilmstrip: Preference<Boolean> = preferenceStore.getBoolean("reader_filmstrip", false)
 
     val landscapeZoom: Preference<Boolean> = preferenceStore.getBoolean("landscape_zoom", true)
 
@@ -181,9 +193,11 @@ class ReaderPreferences(
 
     // region Color filter
 
-    val customBrightness: Preference<Boolean> = preferenceStore.getBoolean("pref_custom_brightness_key", false)
-
-    val customBrightnessValue: Preference<Int> = preferenceStore.getInt("custom_brightness_value", 0)
+    /**
+     * From 1 to 100 sets that brightness, and from -75 to -1 the lowest one with the page darkened. 0 leaves it to the
+     * system.
+     */
+    val brightness: Preference<Int> = preferenceStore.getInt("custom_brightness_value", 0)
 
     val colorFilter: Preference<Boolean> = preferenceStore.getBoolean("pref_color_filter_key", false)
 
@@ -292,6 +306,12 @@ class ReaderPreferences(
     )
 
     // endregion
+
+    enum class PageSliderPosition(val titleRes: StringResource) {
+        BOTTOM(MR.strings.page_slider_bottom),
+        LEFT(MR.strings.page_slider_left),
+        RIGHT(MR.strings.page_slider_right),
+    }
 
     enum class FlashColor {
         BLACK,

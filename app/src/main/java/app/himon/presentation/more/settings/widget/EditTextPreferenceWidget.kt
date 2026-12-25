@@ -22,6 +22,7 @@ import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.roundedfilled.Cancel
 import app.himon.icons.materialsymbols.roundedfilled.Error
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.i18n.stringResource
 import kotlinx.coroutines.launch
 
@@ -35,11 +36,11 @@ fun EditTextPreferenceWidget(
 ) {
     var isDialogShown by remember { mutableStateOf(false) }
 
-    TextPreferenceWidget(
-        title = title,
-        subtitle = subtitle?.format(value),
+    SettingsRow(
+        label = title,
+        hint = subtitle?.format(value),
         icon = icon,
-        onPreferenceClick = { isDialogShown = true },
+        onClick = { isDialogShown = true },
     )
 
     if (isDialogShown) {

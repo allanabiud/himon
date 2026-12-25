@@ -7,21 +7,15 @@ import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MultiChoiceSegmentedButtonRow
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
@@ -36,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import app.himon.core.common.i18n.stringResource
 import app.himon.core.common.storage.displayablePath
@@ -50,17 +45,20 @@ import app.himon.data.export.LibraryExporter.ExportOptions
 import app.himon.di.appGraph
 import app.himon.domain.backup.service.BackupPreferences
 import app.himon.domain.series.model.Series
+import app.himon.domain.source.model.LocalSourceIcon
 import app.himon.domain.storage.service.StoragePreferences
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.automirroredrounded.Help
+import app.himon.icons.materialsymbols.rounded.Add
+import app.himon.icons.materialsymbols.rounded.Delete
+import app.himon.presentation.browse.components.EditSourceDialog
+import app.himon.presentation.components.imageVector
 import app.himon.presentation.core.components.material.TextButton
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.more.settings.Preference
 import app.himon.presentation.more.settings.screen.data.StorageInfo
-import app.himon.presentation.more.settings.widget.BasePreferenceWidget
-import app.himon.presentation.more.settings.widget.PrefsHorizontalPadding
 import app.himon.presentation.util.relativeTimeSpanString
 import app.himon.util.system.DeviceUtil
 import app.himon.util.system.toast
@@ -103,6 +101,7 @@ data object SettingsDataScreen : SearchableSettings {
         return listOf(
             getStorageLocationPref(storagePreferences = storagePreferences),
             Preference.PreferenceItem.InfoPreference(stringResource(MR.strings.pref_storage_location_info)),
+            getLocalFoldersGroup(storagePreferences = storagePreferences),
 
             getBackupAndRestoreGroup(backupPreferences = backupPreferences),
             getDataGroup(),
@@ -113,7 +112,10 @@ data object SettingsDataScreen : SearchableSettings {
     @Composable
     fun storageLocationPicker(
         storageDirPref: app.himon.core.common.preference.Preference<String>,
-    ): ManagedActivityResultLauncher<Uri?, Uri?> {
+    ): ManagedActivityResultLauncher<Uri?, Uri?> = folderPicker(storageDirPref::set)
+
+    @Composable
+    private fun folderPicker(onPick: (uri: String) -> Unit): ManagedActivityResultLauncher<Uri?, Uri?> {
         val context = LocalContext.current
 
         return rememberLauncherForActivityResult(
@@ -136,7 +138,7 @@ data object SettingsDataScreen : SearchableSettings {
                 }
 
                 UniFile.fromUri(context, uri)?.let {
-                    storageDirPref.set(it.uri.toString())
+                    onPick(it.uri.toString())
                 }
             }
         }
@@ -180,6 +182,87 @@ data object SettingsDataScreen : SearchableSettings {
     }
 
     @Composable
+    private fun getLocalFoldersGroup(storagePreferences: StoragePreferences): Preference.PreferenceGroup {
+        val context = LocalContext.current
+        val foldersPref = storagePreferences.extraLocalFolders
+        val folders by foldersPref.collectAsState()
+        val icons by storagePreferences.extraLocalFolderIcons.collectAsState()
+        val localSources = remember { context.appGraph.localSources }
+        val paths = remember(folders) {
+            folders.keys.map { it to (UniFile.fromUri(context, it.toUri())?.displayablePath ?: it) }
+                .sortedBy { (_, path) -> path.lowercase() }
+        }
+        val pickFolder = folderPicker { foldersPref.set(mapOf(it to "") + foldersPref.get()) }
+
+        var toEdit by remember { mutableStateOf<String?>(null) }
+        toEdit?.let { folder ->
+            EditSourceDialog(
+                name = folders[folder].orEmpty(),
+                icon = icons[folder] ?: LocalSourceIcon.FOLDER,
+                onEdit = { name, icon -> localSources.edit(folder, name, icon) },
+                onDismissRequest = { toEdit = null },
+            )
+        }
+
+        var toRemove by remember { mutableStateOf<Pair<String, String>?>(null) }
+        toRemove?.let { (folder, path) ->
+            AlertDialog(
+                onDismissRequest = { toRemove = null },
+                title = { Text(stringResource(MR.strings.remove_local_folder)) },
+                text = { Text(stringResource(MR.strings.remove_local_folder_info, path)) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            localSources.remove(folder)
+                            toRemove = null
+                        },
+                    ) {
+                        Text(stringResource(MR.strings.action_remove))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { toRemove = null }) {
+                        Text(stringResource(MR.strings.action_cancel))
+                    }
+                },
+            )
+        }
+
+        return Preference.PreferenceGroup(
+            title = stringResource(MR.strings.pref_local_folders),
+            preferenceItems = paths.map { (folder, path) ->
+                Preference.PreferenceItem.TextPreference(
+                    title = folders[folder].orEmpty().ifBlank { stringResource(MR.strings.local_source) },
+                    subtitle = path,
+                    icon = (icons[folder] ?: LocalSourceIcon.FOLDER).imageVector,
+                    widget = {
+                        IconButton(onClick = { toRemove = folder to path }) {
+                            Icon(
+                                imageVector = MaterialSymbols.Rounded.Delete,
+                                contentDescription = stringResource(MR.strings.action_remove),
+                            )
+                        }
+                    },
+                    onClick = { toEdit = folder },
+                )
+            } + listOf(
+                Preference.PreferenceItem.TextPreference(
+                    title = stringResource(MR.strings.pref_add_local_folder),
+                    icon = MaterialSymbols.Rounded.Add,
+                    onClick = {
+                        try {
+                            pickFolder.launch(null)
+                        } catch (e: ActivityNotFoundException) {
+                            context.toast(MR.strings.file_picker_error)
+                        }
+                    },
+                ),
+                Preference.PreferenceItem.InfoPreference(stringResource(MR.strings.pref_local_folders_info)),
+            ),
+        )
+    }
+
+    @Composable
     private fun getBackupAndRestoreGroup(backupPreferences: BackupPreferences): Preference.PreferenceGroup {
         val context = LocalContext.current
         val navigator = LocalNavigator.current
@@ -210,49 +293,25 @@ data object SettingsDataScreen : SearchableSettings {
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.label_backup),
             preferenceItems = listOf(
-                // Manual actions
-                Preference.PreferenceItem.CustomPreference(
+                Preference.PreferenceItem.TextPreference(
+                    title = stringResource(MR.strings.pref_create_backup),
+                    onClick = { navigator.push(CreateBackupRoute) },
+                ),
+                Preference.PreferenceItem.TextPreference(
                     title = stringResource(restorePreferenceKeyString),
-                ) {
-                    BasePreferenceWidget(
-                        subcomponent = {
-                            MultiChoiceSegmentedButtonRow(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(intrinsicSize = IntrinsicSize.Min)
-                                    .padding(horizontal = PrefsHorizontalPadding),
-                            ) {
-                                SegmentedButton(
-                                    modifier = Modifier.fillMaxHeight(),
-                                    checked = false,
-                                    onCheckedChange = { navigator.push(CreateBackupRoute) },
-                                    shape = SegmentedButtonDefaults.itemShape(0, 2),
-                                ) {
-                                    Text(stringResource(MR.strings.pref_create_backup))
+                    onClick = {
+                        scope.launch {
+                            if (!BackupRestoreWorker.isRunning(context.workManager)) {
+                                if (DeviceUtil.isMiui && DeviceUtil.isMiuiOptimizationDisabled()) {
+                                    context.toast(MR.strings.restore_miui_warning)
                                 }
-                                SegmentedButton(
-                                    modifier = Modifier.fillMaxHeight(),
-                                    checked = false,
-                                    onCheckedChange = {
-                                        scope.launch {
-                                            if (!BackupRestoreWorker.isRunning(context.workManager)) {
-                                                if (DeviceUtil.isMiui && DeviceUtil.isMiuiOptimizationDisabled()) {
-                                                    context.toast(MR.strings.restore_miui_warning)
-                                                }
-                                                chooseBackup.launch(arrayOf("*/*"))
-                                            } else {
-                                                context.toast(MR.strings.restore_in_progress)
-                                            }
-                                        }
-                                    },
-                                    shape = SegmentedButtonDefaults.itemShape(1, 2),
-                                ) {
-                                    Text(stringResource(MR.strings.pref_restore_backup))
-                                }
+                                chooseBackup.launch(arrayOf("*/*"))
+                            } else {
+                                context.toast(MR.strings.restore_in_progress)
                             }
-                        },
-                    )
-                },
+                        }
+                    },
+                ),
 
                 // Automatic backups
                 Preference.PreferenceItem.ListPreference(
@@ -297,13 +356,7 @@ data object SettingsDataScreen : SearchableSettings {
                 Preference.PreferenceItem.CustomPreference(
                     title = stringResource(MR.strings.pref_storage_usage),
                 ) {
-                    BasePreferenceWidget(
-                        subcomponent = {
-                            StorageInfo(
-                                modifier = Modifier.padding(horizontal = PrefsHorizontalPadding),
-                            )
-                        },
-                    )
+                    StorageInfo(modifier = Modifier.padding(16.dp))
                 },
 
                 Preference.PreferenceItem.TextPreference(

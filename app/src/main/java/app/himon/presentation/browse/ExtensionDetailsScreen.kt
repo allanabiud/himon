@@ -14,9 +14,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,11 +53,13 @@ import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.AppBarActions
 import app.himon.presentation.components.WarningBanner
 import app.himon.presentation.core.components.ScrollbarLazyColumn
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SettingsRow
+import app.himon.presentation.core.components.SwitchItem
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
-import app.himon.presentation.more.settings.widget.TrailingWidgetBuffer
 import app.himon.ui.browse.extension.details.ExtensionDetailsViewModel
 import app.himon.util.system.LocaleHelper
 import app.himon.util.system.copyToClipboard
@@ -167,12 +169,14 @@ private fun ExtensionDetails(
             )
         }
 
-        items(
+        itemsIndexed(
             items = sources,
-            key = { it.source.id },
-        ) { source ->
+            key = { _, source -> source.source.id },
+        ) { index, source ->
             SourceSwitchPreference(
-                modifier = Modifier.animateItem(),
+                modifier = Modifier
+                    .animateItem()
+                    .groupedRow(index, sources.size),
                 source = source,
                 onClickSourcePreferences = onClickSourcePreferences,
                 onClickSource = onClickSource,
@@ -345,25 +349,15 @@ private fun DetailsHeader(
             }
         }
 
-        TextPreferenceWidget(
-            modifier = Modifier.padding(horizontal = MaterialTheme.padding.small),
-            title = stringResource(MR.strings.pref_incognito_mode),
-            subtitle = stringResource(MR.strings.pref_incognito_mode_extension_summary),
-            icon = MaterialSymbols.Rounded.Eyeglasses2,
-            widget = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Switch(
-                        checked = extIncognitoMode,
-                        onCheckedChange = onExtIncognitoChange,
-                        modifier = Modifier.padding(start = TrailingWidgetBuffer),
-                    )
-                }
-            },
-        )
-
-        HorizontalDivider()
+        SettingsGroup(modifier = Modifier.padding(vertical = MaterialTheme.padding.medium)) {
+            SwitchItem(
+                label = stringResource(MR.strings.pref_incognito_mode),
+                hint = stringResource(MR.strings.pref_incognito_mode_extension_summary),
+                icon = MaterialSymbols.Rounded.Eyeglasses2,
+                checked = extIncognitoMode,
+                onClick = { onExtIncognitoChange(!extIncognitoMode) },
+            )
+        }
     }
 }
 
@@ -422,14 +416,14 @@ private fun SourceSwitchPreference(
 ) {
     val context = LocalContext.current
 
-    TextPreferenceWidget(
+    SettingsRow(
         modifier = modifier,
-        title = if (source.labelAsName) {
+        label = if (source.labelAsName) {
             source.source.visualName
         } else {
             LocaleHelper.getSourceDisplayName(source.source.language, context)
         },
-        widget = {
+        trailing = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -446,11 +440,11 @@ private fun SourceSwitchPreference(
                 Switch(
                     checked = source.enabled,
                     onCheckedChange = null,
-                    modifier = Modifier.padding(start = TrailingWidgetBuffer),
+                    modifier = Modifier.padding(start = MaterialTheme.padding.small),
                 )
             }
         },
-        onPreferenceClick = { onClickSource(source.source.id) },
+        onClick = { onClickSource(source.source.id) },
     )
 }
 

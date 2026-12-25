@@ -3,6 +3,7 @@ package app.himon.ui.reader.viewer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -20,6 +21,13 @@ interface Viewer {
      */
     @Composable
     fun Content(modifier: Modifier)
+
+    /**
+     * The part of this viewer that the page takes, as fractions of its size, so that it can be shown smaller next to
+     * the reader's menus. Null for a viewer that menus have to cover.
+     */
+    val shownArea: Rect?
+        get() = null
 
     /**
      * Destroys this viewer. Called when leaving the reader or swapping viewers.

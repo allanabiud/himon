@@ -394,6 +394,64 @@ class PanelLayoutTest {
         PanelLayout.certaintyOf(panels, emptyList()) shouldBe Certainty.SURE
     }
 
+    @Test
+    fun `is certain of a doubtful panel that fits the others on a page with speech balloons`() {
+        val top = Panel(0f, 0f, 1f, 0.6f)
+        val left = Panel(0f, 0.6f, 0.7f, 1f)
+        val right = Panel(0.7f, 0.6f, 1f, 1f)
+        fun certainty(vararg balloons: Panel) = PanelLayout.pageOf(
+            found = listOf(FoundPanel(top, SURE), FoundPanel(right, SURE), FoundPanel(left, 0.5f)),
+            balloons = balloons.toList(),
+            lines = emptyList(),
+            artwork = blank,
+            gutters = noGutters,
+            isRightToLeft = false,
+            ratio = 0.65f,
+            isSpread = false,
+        ).certainty
+
+        certainty(Panel(0.1f, 0.1f, 0.3f, 0.2f)) shouldBe Certainty.SURE
+        certainty() shouldBe Certainty.DOUBTFUL
+    }
+
+    @Test
+    fun `finds the panels without borders between others on a dark page`() {
+        val page = Panel(0f, 0f, 1f, 1f)
+        val first = Panel(0.05f, 0f, 0.7f, 0.2f)
+        val third = Panel(0.15f, 0.45f, 0.8f, 0.55f)
+        val fourth = Panel(0.05f, 0.6f, 0.3f, 0.95f)
+        val fifth = Panel(0.3f, 0.6f, 0.6f, 0.95f)
+        val artwork = PageArtwork(20, 20) { column, row -> row in 4..8 || (row >= 11 && column >= 12) }
+
+        panelsOf(page, first, third, fourth, fifth, artwork = artwork) shouldBe
+            listOf(first, Panel(0f, 0.2f, 1f, 0.45f), third, fourth, fifth, Panel(0.6f, 0.55f, 1f, 1f))
+    }
+
+    @Test
+    fun `starts with a picture filling the page behind other panels`() {
+        val page = Panel(0f, 0f, 1f, 1f)
+        val top = Panel(0.1f, 0.05f, 0.4f, 0.25f)
+        val bottom = Panel(0.1f, 0.7f, 0.9f, 0.9f)
+
+        panelsOf(page, top, bottom) shouldBe listOf(page, top, bottom)
+    }
+
+    @Test
+    fun `tells pages before the story by their lack of speech balloons`() {
+        fun isBeforeStory(index: Int, pageCount: Int, panelCount: Int = 2, hasBalloons: Boolean = false) = GuidedPage(
+            panels = List(panelCount) { Panel(0f, it / 10f, 1f, (it + 1) / 10f) },
+            text = emptyList(),
+            ratio = 0.65f,
+            hasBalloons = hasBalloons,
+        ).isBeforeStory(index, pageCount)
+
+        isBeforeStory(index = 3, pageCount = 160) shouldBe true
+        isBeforeStory(index = 3, pageCount = 160, hasBalloons = true) shouldBe false
+        isBeforeStory(index = 3, pageCount = 160, panelCount = 6) shouldBe false
+        isBeforeStory(index = 3, pageCount = 22) shouldBe false
+        isBeforeStory(index = 12, pageCount = 400) shouldBe false
+    }
+
     private fun expectOrder(vararg panels: Panel, isRightToLeft: Boolean = false, isSpread: Boolean = false) {
         val found = panels.reversed().map { FoundPanel(it, SURE) }
         PanelLayout.panelsOf(found, emptyList(), blank, noGutters, isRightToLeft, isSpread) shouldBe

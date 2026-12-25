@@ -18,6 +18,7 @@ fun TabText(text: String, badgeCount: Int? = null) {
         content = {
             Text(
                 text = text,
+                style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -25,7 +26,7 @@ fun TabText(text: String, badgeCount: Int? = null) {
                 Pill(
                     text = "$badgeCount",
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = pillAlpha),
-                    fontSize = 10.sp,
+                    fontSize = 12.sp,
                 )
             }
         },

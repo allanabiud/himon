@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.Role
 import app.himon.R
 import app.himon.presentation.util.rememberResourceBitmapPainter
 import coil3.compose.AsyncImage
+import coil3.compose.AsyncImagePainter
 
 enum class SeriesCover(val ratio: Float) {
     Square(1f / 1f),
@@ -26,6 +27,7 @@ enum class SeriesCover(val ratio: Float) {
         modifier: Modifier = Modifier,
         contentDescription: String = "",
         shape: Shape = MaterialTheme.shapes.extraSmall,
+        onSuccess: ((AsyncImagePainter.State.Success) -> Unit)? = null,
         onClick: (() -> Unit)? = null,
     ) {
         AsyncImage(
@@ -46,6 +48,7 @@ enum class SeriesCover(val ratio: Float) {
                         Modifier
                     },
                 ),
+            onSuccess = onSuccess,
             contentScale = ContentScale.Crop,
         )
     }

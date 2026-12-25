@@ -49,7 +49,6 @@
     <string name="action_open_in_browser">Отвори у претраживачу</string>
     <string name="action_display_mode">Режим приказа</string>
     <string name="action_display">Екран</string>
-    <string name="action_display_grid">Збијена мрежа</string>
     <string name="action_display_list">Листа</string>
     <string name="action_display_download_badge">Преузета поглавља</string>
     <string name="action_cancel">Откажи</string>
@@ -61,7 +60,6 @@
     <string name="action_restore">Врати</string>
     <string name="loading">Учитавање…</string>
     <string name="app_not_available">Апликација није доступна</string>
-    <string name="pref_category_general">Опште</string>
     <string name="pref_category_reader">Читач</string>
     <string name="pref_category_downloads">Преузимања</string>
     <string name="pref_category_advanced">Напредно</string>
@@ -97,21 +95,17 @@
     <string name="pref_double_tap_anim_speed">Брзина анимације двоклика</string>
     <string name="pref_show_page_number">Прикажи број странице</string>
     <string name="pref_crop_borders">Исеци крајеве</string>
-    <string name="pref_custom_brightness">Подесиво осветљење</string>
     <string name="pref_custom_color_filter">Подесиви филтер боја</string>
     <string name="pref_keep_screen_on">Остави укључен екран</string>
-    <string name="pref_reader_navigation">Навигација</string>
     <string name="pref_read_with_volume_keys">Дугмићима за звук</string>
     <string name="pref_read_with_volume_keys_inverted">Обрни дугмиће за звук</string>
     <string name="pref_reader_theme">Боја позадине</string>
     <string name="white_background">Бела</string>
     <string name="black_background">Црна</string>
-    <string name="pref_viewer_type">Подразумевани начин читања</string>
     <string name="left_to_right_viewer">Страница (слева надесно)</string>
     <string name="right_to_left_viewer">Страница (сдесна налево)</string>
     <string name="vertical_viewer">Страница (вертикално)</string>
     <string name="webtoon_viewer">Дуги стрип</string>
-    <string name="pager_viewer">Странично</string>
     <string name="pref_image_scale_type">Тип скалирања</string>
     <string name="scale_type_fit_screen">Попуни екран</string>
     <string name="scale_type_stretch">Развуци</string>
@@ -257,7 +251,6 @@
     <string name="decode_image_error">Није могуће учитати слику</string>
     <string name="no_next_issue">Следеће поглавље није пронађено</string>
     <string name="issue_progress">Страница: %1$d</string>
-    <string name="custom_filter">Подесиви филтер</string>
     <string name="picture_saved">Слика је сачувана</string>
     <string name="dialog_with_checkbox_reset">Ресетуј сва поглавља овог наслова</string>
     <string name="dialog_with_checkbox_remove_description">Ово ће уклонити датум читања овог поглавља. Да ли сте сигурни да то желите?</string>
@@ -281,7 +274,6 @@
     <string name="backup_in_progress">Прављење резервне копије је већ у току</string>
     <string name="restore_duration">%1$02d мин, %2$02d сек</string>
     <string name="pref_webtoon_side_padding">Растојање од ивице</string>
-    <string name="pref_category_reading">Читање</string>
     <string name="pref_always_show_issue_transition">Увек прикажи транзицију поглавља</string>
     <string name="vertical_plus_viewer">Дуги стрип са размацима</string>
     <string name="pref_skip_filtered_issues">Прескочи филтрирана поглавља</string>
@@ -301,7 +293,6 @@
     <string name="pref_category_theme">Тема</string>
     <string name="action_disable">Онемогући</string>
     <string name="action_display_show_tabs">Прикажи наслове категорија</string>
-    <string name="action_display_comfortable_grid">Шира мрежа</string>
     <string name="action_migrate">Мигрирај</string>
     <string name="action_start">Почни</string>
     <string name="action_disable_all">Онемогући све</string>
@@ -336,7 +327,6 @@
     <string name="theme_tealturquoise">Плавозелена и тиркизна</string>
     <string name="theme_yinyang">Јин и јанг</string>
     <string name="pref_dark_theme_pure_black">Потпуно црна тема</string>
-    <string name="pref_category_reading_mode">Начин читања</string>
     <string name="ext_installer_pref">Инсталер</string>
     <string name="pref_category_auto_download">Аутоматско преузимање</string>
     <string name="restore_miui_warning">Резервна копија/враћање можда неће радити исправно ако није омогућена MIUI оптимизација.</string>
@@ -410,7 +400,6 @@
     <string name="automatic_background">Аутоматски</string>
     <string name="licenses">Лиценце отвореног кода</string>
     <string name="error_no_match">Ништа није пронађено</string>
-    <string name="pref_dual_page_split">Раздели широке странице</string>
     <string name="none">Ништа</string>
     <string name="date">Датум</string>
     <string name="pref_viewer_nav">Начин навигације</string>
@@ -434,7 +423,6 @@
     <string name="pref_dual_page_invert">Обрни положај подељене странице</string>
     <string name="pref_dual_page_invert_summary">Ако се положај подељених широких страница не подудара са смером читања</string>
     <string name="pref_show_reading_mode_summary">На тренутак прикажи тренутни начин читања када се читач отвори</string>
-    <string name="on">Укључено</string>
     <string name="off">Искључено</string>
     <string name="pref_grayscale">Црно-бело</string>
     <string name="pref_inverted_colors">Инвертовано</string>
@@ -444,7 +432,6 @@
     <string name="tapping_inverted_horizontal">Хоризонтално</string>
     <string name="tapping_inverted_vertical">Вертикално</string>
     <string name="tapping_inverted_both">Оба</string>
-    <string name="pref_reader_actions">Радње</string>
     <string name="pref_create_folder_per_series">Сачувај странице у засебне фолдере</string>
     <string name="pref_create_folder_per_series_summary">Прави датотеке по имену наслова</string>
     <string name="l_nav">У облику слова L</string>
@@ -463,8 +450,6 @@
     <string name="pref_incognito_mode">Инкогнито мод</string>
     <string name="cover_updated">Омот је ажуриран</string>
     <string name="share_page_info">%1$s: %2$s, страница %3$d</string>
-    <string name="pref_category_for_this_series">За овај наслов</string>
-    <string name="viewer">Режим читања</string>
     <string name="page_list_empty_error">Нема страница</string>
     <string name="loader_not_implemented_error">Извор није пронађен</string>
     <string name="pref_clear_history">Избриши историју</string>
@@ -486,8 +471,6 @@
     <string name="action_move_to_top_all_for_series">Помакни наслов на врх</string>
     <string name="library_errors_help">За помоћ о томе како да поправите грешке у ажурирању колекције, погледајте %1$s</string>
     <string name="skipped_reason_not_started">Прескочено јер ниједно поглавље није прочитано</string>
-    <string name="action_display_cover_only_grid">Мрежа насловница</string>
-    <string name="pref_navigate_pan">Померај широке слике</string>
     <string name="pref_landscape_zoom">Аутоматски зумирај слике у пејзажном облику</string>
     <string name="save_issue_as_cbz">Сачувај као CBZ архиву</string>
     <string name="rotation_reverse_portrait">Обрнути портрет</string>
@@ -587,7 +570,6 @@
     <string name="pref_double_tap_zoom">Додирни двапут за зумирање</string>
     <string name="action_copy_to_clipboard">Копирај</string>
     <string name="pref_page_rotate_invert">Окрени положај широких страница</string>
-    <string name="pref_page_rotate">Прилагоди широке странице ротирањем</string>
     <string name="pref_debug_info">Информације за отклањање грешака</string>
     <string name="create_backup_file_error">Није могуће створити датотеку резервне копије</string>
     <string name="has_results">Има резултата</string>
@@ -649,7 +631,5 @@
     <string name="action_create">Створи</string>
     <string name="pref_storage_usage">Коришћење складишта</string>
     <string name="file_null_uri_error">Ни једна датотека није одабрана</string>
-    <string name="action_apply">Примени</string>
-    <string name="action_revert_to_default">Врати на подразумевано</string>
     <string name="action_add_anyway">Dodati svejedno</string>
 </resources>

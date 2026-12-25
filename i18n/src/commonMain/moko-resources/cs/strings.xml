@@ -32,7 +32,6 @@
     <string name="action_next_issue">Následující kapitola</string>
     <string name="action_remove">Odstranit</string>
     <string name="action_open_in_browser">Otevřít v prohlížeči</string>
-    <string name="action_display_grid">Kompaktní mřížka</string>
     <string name="action_display_list">Seznam</string>
     <string name="action_cancel">Zrušit</string>
     <string name="action_install">Instalovat</string>
@@ -98,7 +97,6 @@
     <string name="dialog_with_checkbox_reset">Obnovit všechny kapitoly pro tento záznam</string>
     <string name="snack_add_to_library">Přidat do knihovny?</string>
     <string name="picture_saved">Obrázek uložen</string>
-    <string name="custom_filter">Vlastní filtr</string>
     <string name="issue_progress">Stránka: %1$d</string>
     <string name="no_next_issue">Další kapitola nenalezena</string>
     <string name="decode_image_error">Obrázek se nepodařilo načíst</string>
@@ -140,7 +138,6 @@
     <string name="action_display_download_badge">Stažené kapitoly</string>
     <string name="action_sort">Seřadit</string>
     <string name="action_reset">Resetovat</string>
-    <string name="pref_category_general">Obecné</string>
     <string name="pref_category_reader">Čtečka</string>
     <string name="pref_category_advanced">Pokročilé</string>
     <string name="pref_category_about">O aplikaci</string>
@@ -154,9 +151,7 @@
     <string name="default_category_summary">Vždy se zeptat</string>
     <string name="pref_double_tap_anim_speed">Rychlost animace při dvojkliku</string>
     <string name="pref_crop_borders">Oříznout okraje</string>
-    <string name="pref_custom_brightness">Vlastní jas</string>
     <string name="pref_custom_color_filter">Vlastní barevný filtr</string>
-    <string name="pref_viewer_type">Výchozí režim čtení</string>
     <string name="vertical_viewer">Stránkovaný (svisle)</string>
     <string name="webtoon_viewer">Dlouhý pruh</string>
     <string name="pref_image_scale_type">Typ úpravy velikosti</string>
@@ -205,8 +200,6 @@
     <string name="action_edit_cover">Upravit přebal</string>
     <string name="pref_library_update_restriction">Omezení zařízení pro automatické aktualizace</string>
     <string name="pref_keep_screen_on">Udržovat obrazovku zapnutou</string>
-    <string name="pref_reader_navigation">Navigování</string>
-    <string name="pager_viewer">Stránkovač</string>
     <string name="disabled">Zakázáno</string>
     <string name="last_read_issue">Poslední přečtená kapitola</string>
     <string name="second_to_last">Předposlední kapitola</string>
@@ -306,7 +299,6 @@
     <string name="invalid_backup_file">Neplatný soubor se zálohou:</string>
     <string name="pref_remove_bookmarked_issues">Povolení mazání kapitol se záložkami</string>
     <string name="pref_category_delete_issues">Smazat kapitoly</string>
-    <string name="pref_category_reading_mode">Režim čtení</string>
     <string name="pref_viewer_nav">Oblasti dotyku</string>
     <string name="nav_zone_next">Další</string>
     <string name="right_and_left_nav">Vpravo a Vlevo</string>
@@ -359,18 +351,14 @@
     <string name="kindlish_nav">Podobné Kindlu</string>
     <string name="action_move_to_bottom">Přesunout dolů</string>
     <string name="action_cancel_all">Zrušit vše</string>
-    <string name="action_display_comfortable_grid">Pohodlná mřížka</string>
     <string name="action_migrate">Přesunout</string>
     <string name="action_disable_all">Zakázat vše</string>
     <string name="action_enable_all">Povolit vše</string>
     <string name="action_search_settings">Nastavení vyhledávání</string>
     <string name="action_sort_date_added">Datum přidání</string>
-    <string name="viewer">Režim čtení</string>
     <string name="pref_show_reading_mode">Ukazovat režim čtení</string>
-    <string name="pref_category_for_this_series">Pro tuto sérii</string>
     <string name="share_page_info">%1$s: %2$s, strana %3$d</string>
     <string name="also_set_issue_settings_for_library">Také nastavit pro všechny položky v mé knihovně</string>
-    <string name="pref_category_reading">Čtení</string>
     <string name="pref_show_reading_mode_summary">Při otevření čtečky krátce zobrazí aktuální režim</string>
     <string name="ext_updates_pending">Čekajících aktualizací</string>
     <string name="file_picker_error">Nebyla nalezena žádná aplikace pro výběr souborů</string>
@@ -394,7 +382,6 @@
     <string name="vertical_plus_viewer">Dlouhý pruh s mezerami</string>
     <string name="edge_nav">Okraj</string>
     <string name="pref_read_with_tapping_inverted">Invertovat oblasti dotyku</string>
-    <string name="pref_dual_page_split">Rozdělit široké stránky</string>
     <string name="pref_show_navigation_mode_summary">Krátce zobrazit, když je čtečka otevřena</string>
     <string name="theme_system">Systém</string>
     <string name="action_show_errors">Klepněte pro zobrazení podrobností</string>
@@ -404,7 +391,6 @@
     <string name="rotation_type">Otáčení</string>
     <string name="pref_create_folder_per_series_summary">Vytváří složky podle názvu položky</string>
     <string name="pref_create_folder_per_series">Uložit stránky do samostatných složek</string>
-    <string name="pref_reader_actions">Akce</string>
     <string name="nav_zone_right">Vpravo</string>
     <string name="nav_zone_left">Vlevo</string>
     <string name="nav_zone_prev">Předchozí</string>
@@ -424,7 +410,6 @@
     <string name="cover_saved">Přebal uložen</string>
     <string name="series_cover">Přebal</string>
     <string name="off">Vypnuto</string>
-    <string name="on">Zapnuto</string>
     <string name="categorized_display_settings">Nastavení řazení pro jednotlivé kategorie</string>
     <string name="information_empty_category_dialog">Nemáte žádné kategorie.</string>
     <string name="action_start_downloading_now">Začít stahovat nyní</string>
@@ -483,7 +468,6 @@
     <string name="publishing_finished">Zveřejnění dokončeno</string>
     <string name="cancelled">Zrušeno</string>
     <string name="action_show_series">Zobrazit položku</string>
-    <string name="action_display_cover_only_grid">Mřížka jen s přebaly</string>
     <string name="pref_update_only_started">Přeskočit nerozečtené položky</string>
     <string name="on_hiatus">Má pauzu</string>
     <string name="skipped_reason_not_caught_up">Přeskočeno, protože obsahuje nepřečtené kapitoly</string>
@@ -509,7 +493,6 @@
     <string name="ext_info_version">Verze</string>
     <string name="pref_reset_viewer_flags_error">Nastavení čtečky se nepodařilo resetovat</string>
     <string name="empty_screen">No, tohle je trapné</string>
-    <string name="pref_navigate_pan">Posunutí širokých snímků</string>
     <string name="action_sort_unread_count">Počet nepřečtených</string>
     <string name="action_sort_last_series_update">Poslední kontrola aktualizace</string>
     <string name="custom_cover">Vlastní obal</string>
@@ -583,7 +566,6 @@
     <string name="action_update_category">Aktualizovat kategorii</string>
     <string name="overlay_header">Překrytí</string>
     <string name="pref_page_rotate_invert">Překlopení orientace otočených širokých stránek</string>
-    <string name="pref_page_rotate">Otočení širokých stránek tak, aby se vešly</string>
     <string name="pref_debug_info">Ladící informace</string>
     <string name="pref_issue_swipe_end">Kapitola po přejetí doprava</string>
     <string name="pref_issue_swipe_start">Kapitola po přejetí doleva</string>
@@ -609,8 +591,6 @@
     <string name="action_create">Vytvořit</string>
     <string name="relative_time_span_never">Nikdy</string>
     <string name="pref_flash_page_summ">Snižuje vytváření artefaktů na e-ink displejích</string>
-    <string name="action_apply">Použít</string>
-    <string name="action_revert_to_default">Vrátit na výchozí</string>
     <string name="last_auto_backup_info">Poslední automatická záloha: %s</string>
     <string name="no_scanlators_found">Žádní překladatelé nenalezeni</string>
     <string name="scanlator">Překladatel</string>
@@ -756,7 +736,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Chcete přidat níže uvedený obchod s doplňky?</string>
     <string name="extensionStoresScreen.deleteStore.title">Odstranit obchod doplňků</string>
     <string name="extensionStoresScreen.deleteStore.body">Chcete odstranit obchod s doplňky „%1$s“ (%2$s)?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Umístěte svislý navigační panel na levou stranu</string>
     <string name="supportUsScreen.perks">Patronům se otevírá přístup k exkluzivním kanálům a další výhody budou následovat.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (upřednostňováno)</string>
     <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
@@ -769,7 +748,6 @@
     <string name="donationCampaign.paragraph3">Ať už to dopadne jakkoli, o Mihon se budu i nadále starat já spolu s dobrovolníky a zůstane open source.</string>
     <string name="donationCampaign.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">Zavřít</string>
-    <string name="pref_vertical_navigator">Použijte svislý navigační panel kapitol v</string>
     <string name="pref_vertical_navigator_height">Vertikální výška navigátoru</string>
     <string name="theme_tokyonight">Tokijská noc</string>
     <string name="downloading_with_progress">Stahování… (%d%%)</string>

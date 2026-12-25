@@ -15,6 +15,7 @@ internal fun LibraryComfortableGrid(
     columns: Int,
     contentPadding: PaddingValues,
     selection: Set<Long>,
+    continueReading: (@Composable (Modifier) -> Unit)?,
     onClick: (LibrarySeries) -> Unit,
     onLongClick: (LibrarySeries) -> Unit,
     onClickContinueReading: ((LibrarySeries) -> Unit)?,
@@ -27,6 +28,7 @@ internal fun LibraryComfortableGrid(
         contentPadding = contentPadding,
     ) {
         globalSearchItem(searchQuery, onGlobalSearchClicked)
+        continueReadingSection(continueReading)
 
         items(
             items = items,

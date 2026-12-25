@@ -15,7 +15,7 @@ import app.himon.domain.series.interactor.GetSeries
 import app.himon.domain.series.interactor.UpdateSeries
 import app.himon.domain.series.model.Series
 import app.himon.i18n.MR
-import app.himon.local.image.LocalCoverManager
+import app.himon.local.LocalSources
 import app.himon.util.editCover
 import app.himon.util.system.getBitmapOrNull
 import app.himon.util.system.toShareIntent
@@ -48,7 +48,7 @@ class SeriesCoverViewModel(
     private val imageSaver: ImageSaver,
     private val coverCache: CoverCache,
     private val updateSeries: UpdateSeries,
-    private val coverManager: LocalCoverManager,
+    private val localSources: LocalSources,
     val snackbarHostState: SnackbarHostState = SnackbarHostState(),
 ) : ViewModel() {
 
@@ -139,7 +139,7 @@ class SeriesCoverViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             context.contentResolver.openInputStream(data)?.use {
                 try {
-                    series.editCover(coverManager, it, updateSeries, coverCache)
+                    series.editCover(localSources, it, updateSeries, coverCache)
                     notifyCoverUpdated(context)
                 } catch (e: Exception) {
                     notifyFailedCoverUpdate(context, e)

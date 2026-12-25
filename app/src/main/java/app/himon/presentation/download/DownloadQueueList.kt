@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,7 +52,8 @@ import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.DragHandle
 import app.himon.icons.materialsymbols.rounded.MoreVert
 import app.himon.presentation.components.DropdownMenu
-import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.ui.download.DownloadQueueSection
@@ -158,10 +161,10 @@ fun DownloadQueueList(
                 }
             }
             if (!isSectionDragging) {
-                items(
+                itemsIndexed(
                     items = section.downloads,
-                    key = { it.key },
-                ) { download ->
+                    key = { _, download -> download.key },
+                ) { index, download ->
                     ReorderableItem(
                         state = reorderableState,
                         key = download.key,
@@ -169,6 +172,8 @@ fun DownloadQueueList(
                     ) { isDragging ->
                         DownloadQueueItem(
                             download = download,
+                            index = index,
+                            count = section.downloads.size,
                             isDragging = isDragging,
                             modifier = if (isDragging || download.key == lastDraggedKey) {
                                 Modifier.keepInSection(
@@ -279,15 +284,16 @@ private fun ReorderableCollectionItemScope.DownloadQueueHeader(
     onDragStopped: () -> Unit,
 ) {
     Surface(
-        modifier = Modifier.padding(top = MaterialTheme.padding.small),
-        color = listItemContainerColor(isDragging),
+        modifier = Modifier.padding(horizontal = GroupedRows.SidePadding),
+        shape = RoundedCornerShape(GroupedRows.CornerSize),
+        color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
         shadowElevation = listItemElevation(isDragging),
     ) {
         Row(
-            modifier = Modifier.padding(end = MaterialTheme.padding.small),
+            modifier = Modifier.padding(end = MaterialTheme.padding.extraSmall),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ListGroupHeader(
+            GroupTitle(
                 text = "${section.name} (${section.downloads.size})",
                 modifier = Modifier.weight(1f),
             )
@@ -299,6 +305,8 @@ private fun ReorderableCollectionItemScope.DownloadQueueHeader(
 @Composable
 private fun ReorderableCollectionItemScope.DownloadQueueItem(
     download: Download,
+    index: Int,
+    count: Int,
     isDragging: Boolean,
     canMoveToTop: Boolean,
     canMoveToBottom: Boolean,
@@ -314,8 +322,11 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
     val animatedProgress by animateFloatAsState(progress?.fraction ?: 0f, label = "progress")
 
     Surface(
-        modifier = modifier,
-        color = listItemContainerColor(isDragging),
+        modifier = modifier
+            .padding(horizontal = GroupedRows.SidePadding)
+            .padding(bottom = if (index == count - 1) 0.dp else GroupedRows.RowGap),
+        shape = GroupedRows.shape(index, count),
+        color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else GroupedRows.rowColor,
         shadowElevation = listItemElevation(isDragging),
     ) {
         Row(
@@ -329,8 +340,8 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = MaterialTheme.padding.small),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.extraSmall),
+                    .padding(vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small)) {
                     Text(
@@ -338,7 +349,7 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                     progress?.let {
                         Text(
@@ -356,14 +367,18 @@ private fun ReorderableCollectionItemScope.DownloadQueueItem(
                     text = download.issue.name,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
-                LinearProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = MaterialTheme.padding.extraSmall),
-                )
+                if (progress != null) {
+                    LinearProgressIndicator(
+                        progress = { animatedProgress },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 6.dp),
+                        drawStopIndicator = {},
+                    )
+                }
             }
             DownloadQueueItemMenu(
                 canMoveToTop = canMoveToTop,
@@ -458,12 +473,6 @@ private fun DownloadQueueItemMenu(
             )
         }
     }
-}
-
-// A neutral lifted surface while dragged, rather than Material's tertiaryContainer list tint
-@Composable
-private fun listItemContainerColor(isDragging: Boolean): Color {
-    return if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.background
 }
 
 @Composable

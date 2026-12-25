@@ -75,7 +75,6 @@
     <string name="pref_category_reader">Skaityklė</string>
     <string name="pref_category_library">Biblioteka</string>
     <string name="pref_category_appearance">Išvaizda</string>
-    <string name="pref_category_general">Bendriniai</string>
     <string name="app_not_available">Programa negalima</string>
     <string name="loading">Įkeliama…</string>
     <string name="action_start_downloading_now">Atsisiųsti dabar</string>
@@ -107,8 +106,6 @@
     <string name="action_display_show_tabs">Rodyti kategorijų korteles</string>
     <string name="action_display_download_badge">Atsisiųsti skyriai</string>
     <string name="action_display_list">Sąrašas</string>
-    <string name="action_display_comfortable_grid">Patogus tinklelis</string>
-    <string name="action_display_grid">Kompaktiškas tinklelis</string>
     <string name="action_display">Rodinys</string>
     <string name="action_display_mode">Rodymo režimas</string>
     <string name="action_migrate">Migruoti</string>
@@ -155,9 +152,7 @@
     <string name="confirm_lock_change">Autentifikuokitės, kad patvirtintumėte pakeitimus</string>
     <string name="label_default">Numatytas</string>
     <string name="categorized_display_settings">Rūšiavimo ir vaizdavimo nustatymai kiekvienai kategorijai</string>
-    <string name="pref_custom_brightness">Pasirinktinis ryškumas</string>
     <string name="off">Išjungta</string>
-    <string name="on">Įjungta</string>
     <string name="pref_crop_borders">Apkarpyti kraštus</string>
     <string name="pref_show_reading_mode_summary">Trumpai parodyti dabartinį rėžimą, kai skaitiniai yra atidaryti</string>
     <string name="pref_show_reading_mode">Parodyti skaitymo rėžimą</string>
@@ -167,7 +162,6 @@
     <string name="pref_cutout_short">Parodyti turinį iškirptoje zonoje</string>
     <string name="pref_dual_page_invert_summary">Jeigu perskirtų puslapių pozicijos nesutampa su skaitymo kryptimi</string>
     <string name="pref_dual_page_invert">Apkeisti perskirtų puslapių padėtį</string>
-    <string name="pref_dual_page_split">Perskirti plačius puslapius</string>
     <string name="pref_show_navigation_mode_summary">Trumpai parodyti skaitytuvą, kai atidarytas</string>
     <string name="pref_fullscreen">Pilno ekrano rėžimas</string>
     <string name="obsolete_extension_message">Šis plėtinys nebėra prieinamas. Plėtinys gali veikti netinkamai arba sukelti problemas programėlėje. Rekomenduojama išdiegti plėtinį.</string>
@@ -204,7 +198,6 @@
     <string name="pref_skip_read_issues">Praleisti perskaitytus skyrius</string>
     <string name="pref_skip_filtered_issues">Praleisti perfiltruotus skyrius</string>
     <string name="tapping_inverted_vertical">Vertikalus</string>
-    <string name="pref_reader_actions">Veiksmai</string>
     <string name="pref_read_with_long_tap">Parodyti ilgiau paspaudus</string>
     <string name="pref_create_folder_per_series">Išsaugoti puslapius atskiruose aplankuose</string>
     <string name="pref_create_folder_per_series_summary">Sukuria aplankus pagal įrašo pavadinimą</string>
@@ -214,7 +207,6 @@
     <string name="pref_image_scale_type">Mastelio tipas</string>
     <string name="pref_always_show_issue_transition">Visada rodyti skyrių perėjimus</string>
     <string name="scale_type_original_size">Originalus dydis</string>
-    <string name="pref_category_reading_mode">Skaitymo rėžimas</string>
     <string name="zoom_start_center">Centruoti</string>
     <string name="double_tap_anim_speed_0">Be animacijų</string>
     <string name="color_filter_g_value">G</string>
@@ -230,12 +222,10 @@
     <string name="scale_type_fit_screen">Pritaikyti pagal ekraną</string>
     <string name="ext_installer_shizuku_stopped">Shizuku neveikia</string>
     <string name="filter_mode_overlay">Perdanga</string>
-    <string name="pref_reader_navigation">Navigacija</string>
     <string name="pref_read_with_volume_keys_inverted">Apkeisti garso mygtukus</string>
     <string name="pref_read_with_tapping_inverted">Invertuoti paspaudimo zonas</string>
     <string name="black_background">Juoda</string>
     <string name="automatic_background">Automatinis</string>
-    <string name="pref_viewer_type">Numatytas skaitymo rėžimas</string>
     <string name="right_and_left_nav">Dešinė ir Kairė</string>
     <string name="double_tap_anim_speed_normal">Įprastai</string>
     <string name="scale_type_stretch">Ištempti</string>
@@ -254,7 +244,6 @@
     <string name="filter_mode_darken">Patamsinti</string>
     <string name="tapping_inverted_horizontal">Horizontalus</string>
     <string name="tapping_inverted_both">Abu</string>
-    <string name="pager_viewer">Puslapiai</string>
     <string name="pref_viewer_nav">Paspaudimų išdėstymas</string>
     <string name="scale_type_smart_fit">Protingas pritaikymas</string>
     <string name="zoom_start_automatic">Automatinis</string>
@@ -276,7 +265,6 @@
     <string name="update_72hour">Kas 3 dienas</string>
     <string name="connected_to_wifi">Kai naudojamas Wi-Fi</string>
     <string name="ext_updates_pending">Yra naujinių</string>
-    <string name="pref_category_reading">Skaitoma</string>
     <string name="ext_installer_legacy">Pasenusi</string>
     <string name="pref_grayscale">Nespalvotai</string>
     <string name="pref_zoom_start">Priartinimo pradinė padėtis</string>
@@ -309,7 +297,6 @@
     <string name="transition_pages_loading">Įkeliami puslapiai…</string>
     <string name="transition_no_next">Kito skyriaus nėra</string>
     <string name="notification_size_warning">Dideli atnaujinimai kenkia šaltiniams ir gali lemti lėtesnius atnaujinimus bei didesnį akumuliatoriaus naudojimą. Bakstelėkite , jei norite sužinoti daugiau.</string>
-    <string name="viewer">Skaitymo rėžimas</string>
     <string name="recent_series_time">Sk. %1$s - %2$s</string>
     <string name="updating_library">Atnaujinama biblioteka</string>
     <string name="information_webview_outdated">Atnaujinkite „WebView“ programą dėl geresnio suderinamumo</string>
@@ -319,7 +306,6 @@
     <string name="page_list_empty_error">Puslapių nerasta</string>
     <string name="clear_history_confirmation">Ar tu tuo tikras? Visa istorija bus prarasta.</string>
     <string name="confirm_set_image_as_cover">Naudoti šį paveiksliuką kaip viršelį?</string>
-    <string name="pref_category_for_this_series">Priskirti šiai serijai</string>
     <string name="transition_finished">Baigta:</string>
     <string name="transition_current">Dabartinis:</string>
     <string name="notification_first_add_to_library">Prieš atlikdami šį veiksmą, pridėkite įrašą į savo biblioteką</string>
@@ -380,7 +366,6 @@
     <string name="rotation_reverse_portrait">Apverstas portretas</string>
     <string name="edge_nav">Kraštas</string>
     <string name="disabled_nav">Išjungtas</string>
-    <string name="pref_navigate_pan">Bakstelėdami slinkti plačius vaizdus</string>
     <string name="pref_landscape_zoom">Priartinti horizontalų vaizdą</string>
     <string name="ext_info_version">Versija</string>
     <string name="pref_webtoon_side_padding">Šoninis spaudinėjimas</string>
@@ -412,7 +397,6 @@
     <string name="battery_optimization_setting_activity_not_found">Nepavyko atidaryti įrenginio nustatymų</string>
     <string name="empty_screen">Na, tai nepatogu</string>
     <string name="cache_delete_error">Valymo metu įvyko klaida</string>
-    <string name="action_display_cover_only_grid">Tik viršelių tinklelis</string>
     <string name="tracking_guide">Stebėjimo vadovas</string>
     <string name="creating_backup_error">Nepavyko sukurti atsarginės kopijos</string>
     <string name="restore_in_progress">Atkūrimas jau vyksta</string>
@@ -516,7 +500,6 @@
     <string name="title">Pavadinimas</string>
     <string name="error_saving_picture">Klaidą išsaugojant paveikslą</string>
     <string name="error_category_exists">Kategorija su šiuo pavadinimu jau egzistuoja!</string>
-    <string name="custom_filter">Pasirinktinas filtras</string>
     <string name="picture_saved">Viršelis išsaugotas</string>
     <string name="share_page_info">%1$s: %2$s, puslapis %3$d</string>
     <string name="no_next_issue">Kitas skyrius nerastas</string>

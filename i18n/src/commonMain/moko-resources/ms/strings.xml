@@ -45,7 +45,6 @@
     <string name="action_open_in_browser">Buka di pelayar</string>
     <string name="action_display_mode">Mod paparan</string>
     <string name="action_display">Paparan</string>
-    <string name="action_display_grid">Grid padat</string>
     <string name="action_display_list">Senarai</string>
     <string name="action_cancel">Batal</string>
     <string name="action_sort">Susun mengikut</string>
@@ -56,7 +55,6 @@
     <string name="action_restore">Kembalikan ke asal</string>
     <string name="loading">Muat…</string>
     <string name="app_not_available">Aplikasi tidak tersedia</string>
-    <string name="pref_category_general">Umum</string>
     <string name="pref_category_reader">Pembaca</string>
     <string name="pref_category_downloads">Muat turun</string>
     <string name="pref_category_advanced">Lanjutan</string>
@@ -80,16 +78,13 @@
     <string name="pref_page_transitions">Menggerakkan peralihan muka surat</string>
     <string name="pref_show_page_number">Tunjuk nombor muka surat</string>
     <string name="pref_crop_borders">Potong pinggiran</string>
-    <string name="pref_custom_brightness">Kecerahan tersuai</string>
     <string name="pref_custom_color_filter">Turas warna tersuai</string>
     <string name="pref_keep_screen_on">Tetap nyalakan skrin</string>
-    <string name="pref_reader_navigation">Navigasi</string>
     <string name="pref_read_with_volume_keys">Butang volum</string>
     <string name="pref_read_with_volume_keys_inverted">Songsangkan butang kelantangan</string>
     <string name="pref_reader_theme">Warna latar</string>
     <string name="white_background">Putih</string>
     <string name="black_background">Hitam</string>
-    <string name="pref_viewer_type">Mod membaca lalai</string>
     <string name="left_to_right_viewer">Muka surat (kiri ke kanan)</string>
     <string name="right_to_left_viewer">Muka surat (kanan ke kiri)</string>
     <string name="vertical_viewer">Muka surat (menegak)</string>
@@ -170,7 +165,6 @@
     <string name="snack_add_to_library">Tambah ke pustaka?</string>
     <string name="action_display_download_badge">Bab dimuat turun</string>
     <string name="picture_saved">Gambar disimpan</string>
-    <string name="custom_filter">Tapisan tersuai</string>
     <string name="set_as_cover">Set sebagai muka hadapan</string>
     <string name="cover_updated">Muka hadapan dikemas kini</string>
     <string name="issue_progress">Muka surat: %1$d</string>
@@ -212,7 +206,6 @@
     <string name="pref_double_tap_anim_speed">Kelajuan animasi ketik dua kali</string>
     <string name="pref_skip_read_issues">Langkau bab yang sudah dibaca</string>
     <string name="pref_read_with_long_tap">Tunjuk tindakan bila menahan ketik</string>
-    <string name="pager_viewer">Muka surat</string>
     <string name="double_tap_anim_speed_0">Tiada animasi</string>
     <string name="double_tap_anim_speed_normal">Biasa</string>
     <string name="double_tap_anim_speed_fast">Laju</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">Turun ke bawah</string>
     <string name="channel_ext_updates">Kemas kini sambungan</string>
     <string name="updating_library">Mengemas kini pustaka</string>
-    <string name="pref_category_reading">Membaca</string>
     <string name="vertical_plus_viewer">Sebaris panjang dengan sela</string>
     <string name="pref_skip_filtered_issues">Lingkau bab yang ditapis</string>
     <string name="action_select_inverse">Pilih songsang</string>
@@ -311,8 +303,6 @@
     <string name="restore_duration">%1$02d minit, %2$02d saat</string>
     <string name="downloaded_only_summary">Tapis semua entri di dalam pustaka anda</string>
     <string name="gray_background">Kelabu</string>
-    <string name="viewer">Mod membaca</string>
-    <string name="pref_category_for_this_series">Untuk siri ini</string>
     <string name="battery_optimization_setting_activity_not_found">Tetapan peranti tidak dapat dibuka</string>
     <string name="pref_refresh_library_covers">Segar semula muka hadapan pustaka</string>
     <string name="sort_by_upload_date">Mengikut tarikh muat naik</string>
@@ -322,7 +312,6 @@
     <string name="pref_library_update_refresh_metadata_summary">Semak muka hadapan dan butiran baharu semasa mengemaskini pustaka</string>
     <string name="pref_library_update_refresh_metadata">Segar semula metadata secara automatik</string>
     <string name="action_migrate">Pindah sumber</string>
-    <string name="action_display_comfortable_grid">Grid selesa</string>
     <string name="tabs_header">Tab</string>
     <string name="action_display_show_tabs">Tunjuk tab kategori</string>
     <string name="page_list_empty_error">Tiada muka surat ditemui</string>
@@ -344,7 +333,6 @@
     <string name="action_sort_date_added">Tarikh ditambah</string>
     <string name="download_insufficient_space">Tidak dapat memuat turun bab kerana kekurangan ruang storan</string>
     <string name="action_global_search_query">Cari untuk \"%1$s\" menggunakan carian keseluruhan</string>
-    <string name="pref_category_reading_mode">Mod membaca</string>
     <string name="pref_category_theme">Tema</string>
     <string name="channel_progress">Kemajuan</string>
     <string name="channel_complete">Selesai</string>
@@ -382,7 +370,6 @@
     <string name="pref_dump_crash_logs">Kongsi log kerosakan</string>
     <string name="action_display_show_number_of_items">Tunjuk jumlah bilangan</string>
     <string name="right_and_left_nav">Kanan dan kiri</string>
-    <string name="pref_dual_page_split">Memisah muka surat lebar</string>
     <string name="pref_dual_page_invert_summary">Jika kedudukan memisah muka surat lebar tidak sama dengan arah membaca</string>
     <string name="pref_dual_page_invert">Songsangkan kedudukan memisah muka surat</string>
     <string name="backup_restore_content_full">Anda mungkin perlu memasang sambungan yang tiada serta log masuk ke servis penjejak selepas ini untuk menggunakannya.</string>
@@ -405,7 +392,6 @@
     <string name="clipboard_copy_error">Gagal menyalin ke papan keratan</string>
     <string name="rotation_landscape">Landskap</string>
     <string name="rotation_portrait">Potret</string>
-    <string name="pref_reader_actions">Tindakan</string>
     <string name="pref_create_folder_per_series_summary">Mencipta folder mengikut tajuk entri</string>
     <string name="pref_create_folder_per_series">Simpan muka surat ke folder berasingan</string>
     <string name="rotation_type">Jenis putaran skrin</string>
@@ -421,7 +407,6 @@
     <string name="issue_not_found">Bab tidak dijumpai</string>
     <string name="restrictions">Sekatan: %s</string>
     <string name="off">Mati</string>
-    <string name="on">Hidup</string>
     <string name="error_sharing_cover">Ralat berkongsi muka hadapan</string>
     <string name="error_saving_cover">Ralat menyimpan muka hadapan</string>
     <string name="cover_saved">Muka hadapan disimpan</string>
@@ -484,13 +469,11 @@
     <string name="publishing_finished">Penerbitan selesai</string>
     <string name="on_hiatus">Dalam hiatus</string>
     <string name="action_show_series">Tunjuk entri</string>
-    <string name="action_display_cover_only_grid">Cuma grid muka hadapan</string>
     <string name="skipped_reason_completed">Dilangkau kerana siri sudah lengkap</string>
     <string name="pref_update_only_started">Langkau entri yang mana bacaan belum dimulakan</string>
     <string name="skipped_reason_not_caught_up">Dilangkau kerana ada bab yang belum dibaca</string>
     <string name="skipped_reason_not_started">Dilangkau kerana tiada bab yang dibaca</string>
     <string name="pref_landscape_zoom">Zum secara automatik pada imej lebar</string>
-    <string name="pref_navigate_pan">Panorama imej lebar</string>
     <string name="rotation_reverse_portrait">Potret terbalik</string>
     <string name="action_move_to_top_all_for_series">Alih siri ke atas</string>
     <string name="disabled_nav">Dilumpuhkan</string>
@@ -583,7 +566,6 @@
     <string name="action_update_category">Kemas kini kategori</string>
     <string name="overlay_header">Tindanan</string>
     <string name="pref_page_rotate_invert">Terbalikkan orientasi muka surat lebar yang diputarkan</string>
-    <string name="pref_page_rotate">Putar muka surat lebar agar muat</string>
     <string name="pref_debug_info">Maklumat nyahpepijat</string>
     <string name="pref_issue_swipe_end">Bab mengenai leret ke kanan</string>
     <string name="pref_double_tap_zoom">Ketik dua kali untuk zum</string>
@@ -603,8 +585,6 @@
     <string name="pref_library_update_smart_update">Kemaskini pintar</string>
     <string name="action_move_to_bottom_all_for_series">Gerak siri ke bawah</string>
     <string name="theme_nord">Nord</string>
-    <string name="action_apply">Gunakan</string>
-    <string name="action_revert_to_default">Kembali ke lalai</string>
     <string name="not_selected">Tidak dipilih</string>
     <string name="action_menu_overflow_description">Lain-lain pilihan</string>
     <string name="selected">Dipilih</string>
@@ -755,9 +735,7 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Adakah anda ingin menambah gudang sambungan berikut?</string>
     <string name="extensionStoresScreen.deleteStore.title">Buang gudang sambungan</string>
     <string name="extensionStoresScreen.deleteStore.body">Adakah anda ingin membuang gudang sambungan \"%1$s\" (%2$s)?</string>
-    <string name="pref_vertical_navigator">Guna pengemudi bab menegak dalam</string>
     <string name="pref_vertical_navigator_height">Tinggi pengemudi menegak</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Letak pengemudi menegak pada sebelah kiri</string>
     <string name="theme_tokyonight">Tokyo Night</string>
     <string name="download_bookmarked">Ditanda</string>
     <string name="action_filter_excluded_scanlators">Tapis scanlator dikecualikan</string>

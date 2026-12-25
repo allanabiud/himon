@@ -1,19 +1,9 @@
 package app.himon.presentation.series
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,8 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.himon.core.common.preference.TriState
 import app.himon.domain.library.model.LibraryDisplayMode
@@ -30,16 +20,29 @@ import app.himon.domain.series.model.Series
 import app.himon.domain.series.model.downloadedFilter
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.Bookmark
+import app.himon.icons.materialsymbols.rounded.DoneAll
+import app.himon.icons.materialsymbols.rounded.DownloadDone
+import app.himon.icons.materialsymbols.rounded.Event
+import app.himon.icons.materialsymbols.rounded.FilterList
+import app.himon.icons.materialsymbols.rounded.GridView
 import app.himon.icons.materialsymbols.rounded.Group
+import app.himon.icons.materialsymbols.rounded.MarkEmailUnread
+import app.himon.icons.materialsymbols.rounded.Refresh
+import app.himon.icons.materialsymbols.rounded.SortByAlpha
+import app.himon.icons.materialsymbols.rounded.Storage
+import app.himon.icons.materialsymbols.rounded.Tag
 import app.himon.presentation.components.DisplayModeItems
 import app.himon.presentation.components.TabbedDialog
-import app.himon.presentation.components.TabbedDialogPaddings
+import app.himon.presentation.components.TabbedDialogPage
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.IconTab
 import app.himon.presentation.core.components.LabeledCheckbox
-import app.himon.presentation.core.components.RadioItem
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.components.SortItem
 import app.himon.presentation.core.components.TriStateItem
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.core.theme.active
 import dev.icerock.moko.resources.StringResource
 
 @Composable
@@ -70,33 +73,13 @@ fun IssueSettingsDialog(
 
     TabbedDialog(
         onDismissRequest = onDismissRequest,
-        tabTitles = listOf(
-            stringResource(MR.strings.action_filter),
-            stringResource(MR.strings.action_sort),
-            stringResource(MR.strings.action_display),
+        tabs = listOf(
+            IconTab(stringResource(MR.strings.action_filter), MaterialSymbols.Rounded.FilterList),
+            IconTab(stringResource(MR.strings.action_sort), MaterialSymbols.Rounded.SortByAlpha),
+            IconTab(stringResource(MR.strings.action_display), MaterialSymbols.Rounded.GridView),
         ),
-        tabOverflowMenuContent = { closeMenu ->
-            DropdownMenuItem(
-                text = { Text(stringResource(MR.strings.set_issue_settings_as_default)) },
-                onClick = {
-                    showSetAsDefaultDialog = true
-                    closeMenu()
-                },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(MR.strings.action_reset)) },
-                onClick = {
-                    onResetToDefault()
-                    closeMenu()
-                },
-            )
-        },
     ) { page ->
-        Column(
-            modifier = Modifier
-                .padding(vertical = TabbedDialogPaddings.Vertical)
-                .verticalScroll(rememberScrollState()),
-        ) {
+        TabbedDialogPage {
             when (page) {
                 0 -> {
                     FilterPage(
@@ -129,12 +112,24 @@ fun IssueSettingsDialog(
                     )
                 }
             }
+            SettingsGroup(title = stringResource(MR.strings.issue_settings_header)) {
+                SettingsRow(
+                    label = stringResource(MR.strings.set_issue_settings_as_default),
+                    icon = MaterialSymbols.Rounded.DoneAll,
+                    onClick = { showSetAsDefaultDialog = true },
+                )
+                SettingsRow(
+                    label = stringResource(MR.strings.action_reset),
+                    icon = MaterialSymbols.Rounded.Refresh,
+                    onClick = onResetToDefault,
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun ColumnScope.FilterPage(
+private fun FilterPage(
     downloadFilter: TriState,
     onDownloadFilterChanged: ((TriState) -> Unit)?,
     unreadFilter: TriState,
@@ -144,75 +139,62 @@ private fun ColumnScope.FilterPage(
     scanlatorFilterActive: Boolean,
     onScanlatorFilterClicked: (() -> Unit),
 ) {
-    TriStateItem(
-        label = stringResource(MR.strings.label_downloaded),
-        state = downloadFilter,
-        onClick = onDownloadFilterChanged,
-    )
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_unread),
-        state = unreadFilter,
-        onClick = onUnreadFilterChanged,
-    )
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_bookmarked),
-        state = bookmarkedFilter,
-        onClick = onBookmarkedFilterChanged,
-    )
-    ScanlatorFilterItem(
-        active = scanlatorFilterActive,
-        onClick = onScanlatorFilterClicked,
-    )
-}
-
-@Composable
-fun ScanlatorFilterItem(
-    active: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .clickable(onClick = onClick)
-            .fillMaxWidth()
-            .padding(horizontal = TabbedDialogPaddings.Horizontal, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-    ) {
-        Icon(
-            imageVector = MaterialSymbols.Rounded.Group,
-            contentDescription = null,
-            tint = if (active) {
-                MaterialTheme.colorScheme.active
-            } else {
-                LocalContentColor.current
-            },
+    SettingsGroup(title = stringResource(MR.strings.filter_issues_header)) {
+        TriStateItem(
+            label = stringResource(MR.strings.label_downloaded),
+            icon = MaterialSymbols.Rounded.DownloadDone,
+            state = downloadFilter,
+            enabled = onDownloadFilterChanged != null,
+            onChange = { onDownloadFilterChanged?.invoke(it) },
         )
-        Text(
-            text = stringResource(MR.strings.scanlator),
-            style = MaterialTheme.typography.bodyMedium,
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_unread),
+            icon = MaterialSymbols.Rounded.MarkEmailUnread,
+            state = unreadFilter,
+            onChange = onUnreadFilterChanged,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_bookmarked),
+            icon = MaterialSymbols.Rounded.Bookmark,
+            state = bookmarkedFilter,
+            onChange = onBookmarkedFilterChanged,
+        )
+    }
+    SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
+        SettingsRow(
+            label = stringResource(MR.strings.scanlator),
+            icon = MaterialSymbols.Rounded.Group,
+            isSelected = scanlatorFilterActive,
+            onClick = onScanlatorFilterClicked,
         )
     }
 }
 
+private class SortOption(val titleRes: StringResource, val icon: ImageVector, val mode: Long)
+
+private val SortOptions = listOf(
+    SortOption(MR.strings.sort_by_number, MaterialSymbols.Rounded.Tag, Series.ISSUE_SORTING_NUMBER),
+    SortOption(MR.strings.sort_by_source, MaterialSymbols.Rounded.Storage, Series.ISSUE_SORTING_SOURCE),
+    SortOption(MR.strings.sort_by_upload_date, MaterialSymbols.Rounded.Event, Series.ISSUE_SORTING_UPLOAD_DATE),
+    SortOption(MR.strings.action_sort_alpha, MaterialSymbols.Rounded.SortByAlpha, Series.ISSUE_SORTING_ALPHABET),
+)
+
 @Composable
-private fun ColumnScope.SortPage(
+private fun SortPage(
     sortingMode: Long,
     sortDescending: Boolean,
     onItemSelected: (Long) -> Unit,
 ) {
-    listOf(
-        MR.strings.sort_by_number to Series.ISSUE_SORTING_NUMBER,
-        MR.strings.sort_by_source to Series.ISSUE_SORTING_SOURCE,
-        MR.strings.sort_by_upload_date to Series.ISSUE_SORTING_UPLOAD_DATE,
-        MR.strings.action_sort_alpha to Series.ISSUE_SORTING_ALPHABET,
-    ).map { (titleRes, mode) ->
-        val isSelected = sortingMode == mode
-        SortItem(
-            label = stringResource(titleRes),
-            sortDescending = sortDescending.takeIf { isSelected },
-            onClick = { onItemSelected(mode) },
-            orderDescription = if (isSelected) stringResource(sortOrderDescription(mode, sortDescending)) else null,
-        )
+    SettingsGroup(title = stringResource(MR.strings.sort_header)) {
+        SortOptions.forEach { option ->
+            SortItem(
+                label = stringResource(option.titleRes),
+                icon = option.icon,
+                sortDescending = sortDescending.takeIf { sortingMode == option.mode },
+                onClick = { onItemSelected(option.mode) },
+                orderDescription = stringResource(sortOrderDescription(option.mode, sortDescending)),
+            )
+        }
     }
 }
 
@@ -230,7 +212,7 @@ private fun sortOrderDescription(sortingMode: Long, descending: Boolean): String
 }
 
 @Composable
-private fun ColumnScope.DisplayPage(
+private fun DisplayPage(
     displayMode: Long,
     onItemSelected: (Long) -> Unit,
     issueDisplayMode: LibraryDisplayMode,
@@ -245,15 +227,17 @@ private fun ColumnScope.DisplayPage(
         onColumnsChange = onGridColumnsSelected,
     )
     if (issueDisplayMode == LibraryDisplayMode.CoverOnlyGrid) return
-    listOf(
-        MR.strings.show_title to Series.ISSUE_DISPLAY_NAME,
-        MR.strings.show_issue_number to Series.ISSUE_DISPLAY_NUMBER,
-    ).map { (titleRes, mode) ->
-        RadioItem(
-            label = stringResource(titleRes),
-            selected = displayMode == mode,
-            onClick = { onItemSelected(mode) },
-        )
+    SettingsGroup(title = stringResource(MR.strings.issue_names_header)) {
+        listOf(
+            MR.strings.show_title to Series.ISSUE_DISPLAY_NAME,
+            MR.strings.show_issue_number to Series.ISSUE_DISPLAY_NUMBER,
+        ).forEach { (titleRes, mode) ->
+            SettingsRow(
+                label = stringResource(titleRes),
+                isSelected = displayMode == mode,
+                onClick = { onItemSelected(mode) },
+            )
+        }
     }
 }
 

@@ -1,6 +1,5 @@
 package app.himon.ui.reader.viewer.pager
 
-import androidx.activity.OnBackPressedCallback
 import androidx.core.graphics.ColorUtils
 import app.himon.core.common.util.system.ImageUtil
 import app.himon.core.common.util.system.logcat
@@ -34,8 +33,8 @@ import okio.Buffer
 import java.util.WeakHashMap
 
 /**
- * Reads the pages of a [viewer] panel by panel, from the double tap that starts it until it's left. The panels of the
- * page being read and the next ones are found ahead, so they are usually known by then.
+ * Reads the pages of a [viewer] panel by panel while its setting is on, except for a page that was double tapped to
+ * show it whole. The panels of the page being read and the next ones are found ahead, so they are usually known by then.
  */
 class GuidedReading(
     private val viewer: PagerViewer,
@@ -50,15 +49,8 @@ class GuidedReading(
     private val panels = WeakHashMap<ReaderPage, Deferred<GuidedPage>>()
     private var lookAheadJob: Job? = null
 
-    private val backCallback = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() = stop()
-    }
-
-    var isActive = false
-        private set(value) {
-            field = value
-            backCallback.isEnabled = value
-        }
+    var isActive = settings.isEnabled
+        private set
 
     private var page: ReaderPage? = null
 
@@ -83,16 +75,20 @@ class GuidedReading(
         get() = isActive && page === viewer.currentPage && (steps?.size ?: 0) > 1
 
     init {
-        viewer.activity.onBackPressedDispatcher.addCallback(viewer.activity, backCallback)
-        if (settings.isEnabled && lastShown != null) isActive = true
         settingsFlow.collectChanges(scope) { old, new ->
             if (old == null) return@collectChanges
             when {
                 !new.isEnabled -> {
                     lookAheadJob?.cancel()
-                    if (isActive) stop()
+                    if (isActive) showWholePage()
                 }
-                !old.isEnabled -> page?.let(::lookAhead)
+                !old.isEnabled -> {
+                    isActive = true
+                    page?.let { page ->
+                        lookAhead(page)
+                        open(page, animate = true) { 0 }
+                    }
+                }
                 isActive -> page?.let { page ->
                     val shown = steps?.getOrNull(step)
                     open(page, animate = true) { it.indexOf(shown).coerceAtLeast(0) }
@@ -111,6 +107,7 @@ class GuidedReading(
         this.page = page
         if (!settings.isEnabled) return
         lookAhead(page)
+        if (previous !== page) isActive = true
         if (isActive) {
             if (previous != null && previous !== page) lastShown = null
             open(page, animate = false) {
@@ -149,7 +146,7 @@ class GuidedReading(
         if (isActive) {
             val steps = steps
             if (page !== this.page || steps == null || steps[step].area != null) {
-                stop()
+                showWholePage()
                 return true
             }
             if (steps.all { it.area == null }) return false
@@ -187,11 +184,10 @@ class GuidedReading(
      * Frees the model. The scope must be cancelled first.
      */
     fun destroy() {
-        backCallback.remove()
         CoroutineScope(Dispatchers.Default).launch { detector.close() }
     }
 
-    private fun stop() {
+    private fun showWholePage() {
         isActive = false
         viewer.activity.viewModel.guidedStep = null
         lastShown = null
@@ -292,6 +288,8 @@ class GuidedReading(
     }
 
     private suspend fun findPanels(page: ReaderPage): GuidedPage {
+        // The cover
+        if (page.index == 0) return GuidedPage.Unknown
         page.statusFlow.first { it == Page.State.Ready }
         val streamFn = page.stream ?: return GuidedPage.Unknown
         val image = withContext(Dispatchers.IO) {
@@ -299,7 +297,9 @@ class GuidedReading(
             viewer.simplePaged.processPagedImage(page, buffer, viewer is L2RPagerViewer) {}
         }
         if (ImageUtil.isAnimatedAndSupported(image)) return GuidedPage.Unknown
-        return detector.detect(image, viewer.paged.page.cropBorders, isRightToLeft = viewer is R2LPagerViewer)
+        val found = detector.detect(image, viewer.paged.page.cropBorders, isRightToLeft = viewer is R2LPagerViewer)
+        val pageCount = page.issue.pages.orEmpty().size
+        return if (found.isBeforeStory(page.index, pageCount)) GuidedPage.Unknown else found
     }
 }
 

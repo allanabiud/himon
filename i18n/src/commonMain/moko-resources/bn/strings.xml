@@ -45,7 +45,6 @@
     <string name="action_open_in_browser">ব্রাউজারে খুলুন</string>
     <string name="action_display_mode">প্রদর্শনের ধরন</string>
     <string name="action_display">প্রদর্শন</string>
-    <string name="action_display_grid">কমপ্যাক্ট গ্রিড</string>
     <string name="action_display_list">তালিকা</string>
     <string name="action_display_download_badge">ডাউনলোড করা অধ্যায়</string>
     <string name="action_cancel">বাতিল</string>
@@ -57,7 +56,6 @@
     <string name="action_restore">পুনরুদ্ধার করুন</string>
     <string name="loading">লোড হচ্ছে…</string>
     <string name="app_not_available">অ্যাপটি অনুপলব্ধ</string>
-    <string name="pref_category_general">সাধারণ</string>
     <string name="pref_category_reader">রিডার</string>
     <string name="pref_category_downloads">ডাউনলোডস</string>
     <string name="pref_category_advanced">অ্যাডভান্সড</string>
@@ -81,16 +79,13 @@
     <string name="pref_page_transitions">পৃষ্ঠা পালটানো এনিমেট করুন</string>
     <string name="pref_show_page_number">পৃষ্ঠা নম্বর দেখান</string>
     <string name="pref_crop_borders">প্রান্তগুলো কাটুন</string>
-    <string name="pref_custom_brightness">স্বনির্ধারিত উজ্জ্বলতা</string>
     <string name="pref_custom_color_filter">স্বনির্ধারিত রঙ ফিল্টার</string>
     <string name="pref_keep_screen_on">পর্দা চালু রাখুন</string>
-    <string name="pref_reader_navigation">ন্যাভিগেশন</string>
     <string name="pref_read_with_volume_keys">ভলিউম বোতামগুলো</string>
     <string name="pref_read_with_volume_keys_inverted">ভলিউম বোতামগুলো ওল্টান</string>
     <string name="pref_reader_theme">ব্যাকগ্রাউন্ড রঙ</string>
     <string name="white_background">সাদা</string>
     <string name="black_background">কালো</string>
-    <string name="pref_viewer_type">প্রকৃত পঠন ধরন</string>
     <string name="left_to_right_viewer">বাম থেকে ডানে (পেজড)</string>
     <string name="right_to_left_viewer">ডান থেকে বামে (পেজড)</string>
     <string name="vertical_viewer">উল্লম্বভাবে (পেজড)</string>
@@ -170,7 +165,6 @@
     <string name="dialog_with_checkbox_reset">এই মাংগার জন্য সব অধ্যায় পুনঃবিন্যাস করুন</string>
     <string name="snack_add_to_library">লাইব্রেরিতে যোগ করবেন?</string>
     <string name="picture_saved">ছবি সংরক্ষিত হয়েছে</string>
-    <string name="custom_filter">স্বনির্ধারিত ফিল্টার</string>
     <string name="set_as_cover">প্রচ্ছদ হিসাবে সংরক্ষণ করুন</string>
     <string name="cover_updated">প্রচ্ছদ আপডেট হয়েছে</string>
     <string name="issue_progress">পৃষ্ঠা: %1$d</string>
@@ -217,7 +211,6 @@
     <string name="migration_dialog_what_to_include">যোগ করার জন্য উপাত্ত নির্বাচন করুন</string>
     <string name="migrate">মাইগ্রেট</string>
     <string name="copy">অনুলিপি</string>
-    <string name="pager_viewer">পেজড</string>
     <string name="source_not_installed">উৎস ইন্সটল করা নেই: %1$s</string>
     <string name="transition_finished">শেষ:</string>
     <string name="transition_current">বর্তমান:</string>
@@ -277,7 +270,6 @@
     <string name="action_pin">আটকান</string>
     <string name="action_disable">অক্ষম</string>
     <string name="action_display_show_tabs">ক্যাটাগরি ট্যাবগুলি দেখান</string>
-    <string name="action_display_comfortable_grid">আরামপ্রদ গ্রিড</string>
     <string name="action_migrate">মাইগ্রেট</string>
     <string name="action_start">স্টার্ট</string>
     <string name="action_view_issues">অধ্যায়গুলি দেখুন</string>
@@ -305,8 +297,6 @@
     <string name="pref_remove_bookmarked_issues">বুকমার্ক করা অধ্যায়গুলি মুছে ফেলার অনুমতি দিন</string>
     <string name="pref_category_delete_issues">অধ্যায় মুছুন</string>
     <string name="pref_webtoon_side_padding">পার্শ্ব প্যাডিং</string>
-    <string name="pref_category_reading">পড়া হচ্ছে</string>
-    <string name="pref_category_reading_mode">পঠন ধরন</string>
     <string name="pref_always_show_issue_transition">সবসময় অধ্যায় পরিবর্তন দেখান</string>
     <string name="vertical_plus_viewer">ফাঁকসহ লং স্ট্রিপ</string>
     <string name="pref_show_reading_mode">পঠন ধরন দেখান</string>
@@ -338,8 +328,6 @@
     <string name="updating_library">সংগ্রহশালার হালনাগাদ হচ্ছে</string>
     <string name="loader_not_implemented_error">উৎস খুঁজে পাওয়া যায়নি</string>
     <string name="page_list_empty_error">কোনও পৃষ্ঠা পাওয়া যায় নি</string>
-    <string name="viewer">পঠন ধরন</string>
-    <string name="pref_category_for_this_series">এই সিরিজের জন্য</string>
     <string name="share_page_info">%1$s: %2$s, পৃষ্ঠা %3$d</string>
     <string name="paused">বিরতি</string>
     <string name="no_issues_error">কোনও অধ্যায় পাওয়া যায় নি</string>
@@ -417,14 +405,11 @@
     <string name="automatic_background">স্বয়ংক্রিয়</string>
     <string name="pref_create_folder_per_series_summary">মাঙ্গা শিরোনাম অনুযায়ী ফোল্ডার তৈরি করে</string>
     <string name="pref_create_folder_per_series">পৃষ্ঠাগুলি পৃথক ফোল্ডারে সংরক্ষণ করুন</string>
-    <string name="pref_reader_actions">ক্রিয়া</string>
     <string name="pref_inverted_colors">উল্টানো</string>
     <string name="pref_grayscale">ধূসর স্কেল</string>
     <string name="off">বন্ধ</string>
-    <string name="on">চালু</string>
     <string name="pref_dual_page_invert_summary">যদি দ্বৈত পৃষ্ঠার বিভক্তির স্থান পাঠের দিকের সাথে মেলে না</string>
     <string name="pref_dual_page_invert">ডুয়াল পেজ স্প্লিট প্লেসমেন্ট ইনভার্ট করুন</string>
-    <string name="pref_dual_page_split">দ্বৈত পৃষ্ঠা বিভক্ত</string>
     <string name="pref_show_navigation_mode_summary">পাঠক খোলা হলে ট্যাপ জোন দেখান</string>
     <string name="pref_show_navigation_mode">নেভিগেশন বিন্যাস ওভারলে দেখান</string>
     <string name="exclude">বাদ দিন: %s</string>
@@ -491,7 +476,6 @@
     <string name="delete_category">ক্যাটাগরি ডিলিট</string>
     <string name="theme_lavender">ল্যাভেণ্ডার</string>
     <string name="action_search_hint">খুঁজুন…</string>
-    <string name="action_display_cover_only_grid">শুধু প্রচ্ছদসহ গ্রিড</string>
     <string name="action_move_to_top_all_for_series">সিরিজ কে উপরে তুলুন</string>
     <string name="action_close">বন্ধ</string>
     <string name="auto_download_while_reading">পড়ার সময় সয়ংক্রিয়ভাবে ডাউনলোড</string>
@@ -533,9 +517,7 @@
     <string name="onboarding_storage_action_select">ফোল্ডার নির্বাচন করুন</string>
     <string name="pref_onboarding_guide">অনবর্ডিং গাইড</string>
     <string name="onboarding_action_finish">শুরু করুন</string>
-    <string name="action_apply">এপ্লাই</string>
     <string name="onboarding_permission_notifications">নোটিফিকেশনের পারমিশন</string>
-    <string name="action_revert_to_default">সকল সেটিং ডিফল্ট করুন</string>
     <string name="onboarding_permission_install_apps">অ্যাপের ইন্সটল করার পারমিশন</string>
     <string name="onboarding_heading">স্বাগতম!</string>
     <string name="action_move_to_bottom_all_for_series">নিচের দিকে সরান</string>
@@ -610,7 +592,6 @@
     <string name="ext_info_language">ভাষা</string>
     <string name="ext_permission_install_apps_warning">এক্সটেনশন ইনস্টল করতে অনুমতি লাগবে। অনুমতি দিতে এখানে ট্যাপ করুন।</string>
     <string name="ext_revoke_trust">অজানা এক্সটেনশনের ট্রাস্ট বাতিল</string>
-    <string name="pref_page_rotate">চওড়া পেজ রোটেট করে ফিট হবে</string>
     <string name="pref_page_rotate_invert">রোটেট করা চওড়া পেজের অরিয়েন্টেশন উল্টানো হবে</string>
     <string name="pref_double_tap_zoom">জুম করতে ডাবল ট্যাপ</string>
     <string name="pref_flash_page">পেজ পরিবর্তনে ফ্ল্যাশ</string>
@@ -636,7 +617,6 @@
     <string name="empty_screen">আরে, এখানে তো কিছুই নেই</string>
     <string name="pref_skip_dupe_issues">ডুপ্লিকেট চ্যাপ্টার বাদ</string>
     <string name="disabled_nav">নিষ্ক্রিয়</string>
-    <string name="pref_navigate_pan">চওড়া ছবি প্যান হবে</string>
     <string name="pref_landscape_zoom">অটোমেটিক জুম হবে চওড়া ছবিতে</string>
     <string name="rotation_reverse_portrait">উল্টো প্রতিকৃতি</string>
     <string name="pref_webtoon_disable_zoom_out">জুম আউট বন্ধ</string>

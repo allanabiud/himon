@@ -2,10 +2,16 @@ package app.himon.presentation.browse.components
 
 import android.util.DisplayMetrics
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -15,13 +21,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import app.himon.R
 import app.himon.data.coil.InstalledExtensionIcon
-import app.himon.data.coil.InstalledSourceIcon
 import app.himon.domain.source.model.Source
 import app.himon.extension.model.Extension
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.roundedfilled.Dangerous
 import app.himon.icons.materialsymbols.roundedfilled.Warning
 import app.himon.local.isLocal
+import app.himon.presentation.components.SourceSymbol
+import app.himon.presentation.components.imageVector
 import app.himon.presentation.util.rememberResourceBitmapPainter
 import coil3.compose.AsyncImage
 
@@ -29,39 +36,42 @@ private val defaultModifier = Modifier
     .height(40.dp)
     .aspectRatio(1f)
 
+/** The source's icon in a single color, or as it is if its extension has no themed one. */
 @Composable
 fun SourceIcon(
     source: Source,
     modifier: Modifier = Modifier,
 ) {
-    when {
-        source.isStub -> {
-            Image(
+    val color = MaterialTheme.colorScheme.onPrimaryContainer
+    Box(
+        modifier = modifier
+            .then(defaultModifier)
+            .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(12.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        when {
+            source.isStub -> Icon(
                 imageVector = MaterialSymbols.RoundedFilled.Warning,
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.error),
-                modifier = modifier.then(defaultModifier),
+                tint = MaterialTheme.colorScheme.error,
             )
-        }
-        source.isLocal() -> {
-            Image(
-                painter = painterResource(R.mipmap.ic_local_source),
+            source.isLocal() -> Icon(
+                imageVector = source.localIcon.imageVector,
                 contentDescription = null,
-                modifier = modifier.then(defaultModifier),
+                tint = color,
             )
-        }
-        else -> {
-            val defaultIcon = painterResource(R.mipmap.ic_default_source)
-            AsyncImage(
-                model = InstalledSourceIcon(source.id),
-                contentDescription = null,
-                placeholder = defaultIcon,
-                error = defaultIcon,
-                modifier = modifier.then(defaultModifier),
+            else -> SourceSymbol(
+                sourceId = source.id,
+                color = color,
+                fill = SYMBOL_FILL,
+                modifier = Modifier.size(24.dp),
             )
         }
     }
 }
+
+/** As much as Material symbols fill of their own size. */
+private const val SYMBOL_FILL = 20 / 24f
 
 @Composable
 fun ExtensionIcon(

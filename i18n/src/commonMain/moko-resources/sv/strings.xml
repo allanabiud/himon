@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Öppna i webbläsaren</string>
     <string name="action_display_mode">Visningsläge</string>
     <string name="action_display">Visa</string>
-    <string name="action_display_grid">Kompakt rutnät</string>
     <string name="action_display_list">Lista</string>
     <string name="action_display_download_badge">Nedladdade kapitel</string>
     <string name="action_cancel">Avbryt</string>
@@ -60,7 +59,6 @@
     <string name="action_restore">Återställ</string>
     <string name="loading">Laddar…</string>
     <string name="app_not_available">Applikationen är inte tillgänglig</string>
-    <string name="pref_category_general">Allmänt</string>
     <string name="pref_category_reader">Läsare</string>
     <string name="pref_category_downloads">Nedladdningar</string>
     <string name="pref_category_advanced">Avancerat</string>
@@ -96,21 +94,17 @@
     <string name="pref_double_tap_anim_speed">Animationshastighet för dubbelklick</string>
     <string name="pref_show_page_number">Visa sidnummer</string>
     <string name="pref_crop_borders">Beskär kanter</string>
-    <string name="pref_custom_brightness">Anpassad ljusstyrka</string>
     <string name="pref_custom_color_filter">Anpassad färgfilter</string>
     <string name="pref_keep_screen_on">Håll skärmen på</string>
-    <string name="pref_reader_navigation">Navigering</string>
     <string name="pref_read_with_volume_keys">Volymknapparna</string>
     <string name="pref_read_with_volume_keys_inverted">Invertera volymknapparna</string>
     <string name="pref_reader_theme">Bakgrundsfärg</string>
     <string name="white_background">Vit</string>
     <string name="black_background">Svart</string>
-    <string name="pref_viewer_type">Standardläsläge</string>
     <string name="left_to_right_viewer">Sidor (vänster till höger)</string>
     <string name="right_to_left_viewer">Sidor (höger till vänster)</string>
     <string name="vertical_viewer">Sidformat (vertikalt)</string>
     <string name="webtoon_viewer">Lång remsa</string>
-    <string name="pager_viewer">Sidläsare</string>
     <string name="pref_image_scale_type">Bildanpassning</string>
     <string name="scale_type_fit_screen">Anpassa till skärmen</string>
     <string name="scale_type_stretch">Sträck ut</string>
@@ -191,7 +185,6 @@
     <string name="dialog_with_checkbox_reset">Återställ alla kapitel för denna artikel</string>
     <string name="snack_add_to_library">Lägg till i biblioteket?</string>
     <string name="picture_saved">Bild sparad</string>
-    <string name="custom_filter">Anpassat filter</string>
     <string name="set_as_cover">Ställ in som omslag</string>
     <string name="cover_updated">Omslag uppdaterad</string>
     <string name="issue_progress">Sida: %1$d</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">Flytta till botten</string>
     <string name="channel_ext_updates">Tilläggsuppdateringar</string>
     <string name="updating_library">Uppdaterar biblioteket</string>
-    <string name="pref_category_reading">Läser</string>
     <string name="pref_skip_filtered_issues">Hoppa över filtrerade kapitel</string>
     <string name="label_sources">Källor</string>
     <string name="in_library">I biblioteket</string>
@@ -310,8 +302,6 @@
     <string name="restore_duration">%1$02d minuter, %2$02d sekunder</string>
     <string name="label_downloaded_only">Endast nedladdat</string>
     <string name="downloaded_only_summary">Filtrerar alla artiklar i ditt bibliotek</string>
-    <string name="viewer">Läsläge</string>
-    <string name="pref_category_for_this_series">För denna serie</string>
     <string name="gray_background">Grå</string>
     <string name="battery_optimization_setting_activity_not_found">Det gick inte att öppna enhetsinställningarna</string>
     <string name="pref_refresh_library_covers">Uppdatera bibliotekets omslag</string>
@@ -328,7 +318,6 @@
     <string name="pref_show_reading_mode_summary">Visa nuvarande läge när läsaren öppnas</string>
     <string name="pref_show_reading_mode">Visa läsläge</string>
     <string name="action_display_show_tabs">Visa kategoriflikar</string>
-    <string name="action_display_comfortable_grid">Komfortabelt rutnät</string>
     <string name="action_enable_all">Aktivera alla</string>
     <string name="action_start">Start</string>
     <string name="tapping_inverted_both">Både</string>
@@ -343,7 +332,6 @@
     <string name="download_insufficient_space">Det gick inte att ladda ner kapitelt på grund av lågt lagringsutrymme</string>
     <string name="action_global_search_query">Sök efter \"%1$s\" globalt</string>
     <string name="whats_new">Vad är nytt</string>
-    <string name="pref_category_reading_mode">Läsläge</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Datum tillagd</string>
     <string name="channel_complete">Färdig</string>
@@ -382,7 +370,6 @@
     <string name="l_nav">L-formad</string>
     <string name="right_and_left_nav">Höger och Vänster</string>
     <string name="action_display_show_number_of_items">Visa antal objekt</string>
-    <string name="pref_dual_page_split">Dela upp breda sidor</string>
     <string name="backup_restore_content_full">Du måste installera eventuella tillägg som saknas och logga in på spårningstjänster efteråt för att kunna använda dem.</string>
     <string name="nav_zone_right">Höger</string>
     <string name="nav_zone_left">Vänster</string>
@@ -408,7 +395,6 @@
     <string name="rotation_type">Rotation</string>
     <string name="pref_create_folder_per_series_summary">Skapar mappar enligt artiklarnas titel</string>
     <string name="pref_create_folder_per_series">Spara sidor i separata mappar</string>
-    <string name="pref_reader_actions">Åtgärder</string>
     <string name="pref_grayscale">Gråskala</string>
     <string name="automatic_background">Automatisk</string>
     <string name="notification_incognito_text">Inaktivera inkognitoläge</string>
@@ -421,7 +407,6 @@
     <string name="issue_not_found">Kapitlet hittades inte</string>
     <string name="restrictions">Begränsningar: %s</string>
     <string name="off">Av</string>
-    <string name="on">På</string>
     <string name="error_sharing_cover">Fel vid delning av omslag</string>
     <string name="error_saving_cover">Det gick inte att spara omslaget</string>
     <string name="cover_saved">Omslaget har sparats</string>
@@ -484,9 +469,7 @@
     <string name="pref_update_only_completely_read">Hoppa över artiklar med olästa kapitel</string>
     <string name="extension_api_error">Kunde inte hämta tillgängliga tillägg</string>
     <string name="action_show_series">Visa artiklar</string>
-    <string name="action_display_cover_only_grid">Endast omslags-rutnät</string>
     <string name="pref_update_only_started">Hoppa över ej påbörjade artiklar</string>
-    <string name="pref_navigate_pan">Panorera breda sidor</string>
     <string name="pref_landscape_zoom">Förstora automatiskt breda bilder</string>
     <string name="skipped_reason_completed">Hoppade över eftersom serien är klar</string>
     <string name="skipped_reason_not_caught_up">Hoppade över eftersom det finns olästa kapitel</string>
@@ -567,7 +550,6 @@
     <string name="pref_hide_in_library_items">Dölj artiklar som redan finns i biblioteket</string>
     <string name="download_notifier_cache_renewal">Kontrollerar nedladdningar</string>
     <string name="overlay_header">Överlägg</string>
-    <string name="pref_page_rotate">Rotera breda sidor så att de passar</string>
     <string name="pref_page_rotate_invert">Vänd orientering av roterade breda sidor</string>
     <string name="information_required_plain">*krävs</string>
     <string name="information_no_entries_found">Inga artiklar hittades i denna kategori</string>
@@ -609,8 +591,6 @@
     <string name="action_create">Skapa</string>
     <string name="relative_time_span_never">Aldrig</string>
     <string name="pref_flash_page_summ">Minimerar spöktext på e-papperskärmar</string>
-    <string name="action_apply">Tillämpa</string>
-    <string name="action_revert_to_default">Återgå till standard</string>
     <string name="last_auto_backup_info">Senaste automatiska säkerhetskopieringen: %s</string>
     <string name="no_scanlators_found">Inga scanlatorer hittades</string>
     <string name="scanlator">Översättare</string>
@@ -768,5 +748,4 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Vill du lägga till nedan tilläggsdepå?</string>
     <string name="extensionStoresScreen.deleteStore.title">Ta bort tilläggsdepå</string>
     <string name="extensionStoresScreen.deleteStore.body">Vill du ta bort följande tilläggsdepå: \"%1$s\" (%2$s)?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Placera navigatorn på vänster sida</string>
 </resources>

@@ -6,14 +6,21 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
+import app.himon.domain.source.model.LocalSourceIcon
 import app.himon.domain.source.model.Source
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
@@ -21,7 +28,11 @@ import app.himon.icons.materialsymbols.rounded.Keep
 import app.himon.icons.materialsymbols.roundedfilled.Keep
 import app.himon.local.isLocal
 import app.himon.presentation.browse.components.BaseSourceItem
+import app.himon.presentation.browse.components.EditSourceDialog
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.ScrollbarLazyColumn
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.SECONDARY_ALPHA
 import app.himon.presentation.core.components.material.topSmallPaddingValues
 import app.himon.presentation.core.i18n.stringResource
@@ -48,17 +59,30 @@ fun SourcesScreen(
             ScrollbarLazyColumn(
                 contentPadding = contentPadding + topSmallPaddingValues,
             ) {
-                items(
-                    items = state.items,
-                    key = { "source-${it.id}" },
-                ) { source ->
-                    SourceItem(
-                        modifier = Modifier.animateItem(),
-                        source = source,
-                        onClickItem = onClickItem,
-                        onLongClickItem = onLongClickItem,
-                        onClickPin = onClickPin,
-                    )
+                state.sections.fastForEach { (section, sources) ->
+                    item(key = section, contentType = "section") {
+                        GroupTitle(
+                            text = stringResource(section.titleRes),
+                            modifier = Modifier
+                                .animateItem()
+                                .padding(horizontal = GroupedRows.SidePadding),
+                        )
+                    }
+                    itemsIndexed(
+                        items = sources,
+                        key = { _, source -> "source-${source.id}" },
+                        contentType = { _, _ -> "source" },
+                    ) { index, source ->
+                        SourceItem(
+                            modifier = Modifier
+                                .animateItem()
+                                .groupedRow(index, sources.size),
+                            source = source,
+                            onClickItem = onClickItem,
+                            onLongClickItem = onLongClickItem,
+                            onClickPin = onClickPin,
+                        )
+                    }
                 }
             }
         }
@@ -116,8 +140,19 @@ fun SourceOptionsDialog(
     source: Source,
     onClickPin: () -> Unit,
     onClickDisable: () -> Unit,
+    onEdit: (String, LocalSourceIcon) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var isEditing by remember { mutableStateOf(false) }
+    if (isEditing) {
+        EditSourceDialog(
+            name = source.name,
+            icon = source.localIcon,
+            onEdit = onEdit,
+            onDismissRequest = onDismiss,
+        )
+        return
+    }
     AlertDialog(
         title = {
             Text(text = source.visualName)
@@ -132,6 +167,15 @@ fun SourceOptionsDialog(
                         .fillMaxWidth()
                         .padding(vertical = 16.dp),
                 )
+                if (source.path != null) {
+                    Text(
+                        text = stringResource(MR.strings.action_edit_source),
+                        modifier = Modifier
+                            .clickable { isEditing = true }
+                            .fillMaxWidth()
+                            .padding(vertical = 16.dp),
+                    )
+                }
                 if (!source.isLocal()) {
                     Text(
                         text = stringResource(MR.strings.action_disable),

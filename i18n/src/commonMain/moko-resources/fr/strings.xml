@@ -39,7 +39,6 @@
     <string name="action_open_in_browser">Ouvrir dans le navigateur</string>
     <string name="action_display_mode">Mode d\'affichage</string>
     <string name="action_display">Affichage</string>
-    <string name="action_display_grid">Grille compacte</string>
     <string name="action_display_list">Liste</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_sort">Trier</string>
@@ -48,7 +47,6 @@
     <string name="action_save">Télécharger la page</string>
     <string name="action_reset">Réinitialiser</string>
     <string name="loading">Chargement…</string>
-    <string name="pref_category_general">Général</string>
     <string name="pref_category_reader">Lecteur</string>
     <string name="pref_category_downloads">Téléchargements</string>
     <string name="pref_category_advanced">Avancé</string>
@@ -68,15 +66,12 @@
     <string name="pref_fullscreen">Plein écran</string>
     <string name="pref_page_transitions">Activer les transitions</string>
     <string name="pref_show_page_number">Afficher le numéro des pages</string>
-    <string name="pref_custom_brightness">Luminosité personnalisée</string>
     <string name="pref_custom_color_filter">Filtre de couleur personnalisé</string>
     <string name="pref_keep_screen_on">Garder l\'écran allumé</string>
-    <string name="pref_reader_navigation">Navigation</string>
     <string name="pref_read_with_volume_keys">Avec les boutons de volume</string>
     <string name="pref_reader_theme">Couleur de fond</string>
     <string name="white_background">Blanc</string>
     <string name="black_background">Noir</string>
-    <string name="pref_viewer_type">Mode de lecture par défaut</string>
     <string name="left_to_right_viewer">Pagé (gauche à droite)</string>
     <string name="right_to_left_viewer">De droite à gauche</string>
     <string name="vertical_viewer">Pages (vertical)</string>
@@ -137,7 +132,6 @@
     <string name="dialog_with_checkbox_reset">Réinitialiser tous les chapitres de cette série</string>
     <string name="snack_add_to_library">Ajouter à la bibliothèque ?</string>
     <string name="picture_saved">Image sauvegardée</string>
-    <string name="custom_filter">Filtre personnalisé</string>
     <string name="set_as_cover">Ajouter comme couverture</string>
     <string name="cover_updated">Couverture mise à jour</string>
     <string name="issue_progress">Page : %1$d</string>
@@ -216,7 +210,6 @@
     <string name="label_extension_info">Informations sur l\'extension</string>
     <string name="ext_trust">Fiable</string>
     <string name="ext_untrusted">Non fiable</string>
-    <string name="pager_viewer">Pages</string>
     <string name="transition_finished">Terminé :</string>
     <string name="transition_current">En cours :</string>
     <string name="transition_next">Suivant :</string>
@@ -285,7 +278,6 @@
     <string name="channel_ext_updates">Mises à jour d\'extensions</string>
     <string name="updating_library">Mise à jour de la bibliothèque</string>
     <string name="label_sources">Sources</string>
-    <string name="pref_category_reading">En cours</string>
     <string name="vertical_plus_viewer">Bande continue avec espaces</string>
     <string name="pref_skip_filtered_issues">Passer les chapitres filtrés</string>
     <string name="action_pin">Épingler</string>
@@ -311,8 +303,6 @@
     <string name="local_source_help_guide">Guide des sources locales</string>
     <string name="downloaded_only_summary">Filtrer toutes les séries dans la bibliothèque</string>
     <string name="gray_background">Gris</string>
-    <string name="pref_category_for_this_series">Pour cette série</string>
-    <string name="viewer">Mode de lecture</string>
     <string name="battery_optimization_setting_activity_not_found">Impossible d\'ouvrir les paramètres de l\'appareil</string>
     <string name="pref_refresh_library_covers">Actualiser les couvertures de la bibliothèque</string>
     <string name="pref_library_update_refresh_metadata_summary">Vérifier s\'il y a une nouvelle couverture ou synopsis lors des mises à jour de la bibliothèque</string>
@@ -322,7 +312,6 @@
     <string name="invalid_backup_file">Fichier de sauvegarde invalide :</string>
     <string name="pref_library_update_refresh_metadata">Actualiser automatiquement les métadonnées</string>
     <string name="action_migrate">Migrer</string>
-    <string name="action_display_comfortable_grid">Grille espacée</string>
     <string name="tabs_header">Onglets</string>
     <string name="action_display_show_tabs">Afficher les onglets des catégories</string>
     <string name="page_list_empty_error">Aucune page trouvée</string>
@@ -344,7 +333,6 @@
     <string name="download_insufficient_space">Impossible de télécharger les chapitres, l\'espace de stockage est insuffisant</string>
     <string name="action_global_search_query">Rechercher « %1$s » partout</string>
     <string name="action_sort_date_added">Date ajoutée</string>
-    <string name="pref_category_reading_mode">Mode de lecture</string>
     <string name="pref_category_theme">Thème</string>
     <string name="channel_complete">Compléter</string>
     <string name="channel_progress">Progression</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Par date de téléversement</string>
     <string name="action_display_show_number_of_items">Afficher le nombre d’entrées</string>
     <string name="right_and_left_nav">Droite et gauche</string>
-    <string name="pref_dual_page_split">Diviser les pages larges</string>
     <string name="pref_dual_page_invert_summary">Si l\'emplacement des pages larges divisées ne correspond pas au sens de lecture</string>
     <string name="pref_dual_page_invert">Inverser le placement des pages divisées</string>
     <string name="backup_restore_content_full">Vous devrez installer les extensions manquantes et vous connecter ensuite aux services de suivi pour les utiliser.</string>
@@ -408,7 +395,6 @@
     <string name="notification_incognito_text">Désactiver le mode incognito</string>
     <string name="pref_create_folder_per_series_summary">Crée des dossiers en fonction du titre des séries</string>
     <string name="pref_create_folder_per_series">Enregistrer les pages dans des dossiers séparés</string>
-    <string name="pref_reader_actions">Actions</string>
     <string name="pref_grayscale">Niveaux de gris</string>
     <string name="error_no_match">Aucune correspondance trouvée</string>
     <string name="unread">Non lu</string>
@@ -426,7 +412,6 @@
     <string name="series_cover">Couverture</string>
     <string name="tracking_guide">Manuel de suivi</string>
     <string name="off">Désactivé</string>
-    <string name="on">Activé</string>
     <string name="categorized_display_settings">Rendre les réglages de tri propres à chaque catégorie</string>
     <string name="information_empty_category_dialog">Vous n\'avez pas encore de catégories.</string>
     <string name="action_start_downloading_now">Commencer à télécharger</string>
@@ -484,8 +469,6 @@
     <string name="publishing_finished">Publication terminée</string>
     <string name="cancelled">Annulé</string>
     <string name="action_show_series">Afficher la série</string>
-    <string name="action_display_cover_only_grid">Grille avec seulement la couverture</string>
-    <string name="pref_navigate_pan">Panoramique des images larges</string>
     <string name="pref_landscape_zoom">Zoom automatique dans les images larges</string>
     <string name="pref_update_only_started">Exclure si lecture pas encore débutée</string>
     <string name="skipped_reason_completed">Sauté car la série est terminée</string>
@@ -583,7 +566,6 @@
     <string name="action_update_category">Mettre à jour la catégorie</string>
     <string name="overlay_header">Superposition</string>
     <string name="pref_page_rotate_invert">Inverser l\'orientation des pages larges retournées</string>
-    <string name="pref_page_rotate">Tourner les pages larges pour qu\'elles rentrent</string>
     <string name="pref_debug_info">Informations de débogage</string>
     <string name="pref_issue_swipe_start">Action de glisser à gauche</string>
     <string name="pref_issue_swipe_end">Action de glisser à droite</string>
@@ -601,8 +583,6 @@
     <string name="exception_unknown_host">Impossible de joindre %s</string>
     <string name="app_settings">Paramètres de l\'application</string>
     <string name="delete_downloaded">Supprimer le(s) téléchargement(s)</string>
-    <string name="action_apply">Appliquer</string>
-    <string name="action_revert_to_default">Réintialiser les valeurs par défaut</string>
     <string name="action_menu_overflow_description">Plus d\'options</string>
     <string name="selected">Sélectionné</string>
     <string name="not_selected">Pas sélectionné(e)</string>
@@ -755,7 +735,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Souhaitez-vous ajouter le magasin d\'extension ci-dessous ?</string>
     <string name="extensionStoresScreen.deleteStore.title">Retirer le magasin d\'extension</string>
     <string name="extensionStoresScreen.deleteStore.body">Souhaitez-vous retirer le magasin d\'extension \"%1$s\" (%2$s) ?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Placer le menu de navigation à gauche</string>
     <string name="download_bookmarked">Mis en favoris</string>
     <string name="supportUsScreen.perks">Les donnateurs ont accès à des canaux exclusifs, avec plus d\'avantages à venir.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (de préférence)</string>

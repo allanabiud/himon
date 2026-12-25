@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Info
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.secondaryItemAlpha
@@ -23,7 +24,7 @@ internal fun InfoWidget(text: String) {
     Column(
         modifier = Modifier
             .padding(
-                horizontal = PrefsHorizontalPadding,
+                horizontal = GroupedRows.SidePadding + MaterialTheme.padding.medium,
                 vertical = MaterialTheme.padding.medium,
             )
             .secondaryItemAlpha(),

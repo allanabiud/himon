@@ -34,6 +34,8 @@ fun BrowseSourceList(
         items(count = seriesList.itemCount) { index ->
             val series by seriesList[index]?.collectAsState() ?: return@items
             BrowseSourceListItem(
+                index = index,
+                count = seriesList.itemCount,
                 series = series,
                 onClick = { onSeriesClick(series) },
                 onLongClick = { onSeriesLongClick(series) },
@@ -50,11 +52,15 @@ fun BrowseSourceList(
 
 @Composable
 private fun BrowseSourceListItem(
+    index: Int,
+    count: Int,
     series: Series,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = onClick,
 ) {
     SeriesListItem(
+        index = index,
+        count = count,
         title = series.title,
         coverData = SeriesCover(
             seriesId = series.id,

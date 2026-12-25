@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Obre al navegador</string>
     <string name="action_display_mode">Mode de visualització</string>
     <string name="action_display">Mostra</string>
-    <string name="action_display_grid">Graella compacta</string>
     <string name="action_display_list">Llista</string>
     <string name="action_display_download_badge">Capítols baixats</string>
     <string name="action_cancel">Cancel·la</string>
@@ -60,7 +59,6 @@
     <string name="action_restore">Restaura</string>
     <string name="loading">S’està carregant…</string>
     <string name="app_not_available">Aplicació no disponible</string>
-    <string name="pref_category_general">General</string>
     <string name="pref_category_reader">Lector</string>
     <string name="pref_category_downloads">Baixades</string>
     <string name="pref_category_advanced">Avançat</string>
@@ -95,21 +93,17 @@
     <string name="pref_page_transitions">Anima les transicions de pàgina</string>
     <string name="pref_show_page_number">Mostra el número de pàgina</string>
     <string name="pref_crop_borders">Retalla les vores</string>
-    <string name="pref_custom_brightness">Brillantor personalitzada</string>
     <string name="pref_custom_color_filter">Filtre de color personalitzat</string>
     <string name="pref_keep_screen_on">Mantingues la pantalla encesa</string>
-    <string name="pref_reader_navigation">Navegació</string>
     <string name="pref_read_with_volume_keys">Tecles de volum</string>
     <string name="pref_read_with_volume_keys_inverted">Inverteix les tecles de volum</string>
     <string name="pref_reader_theme">Color de fons</string>
     <string name="white_background">Blanc</string>
     <string name="black_background">Negre</string>
-    <string name="pref_viewer_type">Mode de lectura per defecte</string>
     <string name="left_to_right_viewer">Paginat (d’esquerra a dreta)</string>
     <string name="right_to_left_viewer">Paginat (de dreta a esquerra)</string>
     <string name="vertical_viewer">Paginat (vertical)</string>
     <string name="webtoon_viewer">Tira vertical</string>
-    <string name="pager_viewer">Paginat</string>
     <string name="pref_image_scale_type">Tipus d’escalat</string>
     <string name="scale_type_fit_screen">Ajusta a la pantalla</string>
     <string name="scale_type_stretch">Estira</string>
@@ -191,7 +185,6 @@
     <string name="dialog_with_checkbox_reset">Reinicia tots els capítols d’aquest element</string>
     <string name="snack_add_to_library">Voleu afegir-lo a la biblioteca?</string>
     <string name="picture_saved">S’ha desat la imatge</string>
-    <string name="custom_filter">Filtre personalitzat</string>
     <string name="set_as_cover">Defineix com a portada</string>
     <string name="cover_updated">S’ha actualitzat la portada</string>
     <string name="issue_progress">Pàgina: %1$d</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">Mou a sota de tot</string>
     <string name="channel_ext_updates">Actualitzacions d’extensions</string>
     <string name="updating_library">S’està actualitzant la biblioteca</string>
-    <string name="pref_category_reading">Lectura</string>
     <string name="pref_skip_filtered_issues">Omet els capítols filtrats</string>
     <string name="label_sources">Fonts</string>
     <string name="action_select_inverse">Inverteix la selecció</string>
@@ -311,8 +303,6 @@
     <string name="restore_duration">%1$02d min i %2$02d s</string>
     <string name="downloaded_only_summary">Filtra tots els elements de la vostra biblioteca</string>
     <string name="gray_background">Gris</string>
-    <string name="viewer">Mode de lectura</string>
-    <string name="pref_category_for_this_series">Per a aquesta sèrie</string>
     <string name="battery_optimization_setting_activity_not_found">No s’ha pogut obrir la configuració del dispositiu</string>
     <string name="pref_refresh_library_covers">Refresca les portades de la biblioteca</string>
     <string name="sort_by_upload_date">Per data de pujada</string>
@@ -321,7 +311,6 @@
     <string name="invalid_backup_file">Fitxer de còpia de seguretat invàlid:</string>
     <string name="pref_library_update_refresh_metadata_summary">Comprova si hi ha noves portades o detalls en actualitzar la biblioteca</string>
     <string name="pref_library_update_refresh_metadata">Refresca les metadades automàticament</string>
-    <string name="action_display_comfortable_grid">Graella confortable</string>
     <string name="action_migrate">Migra</string>
     <string name="tabs_header">Pestanyes</string>
     <string name="action_display_show_tabs">Mostra les pestanyes de les categories</string>
@@ -339,7 +328,6 @@
     <string name="whats_new">Novetats</string>
     <string name="requires_app_restart">Cal reiniciar l’aplicació perquè tingui efecte</string>
     <string name="label_network">Xarxa</string>
-    <string name="pref_category_reading_mode">Mode de lectura</string>
     <string name="pref_show_reading_mode_summary">Mostra breument el mode actual en obrir el lector</string>
     <string name="pref_show_reading_mode">Mostra el mode de lectura</string>
     <string name="pref_category_theme">Tema</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Per data de pujada</string>
     <string name="action_display_show_number_of_items">Mostra el nombre d’elements</string>
     <string name="right_and_left_nav">A la dreta i a l’esquerra</string>
-    <string name="pref_dual_page_split">Divideix les pàgines amples</string>
     <string name="pref_dual_page_invert_summary">Si la ubicació de les pàgines amples dividides no encaixa amb la direcció de lectura</string>
     <string name="pref_dual_page_invert">Inverteix la ubicació de la divisió de pàgines</string>
     <string name="backup_restore_content_full">Caldrà que instal·leu les extensions que manquin i que després inicieu la sessió als serveis de seguiment per a utilitzar-los.</string>
@@ -405,7 +392,6 @@
     <string name="automatic_background">Automàtic</string>
     <string name="pref_create_folder_per_series_summary">Crea carpetes segons el títol dels elements</string>
     <string name="pref_create_folder_per_series">Desa les pàgines en carpetes separades</string>
-    <string name="pref_reader_actions">Accions</string>
     <string name="pref_grayscale">Escala de grisos</string>
     <string name="pref_show_navigation_mode_summary">Mostra breument les zones de toc en obrir el lector</string>
     <string name="pref_show_navigation_mode">Mostra la superposició de les zones de toc</string>
@@ -425,7 +411,6 @@
     <string name="series_cover">Portada</string>
     <string name="tracking_guide">Guia de seguiment</string>
     <string name="off">Desactivat</string>
-    <string name="on">Activat</string>
     <string name="categorized_display_settings">Opcions d’ordenació per categoria</string>
     <string name="restrictions">Restriccions: %s</string>
     <string name="pref_lowest">La més baixa</string>
@@ -485,8 +470,6 @@
     <string name="notification_size_warning">Les actualitzacions grosses perjudiquen les fonts i poden implicar actualitzacions més lentes i un augment en l’ús de bateria. Premeu per a obtenir-ne més informació.</string>
     <string name="pref_landscape_zoom">Amplia automàticament les imatges amples</string>
     <string name="action_show_series">Mostra l’element</string>
-    <string name="pref_navigate_pan">Fes panoràmiques les imatges amples</string>
-    <string name="action_display_cover_only_grid">Graella només a la portada</string>
     <string name="pref_update_only_started">Omet els elements no començats</string>
     <string name="skipped_reason_completed">S’ha omès perquè la sèrie està completada</string>
     <string name="skipped_reason_not_started">S’ha omès perquè no hi ha cap capítol llegit</string>
@@ -586,7 +569,6 @@
     <string name="pref_double_tap_zoom">Toca dues vegades per a ampliar</string>
     <string name="overlay_header">Superposició</string>
     <string name="pref_page_rotate_invert">Inverteix l’orientació de les pàgines amples rotades</string>
-    <string name="pref_page_rotate">Rota les pàgines amples perquè s’ajustin a la pantalla</string>
     <string name="pref_debug_info">Informació de depuració</string>
     <string name="action_ok">D’acord</string>
     <string name="delete_downloaded">Suprimeix els baixats</string>
@@ -610,8 +592,6 @@
     <string name="action_create">Crea</string>
     <string name="relative_time_span_never">Mai</string>
     <string name="pref_flash_page_summ">Redueix l’efecte fantasma en pantalles de tinta electrònica</string>
-    <string name="action_apply">Aplica</string>
-    <string name="action_revert_to_default">Torna a la configuració per defecte</string>
     <string name="last_auto_backup_info">Darrera còpia de seguretat automàtica: %s</string>
     <string name="no_scanlators_found">No s’ha trobat cap scanlator</string>
     <string name="scanlator">Scanlator</string>
@@ -777,9 +757,7 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Voleu afegir el magatzem d’extensions següent?</string>
     <string name="extensionStoresScreen.deleteStore.title">Suprimeix el magatzem d’extensions</string>
     <string name="extensionStoresScreen.deleteStore.body">Voleu suprimir el magatzem d’extensions «%1$s» (%2$s)?</string>
-    <string name="pref_vertical_navigator">Utilitza el navegador de capítols vertical a</string>
     <string name="pref_vertical_navigator_height">Alçada del navegador vertical</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Posa el navegador vertical al costat esquerre</string>
     <string name="pref_high_quality_renderer">Utilitza el renderitzador d’alta qualitat</string>
     <string name="webgpu_viewer">WebGPU</string>
     <string name="pref_transition_animation">Animació de transició</string>

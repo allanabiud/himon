@@ -49,7 +49,6 @@
     <string name="action_open_in_web_view">在 WebView 中開啟</string>
     <string name="action_display_mode">檢視模式</string>
     <string name="action_display">檢視</string>
-    <string name="action_display_grid">密集格狀</string>
     <string name="action_display_list">清單</string>
     <string name="action_display_download_badge">已下載章數</string>
     <string name="action_cancel">取消</string>
@@ -61,7 +60,6 @@
     <string name="action_restore">還原</string>
     <string name="loading">正在載入…</string>
     <string name="app_not_available">應用程式無法使用</string>
-    <string name="pref_category_general">一般</string>
     <string name="pref_category_reader">閱讀</string>
     <string name="pref_category_downloads">下載</string>
     <string name="pref_category_advanced">進階</string>
@@ -90,7 +88,6 @@
     <string name="pref_fullscreen">全螢幕</string>
     <string name="pref_double_tap_anim_speed">輕觸兩下動畫速度</string>
     <string name="pref_show_page_number">顯示頁碼</string>
-    <string name="pref_custom_brightness">自訂亮度</string>
     <string name="pref_custom_color_filter">色彩濾鏡</string>
     <string name="pref_keep_screen_on">保持螢幕恆亮</string>
     <string name="double_tap_anim_speed_0">停用動畫</string>
@@ -144,19 +141,16 @@
     <string name="filter_mode_screen">濾色</string>
     <string name="filter_mode_lighten">減淡/變亮</string>
     <string name="filter_mode_darken">加深/變暗</string>
-    <string name="pref_reader_navigation">導覽</string>
     <string name="pref_read_with_volume_keys">音量按鈕</string>
     <string name="pref_read_with_volume_keys_inverted">反轉音量按鈕</string>
     <string name="pref_read_with_long_tap">長按時彈出快顯選單</string>
     <string name="pref_reader_theme">背景顏色</string>
     <string name="white_background">白色</string>
     <string name="black_background">黑色</string>
-    <string name="pref_viewer_type">預設閱讀模式</string>
     <string name="left_to_right_viewer">單頁(左至右)</string>
     <string name="right_to_left_viewer">單頁(右至左)</string>
     <string name="vertical_viewer">單頁(上至下)</string>
     <string name="webtoon_viewer">捲動(連續)</string>
-    <string name="pager_viewer">單頁</string>
     <string name="pref_image_scale_type">縮放模式</string>
     <string name="scale_type_fit_screen">符合螢幕</string>
     <string name="scale_type_stretch">延展</string>
@@ -205,7 +199,6 @@
     <string name="transition_pages_loading">正在載入頁面…</string>
     <string name="information_empty_library">尚未收藏任何作品</string>
     <string name="dialog_with_checkbox_reset">重設此作品所有章節</string>
-    <string name="custom_filter">濾鏡</string>
     <string name="migrate">遷移</string>
     <string name="notification_cover_update_failed">封面更新失敗</string>
     <string name="confirm_delete_issues">確定要刪除所選的章節嗎？</string>
@@ -269,9 +262,6 @@
     <string name="tabs_header">頁籤</string>
     <string name="gray_background">灰色</string>
     <string name="pref_category_display">檢視</string>
-    <string name="action_display_comfortable_grid">鬆散格狀</string>
-    <string name="pref_category_for_this_series">套用於這部作品</string>
-    <string name="pref_category_reading">翻閱</string>
     <string name="pref_category_library_update">全域更新</string>
     <string name="battery_optimization_disabled">已停用電池效能最佳化</string>
     <string name="battery_optimization_setting_activity_not_found">無法前往裝置設定</string>
@@ -306,7 +296,6 @@
     <string name="pref_webtoon_side_padding">頁緣留白</string>
     <string name="channel_new_issues">章節更新</string>
     <string name="in_library">在書櫃中</string>
-    <string name="viewer">閱讀模式</string>
     <string name="action_disable">停用</string>
     <string name="action_migrate">遷移</string>
     <string name="paused">擱置中</string>
@@ -340,7 +329,6 @@
     <string name="whats_new">更新日誌</string>
     <string name="action_global_search_query">在所有範圍內搜尋「%1$s」</string>
     <string name="download_insufficient_space">由於儲存空間不足，無法下載章節</string>
-    <string name="pref_category_reading_mode">閱讀模式</string>
     <string name="pref_category_theme">主題</string>
     <string name="action_sort_date_added">收藏日期</string>
     <string name="loader_not_implemented_error">找不到來源</string>
@@ -382,7 +370,6 @@
     <string name="action_display_show_number_of_items">顯示藏書數目</string>
     <string name="series_from_library">書櫃上的作品</string>
     <string name="downloaded_issues">已下載的章節</string>
-    <string name="pref_dual_page_split">分割寬頁</string>
     <string name="pref_dual_page_invert_summary">若分割後的排版方向與翻閱順序不符</string>
     <string name="pref_dual_page_invert">調換分割寬頁排版</string>
     <string name="pref_dns_over_https">DNS over HTTPS (DoH)</string>
@@ -395,7 +382,6 @@
     <string name="action_sort_issue_fetch_date">章節擷取日期</string>
     <string name="nav_zone_right">右邊</string>
     <string name="rotation_landscape">橫向</string>
-    <string name="pref_reader_actions">快顯選單</string>
     <string name="exclude">排除：%s</string>
     <string name="include">包含：%s</string>
     <string name="none">無</string>
@@ -418,7 +404,6 @@
     <string name="date">日期</string>
     <string name="issue_not_found">未找到章節</string>
     <string name="off">關閉</string>
-    <string name="on">開啟</string>
     <string name="restrictions">限制：%s</string>
     <string name="local_filter_order_by">排序</string>
     <string name="local_invalid_format">無效的章節格式</string>
@@ -485,8 +470,6 @@
     <string name="publishing_finished">出版完畢</string>
     <string name="action_show_series">顯示作品</string>
     <string name="pref_landscape_zoom">自動縮放寬頁</string>
-    <string name="pref_navigate_pan">導覽寬頁時先平移後翻頁</string>
-    <string name="action_display_cover_only_grid">純封面格狀</string>
     <string name="pref_update_only_started">略過無已讀章節的作品</string>
     <string name="skipped_reason_completed">由於連載已完結，因此略過</string>
     <string name="skipped_reason_not_caught_up">由於有未讀章節，因此略過</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">複製</string>
     <string name="action_update_category">更新類別</string>
     <string name="overlay_header">封面附加元素</string>
-    <string name="pref_page_rotate">旋轉寬頁以符合螢幕</string>
     <string name="pref_page_rotate_invert">調換旋轉寬頁方向</string>
     <string name="pref_debug_info">偵錯資訊</string>
     <string name="pref_issue_swipe_start">向左滑動章節</string>
@@ -613,8 +595,6 @@
     <string name="pref_flash_page">翻頁時閃爍畫面</string>
     <string name="label_data_storage">資料與儲存空間</string>
     <string name="pref_storage_usage">儲存空間使用情形</string>
-    <string name="action_apply">套用</string>
-    <string name="action_revert_to_default">還原為預設值</string>
     <string name="no_scanlators_found">沒有掃譯者</string>
     <string name="scanlator">掃譯者</string>
     <string name="exclude_scanlators">排除掃譯者</string>
@@ -768,10 +748,8 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">你是否要新增下方的擴充套件商店？</string>
     <string name="extensionStoresScreen.deleteStore.title">刪除擴充套件商店</string>
     <string name="extensionStoresScreen.deleteStore.body">你是否要刪除擴充套件商店「%1$s」(%2$s)？</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">將垂直導航器設於左側</string>
     <string name="theme_tokyonight">Tokyo Night</string>
     <string name="downloading_with_progress">正在下載… (%d%%)</string>
-    <string name="pref_vertical_navigator">在以下模式使用垂直章節導航器：</string>
     <string name="pref_vertical_navigator_height">垂直導航器高度</string>
     <string name="pref_high_quality_renderer">使用高品質彩現器</string>
     <string name="webgpu_viewer">WebGPU</string>

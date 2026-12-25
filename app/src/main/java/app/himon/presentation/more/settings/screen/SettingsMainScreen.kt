@@ -1,22 +1,17 @@
 package app.himon.presentation.more.settings.screen
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,11 +36,14 @@ import app.himon.icons.materialsymbols.rounded.Security
 import app.himon.icons.materialsymbols.rounded.Storage
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.AppBarActions
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.isTabletUi
+import app.himon.presentation.core.util.plus
 import app.himon.presentation.more.settings.screen.about.getVersionName
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
 import dev.icerock.moko.resources.StringResource
 import kotlinx.serialization.Serializable
 
@@ -101,57 +99,38 @@ data object SettingsMainScreen : NavKey {
             containerColor = containerColor,
             content = { contentPadding ->
                 val state = rememberLazyListState()
-                val indexSelected = if (twoPane) {
-                    val detail = navigator.routes.takeLastWhile { it != SettingsMainScreen }.firstOrNull()
-                    items.indexOfFirst { it.screen == detail }
-                        .takeIf { it > -1 } // Don't trigger if route for right side hasn't been added yet
-                        ?.also {
-                            LaunchedEffect(Unit) {
-                                state.animateScrollToItem(it)
-                                if (it > 0) {
-                                    // Lift scroll
-                                    topBarState.contentOffset = topBarState.heightOffsetLimit
-                                }
-                            }
-                        }
+                val detail = if (twoPane) {
+                    navigator.routes.takeLastWhile { it != SettingsMainScreen }.firstOrNull()
                 } else {
                     null
+                }
+                if (detail != null) {
+                    LaunchedEffect(Unit) {
+                        val index = groups.indexOfFirst { group -> group.any { it.screen == detail } }
+                        if (index > 0) {
+                            state.animateScrollToItem(index)
+                            // Lift scroll
+                            topBarState.contentOffset = topBarState.heightOffsetLimit
+                        }
+                    }
                 }
 
                 LazyColumn(
                     state = state,
-                    contentPadding = contentPadding,
+                    contentPadding = contentPadding + PaddingValues(top = 8.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(GroupedRows.GroupGap),
                 ) {
-                    itemsIndexed(
-                        items = items,
-                        key = { _, item -> item.hashCode() },
-                    ) { index, item ->
-                        val selected = indexSelected == index
-                        var modifier: Modifier = Modifier
-                        var contentColor = LocalContentColor.current
-                        if (twoPane) {
-                            modifier = Modifier
-                                .padding(horizontal = 8.dp)
-                                .clip(RoundedCornerShape(24.dp))
-                                .then(
-                                    if (selected) {
-                                        Modifier.background(MaterialTheme.colorScheme.surfaceVariant)
-                                    } else {
-                                        Modifier
-                                    },
+                    items(groups) { group ->
+                        SettingsGroup {
+                            group.forEach { item ->
+                                SettingsRow(
+                                    label = stringResource(item.titleRes),
+                                    hint = item.formatSubtitle(),
+                                    icon = item.icon,
+                                    isSelected = item.screen == detail,
+                                    onClick = { navigator.navigate(item.screen, twoPane) },
                                 )
-                            if (selected) {
-                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                             }
-                        }
-                        CompositionLocalProvider(LocalContentColor provides contentColor) {
-                            TextPreferenceWidget(
-                                modifier = modifier,
-                                title = stringResource(item.titleRes),
-                                subtitle = item.formatSubtitle(),
-                                icon = item.icon,
-                                onPreferenceClick = { navigator.navigate(item.screen, twoPane) },
-                            )
                         }
                     }
                 }
@@ -172,62 +151,68 @@ data object SettingsMainScreen : NavKey {
         val screen: NavKey,
     )
 
-    private val items = listOf(
-        Item(
-            titleRes = MR.strings.pref_category_appearance,
-            subtitleRes = MR.strings.pref_appearance_summary,
-            icon = MaterialSymbols.Rounded.Palette,
-            screen = SettingsAppearanceScreen,
+    private val groups = listOf(
+        listOf(
+            Item(
+                titleRes = MR.strings.pref_category_appearance,
+                subtitleRes = MR.strings.pref_appearance_summary,
+                icon = MaterialSymbols.Rounded.Palette,
+                screen = SettingsAppearanceScreen,
+            ),
+            Item(
+                titleRes = MR.strings.pref_category_library,
+                subtitleRes = MR.strings.pref_library_summary,
+                icon = MaterialSymbols.Rounded.CollectionsBookmark,
+                screen = SettingsLibraryScreen,
+            ),
+            Item(
+                titleRes = MR.strings.pref_category_reader,
+                subtitleRes = MR.strings.pref_reader_summary,
+                icon = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
+                screen = SettingsReaderScreen,
+            ),
         ),
-        Item(
-            titleRes = MR.strings.pref_category_library,
-            subtitleRes = MR.strings.pref_library_summary,
-            icon = MaterialSymbols.Rounded.CollectionsBookmark,
-            screen = SettingsLibraryScreen,
+        listOf(
+            Item(
+                titleRes = MR.strings.pref_category_downloads,
+                subtitleRes = MR.strings.pref_downloads_summary,
+                icon = MaterialSymbols.Rounded.Download,
+                screen = SettingsDownloadScreen,
+            ),
+            Item(
+                titleRes = MR.strings.browse,
+                subtitleRes = MR.strings.pref_browse_summary,
+                icon = MaterialSymbols.Rounded.Explore,
+                screen = SettingsBrowseScreen,
+            ),
+            Item(
+                titleRes = MR.strings.label_data_storage,
+                subtitleRes = MR.strings.pref_backup_summary,
+                icon = MaterialSymbols.Rounded.Storage,
+                screen = SettingsDataScreen,
+            ),
         ),
-        Item(
-            titleRes = MR.strings.pref_category_reader,
-            subtitleRes = MR.strings.pref_reader_summary,
-            icon = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
-            screen = SettingsReaderScreen,
-        ),
-        Item(
-            titleRes = MR.strings.pref_category_downloads,
-            subtitleRes = MR.strings.pref_downloads_summary,
-            icon = MaterialSymbols.Rounded.Download,
-            screen = SettingsDownloadScreen,
-        ),
-        Item(
-            titleRes = MR.strings.browse,
-            subtitleRes = MR.strings.pref_browse_summary,
-            icon = MaterialSymbols.Rounded.Explore,
-            screen = SettingsBrowseScreen,
-        ),
-        Item(
-            titleRes = MR.strings.label_data_storage,
-            subtitleRes = MR.strings.pref_backup_summary,
-            icon = MaterialSymbols.Rounded.Storage,
-            screen = SettingsDataScreen,
-        ),
-        Item(
-            titleRes = MR.strings.pref_category_security,
-            subtitleRes = MR.strings.pref_security_summary,
-            icon = MaterialSymbols.Rounded.Security,
-            screen = SettingsSecurityScreen,
-        ),
-        Item(
-            titleRes = MR.strings.pref_category_advanced,
-            subtitleRes = MR.strings.pref_advanced_summary,
-            icon = MaterialSymbols.Rounded.Code,
-            screen = SettingsAdvancedScreen,
-        ),
-        Item(
-            titleRes = MR.strings.pref_category_about,
-            formatSubtitle = {
-                "${stringResource(MR.strings.app_name)} ${getVersionName(buildTime = null)}"
-            },
-            icon = MaterialSymbols.Rounded.Info,
-            screen = AboutRoute,
+        listOf(
+            Item(
+                titleRes = MR.strings.pref_category_security,
+                subtitleRes = MR.strings.pref_security_summary,
+                icon = MaterialSymbols.Rounded.Security,
+                screen = SettingsSecurityScreen,
+            ),
+            Item(
+                titleRes = MR.strings.pref_category_advanced,
+                subtitleRes = MR.strings.pref_advanced_summary,
+                icon = MaterialSymbols.Rounded.Code,
+                screen = SettingsAdvancedScreen,
+            ),
+            Item(
+                titleRes = MR.strings.pref_category_about,
+                formatSubtitle = {
+                    "${stringResource(MR.strings.app_name)} ${getVersionName(buildTime = null)}"
+                },
+                icon = MaterialSymbols.Rounded.Info,
+                screen = AboutRoute,
+            ),
         ),
     )
 }

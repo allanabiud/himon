@@ -41,7 +41,6 @@
     <string name="issue_progress">עמוד: %1$d</string>
     <string name="set_as_cover">הגדר ככריכה</string>
     <string name="cover_updated">הכריכה עודכנה</string>
-    <string name="custom_filter">סנן מותאם אישית</string>
     <string name="picture_saved">התמונה נשמרה</string>
     <string name="dialog_with_checkbox_reset">אפס את כל הפרקים לפריט זה</string>
     <string name="dialog_with_checkbox_remove_description">פעולה זו תסיר את התאריך הקריאה של פרק זה. האם אתה בטוח?</string>
@@ -111,7 +110,6 @@
     <string name="pref_category_advanced">מתקדם</string>
     <string name="pref_category_downloads">הורדות</string>
     <string name="pref_category_library">ספרייה</string>
-    <string name="pref_category_general">כללי</string>
     <string name="app_not_available">האפליקציה אינה זמינה</string>
     <string name="loading">טוען…</string>
     <string name="action_webview_refresh">רענון</string>
@@ -133,7 +131,6 @@
     <string name="action_cancel">ביטול</string>
     <string name="action_display_download_badge">כמות הפרקים שהורדו</string>
     <string name="action_display_list">רשימה</string>
-    <string name="action_display_grid">רשת צפופה</string>
     <string name="action_display_mode">סגנון תצוגה</string>
     <string name="action_open_in_web_view">פתיחה בתצוגת WebView</string>
     <string name="action_open_in_browser">פתיחה בדפדפן</string>
@@ -205,20 +202,17 @@
     <string name="vertical_viewer">סידור עמודים (אנכי)</string>
     <string name="right_to_left_viewer">סידור עמודים (ימין לשמאל)</string>
     <string name="left_to_right_viewer">סידור עמודים (שמאל לימין)</string>
-    <string name="pref_viewer_type">ברירת המחדל של מצב הקריאה</string>
     <string name="black_background">שחור</string>
     <string name="white_background">לבן</string>
     <string name="pref_reader_theme">צבע רקע</string>
     <string name="pref_read_with_volume_keys_inverted">מקשי עוצמת שמע הפוכים</string>
     <string name="pref_read_with_volume_keys">מקשי עוצמת שמע</string>
-    <string name="pref_reader_navigation">ניווט</string>
     <string name="pref_skip_filtered_issues">דלג על פרקים מסוננים</string>
     <string name="pref_skip_read_issues">דלג על פרקים המסומנים כנקראו</string>
     <string name="pref_keep_screen_on">השאר מסך דלוק</string>
     <string name="filter_mode_darken">שרוף / מוחשך</string>
     <string name="filter_mode_screen">מסך</string>
     <string name="pref_custom_color_filter">מסנן צבע מותאם אישית</string>
-    <string name="pref_custom_brightness">בהירות מותאמת אישית</string>
     <string name="pref_crop_borders">חתוך גבולות</string>
     <string name="pref_show_page_number">הצג מספר עמוד</string>
     <string name="pref_double_tap_anim_speed">מהירות הנפשה בהקשה כפולה</string>
@@ -298,7 +292,6 @@
     <string name="action_disable_all">כיבוי הכול</string>
     <string name="action_start">התחלה</string>
     <string name="action_migrate">העברה</string>
-    <string name="action_display_comfortable_grid">רשת מרווחת</string>
     <string name="theme_tealturquoise">טורקיז צהבהב</string>
     <string name="pref_dark_theme_pure_black">מצב שחור כהה טהור</string>
     <string name="theme_greenapple">ירוק תפוח</string>
@@ -334,7 +327,6 @@
     <string name="pref_show_reading_mode_summary">הראה לזמן קצר את סגנון הקריאה כשפותחים את מצב הקריאה</string>
     <string name="pref_read_with_tapping_inverted">לחיצה הופכית</string>
     <string name="off">כבוי</string>
-    <string name="on">פעיל</string>
     <string name="pref_grayscale">טווח גווני האפור</string>
     <string name="pref_inverted_colors">הופכי</string>
     <string name="tapping_inverted_horizontal">אופקי</string>
@@ -357,17 +349,13 @@
     <string name="l_nav">עשוי בצורת L</string>
     <string name="nav_zone_left">שמאל</string>
     <string name="nav_zone_prev">הקודם</string>
-    <string name="pref_category_reading">קריאה</string>
-    <string name="pref_category_reading_mode">מצב קריאה</string>
     <string name="pref_category_auto_download">הורדה אוטומטית</string>
     <string name="gray_background">אפור</string>
     <string name="vertical_plus_viewer">רצועה מוארכת עם רווחים</string>
-    <string name="pager_viewer">סידור עמודים</string>
     <string name="rotation_reverse_portrait">מאונך הפוך</string>
     <string name="pref_create_folder_per_series">שמור דפים בתיקיות נפרדות</string>
     <string name="tapping_inverted_vertical">אנכי</string>
     <string name="tapping_inverted_both">שניהם</string>
-    <string name="pref_reader_actions">פעולות</string>
     <string name="pref_read_with_long_tap">הצג פעולות בלחיצה ארוכה</string>
     <string name="automatic_background">אוטומטי</string>
     <string name="pref_remove_bookmarked_issues">אפשר מחיקת פרקים שסומנו</string>
@@ -387,7 +375,6 @@
     <string name="error_saving_cover">שגיאה בשמירת הכריכה</string>
     <string name="error_sharing_cover">שגיאה בשיתוף הכריכה</string>
     <string name="set_issue_settings_as_default">קבע כברירת המחדל</string>
-    <string name="viewer">מצב קריאה</string>
     <string name="series_from_library">מהספרייה</string>
     <string name="downloaded_issues">פרקים שירדו</string>
     <string name="series_cover">כריכה</string>
@@ -396,7 +383,6 @@
     <string name="backup_in_progress">כבר מתרחש גיבוי</string>
     <string name="local_source_help_guide">מדריך למנגה מקומית</string>
     <string name="issue_not_found">פרק לא נמצא</string>
-    <string name="pref_category_for_this_series">לסדרה הזאת</string>
     <string name="backup_restore_content_full">מידע מקובץ הגיבוי ישוחזר. \n \nלאחר מכן צריך להתקין הרחבות חסרות ולהתחבר לשירותי המעקב כדי להשתמש בהם.</string>
     <string name="restore_miui_warning">יכול להיות שהגיבוי/השחזור לא יעבדו כמו שצריך אם אופטמיזציית MIUI מנועה.</string>
     <string name="creating_backup_error">הגיבוי נכשל</string>
@@ -453,7 +439,6 @@
     <string name="source_empty_screen">מקור לא נמצא</string>
     <string name="update_check_eol">גרסת האנדרואיד הזאת כבר לא נתמכת</string>
     <string name="information_webview_required">WebView נצרך ל-Mihon</string>
-    <string name="action_display_cover_only_grid">רשת כריכות בלבד</string>
     <string name="pref_landscape_zoom">בצע קירוב לתמונות אופקיות באופן אוטומטי</string>
     <string name="skipped_reason_completed">דולג בגלל שהסדרה נגמרה</string>
     <string name="skipped_reason_not_caught_up">דולג בגלל שיש פרקים שלא נקראו</string>
@@ -471,7 +456,6 @@
     <string name="local_invalid_format">פורמט פרק לא תקין</string>
     <string name="on_hiatus">בהפסקה</string>
     <string name="delete_category_confirmation">האם למחוק את הקטגוריה \"%s\"?</string>
-    <string name="pref_dual_page_split">פצל עמודים רחבים</string>
     <string name="kindlish_nav">כמו ספר אלקטרוני</string>
     <string name="ext_info_version">גרסה</string>
     <string name="filter_mode_overlay">כיסוי</string>
@@ -525,7 +509,6 @@
     <string name="information_no_entries_found">לא נמצאו פריטים בקטגוריה זו</string>
     <string name="action_ok">בסדר</string>
     <string name="updates_last_update_info">ספריה עודכנה לאחרונה ב: %s</string>
-    <string name="pref_navigate_pan">שטח תמונה רחבה</string>
     <string name="pref_hide_in_library_items">הסתר פריטים שכבר בספרייה</string>
     <string name="empty_backup_error">אין פרטי ספרייה לגיבוי</string>
     <string name="create_backup_file_error">נכשל ביצירת קובץ גיבוי</string>
@@ -553,7 +536,6 @@
     <string name="not_applicable">N/A</string>
     <string name="library_errors_help">לזערה לגבי איך לתקן בעיות בעדכוני ספריה, ראה %1$s</string>
     <string name="exception_unknown_host">לא יכל להשיג את %s</string>
-    <string name="pref_page_rotate">סובב עמודים רחבים להתאמה</string>
     <string name="updates_last_update_info_just_now">ממש עכשיו</string>
     <string name="auto_download_while_reading">הורד אוטומטית בזמן קריאה</string>
     <string name="invalid_location">מיקום לא תקין: %s</string>
@@ -599,7 +581,6 @@
     <string name="pref_refresh_library_covers">רענן כריכות ספרייה</string>
     <string name="has_results">בעל תוצאות</string>
     <string name="minute_short">%d דקות</string>
-    <string name="action_revert_to_default">אפס לברירת מחדל</string>
     <string name="action_move_to_bottom_all_for_series">העבר סדרה לתחתית</string>
     <string name="label_auto">אוטומטי</string>
     <string name="action_add_anyway">הוסף בכל זאת</string>
@@ -627,7 +608,6 @@
     <string name="onboarding_permission_action_grant">הענק</string>
     <string name="pref_library_update_smart_update">עדכון חכם</string>
     <string name="action_display_unread_badge">כמות הפרקים שלא נקראו‏</string>
-    <string name="action_apply">החל</string>
     <string name="onboarding_permission_crashlytics_description">שלח דוחות קריסה אנונימיים למפתחים.</string>
     <string name="onboarding_permission_analytics_description">שלח נתוני שימוש אנונימיים לשיפור תכונות האפליקציה.</string>
     <string name="onboarding_storage_action_select">בחר תיקייה</string>

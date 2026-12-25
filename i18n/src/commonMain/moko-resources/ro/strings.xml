@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Deschide în browser</string>
     <string name="action_display_mode">Modul de afișare</string>
     <string name="action_display">Afișare</string>
-    <string name="action_display_grid">Grilă compactă</string>
     <string name="action_display_list">Listă</string>
     <string name="action_cancel">Anulează</string>
     <string name="action_sort">Sortează</string>
@@ -59,7 +58,6 @@
     <string name="action_restore">Restaurează</string>
     <string name="loading">Se încarcă…</string>
     <string name="app_not_available">Aplicația nu este accesibilă</string>
-    <string name="pref_category_general">Generale</string>
     <string name="pref_category_reader">Cititor</string>
     <string name="pref_category_downloads">Descărcări</string>
     <string name="pref_category_advanced">Avansat</string>
@@ -96,21 +94,17 @@
     <string name="pref_double_tap_anim_speed">Viteza de animație pentru apăsare dublă</string>
     <string name="pref_show_page_number">Arată numărul paginii</string>
     <string name="pref_crop_borders">Taie marginile</string>
-    <string name="pref_custom_brightness">Luminozitate personalizată</string>
     <string name="pref_custom_color_filter">Filtru color personalizat</string>
     <string name="pref_keep_screen_on">Păstrează ecranul pornit</string>
-    <string name="pref_reader_navigation">Navigare</string>
     <string name="pref_read_with_volume_keys">Butoane de volum</string>
     <string name="pref_read_with_volume_keys_inverted">Inversează butoanele de volum</string>
     <string name="pref_reader_theme">Culoare de fundal</string>
     <string name="white_background">Alb</string>
     <string name="black_background">Negru</string>
-    <string name="pref_viewer_type">Mod de citire implicit</string>
     <string name="left_to_right_viewer">De la stânga la dreapta</string>
     <string name="right_to_left_viewer">De la dreapta la stânga</string>
     <string name="vertical_viewer">Paginat (vertical)</string>
     <string name="webtoon_viewer">Benzi desenate web</string>
-    <string name="pager_viewer">Setări pagini</string>
     <string name="pref_image_scale_type">Tip de scalare</string>
     <string name="scale_type_fit_screen">Potrivește ecran</string>
     <string name="scale_type_stretch">Întinde</string>
@@ -191,7 +185,6 @@
     <string name="dialog_with_checkbox_reset">Resetați toate capitolele pentru această intrare</string>
     <string name="snack_add_to_library">Adăugați la bibliotecă?</string>
     <string name="picture_saved">Imagine salvată</string>
-    <string name="custom_filter">Filtru personalizat</string>
     <string name="set_as_cover">Stabilește ca și copertă</string>
     <string name="cover_updated">Copertă actualizată</string>
     <string name="issue_progress">Pagina: %1$d</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">Mută pe ultima poziție</string>
     <string name="channel_ext_updates">Actualizări de extensie</string>
     <string name="updating_library">Se actualizează biblioteca</string>
-    <string name="pref_category_reading">Citind</string>
     <string name="pref_skip_filtered_issues">Săriți peste capitolele filtrate</string>
     <string name="label_sources">Surse</string>
     <string name="action_select_inverse">Selectează invers</string>
@@ -310,8 +302,6 @@
     <string name="check_for_updates">Verifică pentru actualizări</string>
     <string name="restore_duration">%1$02d minute, %2$02d secunde</string>
     <string name="downloaded_only_summary">Filtrează toate intrările din bibliotecă</string>
-    <string name="viewer">Mod de citire</string>
-    <string name="pref_category_for_this_series">Pentru această serie</string>
     <string name="gray_background">Gri</string>
     <string name="battery_optimization_setting_activity_not_found">Imposibil de deschis setările dispozitivului</string>
     <string name="pref_refresh_library_covers">Reîmprospătarea coperților bibliotecii</string>
@@ -319,7 +309,6 @@
     <string name="backup_restore_missing_sources">Surse lipsă:</string>
     <string name="pref_library_update_refresh_metadata_summary">Verifica dacă exista copertă și detalii noi când biblioteca este actualizată</string>
     <string name="pref_library_update_refresh_metadata">Actualizează metadata-ul automat</string>
-    <string name="action_display_comfortable_grid">Grilă confortabilă</string>
     <string name="action_migrate">Migrează</string>
     <string name="label_data">Date</string>
     <string name="invalid_backup_file">Fișier de rezervă invalid:</string>
@@ -343,7 +332,6 @@
     <string name="whats_new">Ce este nou</string>
     <string name="download_insufficient_space">Nu s-au putut descărca capitole din cauza spațiului de stocare redus</string>
     <string name="action_global_search_query">Căutați „%1$s” la nivel global</string>
-    <string name="pref_category_reading_mode">Mod citire</string>
     <string name="pref_category_theme">Temă</string>
     <string name="action_sort_date_added">Data adăugării</string>
     <string name="channel_errors">Erori</string>
@@ -371,7 +359,6 @@
     <string name="migration_help_guide">Ghid de migrare a sursei</string>
     <string name="file_picker_error">Nicio aplicație de ales fișiere nu a fost găsite</string>
     <string name="pref_dual_page_invert">Inversează plasamentul paginilor duble despărțite</string>
-    <string name="pref_dual_page_split">Împărțire pagini duble</string>
     <string name="pref_show_navigation_mode_summary">Afișați pe scurt când cititorul este deschis</string>
     <string name="pref_show_navigation_mode">Afișați suprapunerea zonelor de atingere</string>
     <string name="action_desc">Descendent</string>
@@ -453,7 +440,6 @@
     <string name="backup_info">Ar trebui să păstrați copii ale backupurilor și în alte locuri.</string>
     <string name="action_close">Închide</string>
     <string name="relative_time_today">Azi</string>
-    <string name="action_display_cover_only_grid">Acoperire tip grilaj</string>
     <string name="action_move_to_top_all_for_series">Mutați seria pe prima poziție</string>
     <string name="pref_update_only_started">Care nu au fost începute</string>
     <string name="ext_installer_shizuku_stopped">Shizuku nu rulează</string>
@@ -490,13 +476,11 @@
     <string name="ext_installer_pref">Program de instalare</string>
     <string name="pref_create_folder_per_series_summary">Creează dosare în funcție de titlul intrărilor</string>
     <string name="automatic_background">Automat</string>
-    <string name="on">Pornit</string>
     <string name="are_you_sure">Ești sigur?</string>
     <string name="error_saving_picture">Eroare la salvarea imaginii</string>
     <string name="ext_update_all">Actualizează tot</string>
     <string name="disabled_nav">Deactivat</string>
     <string name="action_remove_everything">Șterge tot</string>
-    <string name="pref_reader_actions">Acțiuni</string>
     <string name="pref_create_folder_per_series">Salvează pagini în dosare separate</string>
     <string name="description_placeholder">Fără descriere</string>
     <string name="notification_incognito_text">Dezactivează modul incognito</string>
@@ -550,7 +534,6 @@
     <string name="pref_user_agent_string">Șirul implicit de agent al utilizatorului</string>
     <string name="crash_screen_title">Ups!</string>
     <string name="crash_screen_restart_application">Reporniți aplicația</string>
-    <string name="pref_navigate_pan">Panoramare a imaginii la scară largă la atingere</string>
     <string name="action_display_show_continue_reading_button">Afișați butonul de continuare a cititului</string>
     <string name="information_no_entries_found">Nu s-au găsit intrări în această categorie</string>
     <string name="pref_invalidate_download_cache">Reindexați descărcările</string>
@@ -588,13 +571,10 @@
     <string name="relative_time_span_never">Niciodată</string>
     <string name="pref_flash_page_summ">Reduceți imaginile fantomă pe ecranele e-ink</string>
     <string name="action_copy_to_clipboard">Copiați în clipboard</string>
-    <string name="pref_page_rotate">Rotiți paginile late pentru a se potrivi</string>
     <string name="pref_storage_location_info">Folosit pentru copii de rezervă automate, capitole descărcate, și surse locale.</string>
-    <string name="action_apply">Aplică</string>
     <string name="pref_debug_info">Informații de depanare</string>
     <string name="syncing_library">Sincronizare bibliotecă</string>
     <string name="create_backup_file_error">Copia de rezervă nu a putut fi creată</string>
-    <string name="action_revert_to_default">Reveniți la implicit</string>
     <string name="action_update_category">Actualizați categoria</string>
     <string name="action_menu_overflow_description">Mai multe opțiuni</string>
     <string name="library_sync_complete">Sincronizare bibliotecă completă</string>

@@ -20,6 +20,17 @@ SELECT id, issue_id, read_at, read_duration
 FROM history
 WHERE series_id = :seriesId;
 
+getUnfinished:
+SELECT history.id, history.issue_id, history.read_at, history.read_duration
+FROM history
+JOIN issue
+ON issue.id = history.issue_id
+WHERE history.read_at IS NOT NULL
+AND issue.user_read = 0
+AND issue.user_last_page_read > 0
+ORDER BY history.read_at DESC
+LIMIT :limit;
+
 getHistoryBySeriesIds:
 SELECT series_id, id, issue_id, read_at, read_duration
 FROM history

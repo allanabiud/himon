@@ -20,6 +20,9 @@ import androidx.annotation.AttrRes
 import androidx.annotation.CallSuper
 import androidx.annotation.StyleRes
 import androidx.appcompat.widget.AppCompatImageView
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.core.os.postDelayed
 import androidx.core.view.isVisible
 import app.himon.data.coil.ImageDecoder
@@ -107,6 +110,10 @@ open class ReaderPageImageView @JvmOverloads constructor(
 
     private var panelFocus: PanelFocus? = null
     private var panelDimView: PanelDimView? = null
+    private var focusWindow: RectF? = null
+
+    /** Where [moveThroughZoomed] is going. */
+    private var movingTo: PointF? = null
 
     /** The most the page can be zoomed when not focused on a panel. */
     private var pageMaxScale = 0F
@@ -216,6 +223,9 @@ open class ReaderPageImageView @JvmOverloads constructor(
             center = PointF(view.sWidth / 2F, view.sHeight / 2F)
             window = null
         }
+
+        focusWindow = window
+        movingTo = null
 
         val duration = if (animate) (config!!.zoomDuration * view.distanceTo(scale, center)).toInt() else 0
         val animation = if (duration > 1) view.animateScaleAndCenter(scale, center) else null
@@ -338,57 +348,57 @@ open class ReaderPageImageView @JvmOverloads constructor(
     }
 
     /**
-     * Check if the image can be panned to the left
+     * Moves to the next part of a page larger than the screen along [path], or to the one before if not [forward].
+     * Returns false at the end of the page.
      */
-    fun canPanLeft(): Boolean = canPan { it.left }
+    fun moveThroughZoomed(path: ZoomPath, forward: Boolean): Boolean {
+        val view = pageView as? SubsamplingScaleImageView ?: return false
+        if (!view.isReady) return false
+        // Tapping again on the way there goes on from where it leads
+        val center = movingTo ?: view.center ?: return false
+        val target = path.move(
+            center = Offset(center.x, center.y),
+            view = Size(view.width / view.scale, view.height / view.scale),
+            page = Size(view.sWidth.toFloat(), view.sHeight.toFloat()),
+            forward = forward,
+        )
+            ?.let { PointF(it.x, it.y) }
+            ?: return false
+        view.animateCenter(target)!!
+            .withEasing(EASE_OUT_QUAD)
+            .withDuration(250)
+            .withInterruptible(true)
+            .withOnAnimationEventListener(
+                object : SubsamplingScaleImageView.DefaultOnAnimationEventListener() {
+                    override fun onComplete() {
+                        movingTo = null
+                    }
+
+                    override fun onInterruptedByUser() {
+                        movingTo = null
+                    }
+                },
+            )
+            .start()
+        movingTo = target
+        return true
+    }
 
     /**
-     * Check if the image can be panned to the right
+     * The part of this view that the page takes, or the panel focused on, as fractions. Null while it isn't known.
      */
-    fun canPanRight(): Boolean = canPan { it.right }
-
-    /**
-     * Check whether the image can be panned.
-     * @param fn a function that returns the direction to check for
-     */
-    private fun canPan(fn: (RectF) -> Float): Boolean {
-        (pageView as? SubsamplingScaleImageView)?.let { view ->
-            RectF().let {
-                view.getPanRemaining(it)
-                return fn(it) > 1
-            }
+    fun shownArea(): Rect? {
+        if (width == 0 || height == 0) return null
+        val area = focusWindow ?: run {
+            val view = pageView as? SubsamplingScaleImageView ?: return null
+            if (!view.isReady) return null
+            val start = view.sourceToViewCoord(0F, 0F) ?: return null
+            val end = view.sourceToViewCoord(view.sWidth.toFloat(), view.sHeight.toFloat()) ?: return null
+            RectF(start.x, start.y, end.x, end.y)
         }
-        return false
-    }
-
-    /**
-     * Pans the image to the left by a screen's width worth.
-     */
-    fun panLeft() {
-        pan { center, view -> center.also { it.x -= view.width / view.scale } }
-    }
-
-    /**
-     * Pans the image to the right by a screen's width worth.
-     */
-    fun panRight() {
-        pan { center, view -> center.also { it.x += view.width / view.scale } }
-    }
-
-    /**
-     * Pans the image.
-     * @param fn a function that computes the new center of the image
-     */
-    private fun pan(fn: (PointF, SubsamplingScaleImageView) -> PointF) {
-        (pageView as? SubsamplingScaleImageView)?.let { view ->
-
-            val target = fn(view.center ?: return, view)
-            view.animateCenter(target)!!
-                .withEasing(EASE_OUT_QUAD)
-                .withDuration(250)
-                .withInterruptible(true)
-                .start()
-        }
+        return Rect(area.left / width, area.top / height, area.right / width, area.bottom / height)
+            .intersect(Rect(0f, 0f, 1f, 1f))
+            .takeUnless { it.isEmpty }
     }
 
     private fun prepareNonAnimatedImageView() {

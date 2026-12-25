@@ -73,7 +73,6 @@
     <string name="action_unpin">Depingli</string>
     <string name="action_pin">Alpingli</string>
     <string name="action_disable">Malŝalti</string>
-    <string name="action_display_comfortable_grid">Komforta krado</string>
     <string name="action_display_list">Listo</string>
     <string name="action_migrate">Migri</string>
     <string name="action_open_in_browser">Malfermi per retumilo</string>
@@ -121,8 +120,6 @@
     <string name="in_library">En biblioteko</string>
     <string name="add_to_library">Aldoni al biblioteko</string>
     <string name="pref_remove_after_read">Aŭtomate forigi post legado</string>
-    <string name="pref_category_reading">Legadaj</string>
-    <string name="pref_category_reading_mode">Lega reĝimo</string>
     <string name="color_filter_a_value">Travideblo</string>
     <string name="color_filter_b_value">Blua</string>
     <string name="color_filter_g_value">Verda</string>
@@ -145,13 +142,11 @@
     <string name="tapping_inverted_vertical">Vertikale</string>
     <string name="tapping_inverted_horizontal">Horizontale</string>
     <string name="tapping_inverted_none">Ne</string>
-    <string name="pref_reader_navigation">Navigado</string>
     <string name="pref_skip_read_issues">Preterpasi ĉapitrojn markitajn kiel legitaj</string>
     <string name="pref_keep_screen_on">Ne malŝalti ekranon</string>
     <string name="filter_mode_screen">Ekranado</string>
     <string name="filter_mode_multiply">Obligado</string>
     <string name="filter_mode_overlay">Plustavolo</string>
-    <string name="pref_custom_brightness">Propra heleco</string>
     <string name="pref_crop_borders">Stuci borderojn</string>
     <string name="pref_show_reading_mode">Montri legadan reĝimon</string>
     <string name="pref_show_page_number">Montri paĝan nombron</string>
@@ -166,7 +161,6 @@
     <string name="pref_category_library_update">Tuta ĝisdatigo</string>
     <string name="landscape">Horizontale</string>
     <string name="pref_category_display">Montrado</string>
-    <string name="pref_category_general">Ĝeneralaj</string>
     <string name="app_not_available">Apo maldisponebla</string>
     <string name="action_restore">Restaŭri</string>
     <string name="action_show_errors">Tuŝeti pro vidi detalojn</string>
@@ -174,7 +168,6 @@
     <string name="action_display_show_number_of_items">Montri nombron da elementoj</string>
     <string name="action_display_show_tabs">Montri kategoriajn langetojn</string>
     <string name="action_display_download_badge">Elŝutitaj ĉapitroj</string>
-    <string name="action_display_grid">Kompakta krado</string>
     <string name="action_display">Montrado</string>
     <string name="action_display_mode">Montrada reĝimo</string>
     <string name="action_open_in_web_view">Malfermi per WebView</string>
@@ -216,7 +209,6 @@
     <string name="transition_next">Sekva:</string>
     <string name="transition_current">Nuna:</string>
     <string name="transition_finished">Finita:</string>
-    <string name="viewer">Legada reĝimo</string>
     <string name="no_next_issue">Sekva ĉapitro ne trovita</string>
     <string name="issue_progress">Paĝo: %1$d</string>
     <string name="share_page_info">%1$s: %2$s, paĝo %3$d</string>
@@ -283,17 +275,13 @@
     <string name="zoom_start_right">Dekstra</string>
     <string name="zoom_start_left">Maldekstra</string>
     <string name="pref_viewer_nav">Tuŝetzonoj</string>
-    <string name="pager_viewer">Paĝigita</string>
     <string name="right_to_left_viewer">Paĝigita (dekstre maldekstren)</string>
     <string name="left_to_right_viewer">Paĝigita (maldekstre dekstren)</string>
     <string name="edge_nav">Rande</string>
     <string name="kindlish_nav">Simile al Kindle</string>
-    <string name="pref_viewer_type">Defaŭlta legada reĝimo</string>
     <string name="automatic_background">Aŭtomata</string>
-    <string name="pref_reader_actions">Agoj</string>
     <string name="pref_custom_color_filter">Propra kolorfiltrilo</string>
     <string name="off">Malŝaltita</string>
-    <string name="on">Ŝaltita</string>
     <string name="pref_library_columns">Elementoj vice</string>
     <string name="relative_time_today">Hodiaŭ</string>
     <string name="theme_yinyang">Jino kaj jango</string>
@@ -316,8 +304,6 @@
     <string name="channel_ext_updates">Etendaĵaj ĝisdatigoj</string>
     <string name="download_notifier_download_paused">Elŝutoj paŭzigitaj</string>
     <string name="download_notifier_downloader_title">Elŝutilo</string>
-    <string name="pref_category_for_this_series">Por ĉi tiun serion</string>
-    <string name="custom_filter">Propra filtrilo</string>
     <string name="paused">Paŭzitaj</string>
     <string name="unread">Nelegitaj</string>
     <string name="also_set_issue_settings_for_library">Ankaŭ apliki al ĉiuj elementoj en mia biblioteko</string>
@@ -354,7 +340,6 @@
     <string name="pref_create_folder_per_series_summary">Kreas dosierujojn laŭ elementaj titoloj</string>
     <string name="pref_read_with_volume_keys_inverted">Inversigi laŭtecajn klavojn</string>
     <string name="pref_inverted_colors">Inversigita</string>
-    <string name="pref_dual_page_split">Dividi larĝajn paĝojn</string>
     <string name="ext_pending">Atendanta</string>
     <string name="pref_update_only_non_completed">Preterpasi elementojn kun \"Finita\" statuso</string>
     <string name="restrictions">Limigoj: %s</string>
@@ -403,8 +388,6 @@
     <string name="onboarding_storage_action_select">Elekti dosierujon</string>
     <string name="action_search_hint">Serĉi…</string>
     <string name="delete_category_confirmation">Ĉu vi volas forigi la kategorion \"%s\"?</string>
-    <string name="action_apply">Apliki</string>
-    <string name="action_revert_to_default">Restarigi la defaŭltojn</string>
     <string name="action_close">Fermi</string>
     <string name="action_ok">Bone</string>
     <string name="action_remove_everything">Forigi ĉion</string>
@@ -475,7 +458,6 @@
     <string name="action_bar_up_description">Rulumi supren</string>
     <string name="action_sort_count">Elementoj entute</string>
     <string name="action_sort_last_series_update">Lasta kontrolo de ĝisdatigoj</string>
-    <string name="action_display_cover_only_grid">Nur-kovrila krado</string>
     <string name="internal_error">InternalError: Kontrolu prikolapsajn protokolojn por pliaj informoj</string>
     <string name="onboarding_storage_help_info">Ĉu vi ĝisdatigas de pli malnova versio kaj ne certas kion elekti? Kontrolu la konservejan gvidilon por pliaj informoj.</string>
     <string name="onboarding_action_finish">Komencu</string>
@@ -505,7 +487,6 @@
     <string name="ext_install_service_notif">Instalado de etendaĵo…</string>
     <string name="network_not_metered">Nur per nemezurata reto</string>
     <string name="pref_flash_page">Fulmi je paĝa ŝanĝo</string>
-    <string name="pref_page_rotate">Turni larĝajn paĝojn por adapti</string>
     <string name="pref_flash_page_summ">Reduktas fantomigon sur e-ink-ekranoj</string>
     <string name="pref_flash_duration">Fulma daŭro</string>
     <string name="pref_flash_style_black">Nigro</string>
@@ -552,7 +533,6 @@
     <string name="pref_landscape_zoom">Aŭtomate zomi larĝajn bildojn</string>
     <string name="fifth_to_last">La 5-a laste legita ĉapitro</string>
     <string name="pref_highest">Plej alta</string>
-    <string name="pref_navigate_pan">Panorami larĝajn bildojn</string>
     <string name="pref_zoom_start">Komenca zoma pozicio</string>
     <string name="third_to_last">La 3-a laste legita ĉapitro</string>
     <string name="download_ahead">Elŝuti antaŭe</string>
@@ -756,7 +736,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Ĉu vi volas aldoni la jenan etendaĵejon?</string>
     <string name="extensionStoresScreen.deleteStore.title">Forigi etendaĵejon</string>
     <string name="extensionStoresScreen.deleteStore.body">Ĉu vi volas forigi la etendaĵejon \"%1$s\" (%2$s)?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Loki vertikalan navigilon ĉe la maldekstra flanko</string>
     <string name="supportUsScreen.perks">Donacantoj ricevas aliron al ekskluzivaj kanaloj, kaj pli da avantaĝoj poste.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferata)</string>
     <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
@@ -771,7 +750,6 @@
     <string name="donationCampaign.dismiss">Kaŝi</string>
     <string name="theme_tokyonight">Tokia nokto</string>
     <string name="downloading_with_progress">Elŝutado… (%d%%)</string>
-    <string name="pref_vertical_navigator">Uzi vertikalan ĉapitran navigilon en</string>
     <string name="pref_vertical_navigator_height">Alto de vertikala navigilo</string>
     <string name="pref_filter_update_categories_details">Ĝisdatigoj en ekskluzivitaj kategorioj ne estos montrotaj, eĉ se ili estas ankaŭ en inkluzivitaj kategorioj.</string>
     <string name="pref_category_extensions">Etendaĵoj</string>

@@ -1,6 +1,5 @@
 package app.himon.presentation.more.settings.screen
 
-import android.app.Activity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -8,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
-import androidx.core.app.ActivityCompat
 import app.himon.core.navigation.AppLanguageRoute
 import app.himon.core.navigation.LocalNavigator
 import app.himon.di.appGraph
@@ -18,11 +16,20 @@ import app.himon.domain.ui.model.ThemeMode
 import app.himon.domain.ui.model.TimeFormat
 import app.himon.domain.ui.model.setAppCompatDelegateThemeMode
 import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.Contrast
+import app.himon.icons.materialsymbols.rounded.Event
+import app.himon.icons.materialsymbols.rounded.History
+import app.himon.icons.materialsymbols.rounded.Image
+import app.himon.icons.materialsymbols.rounded.Language
+import app.himon.icons.materialsymbols.rounded.Mobile
+import app.himon.icons.materialsymbols.rounded.Schedule
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.more.settings.Preference
 import app.himon.presentation.more.settings.widget.AppThemeModePreferenceWidget
 import app.himon.presentation.more.settings.widget.AppThemePreferenceWidget
+import app.himon.presentation.theme.LocalThemeChanger
 import app.himon.presentation.util.rememberIs24HourSystem
 import app.himon.util.system.toast
 import kotlinx.datetime.TimeZone
@@ -53,8 +60,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
     private fun getThemeGroup(
         uiPreferences: UiPreferences,
     ): Preference.PreferenceGroup {
-        val context = LocalContext.current
-
+        val changeTheme = LocalThemeChanger.current
         val themeModePref = uiPreferences.themeMode
         val themeMode by themeModePref.collectAsState()
 
@@ -73,24 +79,27 @@ data object SettingsAppearanceScreen : SearchableSettings {
                         AppThemeModePreferenceWidget(
                             value = themeMode,
                             onItemClick = {
-                                themeModePref.set(it)
-                                setAppCompatDelegateThemeMode(it)
+                                changeTheme {
+                                    themeModePref.set(it)
+                                    setAppCompatDelegateThemeMode(it)
+                                }
                             },
                         )
 
                         AppThemePreferenceWidget(
                             value = appTheme,
-                            onItemClick = { appThemePref.set(it) },
+                            onItemClick = { changeTheme { appThemePref.set(it) } },
                         )
                     }
                 },
                 Preference.PreferenceItem.SwitchPreference(
                     preference = amoledPref,
                     title = stringResource(MR.strings.pref_dark_theme_pure_black),
+                    icon = MaterialSymbols.Rounded.Contrast,
                     visible = themeMode != ThemeMode.LIGHT,
                     onValueChanged = {
-                        (context as? Activity)?.let { ActivityCompat.recreate(it) }
-                        true
+                        changeTheme { amoledPref.set(it) }
+                        false
                     },
                 ),
             ),
@@ -118,6 +127,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
             preferenceItems = listOf(
                 Preference.PreferenceItem.TextPreference(
                     title = stringResource(MR.strings.pref_app_language),
+                    icon = MaterialSymbols.Rounded.Language,
                     onClick = { navigator.push(AppLanguageRoute) },
                 ),
                 Preference.PreferenceItem.ListPreference(
@@ -125,6 +135,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
                     entries = TabletUiMode.entries
                         .associateWith { stringResource(it.titleRes) },
                     title = stringResource(MR.strings.pref_tablet_ui_mode),
+                    icon = MaterialSymbols.Rounded.Mobile,
                     onValueChanged = {
                         context.toast(MR.strings.requires_app_restart)
                         true
@@ -138,6 +149,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
                             "${it.ifEmpty { stringResource(MR.strings.label_default) }} ($formattedDate)"
                         },
                     title = stringResource(MR.strings.pref_date_format),
+                    icon = MaterialSymbols.Rounded.Event,
                 ),
                 Preference.PreferenceItem.ListPreference(
                     preference = uiPreferences.timeFormat,
@@ -151,10 +163,12 @@ data object SettingsAppearanceScreen : SearchableSettings {
                             "${stringResource(it.titleRes)} ($formattedTime)"
                         },
                     title = stringResource(MR.strings.pref_time_format),
+                    icon = MaterialSymbols.Rounded.Schedule,
                 ),
                 Preference.PreferenceItem.SwitchPreference(
                     preference = uiPreferences.relativeTime,
                     title = stringResource(MR.strings.pref_relative_format),
+                    icon = MaterialSymbols.Rounded.History,
                     subtitle = stringResource(
                         MR.strings.pref_relative_format_summary,
                         stringResource(MR.strings.relative_time_today),
@@ -164,6 +178,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
                 Preference.PreferenceItem.SwitchPreference(
                     preference = uiPreferences.imagesInDescription,
                     title = stringResource(MR.strings.pref_display_images_description),
+                    icon = MaterialSymbols.Rounded.Image,
                 ),
             ),
         )

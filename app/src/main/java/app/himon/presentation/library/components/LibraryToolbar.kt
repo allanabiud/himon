@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import app.himon.i18n.MR
@@ -81,6 +82,7 @@ private fun LibraryRegularToolbar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = title.text,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     modifier = Modifier.weight(1f, false),
                     overflow = TextOverflow.Ellipsis,

@@ -32,7 +32,6 @@ import app.himon.data.coil.CoverRequestInterceptor
 import app.himon.data.coil.ExtensionIconFetcher
 import app.himon.data.coil.ImageDecoder
 import app.himon.data.coil.InstalledExtensionIconKeyer
-import app.himon.data.coil.InstalledSourceIconKeyer
 import app.himon.data.coil.InstalledSourceSymbolKeyer
 import app.himon.data.coil.IssueThumbnailFetcher
 import app.himon.data.coil.IssueThumbnailKeyer
@@ -246,14 +245,12 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                     ),
                 )
                 add(ExtensionIconFetcher.ExtensionFactory(context))
-                add(ExtensionIconFetcher.SourceFactory(context, extensionManager))
                 add(ExtensionIconFetcher.SymbolFactory(context, extensionManager))
                 // Keyer
                 add(SeriesCoverKeyer(coverCache))
                 add(SeriesKeyer(coverCache))
                 add(IssueThumbnailKeyer())
                 add(InstalledExtensionIconKeyer())
-                add(InstalledSourceIconKeyer())
                 add(InstalledSourceSymbolKeyer())
                 // Interceptor
                 add(CoverRequestInterceptor())

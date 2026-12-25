@@ -55,7 +55,6 @@
     <string name="action_pin">पिन</string>
     <string name="action_display_download_badge">Download बॅज</string>
     <string name="action_display_list">यादी</string>
-    <string name="action_display_grid">ग्रीड</string>
     <string name="action_display">प्रदर्शन</string>
     <string name="action_display_mode">प्रदर्शन मोड</string>
     <string name="action_open_in_web_view">वेबव्ह्यू मध्ये उघडा</string>
@@ -97,7 +96,6 @@
     <string name="pref_category_downloads">डाउनलोडस</string>
     <string name="pref_category_reader">वाचक</string>
     <string name="pref_category_library">संग्रहालय</string>
-    <string name="pref_category_general">जनरल</string>
     <string name="app_not_available">ऐप उपलब्ध नाही</string>
     <string name="loading">लोड होत आहे …</string>
     <string name="action_webview_refresh">रीफ्रेश</string>
@@ -141,20 +139,17 @@
     <string name="scale_type_stretch">ताणून लांब करणे</string>
     <string name="scale_type_fit_screen">फिट स्क्रीन</string>
     <string name="pref_image_scale_type">स्केल प्रकार</string>
-    <string name="pager_viewer">पृष्ठबद्ध</string>
     <string name="vertical_plus_viewer">सतत उभे</string>
     <string name="webtoon_viewer">वेबटून</string>
     <string name="vertical_viewer">सरळ</string>
     <string name="right_to_left_viewer">उजवीकडून डावीकडे</string>
     <string name="left_to_right_viewer">डावीकडून उजवीकडे</string>
-    <string name="pref_viewer_type">डीफॉल्ट वाचन मोड</string>
     <string name="gray_background">फिक्का काडा</string>
     <string name="white_background">पांढरा</string>
     <string name="pref_reader_theme">बॅकग्राऊंड रंग</string>
     <string name="pref_read_with_long_tap">दीर्घ टॅप संवाद</string>
     <string name="pref_read_with_volume_keys_inverted">व्हॉल्यूम की उलटा करा</string>
     <string name="pref_read_with_volume_keys">व्हॉल्यूम की</string>
-    <string name="pref_reader_navigation">नॅव्हिगेशन</string>
     <string name="pref_skip_filtered_issues">फिल्टर केलेले अध्याय वगळा</string>
     <string name="pref_skip_read_issues">अध्याय वाचले म्हणून चिन्हांकित करा</string>
     <string name="pref_keep_screen_on">स्क्रीन सुरू ठेवा</string>
@@ -165,7 +160,6 @@
     <string name="filter_mode_overlay">थर</string>
     <string name="pref_color_filter_mode">रंग फिल्टर मिश्रण मोड</string>
     <string name="pref_custom_color_filter">कस्टम रंग फिल्टर वापरा</string>
-    <string name="pref_custom_brightness">कस्टम ब्राइटनेस वापरा</string>
     <string name="pref_fullscreen">फुलस्क्रीन</string>
     <string name="update_weekly">साप्ताहिक</string>
     <string name="update_48hour">दर २ दिवसांत</string>
@@ -196,7 +190,6 @@
     <string name="label_started">चालु केले</string>
     <string name="label_local">लोकल</string>
     <string name="label_downloaded">डाऊनलोड झाले</string>
-    <string name="on">चालु</string>
     <string name="confirm_lock_change">बदलांची पुष्टी करण्यासाठी प्रमाणीकरण करा</string>
     <string name="label_warning">चेतावणी</string>
     <string name="off">बंद</string>

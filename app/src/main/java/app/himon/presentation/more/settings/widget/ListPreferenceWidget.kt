@@ -25,8 +25,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
+import app.himon.presentation.core.components.ChoiceItem
 import app.himon.presentation.core.components.ScrollbarLazyColumn
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.i18n.stringResource
+
+/** More of them are easier to find in a dialog's list than among chips. */
+private const val MAX_INLINE_ENTRIES = 8
 
 @Composable
 fun <T> ListPreferenceWidget(
@@ -36,14 +41,29 @@ fun <T> ListPreferenceWidget(
     icon: ImageVector?,
     entries: Map<out T, String>,
     onValueChange: (T) -> Unit,
+    isNested: Boolean = false,
 ) {
-    var isDialogShown by remember { mutableStateOf(false) }
+    if (entries.size <= MAX_INLINE_ENTRIES) {
+        ChoiceItem(
+            label = title,
+            hint = subtitle,
+            icon = icon,
+            options = entries,
+            selected = value,
+            onSelect = onValueChange,
+            isNested = isNested,
+        )
+        return
+    }
 
-    TextPreferenceWidget(
-        title = title,
-        subtitle = subtitle,
+    var isDialogShown by remember { mutableStateOf(false) }
+    SettingsRow(
+        label = title,
+        hint = subtitle,
+        hintColor = MaterialTheme.colorScheme.primary,
         icon = icon,
-        onPreferenceClick = { isDialogShown = true },
+        isNested = isNested,
+        onClick = { isDialogShown = true },
     )
 
     if (isDialogShown) {

@@ -32,6 +32,7 @@ import app.himon.domain.base.BasePreferences
 import app.himon.domain.category.interactor.GetCategories
 import app.himon.domain.category.interactor.SetSeriesCategories
 import app.himon.domain.category.model.Category
+import app.himon.domain.history.interactor.GetHistory
 import app.himon.domain.issue.interactor.FilterIssuesForDownload
 import app.himon.domain.issue.interactor.GetAvailableScanlators
 import app.himon.domain.issue.interactor.RateIssue
@@ -85,7 +86,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
@@ -133,6 +133,7 @@ class SeriesViewModel(
     private val filterIssuesForDownload: FilterIssuesForDownload,
     private val updateSeriesFromRemote: UpdateSeriesFromRemote,
     private val syncReadingProgress: SyncReadingProgress,
+    private val getHistory: GetHistory,
     private val sourceManager: SourceManager,
     private val coverCache: CoverCache,
 ) : ViewModel() {
@@ -269,7 +270,7 @@ class SeriesViewModel(
             it.isAnySelected
             it.selectedIssues
             it.hasUnreadIssues
-            it.hasReadIssues
+            it.hasStarted
             it.missingIssueCount
         }
         .flowOn(Dispatchers.IO)
@@ -611,11 +612,12 @@ class SeriesViewModel(
     }
 
     /**
-     * Returns the next unread issue or null if everything is read.
+     * Returns the issue to continue with or null if everything is read.
      */
-    fun getNextUnreadIssue(): Issue? {
+    suspend fun getNextUnreadIssue(): Issue? {
+        val lastOpenedId = getHistory.awaitLastOpenedIssueId(seriesId)
         val successState = successState ?: return null
-        return successState.issues.getNextUnread(successState.series, successState.downloadedOnly)
+        return successState.issues.getNextUnread(successState.series, successState.downloadedOnly, lastOpenedId)
     }
 
     private fun getUnreadIssues(): List<Issue> {
@@ -1067,8 +1069,8 @@ class SeriesViewModel(
                 processedIssues.fastAny { !it.issue.read }
             }
 
-            val hasReadIssues by lazy {
-                issues.fastAny { it.issue.read }
+            val hasStarted by lazy {
+                issues.fastAny { it.issue.read || it.issue.lastPageRead > 0 }
             }
 
             val unreadCount by lazy {

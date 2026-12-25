@@ -1,11 +1,15 @@
 package app.himon.presentation.more.stats.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.util.secondaryItemAlpha
 import java.text.NumberFormat
@@ -32,12 +37,12 @@ internal fun StatsTile(
     label: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    containerColor: Color = GroupedRows.rowColor,
     valueStyle: TextStyle = MaterialTheme.typography.titleLarge,
 ) {
     Surface(
         modifier = modifier.semantics(mergeDescendants = true) {},
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = RoundedCornerShape(GroupedRows.CornerSize),
         color = containerColor,
         contentColor = contentColorFor(containerColor),
     ) {
@@ -74,12 +79,18 @@ internal fun StatsProgress(
     count: Int,
     total: Int,
 ) {
-    Column(modifier = Modifier.padding(bottom = MaterialTheme.padding.small)) {
+    Column(
+        modifier = Modifier
+            .background(GroupedRows.rowColor)
+            .padding(bottom = MaterialTheme.padding.medium),
+    ) {
         StatsRow(label = label, value = "${formatCount(count)} / ${formatCount(total)}")
         LinearProgressIndicator(
             progress = { if (total > 0) count / total.toFloat() else 0f },
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(horizontal = MaterialTheme.padding.medium)
+                .height(8.dp)
                 .clearAndSetSemantics {},
             drawStopIndicator = {},
         )
@@ -94,8 +105,11 @@ internal fun StatsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(GroupedRows.rowColor)
             .semantics(mergeDescendants = true) {}
-            .padding(vertical = MaterialTheme.padding.small),
+            .heightIn(min = GroupedRows.MinHeight)
+            .padding(horizontal = MaterialTheme.padding.medium),
+        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium),
     ) {
         Text(
@@ -105,7 +119,7 @@ internal fun StatsRow(
         )
         Text(
             text = value,
-            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.bodyLarge,
         )
     }

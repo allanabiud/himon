@@ -85,7 +85,6 @@
     <string name="pref_category_downloads">Хачайдаммыттар</string>
     <string name="pref_category_reader">Ааҕааччы</string>
     <string name="pref_category_library">Бэбэлэтиэкэ</string>
-    <string name="pref_category_general">Сүрүн</string>
     <string name="app_not_available">Эбилик кыаллыбат</string>
     <string name="loading">Холбонуу…</string>
     <string name="action_webview_refresh">Чэбдигирт</string>
@@ -108,9 +107,7 @@
     <string name="action_disable">Араар</string>
     <string name="action_display_show_tabs">Бөлөхтөр кыбытыктарын көрдөр</string>
     <string name="action_display_download_badge">Бэлиэлэри хачайдаа</string>
-    <string name="action_display_comfortable_grid">Табыгастаах илим</string>
     <string name="action_display_list">Испииһэк</string>
-    <string name="action_display_grid">Биир кэлим илим</string>
     <string name="action_display">Көрдөр</string>
     <string name="action_display_mode">Көрүнүн уларыт</string>
     <string name="action_migrate">Көһүү</string>
@@ -130,8 +127,6 @@
     <string name="action_edit_categories">Бөлөхтөрү уларыт</string>
     <string name="action_add_category">Бөлөҕү киллэр</string>
     <string name="pref_webtoon_side_padding">Ойоҕостон тэйии</string>
-    <string name="pref_category_reading">Ааҕы</string>
-    <string name="pref_category_reading_mode">Ааҕы эрэһиимэ</string>
     <string name="pref_always_show_issue_transition">Көһөр түһүмэҕи куруук көрдөр</string>
     <string name="color_filter_a_value">А</string>
     <string name="color_filter_b_value">Халлаан күөх</string>
@@ -156,13 +151,11 @@
     <string name="scale_type_stretch">Ууннар</string>
     <string name="scale_type_fit_screen">Экранынан</string>
     <string name="pref_image_scale_type">Тарҕаныыта</string>
-    <string name="pager_viewer">Сирэйдэринэн</string>
     <string name="vertical_plus_viewer">Тохтообоххо туруору</string>
     <string name="webtoon_viewer">Webtoon</string>
     <string name="vertical_viewer">Туруору</string>
     <string name="right_to_left_viewer">Хаҥас диэки</string>
     <string name="left_to_right_viewer">Уҥа диэки</string>
-    <string name="pref_viewer_type">Куолутунан ааҕар эрэһиим</string>
     <string name="black_background">Хара</string>
     <string name="gray_background">Бороҥ</string>
     <string name="white_background">Маҥан</string>
@@ -170,7 +163,6 @@
     <string name="pref_read_with_long_tap">Уһун баттааһыҥҥа - кэпсэтии</string>
     <string name="pref_read_with_volume_keys_inverted">Тыас талкыйдарын миэстэлэрин уларыт</string>
     <string name="pref_read_with_volume_keys">Тыас талкыйдара</string>
-    <string name="pref_reader_navigation">Хамсыы</string>
     <string name="pref_skip_filtered_issues">Биилтирэммит түһүмэхтэри көтүт</string>
     <string name="pref_skip_read_issues">Ааҕыллыбыт түһүмэхтэри көтүт</string>
     <string name="pref_keep_screen_on">Экран холбонон турдун</string>
@@ -183,7 +175,6 @@
     <string name="pref_show_reading_mode">Ааҕыы эрэһиимин көрдөр</string>
     <string name="pref_color_filter_mode">Өҥ биилтирэни олордор эрэһиим</string>
     <string name="pref_custom_color_filter">Туттааччы өҥ биилтирэ</string>
-    <string name="pref_custom_brightness">Туттааччы сырдыга</string>
     <string name="pref_crop_borders">Быһыллы кыраныыссата</string>
     <string name="pref_show_page_number">Сирэй нүөмэрин көрдөр</string>
     <string name="pref_double_tap_anim_speed">Иккитэ баттыырга хамсааһын түргэнэ</string>
@@ -289,7 +280,6 @@
     <string name="snack_add_to_library">Маанганы Бэбэлэтиэкэҕэ киллэрэбит дуу?</string>
     <string name="source_not_installed">Төрүт туруоруллубатах: %1$s</string>
     <string name="copied_to_clipboard">Хоспоххо куопуйаланна: \n %1$s</string>
-    <string name="custom_filter">Туттааччы биилтирэ</string>
     <string name="picture_saved">Хартыыҥка оннунан хаалла</string>
     <string name="dialog_with_checkbox_reset">Бу маанга бары түһүмэхтэрин түһэрии</string>
     <string name="dialog_with_checkbox_remove_description">Бу дьайыы түһүмэх ааҕыллыбыт кэмин сотторуо. Эрэллээххин дуо?</string>
@@ -297,7 +287,6 @@
     <string name="title">Айымньы аата</string>
     <string name="paused">Тохтотулунна</string>
     <string name="completed">Бүппүт</string>
-    <string name="pref_category_for_this_series">Бу сиэриэҕэ</string>
     <string name="confirm_set_image_as_cover">Бу ойууну тас курдук туттаҕын дуо?</string>
     <string name="decode_image_error">Ойуу кыайан хачайдаммата</string>
     <string name="no_next_issue">Аныгыскы түһүмэх булуллубата</string>
@@ -316,7 +305,6 @@
     <string name="transition_next">Аныгыскы:</string>
     <string name="transition_current">Билиҥҥи:</string>
     <string name="transition_finished">Бүппүт:</string>
-    <string name="viewer">Ааҕы эрэһиимэ</string>
     <string name="share_page_info">%1$s: %2$s, сирэй %3$d</string>
     <string name="no_issues_error">Түһүмэхтэр суохтар</string>
     <string name="set_issue_settings_as_default">Куолутунан</string>

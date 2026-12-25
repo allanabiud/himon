@@ -5,6 +5,7 @@ import android.app.SearchManager
 import android.app.assist.AssistContent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -103,7 +104,6 @@ import app.himon.presentation.more.settings.screen.browse.ExtensionStoreDeepLink
 import app.himon.presentation.more.settings.screen.openSettings
 import app.himon.ui.base.activity.BaseActivity
 import app.himon.ui.home.TabEvent
-import app.himon.ui.home.TopLevelRoute
 import app.himon.util.system.dpToPx
 import app.himon.util.system.isBenchmarkBuildType
 import app.himon.util.system.isNavigationBarNeedsScrim
@@ -157,6 +157,14 @@ class MainActivity : BaseActivity() {
 
     init {
         registerSecureActivity(this)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // AppCompat only tells the activity about its light and dark mode, not the views
+        val configuration = Configuration(newConfig)
+        configuration.smallestScreenWidthDp = resources.configuration.smallestScreenWidthDp
+        window.decorView.dispatchConfigurationChanged(configuration)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="on">চালু</string>
     <string name="off">বন্ধ</string>
     <string name="label_library">পুথিভঁৰাল</string>
     <string name="label_recent_updates">আপডেটসমূহ</string>
@@ -11,7 +10,6 @@
     <string name="action_webview_forward">সামনলৈ</string>
     <string name="action_webview_refresh">ৰিফ্ৰেচ কৰক</string>
     <string name="onboarding_action_next">পৰৱৰ্তী</string>
-    <string name="pref_category_general">সাধাৰণ</string>
     <string name="pref_category_appearance">ৰূপ</string>
     <string name="pref_category_advanced">উন্নত</string>
     <string name="pref_category_about">সম্পৰ্কে</string>
@@ -38,7 +36,6 @@
     <string name="white_background">বগা</string>
     <string name="edge_nav">এজ</string>
     <string name="nav_zone_left">বাওঁ</string>
-    <string name="pref_category_reading">পঢ়া</string>
     <string name="pref_webtoon_side_padding">পাৰ্শ্ব পেডিং</string>
     <string name="pref_hide_threshold">স্ক্ৰ\'লত মেনু লুকুৱাৰ সংবেদনশীলতা</string>
     <string name="pref_webtoon_disable_zoom_out">জুম আউট নিষ্ক্ৰিয় কৰক</string>
@@ -138,10 +135,7 @@
     <string name="action_migrate">স্থানান্তৰ কৰক</string>
     <string name="action_display_mode">প্ৰদৰ্শন মোড</string>
     <string name="action_display">প্ৰদৰ্শন</string>
-    <string name="action_display_grid">সঙ্কুচিত গ্ৰিড</string>
-    <string name="action_display_comfortable_grid">আৰামদায়ক গ্ৰিড</string>
     <string name="action_display_list">তালিকা</string>
-    <string name="action_display_cover_only_grid">কেৱল কভাৰ গ্ৰিড</string>
     <string name="action_display_download_badge">ডাউনলোড কৰা অধ্যায়</string>
     <string name="action_display_language_badge">ভাষা</string>
     <string name="action_display_show_tabs">শ্ৰেণীৰ টেব দেখুৱাওক</string>
@@ -150,7 +144,6 @@
     <string name="action_disable">নিষ্ক্ৰিয় কৰক</string>
     <string name="action_pin">পিন কৰক</string>
     <string name="action_unpin">আনপিন কৰক</string>
-    <string name="action_apply">প্ৰয়োগ কৰক</string>
     <string name="action_cancel">বাতিল কৰক</string>
     <string name="action_ok">ঠিক আছে</string>
     <string name="action_cancel_all">সকলো বাতিল কৰক</string>
@@ -170,7 +163,6 @@
     <string name="action_share">শ্বেয়াৰ কৰক</string>
     <string name="action_save">সাঁচক</string>
     <string name="action_reset">ৰিছেট কৰক</string>
-    <string name="action_revert_to_default">ডিফল্টলৈ ঘূৰাই নিয়ক</string>
     <string name="action_close">বন্ধ কৰক</string>
     <string name="action_show_errors">বিৱৰণ চাবলৈ টাপ কৰক</string>
     <string name="action_restore">পুনৰুদ্ধাৰ কৰক</string>
@@ -286,10 +278,8 @@
     <string name="ext_installer_shizuku_unavailable_dialog">Shizuku ব্যৱহাৰ কৰিবলৈ Shizuku ইন্সটল আৰু আৰম্ভ কৰক এক্সটেনশ্বন ইন্সটলাৰ হিচাপে।</string>
     <string name="pref_fullscreen">পূৰ্ণ পৰ্দা</string>
     <string name="pref_show_navigation_mode">টেপ জোন ওভাৰলে দেখুৱাওক</string>
-    <string name="pref_dual_page_split">বহল পৃষ্ঠা বিভক্ত কৰক</string>
     <string name="pref_dual_page_invert">বিভক্ত পৃষ্ঠা স্থান বিপৰীত কৰক</string>
     <string name="pref_dual_page_invert_summary">যদি বিভক্ত বহল পৃষ্ঠাৰ স্থান পঢ়াৰ দিশৰ সৈতে মিল নাখায়</string>
-    <string name="pref_page_rotate">ফিট কৰিবলৈ বহল পৃষ্ঠা ঘূৰাওক</string>
     <string name="pref_page_rotate_invert">ঘূৰোৱা বহল পৃষ্ঠাৰ অভিমুখ বিপৰীত কৰক</string>
     <string name="pref_double_tap_zoom">জুম কৰিবলৈ দ্বৈত টাপ কৰক</string>
     <string name="pref_cutout_short">কাটআউট অঞ্চলত বিষয়বস্তু দেখুৱাওক</string>
@@ -308,7 +298,6 @@
     <string name="pref_show_reading_mode">পঢ়াৰ মোড দেখুৱাওক</string>
     <string name="pref_show_reading_mode_summary">পাঠক খোলোঁতে বৰ্তমান মোড চমুকৈ দেখুৱাওক</string>
     <string name="pref_crop_borders">সীমান্ত কাটক</string>
-    <string name="pref_custom_brightness">কাষ্টম উজ্জ্বলতা</string>
     <string name="pref_color_filter_mode">ৰং ফিল্টাৰ ব্লেণ্ড মোড</string>
     <string name="filter_mode_multiply">গুণন</string>
     <string name="filter_mode_screen">স্ক্ৰীন</string>
@@ -319,14 +308,12 @@
     <string name="pref_skip_read_issues">পঢ়া বুলি চিহ্নিত অধ্যায় স্কিপ কৰক</string>
     <string name="pref_skip_filtered_issues">ফিল্টাৰ কৰা অধ্যায় স্কিপ কৰক</string>
     <string name="pref_skip_dupe_issues">ডুপ্লিকেট অধ্যায় স্কিপ কৰক</string>
-    <string name="pref_reader_navigation">নেভিগেশ্বন</string>
     <string name="pref_read_with_tapping_inverted">টেপ জোন বিপৰীত কৰক</string>
     <string name="tapping_inverted_none">কোনো নহয়</string>
     <string name="tapping_inverted_horizontal">অনুভূমিক</string>
     <string name="pref_read_with_volume_keys">ভলিউম কি</string>
     <string name="pref_read_with_volume_keys_inverted">ভলিউম কি বিপৰীত কৰক</string>
     <string name="tapping_inverted_both">দুয়োটা</string>
-    <string name="pref_reader_actions">কাৰ্য্য</string>
     <string name="pref_create_folder_per_series_summary">প্ৰৱিষ্টিৰ শিৰোনাম অনুসৰি ফোল্ডাৰ সৃষ্টি কৰে</string>
     <string name="pref_read_with_long_tap">দীঘল টাপত কাৰ্য্য দেখুৱাওক</string>
     <string name="pref_create_folder_per_series">পৃষ্ঠাবোৰ পৃথক ফোল্ডাৰত সাঁচক</string>
@@ -335,7 +322,6 @@
     <string name="black_background">ক\'লা</string>
     <string name="l_nav">L আকৃতিৰ</string>
     <string name="automatic_background">স্বয়ংক্ৰিয়</string>
-    <string name="pref_viewer_type">ডিফল্ট পঢ়াৰ মোড</string>
     <string name="kindlish_nav">কাইণ্ডলৰ দৰে</string>
     <string name="right_and_left_nav">সোঁ আৰু বাওঁ</string>
     <string name="disabled_nav">নিষ্ক্ৰিয়</string>
@@ -347,7 +333,6 @@
     <string name="vertical_viewer">পৃষ্ঠাযুক্ত (উলম্ব)</string>
     <string name="webtoon_viewer">দীঘল ষ্ট্ৰিপ</string>
     <string name="vertical_plus_viewer">ফাঁক থকা দীঘল ষ্ট্ৰিপ</string>
-    <string name="pager_viewer">পৃষ্ঠাযুক্ত</string>
     <string name="pref_viewer_nav">টেপ জোন</string>
     <string name="pref_image_scale_type">স্কেল প্ৰকাৰ</string>
     <string name="scale_type_fit_screen">স্ক্ৰীনত ফিট কৰক</string>
@@ -356,7 +341,6 @@
     <string name="scale_type_fit_height">উচ্চতাৰ সৈতে ফিট কৰক</string>
     <string name="scale_type_original_size">মূল আকাৰ</string>
     <string name="scale_type_smart_fit">স্মাৰ্ট ফিট</string>
-    <string name="pref_navigate_pan">বহল ছবি পেন কৰক</string>
     <string name="pref_landscape_zoom">স্বয়ংক্ৰিয়ভাৱে বহল ছবিত জুম কৰক</string>
     <string name="pref_zoom_start">জুম আৰম্ভ স্থান</string>
     <string name="zoom_start_automatic">স্বয়ংক্ৰিয়</string>
@@ -379,7 +363,6 @@
     <string name="color_filter_b_value">নীলা</string>
     <string name="color_filter_a_value">আলফা</string>
     <string name="pref_always_show_issue_transition">সদায় অধ্যায় স্থানান্তৰ দেখুৱাওক</string>
-    <string name="pref_category_reading_mode">পঢ়াৰ মোড</string>
     <string name="pref_highest">সৰ্বোচ্চ</string>
     <string name="pref_high">উচ্চ</string>
     <string name="pref_low">নিম্ন</string>
@@ -556,7 +539,6 @@
     <string name="dialog_with_checkbox_remove_description">এইটোৱে এই অধ্যায়ৰ পঢ়া তাৰিখ আঁতৰাব। আপুনি নিশ্চিত নেকি?</string>
     <string name="picture_saved">ছবি সাঁচি থোৱা হৈছে</string>
     <string name="error_saving_picture">ছবি সাঁচোঁতে ত্ৰুটি</string>
-    <string name="custom_filter">কাষ্টম ফিল্টাৰ</string>
     <string name="set_as_cover">কভাৰ হিচাপে ছেট কৰক</string>
     <string name="cover_updated">কভাৰ আপডেট কৰা হৈছে</string>
     <string name="share_page_info">%1$s: %2$s, পৃষ্ঠা %3$d</string>
@@ -564,8 +546,6 @@
     <string name="no_next_issue">পৰৱৰ্তী অধ্যায় পোৱা নগ\'ল</string>
     <string name="decode_image_error">ছবিখন ল\'ড কৰিব পৰা নগ\'ল</string>
     <string name="confirm_set_image_as_cover">এই ছবিখন কভাৰ আর্ট হিচাপে ব্যৱহাৰ কৰিব নেকি?</string>
-    <string name="pref_category_for_this_series">এই শৃংখলাৰ বাবে</string>
-    <string name="viewer">পঢ়াৰ মোড</string>
     <string name="transition_finished">সমাপ্ত:</string>
     <string name="transition_current">বৰ্তমান:</string>
     <string name="transition_next">পৰৱৰ্তী:</string>

@@ -39,7 +39,6 @@
     <string name="action_open_in_browser">Отвори в браузър</string>
     <string name="action_display_mode">Режим на показване</string>
     <string name="action_display">Покажи</string>
-    <string name="action_display_grid">Компактна решетка</string>
     <string name="action_display_list">Списък</string>
     <string name="action_cancel">Отмени</string>
     <string name="action_sort">Сортирай</string>
@@ -48,7 +47,6 @@
     <string name="action_save">Запази</string>
     <string name="action_reset">Изчисти</string>
     <string name="loading">Зареждане…</string>
-    <string name="pref_category_general">Основни настройки</string>
     <string name="pref_category_reader">Четец</string>
     <string name="pref_category_downloads">Изтегляния</string>
     <string name="pref_category_advanced">Разширени настройки</string>
@@ -68,15 +66,12 @@
     <string name="pref_fullscreen">Цял екран</string>
     <string name="pref_page_transitions">Анимирани преходи</string>
     <string name="pref_show_page_number">Номер на страница</string>
-    <string name="pref_custom_brightness">Персонализирана яркост</string>
     <string name="pref_custom_color_filter">Персонализиран цветен филтър</string>
     <string name="pref_keep_screen_on">Не изключвай екрана</string>
-    <string name="pref_reader_navigation">Навигация</string>
     <string name="pref_read_with_volume_keys">Бутони за звука</string>
     <string name="pref_reader_theme">Цвят на фона</string>
     <string name="white_background">Бял</string>
     <string name="black_background">Черен</string>
-    <string name="pref_viewer_type">Режим на четене по подразбиране</string>
     <string name="left_to_right_viewer">От ляво надясно</string>
     <string name="right_to_left_viewer">От дясно наляво</string>
     <string name="vertical_viewer">Вертикално</string>
@@ -143,7 +138,6 @@
     <string name="dialog_with_checkbox_reset">Изчисти всички дати за тази манга</string>
     <string name="snack_add_to_library">Добавяне на мангата към библиотеката?</string>
     <string name="picture_saved">Изображението запазено</string>
-    <string name="custom_filter">Персонализиран филтър</string>
     <string name="set_as_cover">Постави за корица</string>
     <string name="cover_updated">Корицата обновена</string>
     <string name="issue_progress">Страница: %1$d</string>
@@ -217,7 +211,6 @@
     <string name="migration_dialog_what_to_include">Изберете кои данни ще мигрирате</string>
     <string name="migrate">Мигрирай</string>
     <string name="copy">Копирай</string>
-    <string name="pager_viewer">Страница</string>
     <string name="source_not_installed">Източникът не е инсталиран: %1$s</string>
     <string name="transition_finished">Завършени:</string>
     <string name="transition_current">Текущи:</string>
@@ -279,7 +272,6 @@
     <string name="backup_in_progress">Архивирането вече е в ход</string>
     <string name="restore_duration">%1$02d мин, %2$02d сек</string>
     <string name="pref_webtoon_side_padding">Странично разстояние</string>
-    <string name="pref_category_reading">Четене</string>
     <string name="pref_always_show_issue_transition">Винаги показвай прехода между главите</string>
     <string name="vertical_plus_viewer">Безкраен вертикален изглед</string>
     <string name="pref_skip_filtered_issues">Пропускай филтрирани глави</string>
@@ -310,8 +302,6 @@
     <string name="action_menu">Меню</string>
     <string name="label_sources">Източници</string>
     <string name="label_more">Още</string>
-    <string name="viewer">Режим на четене</string>
-    <string name="pref_category_for_this_series">За тази поредица</string>
     <string name="battery_optimization_setting_activity_not_found">Системните настройки не бяха отворени</string>
     <string name="pref_refresh_library_covers">Обнови кориците</string>
     <string name="gray_background">Сиво</string>
@@ -331,7 +321,6 @@
     <string name="pref_library_update_refresh_metadata">Автоматично обновяване на метаданните</string>
     <string name="action_disable">Деактивирай</string>
     <string name="action_display_show_tabs">Показване на раздели за категории</string>
-    <string name="action_display_comfortable_grid">Удобна решетка</string>
     <string name="action_start">Започни</string>
     <string name="action_disable_all">Деактивирай всички</string>
     <string name="action_enable_all">Активира всички</string>
@@ -347,7 +336,6 @@
     <string name="whats_new">Какво е новото</string>
     <string name="pref_remove_bookmarked_issues">Позволи изтриване на отметнати глави</string>
     <string name="pref_category_delete_issues">Изтрий глави</string>
-    <string name="pref_category_reading_mode">Режим на четене</string>
     <string name="pref_category_theme">Тема</string>
     <string name="action_sort_date_added">Добавено на</string>
     <string name="no_issues_error">Не са намерени глави</string>
@@ -378,7 +366,6 @@
     <string name="label_background_activity">Работа на заден план</string>
     <string name="notification_incognito_text">Изключи инкогнито</string>
     <string name="pref_category_appearance">Облик</string>
-    <string name="on">Да</string>
     <string name="l_nav">L-образно</string>
     <string name="kindlish_nav">Kindle-подобно</string>
     <string name="pref_create_folder_per_series_summary">Създава папки според заглавието на мангата</string>
@@ -419,11 +406,9 @@
     <string name="ext_installer_shizuku_stopped">Shizuku не работи</string>
     <string name="ext_installer_shizuku_unavailable_dialog">Инсталирайте и стартирайте Shizuku, за да използвате Shizuku като инсталатор на разширения.</string>
     <string name="pref_show_navigation_mode">Покажи оформлението на навигацията</string>
-    <string name="pref_dual_page_split">Разделяне на широки страници</string>
     <string name="pref_dual_page_invert_summary">Ако позицията на разделението на широката страница не съвпада с посоката на четене</string>
     <string name="pref_grayscale">Черно-бяло</string>
     <string name="pref_read_with_tapping_inverted">Инвертирай докосване</string>
-    <string name="pref_reader_actions">Действия</string>
     <string name="pref_create_folder_per_series">Запазвай страниците в отделни папки</string>
     <string name="right_and_left_nav">Дясно и Ляво</string>
     <string name="rotation_type">Ориентация</string>
@@ -479,7 +464,6 @@
     <string name="connected_to_wifi">Само през Wi-Fi</string>
     <string name="download_queue_size_warning">Предупреждение: големите масови изтегляния могат да доведат до забавяне на източниците и/или блокиране на %s. Натиснете тук, за да научите повече.</string>
     <string name="action_show_series">Покажи манга</string>
-    <string name="action_display_cover_only_grid">Решетка само с корици</string>
     <string name="delete_category_confirmation">Искате ли да изтриете категорията \"%s\"?</string>
     <string name="internal_error">InternalError: Провери записите за крашове за повече информация</string>
     <string name="error_saving_picture">Грешка при запазването на изображението</string>
@@ -545,7 +529,6 @@
     <string name="pref_security_summary">Заключване на приложението, екран за сигурност</string>
     <string name="pref_advanced_summary">Покажи записи от крашове, оптимизации за батерията</string>
     <string name="multi_lang">Мулти</string>
-    <string name="pref_navigate_pan">Увеличи широките изображения при натискане</string>
     <string name="publishing_finished">Приключено издаване</string>
     <string name="pref_issue_swipe_start">Глава на ляво плъзгане</string>
     <string name="selected">Избрано</string>
@@ -588,7 +571,6 @@
     <string name="action_open_random_series">Отвори случайна манга</string>
     <string name="action_update_category">Обнови категория</string>
     <string name="information_no_entries_found">Няма намерени манги в тази категория</string>
-    <string name="action_revert_to_default">Върни към начални настройки</string>
     <string name="action_not_now">Не сега</string>
     <string name="not_selected">Не е избрано</string>
     <string name="pref_mark_duplicate_read_issue_read">Маркирай дубликатите като прочетени</string>
@@ -670,7 +652,6 @@
     <string name="donationCampaign.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">Отхвърли</string>
     <string name="scanlator">Скано-преводач</string>
-    <string name="action_apply">Приложи</string>
     <string name="action_webview_close_tab">Затвори раздела</string>
     <string name="pref_onboarding_guide">Въвеждащо ръководство</string>
     <string name="app_migrating_title">Завършване на актуализацията</string>

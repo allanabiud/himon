@@ -3,14 +3,13 @@ package app.himon.ui.series
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -49,7 +48,8 @@ import app.himon.presentation.series.SeriesScreen
 import app.himon.presentation.series.components.DeleteIssuesDialog
 import app.himon.presentation.series.components.IssueRatingsSheet
 import app.himon.presentation.series.components.ScanlatorFilterDialog
-import app.himon.presentation.series.components.SeriesCoverDialog
+import app.himon.presentation.series.components.SeriesCoverState
+import app.himon.presentation.series.components.SeriesCoverViewer
 import app.himon.source.Source
 import app.himon.ui.browse.source.browse.BrowseSearchEvent
 import app.himon.ui.home.TabEvent
@@ -58,9 +58,7 @@ import app.himon.util.system.copyToClipboard
 import app.himon.util.system.toShareIntent
 import app.himon.util.system.toast
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import logcat.LogPriority
 
 @Composable
@@ -72,6 +70,8 @@ fun SeriesScreen(
     val setAssistUrl = LocalAssistUrl.current
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val coverState = remember { SeriesCoverState() }
     val isTabletUi = isTabletUi()
     val viewModel =
         assistedMetroViewModel<SeriesViewModel, SeriesViewModel.Factory> {
@@ -123,8 +123,9 @@ fun SeriesScreen(
         onTagSearch = { performGenreSearch(navigator, resultEventBus, it, viewModel.source!!) },
         onFilterButtonClicked = viewModel::showSettingsDialog,
         onRefresh = viewModel::fetchAllFromSource,
-        onContinueReading = { continueReading(context, viewModel.getNextUnreadIssue()) },
+        onContinueReading = { scope.launch { continueReading(context, viewModel.getNextUnreadIssue()) } },
         onSearch = { query, global -> performSearch(navigator, resultEventBus, query, global) },
+        coverState = coverState,
         onCoverClicked = viewModel::showCoverDialog,
         onShareClicked = seriesUrl?.let { { shareUrl(context, it) } },
         onDownloadActionClicked = viewModel::runDownloadAction.takeIf { !successState.source.isLocalOrStub() },
@@ -230,8 +231,9 @@ fun SeriesScreen(
                     if (it == null) return@rememberLauncherForActivityResult
                     vm.editCover(context, it)
                 }
-                SeriesCoverDialog(
+                SeriesCoverViewer(
                     series = series!!,
+                    state = coverState,
                     snackbarHostState = vm.snackbarHostState,
                     isCustomCover = remember(series) { vm.hasCustomCover() },
                     onShareClick = { vm.shareCover(context) },
@@ -245,8 +247,6 @@ fun SeriesScreen(
                     },
                     onDismissRequest = onDismissRequest,
                 )
-            } else {
-                LoadingScreen(Modifier.systemBarsPadding())
             }
         }
     }

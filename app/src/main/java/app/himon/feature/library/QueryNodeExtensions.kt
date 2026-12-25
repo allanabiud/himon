@@ -11,7 +11,7 @@ import app.himon.domain.library.model.search.OrNode
 import app.himon.domain.library.model.search.QueryNode
 import app.himon.domain.library.model.search.SeriesField
 import app.himon.domain.series.model.Series
-import app.himon.local.LocalSource
+import app.himon.local.isLocal
 import app.himon.ui.library.LibraryItem
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -46,7 +46,7 @@ private fun GeneralQueryNode.matches(item: LibraryItem): Boolean {
             SeriesField.GENRE -> series.genre?.any { it.contains(value, ignoreCase = true) } ?: false
             SeriesField.SOURCE -> {
                 item.sourceName.contains(value, ignoreCase = true) ||
-                    (value.equals("local", ignoreCase = true) && series.source == LocalSource.ID)
+                    (value.equals("local", ignoreCase = true) && series.isLocal())
             }
             SeriesField.NOTES -> series.notes.contains(value, ignoreCase = true)
 
@@ -82,7 +82,7 @@ private fun FieldQueryNode.matches(item: LibraryItem): Boolean {
                 item.sourceName.isEmpty()
             } else {
                 item.sourceName.contains(value, ignoreCase = true) ||
-                    (value.equals("local", ignoreCase = true) && series.source == LocalSource.ID)
+                    (value.equals("local", ignoreCase = true) && series.isLocal())
             }
         }
 

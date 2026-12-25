@@ -12,14 +12,12 @@
     <string name="action_search">Keresés</string>
     <string name="action_remove">Eltávolítás</string>
     <string name="action_open_in_browser">Megnyitás böngészőben</string>
-    <string name="action_display_grid">Szűk rács</string>
     <string name="action_display_list">Lista</string>
     <string name="action_install">Telepítés</string>
     <string name="action_share">Megosztás</string>
     <string name="action_save">Mentés</string>
     <string name="action_reset">Visszaállítás</string>
     <string name="loading">Betöltés…</string>
-    <string name="pref_category_general">Általános</string>
     <string name="pref_category_reader">Olvasó</string>
     <string name="pref_category_downloads">Letöltések</string>
     <string name="pref_category_advanced">Speciális</string>
@@ -42,7 +40,6 @@
     <string name="pref_fullscreen">Teljes képernyő</string>
     <string name="pref_show_page_number">Oldalszám megjelenítése</string>
     <string name="pref_keep_screen_on">Képernyő bekapcsolva tartása</string>
-    <string name="pref_reader_navigation">Lapozás</string>
     <string name="pref_read_with_volume_keys">Hangerőszabályzó gombokkal</string>
     <string name="pref_read_with_volume_keys_inverted">Gombok felcserélése</string>
     <string name="pref_reader_theme">Háttérszín</string>
@@ -91,11 +88,9 @@
     <string name="app_not_available">Az app nem elérhető</string>
     <string name="pref_page_transitions">Áttűnés lapozáskor</string>
     <string name="pref_crop_borders">Szegélyek vágása</string>
-    <string name="pref_custom_brightness">Egyéni fényerő</string>
     <string name="pref_custom_color_filter">Egyéni színprofil</string>
     <string name="white_background">Fehér</string>
     <string name="black_background">Fekete</string>
-    <string name="pref_viewer_type">Alapértelmezett olvasás mód</string>
     <string name="left_to_right_viewer">Lapozott (balról jobbra)</string>
     <string name="right_to_left_viewer">Lapozott (jobbról balra)</string>
     <string name="vertical_viewer">Lapozott (függőlegesen)</string>
@@ -177,7 +172,6 @@
     <string name="add_to_library">Könyvtárhoz adás</string>
     <string name="unknown">Ismeretlen</string>
     <string name="in_library">Könyvtárban</string>
-    <string name="pref_category_reading">Olvasás</string>
     <string name="label_data">Adat</string>
     <string name="backup_created">Biztonsági mentés létrehozva</string>
     <string name="information_empty_category">Nincsenek kategóriái. Érintse meg a plusz gombot, hogy létrehozzon egyet a könyvtára rendezéséhez.</string>
@@ -195,7 +189,6 @@
     <string name="notification_issues_single">%1$s. fejezet</string>
     <string name="cover_updated">Borító frissítve</string>
     <string name="set_as_cover">Beállítás borítóként</string>
-    <string name="custom_filter">Egyedi szűrő</string>
     <string name="spen_next_page">Következő oldal</string>
     <string name="channel_errors">Hibák</string>
     <string name="channel_complete">Befejezve</string>
@@ -257,13 +250,11 @@
     <string name="action_disable">Kikapcsolás</string>
     <string name="action_display_show_number_of_items">Tárgyak számának mutatása</string>
     <string name="action_display_show_tabs">Kategória fülek mutatása</string>
-    <string name="action_display_comfortable_grid">Kényelmes rács</string>
     <string name="action_sort_issue_fetch_date">Lekérési dátum</string>
     <string name="restrictions">Korlátozások: %s</string>
     <string name="pref_cutout_short">Tartalom mutatása a levágott területen</string>
     <string name="pref_dual_page_invert_summary">Ha a szétvágott oldalak elhelyezése nem egyezik az olvasás irányával</string>
     <string name="pref_dual_page_invert">Szétvágott oldalak elhelyezésének fordítása</string>
-    <string name="pref_dual_page_split">Szétvágása a széles oldalaknak</string>
     <string name="pref_show_navigation_mode_summary">Pillanatnyilag megjelníti, amikor az olvasó meg van nyitva</string>
     <string name="pref_show_navigation_mode">Érintési zónák átfedésének mutatása</string>
     <string name="ext_app_info">Alkalmazás információ</string>
@@ -302,7 +293,6 @@
     <string name="pref_highest">Legmagasabb</string>
     <string name="pref_hide_threshold">Görgetés közbeni menü-elrejtés érzékenysége</string>
     <string name="pref_webtoon_side_padding">Bélés oldalon</string>
-    <string name="pref_category_reading_mode">Olvasási mód</string>
     <string name="pref_always_show_issue_transition">Mindig mutasson fejezet áttűnést</string>
     <string name="color_filter_a_value">Áttetszőség</string>
     <string name="color_filter_b_value">Kék</string>
@@ -328,14 +318,12 @@
     <string name="l_nav">L alakú</string>
     <string name="pref_image_scale_type">Skálázási típus</string>
     <string name="pref_viewer_nav">Érintési zónák</string>
-    <string name="pager_viewer">Lapozott</string>
     <string name="vertical_plus_viewer">Hosszú szalag lyukakkal</string>
     <string name="automatic_background">Automatikus</string>
     <string name="gray_background">Szürke</string>
     <string name="pref_create_folder_per_series_summary">Mappák létrehozása elemek címe szerint</string>
     <string name="pref_create_folder_per_series">Mentse a lapokat külön mappákba</string>
     <string name="pref_read_with_long_tap">Cselekmények mutatása hosszú koppintáskor</string>
-    <string name="pref_reader_actions">Műveletek</string>
     <string name="tapping_inverted_none">Egyik sem</string>
     <string name="pref_read_with_tapping_inverted">Érintési zónák fordítása</string>
     <string name="pref_skip_filtered_issues">Szűrt fejezetek kihagyása</string>
@@ -349,7 +337,6 @@
     <string name="pref_inverted_colors">Fordított</string>
     <string name="pref_grayscale">Szürkeárnyalatos</string>
     <string name="off">Ki</string>
-    <string name="on">Be</string>
     <string name="pref_double_tap_anim_speed">Dupla koppintás animációjának sebessége</string>
     <string name="ext_installer_pref">Telepítő</string>
     <string name="ext_install_service_notif">Bővítmény telepítése…</string>
@@ -420,7 +407,6 @@
     <string name="action_sort_last_series_update">Utolsó frissítés megtekintése</string>
     <string name="action_sort_unread_count">Olvasatlanok száma</string>
     <string name="action_show_series">Elem mutatása</string>
-    <string name="action_display_cover_only_grid">Kizárólag fedlapok mutatása</string>
     <string name="backup_restore_missing_sources">Hiányzó források:</string>
     <string name="pref_dns_over_https">DNS a HTTPS mellett (DoH)</string>
     <string name="label_background_activity">Háttér aktivitás</string>
@@ -453,7 +439,6 @@
     <string name="update_check_confirm">Letöltés</string>
     <string name="update_check_open">Megnyitás GitHub-on</string>
     <string name="update_check_eol">Ez az Android verzió már nem támogatott</string>
-    <string name="pref_navigate_pan">Széles képek pásztázása</string>
     <string name="save_issue_as_cbz">Mentés CBZ archívumkén</string>
     <string name="theme_lavender">Levendula</string>
     <string name="pref_clear_webview_data">WebView adatok törlése</string>
@@ -470,8 +455,6 @@
     <string name="migration_help_guide">Forrás imortálási útmutató</string>
     <string name="picture_saved">Kép elmentve</string>
     <string name="decode_image_error">A képet nem lehetett betölteni</string>
-    <string name="pref_category_for_this_series">Ennek a sorozatnak</string>
-    <string name="viewer">Olvasó mód</string>
     <string name="transition_finished">Befejezve:</string>
     <string name="transition_current">Jelenlegi:</string>
     <string name="empty_screen">Hát, ez kínos</string>
@@ -576,7 +559,6 @@
     <string name="pref_double_tap_zoom">Dupla koppintás a nagyításhoz</string>
     <string name="pref_hide_in_library_items">Már könyvtári elemek elrejtése</string>
     <string name="delete_downloaded">Letöltött törlése</string>
-    <string name="pref_page_rotate">Széles oldalak forgatása az illeszkedéshez</string>
     <string name="pref_issue_swipe_end">Fejezet jobbra húzásakor</string>
     <string name="pref_page_rotate_invert">Forgatott széles oldalak megfordítása</string>
     <string name="action_ok">Ok</string>
@@ -589,7 +571,6 @@
     <string name="pref_storage_location_info">Automatikus biztonsági mentésekhez, fejezetek letöltéséhez, és helyi forráshoz használt.</string>
     <string name="syncing_library">Könyvtár szinkronizálása</string>
     <string name="create_backup_file_error">Biztonsági mentés készítése nem sikerült</string>
-    <string name="action_revert_to_default">Visszaállítás alapértelmezettre</string>
     <string name="action_menu_overflow_description">További lehetőségek</string>
     <string name="library_sync_complete">Könyvtár szinkronizálása elkészült</string>
     <string name="last_auto_backup_info">Utolsó automatikus biztonsági mentés: %s</string>
@@ -615,7 +596,6 @@
     <string name="pref_relative_format_summary">\"%1$s\", ahelyett hogy \"%2$s\"</string>
     <string name="exception_unknown_host">%s nem elérhető</string>
     <string name="exclude_scanlators">Szkennelő-fordítók tiltása</string>
-    <string name="action_apply">Alkalmazás</string>
     <string name="pref_onboarding_guide">Bevezetési útmutató</string>
     <string name="onboarding_heading">Üdvözöljük!</string>
     <string name="onboarding_action_next">Következő</string>

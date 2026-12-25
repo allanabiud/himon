@@ -11,6 +11,8 @@ interface HistoryRepository {
 
     suspend fun getLastHistory(): HistoryWithRelations?
 
+    fun getUnfinished(limit: Long): Flow<List<History>>
+
     suspend fun getTotalReadDuration(): Long
 
     suspend fun getHistoryBySeriesId(seriesId: Long): List<History>

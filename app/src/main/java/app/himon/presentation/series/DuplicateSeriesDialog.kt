@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -63,15 +61,15 @@ import app.himon.icons.materialsymbols.roundedfilled.Brush
 import app.himon.icons.materialsymbols.roundedfilled.Pause
 import app.himon.icons.materialsymbols.roundedfilled.Warning
 import app.himon.presentation.components.AdaptiveSheet
-import app.himon.presentation.components.TabbedDialogPaddings
 import app.himon.presentation.core.components.Badge
 import app.himon.presentation.core.components.BadgeGroup
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.pluralStringResource
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.secondaryItemAlpha
-import app.himon.presentation.more.settings.LocalPreferenceMinHeight
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
 import app.himon.presentation.series.components.SeriesCover
 import app.himon.source.Source
 import coil3.request.ImageRequest
@@ -88,8 +86,8 @@ fun DuplicateSeriesDialog(
 ) {
     val context = LocalContext.current
     val sourceManager = remember { context.appGraph.sourceManager }
-    val minHeight = LocalPreferenceMinHeight.current
-    val horizontalPadding = PaddingValues(horizontal = TabbedDialogPaddings.Horizontal)
+    val minHeight = GroupedRows.MinHeight
+    val horizontalPadding = PaddingValues(horizontal = 24.dp)
     val horizontalPaddingModifier = Modifier.padding(horizontalPadding)
 
     AdaptiveSheet(
@@ -98,7 +96,7 @@ fun DuplicateSeriesDialog(
     ) {
         Column(
             modifier = Modifier
-                .padding(vertical = TabbedDialogPaddings.Vertical)
+                .padding(vertical = 16.dp)
                 .verticalScroll(rememberScrollState())
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.medium),
@@ -136,17 +134,14 @@ fun DuplicateSeriesDialog(
                 }
             }
 
-            Column(modifier = horizontalPaddingModifier) {
-                HorizontalDivider()
-
-                TextPreferenceWidget(
-                    title = stringResource(MR.strings.action_add_anyway),
+            SettingsGroup {
+                SettingsRow(
+                    label = stringResource(MR.strings.action_add_anyway),
                     icon = MaterialSymbols.Rounded.Add,
-                    onPreferenceClick = {
+                    onClick = {
                         onDismissRequest()
                         onConfirm()
                     },
-                    modifier = Modifier.clip(CircleShape),
                 )
             }
 

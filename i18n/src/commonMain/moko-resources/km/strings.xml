@@ -43,10 +43,7 @@
     <string name="action_resume">បន្តវិញ</string>
     <string name="action_display_mode">ម៊ូដនៃការបង្ហាញ</string>
     <string name="action_display">ការបង្ហាញ</string>
-    <string name="action_display_grid">ជ្រុងCompact</string>
-    <string name="action_display_comfortable_grid">ជ្រុងសម</string>
     <string name="action_display_list">បញ្ជី</string>
-    <string name="action_display_cover_only_grid">ជ្រុងដែលមានតែគម្រប</string>
     <string name="action_display_download_badge">ភាគដែលបានទាញយក</string>
     <string name="action_display_language_badge">ភាសា</string>
     <string name="action_display_show_tabs">បង្ហាញtabនៃថ្នាក់</string>
@@ -144,7 +141,6 @@
     <string name="connected_to_wifi">នៅពេលបើកWi-Fiប៉ុណ្ណោះ</string>
     <string name="action_webview_forward">ទៅមុខ</string>
     <string name="action_webview_refresh">រីហ្វ្រេស</string>
-    <string name="pref_category_general">ទូទៅ</string>
     <string name="pref_app_theme">ពណ៌កម្មវិធី</string>
     <string name="theme_yotsuba">យ៉ុតស្ស៊ូបា</string>
     <string name="hide_notification_content">លាក់ការជូនដំណឹង</string>
@@ -178,7 +174,6 @@
     <string name="label_backup">បម្រុងទុក និងស្ដារឡើងវិញ</string>
     <string name="delete_downloaded">លុបអ្វីដែលបានទាញហើយ</string>
     <string name="label_local">ក្នុងទូរស័ព្ទ</string>
-    <string name="on">បើក</string>
     <string name="action_update_category">ធ្វើបច្ចុប្បន្នភាពថ្នាក់ក្រម</string>
     <string name="action_menu_overflow_description">ជម្រើសបន្ថែមទៀត</string>
     <string name="off">បិទ</string>

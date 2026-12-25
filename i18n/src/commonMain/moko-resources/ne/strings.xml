@@ -8,7 +8,6 @@
     <string name="pref_category_downloads">डाउनलोड्स</string>
     <string name="pref_category_reader">रिडर</string>
     <string name="pref_category_library">पुस्तकालय</string>
-    <string name="pref_category_general">सामान्य</string>
     <string name="app_not_available">एप उपलब्ध छैन</string>
     <string name="loading">लोड हुँदैछ …</string>
     <string name="action_webview_refresh">रिफ्रेस गर्नुहोस्</string>
@@ -35,9 +34,7 @@
     <string name="action_display_show_number_of_items">वस्तुहरूको संख्या देखाउनुहोस्</string>
     <string name="action_display_show_tabs">वर्ग ट्याबहरू देखाउनुहोस्</string>
     <string name="action_display_download_badge">डाउनलोड गरिएका अध्यायहरू</string>
-    <string name="action_display_comfortable_grid">आरामदायक ग्रिड</string>
     <string name="action_display_list">सूची</string>
-    <string name="action_display_grid">कम्प्याक्ट ग्रिड</string>
     <string name="action_display">प्रदर्शन</string>
     <string name="action_migrate">स्थानान्तरण</string>
     <string name="action_open_in_browser">ब्राउजरमा खाेल्नुहाेस्</string>
@@ -179,20 +176,15 @@
     <string name="ext_installer_shizuku_stopped">Shizuku चलिरहेको छैन</string>
     <string name="ext_installer_shizuku_unavailable_dialog">Shizuku लाई एक्सटेन्शन इंस्टलरको रूपमा प्रयोग गर्न Shizuku स्थापना गर्नुहोस् र सुरु गर्नुहोस्।</string>
     <string name="pref_show_navigation_mode">नेभिगेसन लेआउट ओभरले देखाउनुहोस्</string>
-    <string name="pref_dual_page_split">चौडा पृष्ठहरू विभाजित गर्नुहोस्</string>
     <string name="pref_dual_page_invert">विभाजित पृष्ठ प्लेसमेन्ट उल्टाउनुहोस्</string>
     <string name="pref_cutout_short">कटआउट क्षेत्रमा सामग्री देखाउनुहोस्</string>
     <string name="pref_page_transitions">पृष्ठ ट्रान्जिसन एनिमेट गर्नुहोस्</string>
     <string name="pref_double_tap_anim_speed">एनिमेसनको गति डबल ट्याप गर्नुहोस्</string>
     <string name="pref_show_reading_mode_summary">रिडर खोल्दा छोटकरीमा हालको मोड देखाउनुहोस्</string>
-    <string name="on">अन</string>
-    <string name="pref_custom_brightness">कस्टम चमक</string>
     <string name="pref_skip_read_issues">पढिएको चिन्ह लगाइएका अध्यायहरू छोड्नुहोस्</string>
-    <string name="pref_reader_navigation">नेभिगेसन</string>
     <string name="pref_read_with_volume_keys">भोल्युम कीहरू</string>
     <string name="tapping_inverted_vertical">ठाडो</string>
     <string name="tapping_inverted_both">दुबै</string>
-    <string name="pref_reader_actions">कार्यहरू</string>
     <string name="pref_read_with_long_tap">लामो ट्यापमा कार्यहरू देखाउनुहोस्</string>
     <string name="pref_reader_theme">ब्याकग्राउण्ड रङ</string>
     <string name="gray_background">खैरो</string>
@@ -239,7 +231,6 @@
     <string name="pref_grayscale">ग्रे-स्केल</string>
     <string name="pref_inverted_colors">उल्टो</string>
     <string name="white_background">सेतो</string>
-    <string name="pref_viewer_type">पूर्वनिर्धारित पढ्ने मोड</string>
     <string name="connected_to_wifi">Wi-Fi मा मात्र</string>
     <string name="update_72hour">प्रत्येक ३ दिन</string>
     <string name="edge_nav">कुना</string>
@@ -267,7 +258,6 @@
     <string name="rotation_force_landscape">लक गरिएको ल्याण्डस्केप</string>
     <string name="color_filter_r_value">रातो</string>
     <string name="color_filter_g_value">हरियो</string>
-    <string name="pref_category_reading_mode">पढ्ने मोड</string>
     <string name="pref_hide_threshold">स्क्रोलमा मेनु लुकाउनका लागि संवेदनशीलता</string>
     <string name="second_to_last">अन्तिम पढिएको अध्याय भन्दा पहिले १ अध्याय</string>
     <string name="pref_category_auto_download">स्वत: डाउनलोड गर्नुहोस्</string>
@@ -307,7 +297,6 @@
     <string name="color_filter_a_value">अल्फा</string>
     <string name="pref_always_show_issue_transition">अध्याय ट्रान्जिसन सधैँ देखाउनुहोस्</string>
     <string name="color_filter_b_value">निलो</string>
-    <string name="pref_category_reading">पढ्दै</string>
     <string name="pref_webtoon_side_padding">साइड प्याडिङ</string>
     <string name="pref_low">कम</string>
     <string name="pref_high">उच्च</string>
@@ -339,7 +328,6 @@
     <string name="information_webview_outdated">राम्रो संगतताको लागि कृपया WebView एप अपडेट गर्नुहोस्</string>
     <string name="pref_update_only_completely_read">नपढेको अध्याय(हरू) सँग</string>
     <string name="pref_viewer_nav">ट्याप क्षेत्रहरू</string>
-    <string name="pager_viewer">पृष्ठांकित</string>
     <string name="pref_image_scale_type">स्केल को प्रकार</string>
     <string name="scale_type_fit_screen">फिट स्क्रिन</string>
     <string name="zoom_start_left">बायाँ</string>
@@ -417,7 +405,6 @@
     <string name="migration_help_guide">स्रोत स्थानान्तरण गाइड</string>
     <string name="migration_selection_prompt">स्थानान्तरण गर्नको लागि स्रोत चयन गर्नुहोस्</string>
     <string name="error_saving_cover">आवरण सेभ गर्दा त्रुटि भयो</string>
-    <string name="action_display_cover_only_grid">आवरण मात्र ग्रिड</string>
     <string name="error_sharing_cover">आवरण साझा गर्दा त्रुटि भयो</string>
     <string name="confirm_delete_issues">के तपाईँले चयन गर्नुभएको अध्यायहरू हटाउन चाहनुहुन्छ?</string>
     <string name="issue_settings">अध्याय सेटिंग्स</string>
@@ -426,7 +413,6 @@
     <string name="dialog_with_checkbox_reset">यो इन्ट्रीको सबै अध्यायहरू रिसेट गर्नुहोस्</string>
     <string name="download_unread">नपढिएको</string>
     <string name="cover_saved">आवरण सेभ भयो</string>
-    <string name="pref_category_for_this_series">यस श्रृङ्खलाको लागि</string>
     <string name="transition_pages_loading">पृष्ठहरू लोड हुँदै…</string>
     <string name="migration_dialog_what_to_include">समावेश गर्न डेटा चयन गर्नुहोस्</string>
     <string name="recent_series_time">अध्याय. %1$s - %2$s</string>
@@ -440,7 +426,6 @@
     <string name="pref_clear_history">इतिहास हटाउनुहोस्</string>
     <string name="snack_add_to_library">पुस्तकालयमा राख्ने?</string>
     <string name="transition_next">अर्को:</string>
-    <string name="viewer">पढ्ने मोड</string>
     <string name="transition_finished">सकिएको:</string>
     <string name="updating_library">पुस्तकालय अपडेट गर्दै</string>
     <string name="confirm_set_issue_settings">के तपाइँ निश्चित रूपमा यी सेटिंग्सलाई पूर्वनिर्धारित रूपमा सेभ गर्न चाहनुहुन्छ?</string>
@@ -461,7 +446,6 @@
     <string name="dialog_with_checkbox_remove_description">यसले यस अध्यायको पढेको मिति हटाउनेछ। के तपाईँ निश्चित हुनुहुन्छ?</string>
     <string name="no_next_issue">अर्को अध्याय भेटिएन</string>
     <string name="transition_previous">पहिलेको:</string>
-    <string name="custom_filter">कस्टम फिल्टर</string>
     <string name="set_as_cover">आवरणको रूपमा सेट गर्नुहोस्</string>
     <string name="issue_progress">पृष्ठ: %1$d</string>
     <string name="migrate">स्थानान्तरण</string>
@@ -490,7 +474,6 @@
     <string name="spen_previous_page">अघिल्लो पृष्ठ</string>
     <string name="update_check_eol">यो एन्ड्रोइड संस्करण अब समर्थित छैन</string>
     <string name="getting_started_guide">सुरु गर्ने गाइड</string>
-    <string name="pref_navigate_pan">चौडा छविहरू प्यान गर्नुहोस्</string>
     <string name="pref_landscape_zoom">फराकिलो छविहरूमा स्वचालित रूपमा जूम गर्नुहोस्</string>
     <string name="disabled_nav">असक्षम</string>
     <string name="library_errors_help">पुस्तकालय अपडेट त्रुटिहरू कसरी समाधान गर्ने भन्ने बारे मद्दतको लागि, %1$s हेर्नुहोस्</string>
@@ -582,7 +565,6 @@
     <string name="hour_short">%dघ</string>
     <string name="action_update_category">वर्ग अपडेट गर्नुहोस्</string>
     <string name="overlay_header">ओभरले</string>
-    <string name="pref_page_rotate">फिट गर्न चौडा पृष्ठहरू घुमाउनुहोस्</string>
     <string name="pref_page_rotate_invert">घुमाइएका चौडा पृष्ठहरूको अभिमुखीकरण फ्लिप गर्नुहोस्</string>
     <string name="pref_debug_info">Debug जानकारी</string>
     <string name="pref_issue_swipe_end">दायाँतिर स्वाइप गर्ने अध्याय</string>
@@ -626,7 +608,6 @@
     <string name="theme_nord">नोर्ड</string>
     <string name="pref_library_update_smart_update">स्मार्ट अपडेट</string>
     <string name="action_bar_up_description">माथि नेभिगेट गर्नुहोस्</string>
-    <string name="action_revert_to_default">पूर्वनिर्धारितमा फर्कनुहोस्</string>
     <string name="pref_onboarding_guide">अनबोर्डिङ गाइड</string>
     <string name="onboarding_description">पहिले केहि चीजहरू सेट गरौं। तपाईं पछि पनि सेटिंग्समा गएर यसलाई परिवर्तन गर्न सक्नुहुन्छ।</string>
     <string name="onboarding_storage_action_select">फोल्डर चयन गर्नुहोस्</string>
@@ -639,7 +620,6 @@
     <string name="onboarding_guides_returning_user">%s पुन: स्थापना गर्दै हुनुहुन्छ?</string>
     <string name="ext_permission_install_apps_warning">एक्सटेन्शनहरू स्थापना गर्न अनुमति आवश्यक छ। प्रदान गर्न यहाँ ट्याप गर्नुहोस्।</string>
     <string name="ext_revoke_trust">विश्वसनीय अज्ञात एक्सटेन्शनहरू रद्द गर्नुहोस्</string>
-    <string name="action_apply">अप्लाई</string>
     <string name="pref_storage_location">भण्डारण स्थान</string>
     <string name="available_disk_space_info">उपलब्ध: %1$s / कुल: %2$s</string>
     <string name="exclude_scanlators">स्क्यानलेटर समावेश नगर्नुहोस्</string>

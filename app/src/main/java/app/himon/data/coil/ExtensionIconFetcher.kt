@@ -32,11 +32,6 @@ data class InstalledExtensionIcon(
 )
 
 /**
- * The icon of the installed extension that provides the source with [sourceId].
- */
-data class InstalledSourceIcon(val sourceId: Long)
-
-/**
  * The themed icon of the installed extension that provides the source with [sourceId], drawn in [color]. It's the normal
  * icon if the extension has no themed one, or on Android versions without them.
  *
@@ -78,19 +73,6 @@ class ExtensionIconFetcher(
     class ExtensionFactory(private val context: Context) : Fetcher.Factory<InstalledExtensionIcon> {
         override fun create(data: InstalledExtensionIcon, options: Options, imageLoader: ImageLoader): Fetcher {
             return ExtensionIconFetcher(context, { data.pkgName }, data.density)
-        }
-    }
-
-    class SourceFactory(
-        private val context: Context,
-        private val extensionManager: Lazy<ExtensionManager>,
-    ) : Fetcher.Factory<InstalledSourceIcon> {
-        override fun create(data: InstalledSourceIcon, options: Options, imageLoader: ImageLoader): Fetcher {
-            return ExtensionIconFetcher(
-                context = context,
-                getPkgName = { extensionManager.value.getExtensionPackage(data.sourceId) },
-                density = null,
-            )
         }
     }
 
@@ -138,12 +120,6 @@ private fun Drawable.toSymbolBitmap(@ColorInt color: Int, fill: Float): Bitmap? 
 class InstalledExtensionIconKeyer : Keyer<InstalledExtensionIcon> {
     override fun key(data: InstalledExtensionIcon, options: Options): String {
         return "extension;${data.pkgName};${data.versionCode};${data.density}"
-    }
-}
-
-class InstalledSourceIconKeyer : Keyer<InstalledSourceIcon> {
-    override fun key(data: InstalledSourceIcon, options: Options): String {
-        return "source;${data.sourceId}"
     }
 }
 

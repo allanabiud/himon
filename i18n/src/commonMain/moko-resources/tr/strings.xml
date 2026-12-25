@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Tarayıcıda aç</string>
     <string name="action_display_mode">Görüntüleme modu</string>
     <string name="action_display">Görüntüleme</string>
-    <string name="action_display_grid">Sıkışık ızgara</string>
     <string name="action_display_list">Liste</string>
     <string name="action_display_download_badge">İndirilen bölümler</string>
     <string name="action_cancel">İptal et</string>
@@ -60,7 +59,6 @@
     <string name="action_restore">Geri yükle</string>
     <string name="loading">Yükleniyor…</string>
     <string name="app_not_available">Uygulama kullanılamıyor</string>
-    <string name="pref_category_general">Genel</string>
     <string name="pref_category_reader">Okuyucu</string>
     <string name="pref_category_downloads">İndirmeler</string>
     <string name="pref_category_advanced">Gelişmiş</string>
@@ -96,21 +94,17 @@
     <string name="pref_double_tap_anim_speed">Çift dokunma animasyon hızı</string>
     <string name="pref_show_page_number">Sayfa numarası göster</string>
     <string name="pref_crop_borders">Kenarları kırp</string>
-    <string name="pref_custom_brightness">Özel parlaklık</string>
     <string name="pref_custom_color_filter">Özel renk filtresi</string>
     <string name="pref_keep_screen_on">Ekranı açık tut</string>
-    <string name="pref_reader_navigation">Gezinme</string>
     <string name="pref_read_with_volume_keys">Ses tuşları</string>
     <string name="pref_read_with_volume_keys_inverted">Ses tuşlarını ters çevir</string>
     <string name="pref_reader_theme">Arka plan rengi</string>
     <string name="white_background">Beyaz</string>
     <string name="black_background">Siyah</string>
-    <string name="pref_viewer_type">Varsayılan okuma modu</string>
     <string name="left_to_right_viewer">Sayfalı (soldan sağa)</string>
     <string name="right_to_left_viewer">Sayfalı (sağdan sola)</string>
     <string name="vertical_viewer">Sayfalı (dikey)</string>
     <string name="webtoon_viewer">Uzun şerit</string>
-    <string name="pager_viewer">Sayfalı</string>
     <string name="pref_image_scale_type">Boyutlandırma şekli</string>
     <string name="scale_type_fit_screen">Ekrana sığdır</string>
     <string name="scale_type_stretch">Uzat</string>
@@ -191,7 +185,6 @@
     <string name="dialog_with_checkbox_reset">Bu girdi için tüm bölümleri sıfırla</string>
     <string name="snack_add_to_library">Kitaplığa ekle?</string>
     <string name="picture_saved">Görsel kaydedildi</string>
-    <string name="custom_filter">Özel filtre</string>
     <string name="set_as_cover">Kapak olarak ayarla</string>
     <string name="cover_updated">Kapak güncellendi</string>
     <string name="issue_progress">Sayfa: %1$d</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">En alta taşı</string>
     <string name="channel_ext_updates">Uzantı güncellemeleri</string>
     <string name="updating_library">Kitaplık güncelleniyor</string>
-    <string name="pref_category_reading">Okuma</string>
     <string name="pref_skip_filtered_issues">Filtrelenmiş bölümleri atla</string>
     <string name="label_sources">Kaynaklar</string>
     <string name="action_select_inverse">Tersini seç</string>
@@ -311,8 +303,6 @@
     <string name="restore_duration">%1$02d dk, %2$02d sn</string>
     <string name="downloaded_only_summary">Kitaplığınızdaki tüm girdileri filtreler</string>
     <string name="gray_background">Gri</string>
-    <string name="viewer">Okuma modu</string>
-    <string name="pref_category_for_this_series">Bu seri için</string>
     <string name="battery_optimization_setting_activity_not_found">Cihaz ayarları açılamadı</string>
     <string name="pref_refresh_library_covers">Kitaplıktakilerin kapaklarını yenile</string>
     <string name="sort_by_upload_date">Yükleme tarihine göre</string>
@@ -322,7 +312,6 @@
     <string name="pref_library_update_refresh_metadata_summary">Kitaplığı güncellerken yeni kapak ve ayrıntılar için kontrol et</string>
     <string name="pref_library_update_refresh_metadata">Üst veriyi otomatik yenile</string>
     <string name="action_migrate">Taşı</string>
-    <string name="action_display_comfortable_grid">Rahat ızgara</string>
     <string name="tabs_header">Sekmeler</string>
     <string name="action_display_show_tabs">Kategori sekmelerini göster</string>
     <string name="page_list_empty_error">Sayfa bulunamadı</string>
@@ -344,7 +333,6 @@
     <string name="download_insufficient_space">Depolama alanı az olduğu için bölümler indirilemedi</string>
     <string name="action_sort_date_added">Eklendiği tarih</string>
     <string name="action_global_search_query">\"%1$s\" için genel arama</string>
-    <string name="pref_category_reading_mode">Okuma modu</string>
     <string name="pref_category_theme">Tema</string>
     <string name="channel_complete">Tamamlandı</string>
     <string name="channel_progress">İlerleme</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Yükleme tarihine göre</string>
     <string name="action_display_show_number_of_items">Öge sayısını göster</string>
     <string name="right_and_left_nav">Sağ ve Sol</string>
-    <string name="pref_dual_page_split">Geniş sayfaları böl</string>
     <string name="pref_dual_page_invert_summary">Bölünmüş geniş sayfaların sırası okuma yönüyle uyuşmuyorsa</string>
     <string name="pref_dual_page_invert">Bölünmüş sayfa sırasını ters çevir</string>
     <string name="backup_restore_content_full">Daha sonra kullanmak için eksik uzantıları yüklemeniz ve izleyici hizmetlerinde oturum açmanız gerekebilir.</string>
@@ -408,7 +395,6 @@
     <string name="rotation_type">Yön</string>
     <string name="pref_create_folder_per_series_summary">Girdilerin başlığına göre klasör oluşturur</string>
     <string name="pref_create_folder_per_series">Sayfaları ayrı klasörlere kaydet</string>
-    <string name="pref_reader_actions">Eylemler</string>
     <string name="pref_grayscale">Gri tonlama</string>
     <string name="notification_incognito_text">Gizli modu devre dışı bırak</string>
     <string name="automatic_background">Otomatik</string>
@@ -420,7 +406,6 @@
     <string name="local_invalid_format">Geçersiz bölüm biçimi</string>
     <string name="issue_not_found">Bölüm bulunamadı</string>
     <string name="restrictions">Kısıtlamalar: %s</string>
-    <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="error_sharing_cover">Kapak paylaşılamadı</string>
     <string name="error_saving_cover">Kapak kaydedilemedi</string>
@@ -483,13 +468,11 @@
     <string name="on_hiatus">Molada</string>
     <string name="action_show_series">Girdiyi göster</string>
     <string name="library_errors_help">Kitaplık güncelleme hatalarının nasıl düzeltileceği konusunda yardım için bkz. %1$s</string>
-    <string name="action_display_cover_only_grid">Izgara (Yalnızca kapak)</string>
     <string name="pref_update_only_completely_read">Okunmamış bölümü olan girdileri atla</string>
     <string name="pref_update_only_started">Başlanmamış girdileri atla</string>
     <string name="skipped_reason_completed">Seri tamamlandığı için atlandı</string>
     <string name="skipped_reason_not_caught_up">Okunmamış bölümler olduğu için atlandı</string>
     <string name="skipped_reason_not_started">Hiçbir bölüm okunmadığı için atlandı</string>
-    <string name="pref_navigate_pan">Geniş görselleri kaydır</string>
     <string name="pref_landscape_zoom">Geniş görsellere otomatik yakınlaştır</string>
     <string name="rotation_reverse_portrait">Ters portre</string>
     <string name="action_move_to_top_all_for_series">Seriyi en üste taşı</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Panoya kopyala</string>
     <string name="action_update_category">Kategoriyi güncelle</string>
     <string name="overlay_header">Üstünde göster</string>
-    <string name="pref_page_rotate">Geniş sayfaları sığdırmak için döndür</string>
     <string name="pref_page_rotate_invert">Döndürülen geniş sayfaların yönünü ters çevir</string>
     <string name="pref_debug_info">Hata ayıklama bilgisi</string>
     <string name="pref_issue_swipe_end">Bölümü sağa kaydırma</string>
@@ -609,8 +591,6 @@
     <string name="pref_relative_format_summary">\"%2$s\" yerine \"%1$s\"</string>
     <string name="relative_time_span_never">Asla</string>
     <string name="pref_flash_page_summ">E-ink ekranlarda gölgelenmeyi azaltır</string>
-    <string name="action_apply">Uygula</string>
-    <string name="action_revert_to_default">Varsayılana dön</string>
     <string name="last_auto_backup_info">Son otomatik yedekleme: %s</string>
     <string name="no_scanlators_found">Çeviren bulunamadı</string>
     <string name="scanlator">Çeviren</string>
@@ -768,8 +748,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Aşağıdaki uzantı mağazasını eklemek istiyor musunuz?</string>
     <string name="extensionStoresScreen.deleteStore.title">Uzantı mağazasını kaldır</string>
     <string name="extensionStoresScreen.deleteStore.body">%1$s (%2$s) uzantı mağazasını kaldırmak istiyor musunuz?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Dikey gezinti bölmesini sol tarafa yerleştir</string>
-    <string name="pref_vertical_navigator">Dikey bölüm gezintisi kullan</string>
     <string name="pref_vertical_navigator_height">Dikey gezinti göstergesi yüksekliği</string>
     <string name="theme_tokyonight">Tokyo Gecesi</string>
     <string name="downloading_with_progress">İndiriliyor… (%d%%)</string>

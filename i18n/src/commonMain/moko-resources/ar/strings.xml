@@ -44,7 +44,6 @@
     <string name="action_open_in_browser">فتح فى المتصفح</string>
     <string name="action_display_mode">وضع العرض</string>
     <string name="action_display">العرض</string>
-    <string name="action_display_grid">شبكة مدمجة</string>
     <string name="action_display_list">قائمة</string>
     <string name="action_cancel">إلغاء</string>
     <string name="action_sort">فرز</string>
@@ -55,7 +54,6 @@
     <string name="action_restore">إستعادة</string>
     <string name="loading">جار التحميل…</string>
     <string name="app_not_available">التطبيق غير متوفر</string>
-    <string name="pref_category_general">عام</string>
     <string name="pref_category_reader">القارئ</string>
     <string name="pref_category_downloads">التنزيلات</string>
     <string name="pref_category_advanced">اﻹعدادات المتقدمة</string>
@@ -79,16 +77,13 @@
     <string name="pref_page_transitions">مؤثرات الانتقال بين الصفحات</string>
     <string name="pref_show_page_number">عرض رقم الصفحة</string>
     <string name="pref_crop_borders">اقتصاص الحدود</string>
-    <string name="pref_custom_brightness">سطوع مُخصّص</string>
     <string name="pref_custom_color_filter">مُرشح الألوان المخصص</string>
     <string name="pref_keep_screen_on">ابقاء الشاشة مفتوحة</string>
-    <string name="pref_reader_navigation">التنقل</string>
     <string name="pref_read_with_volume_keys">أزرار الصوت</string>
     <string name="pref_read_with_volume_keys_inverted">أزرار الصوت المعكوسة</string>
     <string name="pref_reader_theme">لون الخلفية</string>
     <string name="white_background">أبيض</string>
     <string name="black_background">أسود</string>
-    <string name="pref_viewer_type">وضع القراءة الافتراضي</string>
     <string name="left_to_right_viewer">صفحيٌّ (يسارًا فيمينًا)</string>
     <string name="right_to_left_viewer">صفحيٌّ (يمينًا فيسارًا)</string>
     <string name="vertical_viewer">صفحيٌّ (عموديٌّ)</string>
@@ -169,7 +164,6 @@
     <string name="dialog_with_checkbox_reset">إعادة تعيين جميع الفصول لهذا الإدخال</string>
     <string name="snack_add_to_library">إضافة إلى المكتبة؟</string>
     <string name="picture_saved">تم حفظ الصورة</string>
-    <string name="custom_filter">مُرشح مخصص</string>
     <string name="set_as_cover">عيِّنها غلافًا</string>
     <string name="cover_updated">حُدِّث الغلاف</string>
     <string name="issue_progress">الصفحة: %1$d</string>
@@ -209,7 +203,6 @@
     <string name="untrusted_extension">إضافة غير موثوقة</string>
     <string name="untrusted_extension_message">يمكن للإضافات الخبيثة قراءة أي بيانات اعتماد تسجيل دخول مخزنة أو تنفيذ تعليمات برمجية عشوائية. \n \nمن خلال الوثوق بهذه الإضافة، فإنك تقبل هذه المخاطر.</string>
     <string name="pref_double_tap_anim_speed">سرعة مؤثر النقر المزدوج</string>
-    <string name="pager_viewer">عارض الصفحات</string>
     <string name="double_tap_anim_speed_0">لا مؤثرات</string>
     <string name="double_tap_anim_speed_normal">طبيعي</string>
     <string name="double_tap_anim_speed_fast">سريع</string>
@@ -266,7 +259,6 @@
     <string name="battery_optimization_disabled">تم إلغاء وضع تحسين البطارية مُسبقاً</string>
     <string name="pref_disable_battery_optimization_summary">يساعد في عملية تحديث المكتبة والنسخ الإحتياطي في الخلفية</string>
     <string name="pref_disable_battery_optimization">إطفاء وضع تحسين البطارية</string>
-    <string name="pref_category_reading">اعدادات القرآءة</string>
     <string name="pref_always_show_issue_transition">اظهار فواصل الانتقال بين الفصول</string>
     <string name="pref_skip_filtered_issues">تخطي الفصول المُرشحة</string>
     <string name="pref_cutout_short">إظهار المحتوى في المناطق المقطوعة</string>
@@ -300,8 +292,6 @@
     <string name="notification_issues_single">الفصل %1$s</string>
     <string name="recent_series_time">الفصل %1$s - %2$s</string>
     <string name="updating_library">تَحديثُ المكتبة</string>
-    <string name="viewer">وضع القراءة</string>
-    <string name="pref_category_for_this_series">القسم الخاص بهذه السلسلة</string>
     <string name="paused">متوقِّفة</string>
     <string name="series_info_collapse">أقل</string>
     <string name="series_info_expand">المزيد</string>
@@ -322,7 +312,6 @@
     <string name="pref_library_update_refresh_metadata">تحديث ابيانات الوصف تلقائياً</string>
     <string name="sort_by_upload_date">حسب تاريخ الرفع</string>
     <string name="pref_refresh_library_covers">حدّث صور اغلفة المكتبة</string>
-    <string name="action_display_comfortable_grid">شبكة مريحة</string>
     <string name="tabs_header">قوائم</string>
     <string name="action_display_show_tabs">إظهار قوائم الفئة</string>
     <string name="page_list_empty_error">لم يتم العثور على أيّة صفحات</string>
@@ -339,7 +328,6 @@
     <string name="label_network">التشبيك</string>
     <string name="pref_remove_bookmarked_issues">حذف الفصول ذات العلامة المرجعية</string>
     <string name="pref_category_delete_issues">حذف الفصول</string>
-    <string name="pref_category_reading_mode">وضع القراءة</string>
     <string name="tapping_inverted_both">كليهما</string>
     <string name="tapping_inverted_vertical">عمودي</string>
     <string name="tapping_inverted_horizontal">أفقي</string>
@@ -380,7 +368,6 @@
     <string name="right_and_left_nav">يميناً ويساراً</string>
     <string name="pref_dual_page_invert_summary">إذا كان موضع تقسيم الصفحات العريضة لا يتطابق مع اتجاه القراءة</string>
     <string name="pref_dual_page_invert">عكس موضع تقسيم الصفحة</string>
-    <string name="pref_dual_page_split">تقسيم الصفحات العريضة</string>
     <string name="action_desc">تنازلياً</string>
     <string name="action_asc">تصاعدياً</string>
     <string name="action_order_by_upload_date">حسب تاريخ الرفع</string>
@@ -400,7 +387,6 @@
     <string name="automatic_background">تلقائيًّا</string>
     <string name="pref_create_folder_per_series_summary">يُنشِئ مجلدات وفقًا لعناوين المدخلات</string>
     <string name="pref_create_folder_per_series">احفظ الصفحات في مجلدات منفصلة</string>
-    <string name="pref_reader_actions">الإجراءات</string>
     <string name="pref_grayscale">تدرج رمادي</string>
     <string name="exclude">إستثناء: %s</string>
     <string name="include">تضمين: %s</string>
@@ -417,7 +403,6 @@
     <string name="local_filter_order_by">ترتيب حسب</string>
     <string name="issue_not_found">لم يُعثر على الفصل</string>
     <string name="off">إيقاف</string>
-    <string name="on">تشغيل</string>
     <string name="restrictions">قيود: %s</string>
     <string name="error_no_match">لا يوجد مطابقات</string>
     <string name="error_sharing_cover">فشلت مشاركة الغلاف</string>
@@ -484,12 +469,10 @@
     <string name="ext_installer_shizuku_unavailable_dialog">ثبِّت «Shizuku» وشغِّله لتستخدمه كمثبِّت للإضافات.</string>
     <string name="download_queue_size_warning">تحذير: يمكن أن تؤدِّي التنزيلات كبيرة الحجم والعدد إلى إبطاء المصادر، وقد يُحظر %s منها بسبب ذلك. اضغط لمعرفة المزيد۔</string>
     <string name="action_show_series">إظهار الدخول</string>
-    <string name="action_display_cover_only_grid">شبكة بالاغلفة فقط</string>
     <string name="skipped_reason_not_started">تُخُطِّيت بسبب عدم وجود فصول قُرئت</string>
     <string name="skipped_reason_not_caught_up">تُخُطِّيت لوجود فصول لم تُقرأ</string>
     <string name="pref_update_only_started">تجاهل المجلات التي لما تبدأ بقراءتها بعد</string>
     <string name="skipped_reason_completed">تُخُطِّيت لأنها مكتملة</string>
-    <string name="pref_navigate_pan">حرِّك الصور الواسعة</string>
     <string name="pref_landscape_zoom">كبِّر الصور العريضة تلقائيًّا</string>
     <string name="error_saving_picture">خطأ أثناء حفظ الصورة</string>
     <string name="disabled_nav">معطل</string>
@@ -582,7 +565,6 @@
     <string name="pref_hide_in_library_items">إخفاء الإدخالات الموجودة بالفعل في المكتبة</string>
     <string name="action_update_category">تحديث الفئة</string>
     <string name="overlay_header">التراكب</string>
-    <string name="pref_page_rotate">دوِّر الصفحات العريضة لتلائم الشاشة</string>
     <string name="pref_page_rotate_invert">اعكس اتِّجاه الصفحات العريضة المدوَّرة</string>
     <string name="pref_debug_info">معلومات التنقيح</string>
     <string name="pref_double_tap_zoom">انقر مرتين لتكبِّر</string>
@@ -614,8 +596,6 @@
     <string name="pref_flash_page">أشرق الشاشة إذا تغيرت الصفحة</string>
     <string name="pref_storage_usage">التخزين</string>
     <string name="action_create">أنشئ</string>
-    <string name="action_apply">تنفيذ</string>
-    <string name="action_revert_to_default">العودة للإعدادات الافتراضية</string>
     <string name="no_scanlators_found">لم يُعثَر على مترجمين</string>
     <string name="scanlator">المترجم</string>
     <string name="exclude_scanlators">احجب بعض المترجمين</string>

@@ -3,19 +3,24 @@ package app.himon.presentation.browse
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import app.himon.domain.source.model.Source
 import app.himon.i18n.MR
 import app.himon.presentation.browse.components.BaseSourceItem
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.core.components.FastScrollLazyColumn
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.SwitchItem
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
-import app.himon.presentation.more.settings.widget.SwitchPreferenceWidget
+import app.himon.presentation.core.util.plus
 import app.himon.ui.browse.source.SourcesFilterViewModel
 import app.himon.util.system.LocaleHelper
 
@@ -59,29 +64,35 @@ private fun SourcesFilterContent(
     onClickSource: (Source) -> Unit,
 ) {
     FastScrollLazyColumn(
-        contentPadding = contentPadding,
+        contentPadding = contentPadding + PaddingValues(vertical = 4.dp),
     ) {
         state.items.forEach { (language, sources) ->
             val enabled = language in state.enabledLanguages
+            val rowCount = if (enabled) sources.size + 1 else 1
             item(
                 key = language,
                 contentType = "source-filter-header",
             ) {
                 SourcesFilterHeader(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .padding(top = GroupedRows.GroupGap)
+                        .groupedRow(0, rowCount),
                     language = language,
                     enabled = enabled,
                     onClickItem = onClickLanguage,
                 )
             }
             if (enabled) {
-                items(
+                itemsIndexed(
                     items = sources,
-                    key = { "source-filter-${it.id}" },
-                    contentType = { "source-filter-item" },
-                ) { source ->
+                    key = { _, source -> "source-filter-${source.id}" },
+                    contentType = { _, _ -> "source-filter-item" },
+                ) { index, source ->
                     SourcesFilterItem(
-                        modifier = Modifier.animateItem(),
+                        modifier = Modifier
+                            .animateItem()
+                            .groupedRow(index + 1, rowCount),
                         source = source,
                         enabled = "${source.id}" !in state.disabledSources,
                         onClickItem = onClickSource,
@@ -99,11 +110,11 @@ private fun SourcesFilterHeader(
     onClickItem: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    SwitchPreferenceWidget(
+    SwitchItem(
         modifier = modifier,
-        title = LocaleHelper.getSourceDisplayName(language, LocalContext.current),
+        label = LocaleHelper.getSourceDisplayName(language, LocalContext.current),
         checked = enabled,
-        onCheckedChanged = { onClickItem(language) },
+        onClick = { onClickItem(language) },
     )
 }
 

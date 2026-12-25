@@ -10,20 +10,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.CollectionsBookmark
 import app.himon.icons.materialsymbols.rounded.LocalLibrary
 import app.himon.icons.materialsymbols.rounded.Schedule
-import app.himon.presentation.core.components.SectionCard
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.SettingsGroup
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
+import app.himon.presentation.core.util.plus
 import app.himon.presentation.more.stats.components.StatsProgress
 import app.himon.presentation.more.stats.components.StatsRow
 import app.himon.presentation.more.stats.components.StatsTile
@@ -39,8 +41,7 @@ fun StatsScreenContent(
     paddingValues: PaddingValues,
 ) {
     LazyColumn(
-        contentPadding = paddingValues,
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        contentPadding = paddingValues + PaddingValues(bottom = 16.dp),
     ) {
         item {
             OverviewSection(state.overview, state.issues)
@@ -67,10 +68,7 @@ private fun OverviewSection(
             .toDurationString(context, fallback = none)
     }
     Column(
-        modifier = Modifier.padding(
-            horizontal = MaterialTheme.padding.medium,
-            vertical = MaterialTheme.padding.small,
-        ),
+        modifier = Modifier.padding(horizontal = GroupedRows.SidePadding, vertical = GroupedRows.GroupGap),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
     ) {
         StatsTile(
@@ -78,7 +76,7 @@ private fun OverviewSection(
             label = stringResource(MR.strings.label_read_duration),
             icon = MaterialSymbols.Rounded.Schedule,
             modifier = Modifier.fillMaxWidth(),
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
             valueStyle = MaterialTheme.typography.headlineMedium,
         )
         Row(
@@ -106,11 +104,11 @@ private fun OverviewSection(
 }
 
 @Composable
-private fun LazyItemScope.TitlesStats(
+private fun TitlesStats(
     titles: StatsData.Titles,
     overview: StatsData.Overview,
 ) {
-    SectionCard(MR.strings.label_titles_section) {
+    SettingsGroup(title = stringResource(MR.strings.label_titles_section)) {
         StatsProgress(
             label = stringResource(MR.strings.label_started),
             count = titles.startedSeriesCount,
@@ -133,10 +131,10 @@ private fun LazyItemScope.TitlesStats(
 }
 
 @Composable
-private fun LazyItemScope.IssueStats(
+private fun IssueStats(
     data: StatsData.Issues,
 ) {
-    SectionCard(MR.strings.issues) {
+    SettingsGroup(title = stringResource(MR.strings.issues)) {
         StatsProgress(
             label = stringResource(MR.strings.label_read_issues),
             count = data.readIssueCount,

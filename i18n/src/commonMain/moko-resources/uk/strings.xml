@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Відкрити в браузері</string>
     <string name="action_display_mode">Режим відображення</string>
     <string name="action_display">Вигляд</string>
-    <string name="action_display_grid">Компактна сітка</string>
     <string name="action_display_list">Список</string>
     <string name="action_display_download_badge">Завантажені розділи</string>
     <string name="action_cancel">Скасувати</string>
@@ -60,7 +59,6 @@
     <string name="action_restore">Відновити</string>
     <string name="loading">Завантаження…</string>
     <string name="app_not_available">Застосунок не відповідає</string>
-    <string name="pref_category_general">Головні</string>
     <string name="pref_category_reader">Читалка</string>
     <string name="pref_category_downloads">Завантаження</string>
     <string name="pref_category_advanced">Додатково</string>
@@ -96,21 +94,17 @@
     <string name="pref_double_tap_anim_speed">Швидкість анімації при подвійному натиснені</string>
     <string name="pref_show_page_number">Показувати номер сторінки</string>
     <string name="pref_crop_borders">Обрізати поля</string>
-    <string name="pref_custom_brightness">Користувацька яскравість</string>
     <string name="pref_custom_color_filter">Користувацький кольоровий фільтр</string>
     <string name="pref_keep_screen_on">Тримати екран ввімкненим</string>
-    <string name="pref_reader_navigation">Навігація</string>
     <string name="pref_read_with_volume_keys">Клавіші гучності</string>
     <string name="pref_read_with_volume_keys_inverted">Інвертувати клавіші гучності</string>
     <string name="pref_reader_theme">Колір фону</string>
     <string name="white_background">Білий</string>
     <string name="black_background">Чорний</string>
-    <string name="pref_viewer_type">Типовий напрямок читання</string>
     <string name="left_to_right_viewer">Посторінково (зліва направо)</string>
     <string name="right_to_left_viewer">Посторінково (справа наліво)</string>
     <string name="vertical_viewer">Посторінковий (вертикальний)</string>
     <string name="webtoon_viewer">Довга смуга</string>
-    <string name="pager_viewer">Посторінково</string>
     <string name="pref_image_scale_type">Масштабування</string>
     <string name="scale_type_fit_screen">По екрану</string>
     <string name="scale_type_stretch">Розтягнута</string>
@@ -191,7 +185,6 @@
     <string name="dialog_with_checkbox_reset">Скинути всіх розділи для цього запису</string>
     <string name="snack_add_to_library">Додати до бібліотеки?</string>
     <string name="picture_saved">Картинку збережено</string>
-    <string name="custom_filter">Користувацький фільтр</string>
     <string name="set_as_cover">Встановити як обкладинку</string>
     <string name="cover_updated">Обкладинку оновлено</string>
     <string name="issue_progress">Сторінка %1$d</string>
@@ -283,7 +276,6 @@
     <string name="action_move_to_top">Перемістити догори</string>
     <string name="action_move_to_bottom">Перемістити додолу</string>
     <string name="channel_ext_updates">Оновлення розширень</string>
-    <string name="pref_category_reading">Читання</string>
     <string name="label_sources">Джерела</string>
     <string name="updating_library">Оновлення бібліотеки</string>
     <string name="pref_skip_filtered_issues">Пропускати відфільтровані розділи</string>
@@ -321,10 +313,7 @@
     <string name="backup_restore_missing_sources">Відсутні джерела:</string>
     <string name="invalid_backup_file">Невірний файл резервної копії:</string>
     <string name="action_display_show_tabs">Показувати вкладки категорій</string>
-    <string name="action_display_comfortable_grid">Зручна сітка</string>
     <string name="recent_series_time">Розд. %1$s - %2$s</string>
-    <string name="viewer">Режим читання</string>
-    <string name="pref_category_for_this_series">Для цієї серії</string>
     <string name="page_list_empty_error">Сторінки не знайдено</string>
     <string name="action_disable_all">Вимкнути все</string>
     <string name="action_enable_all">Увімкнути все</string>
@@ -343,7 +332,6 @@
     <string name="whats_new">Що новенького</string>
     <string name="download_insufficient_space">Не вдалось завантажити розділи через нестачу місця в сховищі</string>
     <string name="action_global_search_query">Шукати \"%1$s\" глобально</string>
-    <string name="pref_category_reading_mode">Режим читання</string>
     <string name="pref_category_theme">Тема</string>
     <string name="action_sort_date_added">Дата додавання</string>
     <string name="channel_errors">Помилки</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">За датою завантаження</string>
     <string name="action_display_show_number_of_items">Показати кількість об\'єктів</string>
     <string name="right_and_left_nav">Праворуч та ліворуч</string>
-    <string name="pref_dual_page_split">Розділення широких сторінок</string>
     <string name="pref_dual_page_invert_summary">Якщо розділення широких сторінок, не відповідає напрямку читання</string>
     <string name="pref_dual_page_invert">Інвертувати розділення широких сторінок</string>
     <string name="backup_restore_content_full">Вам потрібно встановити розширення яких бракує та увійти в сервіси відстежування для їх використання.</string>
@@ -408,7 +395,6 @@
     <string name="rotation_type">Орієнтація</string>
     <string name="pref_create_folder_per_series_summary">Створювати теки в відповідності до назви записів</string>
     <string name="pref_create_folder_per_series">Зберігати сторінки до окремих тек</string>
-    <string name="pref_reader_actions">Дії</string>
     <string name="pref_grayscale">Відтінки сірого</string>
     <string name="notification_incognito_text">Вимкнути режим інкогніто</string>
     <string name="automatic_background">Авто</string>
@@ -425,7 +411,6 @@
     <string name="issue_not_found">Розділ не знайдено</string>
     <string name="tracking_guide">Гайд відстежування</string>
     <string name="off">Вимкнено</string>
-    <string name="on">Увімкнено</string>
     <string name="categorized_display_settings">Налаштування сортування для кожної категорії</string>
     <string name="restrictions">Обмеження %s</string>
     <string name="information_empty_category_dialog">У вашій бібліотеці ще немає категорій.</string>
@@ -484,7 +469,6 @@
     <string name="cancelled">Відмінено</string>
     <string name="on_hiatus">Заморожено</string>
     <string name="action_show_series">Показати запис</string>
-    <string name="action_display_cover_only_grid">Сітка тільки з обкладинками</string>
     <string name="pref_update_only_started">Пропустити непочаті глави</string>
     <string name="action_move_to_top_all_for_series">Перемістити серію на початок</string>
     <string name="rotation_reverse_portrait">Портретна навпаки</string>
@@ -513,7 +497,6 @@
     <string name="pref_app_language">Мова застосунку</string>
     <string name="ext_info_version">Версія</string>
     <string name="ext_info_language">Мова</string>
-    <string name="pref_navigate_pan">Панорамування широких зображень</string>
     <string name="pref_landscape_zoom">Автоматичне масштабування широких зображень</string>
     <string name="action_close">Закрити</string>
     <string name="update_check_open">Відкрити на GitHub</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Копіювати в буфер обміну</string>
     <string name="action_update_category">Оновити категорію</string>
     <string name="overlay_header">Оверлей</string>
-    <string name="pref_page_rotate">Повернути широкі сторінки за розміром</string>
     <string name="pref_page_rotate_invert">Перевернути орієнтацію обернутих широких сторінок</string>
     <string name="pref_debug_info">Інформація для відлагодження</string>
     <string name="pref_issue_swipe_end">Розділ при проведені пальцем вправоруч</string>
@@ -605,8 +587,6 @@
     <string name="pref_relative_format_summary">\"%1$s\" замість \"%2$s\"</string>
     <string name="source_settings">Налаштування джерела</string>
     <string name="app_settings">Налаштування застосунку</string>
-    <string name="action_apply">Застосувати</string>
-    <string name="action_revert_to_default">Повернути за замовчуванням</string>
     <string name="scanlator">Сканлейтор</string>
     <string name="label_data_storage">Дані та сховище</string>
     <string name="action_create">Створити</string>

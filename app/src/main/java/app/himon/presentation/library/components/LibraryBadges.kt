@@ -7,15 +7,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import app.himon.domain.source.model.Source
 import app.himon.icons.materialsymbols.MaterialSymbols
-import app.himon.icons.materialsymbols.rounded.Folder
 import app.himon.icons.materialsymbols.roundedfilled.Warning
 import app.himon.local.isLocal
 import app.himon.presentation.components.SourceSymbol
+import app.himon.presentation.components.imageVector
 import app.himon.presentation.core.components.Badge
 import app.himon.presentation.theme.TachiyomiPreviewTheme
 
@@ -50,7 +49,7 @@ internal fun SourceBadge(source: Source?) {
             iconColor = MaterialTheme.colorScheme.onError,
         )
         source.isLocal() -> Badge(
-            imageVector = MaterialSymbols.Rounded.Folder,
+            imageVector = source.localIcon.imageVector,
             color = MaterialTheme.colorScheme.tertiary,
             iconColor = MaterialTheme.colorScheme.onTertiary,
         )
@@ -60,9 +59,9 @@ internal fun SourceBadge(source: Source?) {
             fill = SYMBOL_FILL,
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.tertiary)
-                .padding(1.dp)
-                // As tall as the text of the other badges
-                .size(with(LocalDensity.current) { MaterialTheme.typography.bodySmall.lineHeight.toDp() }),
+                .padding(horizontal = 4.dp)
+                // As tall as the other badges
+                .size(24.dp),
         )
     }
 }

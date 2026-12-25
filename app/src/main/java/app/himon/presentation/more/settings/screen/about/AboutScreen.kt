@@ -37,10 +37,11 @@ import app.himon.icons.simpleicons.SimpleIcons
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.core.components.LinkIcon
 import app.himon.presentation.core.components.ScrollbarLazyColumn
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.more.LogoHeader
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
 import app.himon.presentation.util.rememberIs24HourSystem
 import app.himon.util.lang.toDateTimestampString
 import app.himon.util.system.copyToClipboard
@@ -90,73 +91,65 @@ fun AboutScreen() {
             }
 
             item {
-                TextPreferenceWidget(
-                    title = stringResource(MR.strings.version),
-                    // Keyed on the system 12/24h setting, which can change while the app is backgrounded.
-                    // Date/time prefs only change in Appearance, which recreates this screen on return.
-                    subtitle = remember(is24HourSystem) {
-                        getVersionName(buildTime = getFormattedBuildTime(context))
-                    },
-                    onPreferenceClick = {
-                        val deviceInfo = crashLogUtil.getDebugInfo()
-                        context.copyToClipboard("Debug information", deviceInfo)
-                    },
-                )
-            }
-
-            if (updaterEnabled) {
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.check_for_updates),
-                        widget = {
-                            AnimatedVisibility(visible = isCheckingUpdates) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(28.dp),
-                                    strokeWidth = 3.dp,
-                                )
-                            }
+                SettingsGroup {
+                    SettingsRow(
+                        label = stringResource(MR.strings.version),
+                        // Keyed on the system 12/24h setting, which can change while the app is backgrounded.
+                        // Date/time prefs only change in Appearance, which recreates this screen on return.
+                        hint = remember(is24HourSystem) {
+                            getVersionName(buildTime = getFormattedBuildTime(context))
                         },
-                        onPreferenceClick = {
-                            if (!isCheckingUpdates) {
-                                scope.launch {
-                                    isCheckingUpdates = true
-
-                                    checkVersion(
-                                        context = context,
-                                        onAvailableUpdate = { result ->
-                                            val updateRoute = NewUpdateRoute(
-                                                versionName = result.release.version,
-                                                changelogInfo = result.release.info,
-                                                releaseLink = result.release.releaseLink,
-                                                downloadLink = result.release.downloadLink,
-                                            )
-                                            navigator.push(updateRoute)
-                                        },
-                                        onFinish = {
-                                            isCheckingUpdates = false
-                                        },
+                        onClick = {
+                            val deviceInfo = crashLogUtil.getDebugInfo()
+                            context.copyToClipboard("Debug information", deviceInfo)
+                        },
+                    )
+                    if (updaterEnabled) {
+                        SettingsRow(
+                            label = stringResource(MR.strings.check_for_updates),
+                            trailing = {
+                                AnimatedVisibility(visible = isCheckingUpdates) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(28.dp),
+                                        strokeWidth = 3.dp,
                                     )
                                 }
-                            }
-                        },
+                            },
+                            onClick = {
+                                if (!isCheckingUpdates) {
+                                    scope.launch {
+                                        isCheckingUpdates = true
+                                        checkVersion(
+                                            context = context,
+                                            onAvailableUpdate = { result ->
+                                                val updateRoute = NewUpdateRoute(
+                                                    versionName = result.release.version,
+                                                    changelogInfo = result.release.info,
+                                                    releaseLink = result.release.releaseLink,
+                                                    downloadLink = result.release.downloadLink,
+                                                )
+                                                navigator.push(updateRoute)
+                                            },
+                                            onFinish = {
+                                                isCheckingUpdates = false
+                                            },
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    }
+                    if (!BuildConfig.DEBUG) {
+                        SettingsRow(
+                            label = stringResource(MR.strings.whats_new),
+                            onClick = { uriHandler.openUri(CHANGELOG_URL) },
+                        )
+                    }
+                    SettingsRow(
+                        label = stringResource(MR.strings.licenses),
+                        onClick = { navigator.push(OpenSourceLicensesRoute) },
                     )
                 }
-            }
-
-            if (!BuildConfig.DEBUG) {
-                item {
-                    TextPreferenceWidget(
-                        title = stringResource(MR.strings.whats_new),
-                        onPreferenceClick = { uriHandler.openUri(CHANGELOG_URL) },
-                    )
-                }
-            }
-
-            item {
-                TextPreferenceWidget(
-                    title = stringResource(MR.strings.licenses),
-                    onPreferenceClick = { navigator.push(OpenSourceLicensesRoute) },
-                )
             }
 
             item {

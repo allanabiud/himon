@@ -1,6 +1,5 @@
 package app.himon.presentation.more.settings.widget
 
-import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,7 +21,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -50,7 +46,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.app.ActivityCompat
 import app.himon.domain.ui.model.AppTheme
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
@@ -73,15 +68,12 @@ internal fun AppThemePreferenceWidget(
     value: AppTheme,
     onItemClick: (AppTheme) -> Unit,
 ) {
-    BasePreferenceWidget(
-        subcomponent = {
-            AppThemeList(
-                value = value,
-                onItemClick = onItemClick,
-                previewHeight = 250.dp,
-                horizontalPadding = PrefsHorizontalPadding,
-            )
-        },
+    AppThemeList(
+        value = value,
+        onItemClick = onItemClick,
+        previewHeight = 250.dp,
+        horizontalPadding = 12.dp,
+        modifier = Modifier.padding(vertical = 12.dp),
     )
 }
 
@@ -94,7 +86,6 @@ internal fun AppThemeList(
     horizontalPadding: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val appThemes = remember {
         AppTheme.entries
             .filterNot { it.titleRes == null || (it == AppTheme.MONET && !DeviceUtil.isDynamicColorAvailable) }
@@ -117,10 +108,7 @@ internal fun AppThemeList(
                 appTheme = appTheme,
                 selected = appTheme == value,
                 previewHeight = previewHeight,
-                onClick = {
-                    onItemClick(appTheme)
-                    (context as? Activity)?.let { ActivityCompat.recreate(it) }
-                },
+                onClick = { onItemClick(appTheme) },
             )
         }
     }
@@ -197,8 +185,8 @@ private fun AppThemePreview(
                         PreviewCover(
                             color = MaterialTheme.colorScheme.primaryContainer,
                             titleColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            badgeColor = MaterialTheme.colorScheme.secondary,
-                            badgeTextColor = MaterialTheme.colorScheme.onSecondary,
+                            badgeColor = MaterialTheme.colorScheme.primary,
+                            badgeTextColor = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.weight(1f),
                         )
                         PreviewCover(
@@ -251,23 +239,32 @@ private fun PreviewTabs() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(18.dp)
-            .padding(horizontal = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(verticalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxHeight()) {
-            PreviewLine(color = MaterialTheme.colorScheme.primary, modifier = Modifier.width(44.dp))
+        repeat(3) {
+            val isSelected = it == 0
             Box(
                 modifier = Modifier
-                    .size(width = 44.dp, height = 3.dp)
-                    .background(MaterialTheme.colorScheme.primary, CircleShape),
-            )
-        }
-        repeat(2) {
-            PreviewLine(color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(30.dp))
+                    .weight(1f)
+                    .height(18.dp)
+                    .background(
+                        with(MaterialTheme.colorScheme) {
+                            if (isSelected) secondaryContainer else surfaceContainerHigh
+                        },
+                        CircleShape,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                PreviewLine(
+                    color = with(MaterialTheme.colorScheme) {
+                        if (isSelected) onSecondaryContainer else onSurfaceVariant
+                    },
+                    modifier = Modifier.width(26.dp),
+                )
+            }
         }
     }
-    HorizontalDivider()
 }
 
 @Composable
@@ -281,7 +278,7 @@ private fun PreviewCover(
     Box(
         modifier = modifier
             .aspectRatio(SeriesCover.Book.ratio)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(color)
             .padding(6.dp),
     ) {
@@ -289,7 +286,7 @@ private fun PreviewCover(
             text = "3",
             color = badgeColor,
             textColor = badgeTextColor,
-            shape = RoundedCornerShape(4.dp),
+            shape = CircleShape,
         )
         Column(
             modifier = Modifier.align(Alignment.BottomStart),
@@ -306,7 +303,7 @@ private fun PreviewResumeCard(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(14.dp))
             .padding(horizontal = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -321,7 +318,7 @@ private fun PreviewResumeCard(modifier: Modifier = Modifier) {
         PreviewIcon(
             imageVector = MaterialSymbols.RoundedFilled.PlayArrow,
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
                 .padding(6.dp),
             tint = MaterialTheme.colorScheme.onPrimary,
         )

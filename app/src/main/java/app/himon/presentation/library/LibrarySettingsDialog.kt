@@ -1,34 +1,47 @@
 package app.himon.presentation.library
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import app.himon.core.common.preference.TriState
 import app.himon.domain.category.model.Category
 import app.himon.domain.library.model.LibrarySort
 import app.himon.domain.library.model.sort
-import app.himon.domain.library.service.LibraryPreferences
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.Bookmark
+import app.himon.icons.materialsymbols.rounded.DoneAll
+import app.himon.icons.materialsymbols.rounded.Download
+import app.himon.icons.materialsymbols.rounded.DownloadDone
+import app.himon.icons.materialsymbols.rounded.Event
+import app.himon.icons.materialsymbols.rounded.FilterList
+import app.himon.icons.materialsymbols.rounded.GridView
+import app.himon.icons.materialsymbols.rounded.History
+import app.himon.icons.materialsymbols.rounded.Language
+import app.himon.icons.materialsymbols.rounded.MarkEmailUnread
+import app.himon.icons.materialsymbols.rounded.NewReleases
+import app.himon.icons.materialsymbols.rounded.PlayCircle
 import app.himon.icons.materialsymbols.rounded.Refresh
+import app.himon.icons.materialsymbols.rounded.Shuffle
+import app.himon.icons.materialsymbols.rounded.SortByAlpha
+import app.himon.icons.materialsymbols.rounded.Storage
+import app.himon.icons.materialsymbols.rounded.Tab
+import app.himon.icons.materialsymbols.rounded.Tag
+import app.himon.icons.materialsymbols.rounded.Update
 import app.himon.presentation.components.DisplayModeItems
 import app.himon.presentation.components.TabbedDialog
-import app.himon.presentation.components.TabbedDialogPaddings
+import app.himon.presentation.components.TabbedDialogPage
 import app.himon.presentation.components.columnsPreference
 import app.himon.presentation.core.components.BaseSortItem
-import app.himon.presentation.core.components.CheckboxItem
-import app.himon.presentation.core.components.HeadingItem
+import app.himon.presentation.core.components.IconTab
+import app.himon.presentation.core.components.SettingsGroup
 import app.himon.presentation.core.components.SortItem
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.components.TriStateItem
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
+import app.himon.presentation.library.components.ContinueReadingStyleItem
 import app.himon.ui.library.LibrarySettingsViewModel
 import dev.icerock.moko.resources.StringResource
 
@@ -40,17 +53,13 @@ fun LibrarySettingsDialog(
 ) {
     TabbedDialog(
         onDismissRequest = onDismissRequest,
-        tabTitles = listOf(
-            stringResource(MR.strings.action_filter),
-            stringResource(MR.strings.action_sort),
-            stringResource(MR.strings.action_display),
+        tabs = listOf(
+            IconTab(stringResource(MR.strings.action_filter), MaterialSymbols.Rounded.FilterList),
+            IconTab(stringResource(MR.strings.action_sort), MaterialSymbols.Rounded.SortByAlpha),
+            IconTab(stringResource(MR.strings.action_display), MaterialSymbols.Rounded.GridView),
         ),
     ) { page ->
-        Column(
-            modifier = Modifier
-                .padding(vertical = TabbedDialogPaddings.Vertical)
-                .verticalScroll(rememberScrollState()),
-        ) {
+        TabbedDialogPage {
             when (page) {
                 0 -> FilterPage(
                     viewModel = viewModel,
@@ -68,105 +77,108 @@ fun LibrarySettingsDialog(
 }
 
 @Composable
-private fun ColumnScope.FilterPage(
+private fun FilterPage(
     viewModel: LibrarySettingsViewModel,
 ) {
-    val filterDownloaded by viewModel.libraryPreferences.filterDownloaded.collectAsState()
+    val preferences = viewModel.libraryPreferences
     val downloadedOnly by viewModel.preferences.downloadedOnly.collectAsState()
 
-    TriStateItem(
-        label = stringResource(MR.strings.label_downloaded),
-        state = if (downloadedOnly) {
-            TriState.ENABLED_IS
-        } else {
-            filterDownloaded
-        },
-        enabled = !downloadedOnly,
-        onClick = { viewModel.toggleFilter(LibraryPreferences::filterDownloaded) },
-    )
-    val filterUnread by viewModel.libraryPreferences.filterUnread.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_unread),
-        state = filterUnread,
-        onClick = { viewModel.toggleFilter(LibraryPreferences::filterUnread) },
-    )
-    val filterStarted by viewModel.libraryPreferences.filterStarted.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.label_started),
-        state = filterStarted,
-        onClick = { viewModel.toggleFilter(LibraryPreferences::filterStarted) },
-    )
-    val filterBookmarked by viewModel.libraryPreferences.filterBookmarked.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_bookmarked),
-        state = filterBookmarked,
-        onClick = { viewModel.toggleFilter(LibraryPreferences::filterBookmarked) },
-    )
-    val filterCompleted by viewModel.libraryPreferences.filterCompleted.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.completed),
-        state = filterCompleted,
-        onClick = { viewModel.toggleFilter(LibraryPreferences::filterCompleted) },
-    )
+    SettingsGroup(title = stringResource(MR.strings.filter_series_header)) {
+        val filterDownloaded by preferences.filterDownloaded.collectAsState()
+        TriStateItem(
+            label = stringResource(MR.strings.label_downloaded),
+            icon = MaterialSymbols.Rounded.DownloadDone,
+            state = if (downloadedOnly) TriState.ENABLED_IS else filterDownloaded,
+            enabled = !downloadedOnly,
+            onChange = preferences.filterDownloaded::set,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_unread),
+            icon = MaterialSymbols.Rounded.MarkEmailUnread,
+            pref = preferences.filterUnread,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.label_started),
+            icon = MaterialSymbols.Rounded.PlayCircle,
+            pref = preferences.filterStarted,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_bookmarked),
+            icon = MaterialSymbols.Rounded.Bookmark,
+            pref = preferences.filterBookmarked,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.completed),
+            icon = MaterialSymbols.Rounded.DoneAll,
+            pref = preferences.filterCompleted,
+        )
+    }
 }
 
+private class SortOption(val titleRes: StringResource, val icon: ImageVector, val type: LibrarySort.Type)
+
+private val SortOptions = listOf(
+    SortOption(
+        MR.strings.action_sort_alpha,
+        MaterialSymbols.Rounded.SortByAlpha,
+        LibrarySort.Type.Alphabetical,
+    ),
+    SortOption(MR.strings.action_sort_total, MaterialSymbols.Rounded.Tag, LibrarySort.Type.TotalIssues),
+    SortOption(MR.strings.action_sort_last_read, MaterialSymbols.Rounded.History, LibrarySort.Type.LastRead),
+    SortOption(MR.strings.action_sort_last_series_update, MaterialSymbols.Rounded.Update, LibrarySort.Type.LastUpdate),
+    SortOption(
+        MR.strings.action_sort_unread_count,
+        MaterialSymbols.Rounded.MarkEmailUnread,
+        LibrarySort.Type.UnreadCount,
+    ),
+    SortOption(MR.strings.action_sort_latest_issue, MaterialSymbols.Rounded.NewReleases, LibrarySort.Type.LatestIssue),
+    SortOption(
+        MR.strings.action_sort_issue_fetch_date,
+        MaterialSymbols.Rounded.Download,
+        LibrarySort.Type.IssueFetchDate,
+    ),
+    SortOption(MR.strings.action_sort_date_added, MaterialSymbols.Rounded.Event, LibrarySort.Type.DateAdded),
+    SortOption(MR.strings.action_sort_random, MaterialSymbols.Rounded.Shuffle, LibrarySort.Type.Random),
+)
+
 @Composable
-private fun ColumnScope.SortPage(
+private fun SortPage(
     category: Category?,
     viewModel: LibrarySettingsViewModel,
 ) {
     val sortingMode = category.sort.type
     val sortDescending = !category.sort.isAscending
 
-    val options = remember {
-        listOf(
-            MR.strings.action_sort_alpha to LibrarySort.Type.Alphabetical,
-            MR.strings.action_sort_total to LibrarySort.Type.TotalIssues,
-            MR.strings.action_sort_last_read to LibrarySort.Type.LastRead,
-            MR.strings.action_sort_last_series_update to LibrarySort.Type.LastUpdate,
-            MR.strings.action_sort_unread_count to LibrarySort.Type.UnreadCount,
-            MR.strings.action_sort_latest_issue to LibrarySort.Type.LatestIssue,
-            MR.strings.action_sort_issue_fetch_date to LibrarySort.Type.IssueFetchDate,
-            MR.strings.action_sort_date_added to LibrarySort.Type.DateAdded,
-            MR.strings.action_sort_random to LibrarySort.Type.Random,
-        )
-    }
-
-    options.map { (titleRes, mode) ->
-        if (mode == LibrarySort.Type.Random) {
-            BaseSortItem(
-                label = stringResource(titleRes),
-                icon = MaterialSymbols.Rounded.Refresh
-                    .takeIf { sortingMode == LibrarySort.Type.Random },
+    SettingsGroup(title = stringResource(MR.strings.sort_header)) {
+        SortOptions.forEach { option ->
+            val mode = option.type
+            val isSelected = sortingMode == mode
+            if (mode == LibrarySort.Type.Random) {
+                BaseSortItem(
+                    label = stringResource(option.titleRes),
+                    icon = option.icon,
+                    isSelected = isSelected,
+                    orderIcon = MaterialSymbols.Rounded.Refresh,
+                    onClick = { viewModel.setSort(category, mode, LibrarySort.Direction.Ascending) },
+                )
+                return@forEach
+            }
+            SortItem(
+                label = stringResource(option.titleRes),
+                icon = option.icon,
+                sortDescending = sortDescending.takeIf { isSelected },
+                orderDescription = mode.orderDescription(sortDescending)?.let { stringResource(it) },
                 onClick = {
-                    viewModel.setSort(category, mode, LibrarySort.Direction.Ascending)
+                    // Selecting the same one again reverses it
+                    val isAscending = if (isSelected) sortDescending else !sortDescending
+                    viewModel.setSort(
+                        category,
+                        mode,
+                        if (isAscending) LibrarySort.Direction.Ascending else LibrarySort.Direction.Descending,
+                    )
                 },
             )
-            return@map
         }
-        SortItem(
-            label = stringResource(titleRes),
-            sortDescending = sortDescending.takeIf { sortingMode == mode },
-            orderDescription = mode.orderDescription(sortDescending)
-                ?.takeIf { sortingMode == mode }
-                ?.let { stringResource(it) },
-            onClick = {
-                val isTogglingDirection = sortingMode == mode
-                val direction = when {
-                    isTogglingDirection -> if (sortDescending) {
-                        LibrarySort.Direction.Ascending
-                    } else {
-                        LibrarySort.Direction.Descending
-                    }
-                    else -> if (sortDescending) {
-                        LibrarySort.Direction.Descending
-                    } else {
-                        LibrarySort.Direction.Ascending
-                    }
-                }
-                viewModel.setSort(category, mode, direction)
-            },
-        )
     }
 }
 
@@ -188,13 +200,20 @@ private fun LibrarySort.Type.orderDescription(descending: Boolean): StringResour
 }
 
 @Composable
-private fun ColumnScope.DisplayPage(
+private fun DisplayPage(
     viewModel: LibrarySettingsViewModel,
 ) {
-    val displayMode by viewModel.libraryPreferences.displayMode.collectAsState()
+    val preferences = viewModel.libraryPreferences
+    val continueReadingStyle by preferences.continueReadingStyle.collectAsState()
+    ContinueReadingStyleItem(
+        style = continueReadingStyle,
+        onStyleChange = preferences.continueReadingStyle::set,
+    )
+
+    val displayMode by preferences.displayMode.collectAsState()
     val columnsPreference = columnsPreference(
-        portrait = viewModel.libraryPreferences.portraitColumns,
-        landscape = viewModel.libraryPreferences.landscapeColumns,
+        portrait = preferences.portraitColumns,
+        landscape = preferences.landscapeColumns,
     )
     val columns by columnsPreference.collectAsState()
     DisplayModeItems(
@@ -204,35 +223,44 @@ private fun ColumnScope.DisplayPage(
         onColumnsChange = columnsPreference::set,
     )
 
-    HeadingItem(MR.strings.overlay_header)
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_download_badge),
-        pref = viewModel.libraryPreferences.downloadBadge,
-    )
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_unread_badge),
-        pref = viewModel.libraryPreferences.unreadBadge,
-    )
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_source_badge),
-        pref = viewModel.libraryPreferences.sourceBadge,
-    )
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_language_badge),
-        pref = viewModel.libraryPreferences.languageBadge,
-    )
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_show_continue_reading_button),
-        pref = viewModel.libraryPreferences.showContinueReadingButton,
-    )
+    SettingsGroup(title = stringResource(MR.strings.overlay_header)) {
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_download_badge),
+            icon = MaterialSymbols.Rounded.DownloadDone,
+            pref = preferences.downloadBadge,
+        )
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_unread_badge),
+            icon = MaterialSymbols.Rounded.MarkEmailUnread,
+            pref = preferences.unreadBadge,
+        )
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_source_badge),
+            icon = MaterialSymbols.Rounded.Storage,
+            pref = preferences.sourceBadge,
+        )
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_language_badge),
+            icon = MaterialSymbols.Rounded.Language,
+            pref = preferences.languageBadge,
+        )
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_show_continue_reading_button),
+            icon = MaterialSymbols.Rounded.PlayCircle,
+            pref = preferences.showContinueReadingButton,
+        )
+    }
 
-    HeadingItem(MR.strings.tabs_header)
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_show_tabs),
-        pref = viewModel.libraryPreferences.categoryTabs,
-    )
-    CheckboxItem(
-        label = stringResource(MR.strings.action_display_show_number_of_items),
-        pref = viewModel.libraryPreferences.categoryNumberOfItems,
-    )
+    SettingsGroup(title = stringResource(MR.strings.tabs_header)) {
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_show_tabs),
+            icon = MaterialSymbols.Rounded.Tab,
+            pref = preferences.categoryTabs,
+        )
+        SwitchItem(
+            label = stringResource(MR.strings.action_display_show_number_of_items),
+            icon = MaterialSymbols.Rounded.Tag,
+            pref = preferences.categoryNumberOfItems,
+        )
+    }
 }

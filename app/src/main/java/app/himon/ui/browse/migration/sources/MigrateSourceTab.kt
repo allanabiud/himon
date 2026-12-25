@@ -9,6 +9,7 @@ import app.himon.core.navigation.MigrateSeriesRoute
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.automirroredrounded.Help
+import app.himon.icons.materialsymbols.rounded.SwapHoriz
 import app.himon.presentation.browse.MigrateSourceScreen
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.TabContent
@@ -24,6 +25,7 @@ fun migrateSourceTab(): TabContent {
 
     return TabContent(
         titleRes = MR.strings.label_migration,
+        icon = MaterialSymbols.Rounded.SwapHoriz,
         actions = listOf(
             AppBar.Action(
                 title = stringResource(MR.strings.migration_help_guide),

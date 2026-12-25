@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="on">Vekirî</string>
     <string name="off">Girtî</string>
     <string name="selected">Hilbijartî</string>
     <string name="not_selected">Nehilbijartî</string>
@@ -90,10 +89,7 @@
     <string name="pref_onboarding_guide">Rêbera Destpêkê</string>
     <string name="onboarding_heading">Silav!</string>
     <string name="onboarding_description">Ewilî çend gavên sazkirinê… Paşê jî tu dikarî ji mîhengan vana biguherînî.</string>
-    <string name="action_display_grid">Toreya teng</string>
-    <string name="action_display_comfortable_grid">Toreya fireh</string>
     <string name="action_display_list">Lîste</string>
-    <string name="action_display_cover_only_grid">Toreya tenê wêneyî</string>
     <string name="action_display_download_badge">Beşên daxistî</string>
     <string name="action_display_unread_badge">Beşên nexwendî</string>
     <string name="action_display_language_badge">Ziman</string>
@@ -102,7 +98,6 @@
     <string name="action_disable">Neçalak bike</string>
     <string name="action_pin">Bicebîne</string>
     <string name="action_unpin">Bicebînê rake</string>
-    <string name="action_apply">Bisepîne</string>
     <string name="action_cancel">Betal bike</string>
     <string name="action_ok">Temam</string>
     <string name="action_cancel_all">Hemûyan betal bike</string>
@@ -150,7 +145,6 @@
     <string name="onboarding_permission_action_grant">Destûrê bide</string>
     <string name="onboarding_guides_new_user">Di %s de nû yî? Em pêşniyar dikin ku tu li rêbera destpêkê binerî.</string>
     <string name="onboarding_guides_returning_user">Tu dîsa %s\'ê dadixînî?</string>
-    <string name="pref_category_general">Giştî</string>
     <string name="pref_category_appearance">Rûkar</string>
     <string name="pref_category_library">Pirtûkxane</string>
     <string name="pref_category_reader">Xwîner</string>

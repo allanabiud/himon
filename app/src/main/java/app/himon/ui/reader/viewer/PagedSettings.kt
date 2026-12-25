@@ -7,7 +7,9 @@ import app.himon.ui.reader.setting.ReaderPreferences
  */
 data class PagedSettings(
     val page: Page,
-    val navigateToPan: Boolean,
+    val tapThroughZoomed: Boolean,
+    val zoomPath: ZoomPath,
+    val zoomPathRightToLeft: ZoomPath,
     val navigation: NavigationSettings,
 ) {
 

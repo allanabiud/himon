@@ -47,9 +47,7 @@
     <string name="action_open_in_web_view">WebView-ში გახსნა</string>
     <string name="action_display_mode">ჩვენების რეჟიმი</string>
     <string name="action_display">ჩვენება</string>
-    <string name="action_display_grid">კომპაქტური ბადე</string>
     <string name="action_display_list">სია</string>
-    <string name="action_display_comfortable_grid">კომფორტული ბადე</string>
     <string name="action_display_download_badge">გადმოწერის ნიშნაკი</string>
     <string name="action_display_show_tabs">კატეგორიის ჩანართების ჩვენება</string>
     <string name="action_cancel">გააუქმე</string>
@@ -69,7 +67,6 @@
     <string name="action_webview_refresh">განახლება</string>
     <string name="loading">იტვირთება…</string>
     <string name="app_not_available">აპლიკაცია არ არის ხელმისაწვდომი</string>
-    <string name="pref_category_general">ზოგადი</string>
     <string name="pref_category_library">ბიბლიოთეკა</string>
     <string name="pref_category_reader">წამკითხველი</string>
     <string name="pref_category_downloads">გადმოწერები</string>
@@ -127,14 +124,12 @@
     <string name="pref_keep_screen_on">დატოვე ეკრანი ანთებული</string>
     <string name="pref_skip_read_issues">გამოტოვე წაკითხული თავები</string>
     <string name="pref_skip_filtered_issues">გამოტოვე გაფილტრული თავები</string>
-    <string name="pref_reader_navigation">ნავიგაცია</string>
     <string name="pref_read_with_volume_keys">ხმის კლავიშები</string>
     <string name="pref_read_with_volume_keys_inverted">ხმის კლავიშების ფუნქციების გაცვლა</string>
     <string name="pref_reader_theme">ფონის ფერი</string>
     <string name="white_background">თეთრი</string>
     <string name="gray_background">ნაცრისფერი</string>
     <string name="black_background">შავი</string>
-    <string name="pref_viewer_type">ნაგულისხმევი კითხვის რეჟიმი</string>
     <string name="left_to_right_viewer">მარცხნიდან მარჯვნივ</string>
     <string name="right_to_left_viewer">მარჯვნიდან მარცხნივ</string>
     <string name="vertical_viewer">ვერტიკალური</string>
@@ -163,7 +158,6 @@
     <string name="color_filter_b_value">ლურჯი</string>
     <string name="color_filter_a_value">ალფა</string>
     <string name="pref_always_show_issue_transition">ყოველთვის აჩვენე თავებს შორის გადასვლა</string>
-    <string name="pref_category_reading">კითხვა</string>
     <string name="pref_webtoon_side_padding">ცარიელი არეა გვერდებზე</string>
     <string name="pref_remove_after_marked_as_read">წაშალე წაკითხულად მონიშვნის შემდეგ</string>
     <string name="pref_remove_after_read">წაკკითხვის შემდეგ წაშალე</string>
@@ -247,8 +241,6 @@
     <string name="issue_progress">გვერდი: %1$d</string>
     <string name="no_next_issue">შემდეგი თავი ვერ მოიძებნა</string>
     <string name="decode_image_error">გამოსახულებსი ჩატვირთვის შეცდომა</string>
-    <string name="pref_category_for_this_series">ამ სერიებისთვის</string>
-    <string name="viewer">კითხვის რეჟიმი</string>
     <string name="transition_finished">დამთავრებულია:</string>
     <string name="transition_current">მიმდინარე:</string>
     <string name="transition_next">შემდეგი:</string>
@@ -301,19 +293,16 @@
     <string name="untrusted_extension">არასანდო დამატება</string>
     <string name="obsolete_extension_message">დამატება ხელმისაწვდომი აღარაა. მან შეიძლება არასწორად იმუშაოს და აპლიკაციას პრობლემები შეუქმნას. გირჩევთ, წაშალოთ ის.</string>
     <string name="pref_double_tap_anim_speed">ორჯერ დაჭერისას ანიმაციის სისწრაფე</string>
-    <string name="pref_custom_brightness">გამოიყენე პერსონალიზებული სიკაშკაშე</string>
     <string name="pref_custom_color_filter">გამოიყენე პერსონალიზებული ფერთა ფილტრი</string>
     <string name="pref_color_filter_mode">ფერთა ფილტრის შეხამების რეჟიმი</string>
     <string name="pref_read_with_long_tap">დიალოგი ხანგრძლივი დაჭერისას</string>
     <string name="webtoon_viewer">ვებ კომიქსი</string>
-    <string name="pager_viewer">დანომრილი</string>
     <string name="pref_disable_battery_optimization">გამორთე ბატარეის ოპტიმიზაცია</string>
     <string name="pref_disable_battery_optimization_summary">ეხმარება უკანა ფონში მიმდინარე ბიბლიოთეკის განახლებებსდა რეზერვს</string>
     <string name="licenses">ღია კოდის ლიცენზია</string>
     <string name="pinned_sources">მიმაგრებული</string>
     <string name="local_source_help_guide">ლოკალური წყაროს გიდი</string>
     <string name="dialog_with_checkbox_reset">ამ ჩანაწერის ყველა თავის თავიდან წაკითხვა</string>
-    <string name="custom_filter">პრესონიფიცირებული ფილტრი</string>
     <string name="set_as_cover">ყდად დაყენება</string>
     <string name="cover_updated">ყდა განახლდა</string>
     <string name="confirm_set_image_as_cover">გამოვიყენოთ ეს სურათი ყდის ნახატად?</string>
@@ -341,7 +330,6 @@
     <string name="whats_new">რა არის ახალი</string>
     <string name="requires_app_restart">ასამოქმედებლად საჭიროა აპლიკაციის გადატვირთვა</string>
     <string name="label_network">ქსელი</string>
-    <string name="pref_category_reading_mode">კითხვის რეჟიმი</string>
     <string name="pref_category_theme">თემა</string>
     <string name="action_disable">გამორთვა</string>
     <string name="action_start">დაწყება</string>
@@ -349,7 +337,6 @@
     <string name="pref_remove_bookmarked_issues">მონიშნული თავების წაშლა</string>
     <string name="pref_category_delete_issues">თავების წაშლა</string>
     <string name="right_and_left_nav">მარჯვენა და მარცხენა</string>
-    <string name="pref_dual_page_split">განიერი გვერდების გაყოფა</string>
     <string name="action_display_show_number_of_items">საგნების რაოდენობის ჩვენება</string>
     <string name="action_search_settings">პარამეტრების ძიება</string>
     <string name="action_start_downloading_now">დაიწყე ჩამოტვირთვა</string>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -72,8 +73,9 @@ fun <T> IssueGridRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            // With the padding of the items, as far apart as covers are in the library
+            .padding(horizontal = 8.dp, vertical = 1.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         items.forEach { item ->
             Box(modifier = Modifier.weight(1f)) { content(item) }
@@ -103,7 +105,7 @@ fun IssueGridItem(
 ) {
     Column(
         modifier = modifier
-            .clip(MaterialTheme.shapes.small)
+            .clip(RoundedCornerShape(20.dp))
             .selectedBackground(selected)
             .combinedClickable(
                 onClick = onClick,
@@ -121,15 +123,15 @@ fun IssueGridItem(
                 Surface(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(4.dp),
-                    shape = MaterialTheme.shapes.extraSmall,
+                        .padding(6.dp),
+                    shape = CircleShape,
                     color = MaterialTheme.colorScheme.primary,
                 ) {
                     Icon(
                         imageVector = MaterialSymbols.Rounded.Check,
                         contentDescription = stringResource(MR.strings.read),
                         modifier = Modifier
-                            .padding(2.dp)
+                            .padding(4.dp)
                             .size(16.dp),
                     )
                 }
@@ -138,15 +140,15 @@ fun IssueGridItem(
                 Surface(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(4.dp),
-                    shape = MaterialTheme.shapes.extraSmall,
+                        .padding(6.dp),
+                    shape = CircleShape,
                     color = MaterialTheme.colorScheme.primary,
                 ) {
                     Icon(
                         imageVector = MaterialSymbols.RoundedFilled.Bookmark,
                         contentDescription = stringResource(MR.strings.action_filter_bookmarked),
                         modifier = Modifier
-                            .padding(2.dp)
+                            .padding(4.dp)
                             .size(16.dp),
                     )
                 }

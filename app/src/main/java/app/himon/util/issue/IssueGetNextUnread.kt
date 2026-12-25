@@ -7,31 +7,36 @@ import app.himon.domain.series.model.Series
 import app.himon.ui.series.IssueList
 
 /**
- * Gets next unread issue with filters and sorting applied
+ * Gets the issue with [lastOpenedId] if it wasn't finished, or else the next unread one, with filters and sorting
+ * applied
  */
 fun List<Issue>.getNextUnread(
     series: Series,
     downloadedOnly: Boolean,
     downloadManager: DownloadManager,
+    lastOpenedId: Long?,
 ): Issue? {
-    return applyFilters(series, downloadedOnly, downloadManager).let { issues ->
-        if (series.sortDescending()) {
-            issues.findLast { !it.read }
-        } else {
-            issues.find { !it.read }
-        }
-    }
+    return applyFilters(series, downloadedOnly, downloadManager)
+        .getNextUnread(series, lastOpenedId)
 }
 
 /**
- * Gets next unread issue with filters and sorting applied
+ * Gets the issue with [lastOpenedId] if it wasn't finished, or else the next unread one, with filters and sorting
+ * applied
  */
-fun List<IssueList.Item>.getNextUnread(series: Series, downloadedOnly: Boolean): Issue? {
-    return applyFilters(series, downloadedOnly).let { issues ->
-        if (series.sortDescending()) {
-            issues.findLast { !it.issue.read }
-        } else {
-            issues.find { !it.issue.read }
-        }
-    }?.issue
+fun List<IssueList.Item>.getNextUnread(
+    series: Series,
+    downloadedOnly: Boolean,
+    lastOpenedId: Long?,
+): Issue? {
+    return applyFilters(series, downloadedOnly)
+        .map { it.issue }
+        .toList()
+        .getNextUnread(series, lastOpenedId)
+}
+
+internal fun List<Issue>.getNextUnread(series: Series, lastOpenedId: Long?): Issue? {
+    val unread = filterNot { it.read }
+    return unread.find { it.id == lastOpenedId }
+        ?: if (series.sortDescending()) unread.lastOrNull() else unread.firstOrNull()
 }

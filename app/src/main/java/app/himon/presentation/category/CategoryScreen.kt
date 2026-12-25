@@ -1,14 +1,13 @@
 package app.himon.presentation.category
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -19,9 +18,11 @@ import app.himon.i18n.MR
 import app.himon.presentation.category.components.CategoryFloatingActionButton
 import app.himon.presentation.category.components.CategoryListItem
 import app.himon.presentation.components.AppBar
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.components.material.padding
-import app.himon.presentation.core.components.material.topSmallPaddingValues
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.util.plus
@@ -84,9 +85,12 @@ private fun CategoryContent(
 ) {
     val categoriesState = remember { categories.toMutableStateList() }
     val reorderableState = rememberReorderableLazyListState(lazyListState, paddingValues) { from, to ->
-        val item = categoriesState.removeAt(from.index)
-        categoriesState.add(to.index, item)
-        onChangeOrder(item, to.index)
+        // The title above them comes first
+        val toIndex = to.index - 1
+        if (toIndex < 0) return@rememberReorderableLazyListState
+        val item = categoriesState.removeAt(from.index - 1)
+        categoriesState.add(toIndex, item)
+        onChangeOrder(item, toIndex)
     }
 
     LaunchedEffect(categories) {
@@ -99,18 +103,23 @@ private fun CategoryContent(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         state = lazyListState,
-        contentPadding = paddingValues +
-            topSmallPaddingValues +
-            PaddingValues(horizontal = MaterialTheme.padding.medium),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        contentPadding = paddingValues,
     ) {
-        items(
+        item(key = "title") {
+            GroupTitle(
+                text = stringResource(MR.strings.categories_order_hint),
+                modifier = Modifier.padding(horizontal = GroupedRows.SidePadding),
+            )
+        }
+        itemsIndexed(
             items = categoriesState,
-            key = { category -> category.key },
-        ) { category ->
+            key = { _, category -> category.key },
+        ) { index, category ->
             ReorderableItem(reorderableState, category.key) {
                 CategoryListItem(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .groupedRow(index, categoriesState.size),
                     category = category,
                     onRename = { onClickRename(category) },
                     onDelete = { onClickDelete(category) },

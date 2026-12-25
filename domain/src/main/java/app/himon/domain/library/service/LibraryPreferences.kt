@@ -4,6 +4,7 @@ import app.himon.core.common.preference.Preference
 import app.himon.core.common.preference.PreferenceStore
 import app.himon.core.common.preference.TriState
 import app.himon.core.common.preference.getEnum
+import app.himon.domain.library.model.ContinueReadingStyle
 import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.model.LibrarySort
 import app.himon.domain.series.model.Series
@@ -61,6 +62,11 @@ class LibraryPreferences(
     val showContinueReadingButton: Preference<Boolean> = preferenceStore.getBoolean(
         "display_continue_reading_button",
         false,
+    )
+
+    val continueReadingStyle: Preference<ContinueReadingStyle> = preferenceStore.getEnum(
+        "display_continue_reading_style",
+        ContinueReadingStyle.CARDS,
     )
 
     val markDuplicateReadIssueAsRead: Preference<Set<String>> = preferenceStore.getStringSet(

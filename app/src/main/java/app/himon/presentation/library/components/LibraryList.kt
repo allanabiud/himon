@@ -3,7 +3,9 @@ package app.himon.presentation.library.components
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -18,6 +20,7 @@ internal fun LibraryList(
     items: List<LibraryItem>,
     contentPadding: PaddingValues,
     selection: Set<Long>,
+    continueReading: (@Composable (Modifier) -> Unit)?,
     onClick: (LibrarySeries) -> Unit,
     onLongClick: (LibrarySeries) -> Unit,
     onClickContinueReading: ((LibrarySeries) -> Unit)?,
@@ -26,7 +29,7 @@ internal fun LibraryList(
 ) {
     FastScrollLazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = contentPadding + PaddingValues(vertical = 8.dp),
+        contentPadding = contentPadding + PaddingValues(vertical = ListPadding),
     ) {
         item {
             if (!searchQuery.isNullOrEmpty()) {
@@ -38,12 +41,20 @@ internal fun LibraryList(
             }
         }
 
-        items(
+        if (continueReading != null) {
+            item(contentType = "library_continue_reading_item") {
+                continueReading(Modifier.ignorePadding(top = ListPadding).padding(bottom = ContinueReadingBottomGap))
+            }
+        }
+
+        itemsIndexed(
             items = items,
-            contentType = { "library_list_item" },
-        ) { libraryItem ->
+            contentType = { _, _ -> "library_list_item" },
+        ) { index, libraryItem ->
             val series = libraryItem.librarySeries.series
             SeriesListItem(
+                index = index,
+                count = items.size,
                 isSelected = series.id in selection,
                 title = series.title,
                 coverData = SeriesCover(
@@ -70,3 +81,5 @@ internal fun LibraryList(
         }
     }
 }
+
+private val ListPadding = 8.dp

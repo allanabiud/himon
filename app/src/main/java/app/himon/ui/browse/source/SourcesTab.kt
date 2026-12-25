@@ -10,6 +10,7 @@ import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.SourcesFilterRoute
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.Explore
 import app.himon.icons.materialsymbols.rounded.FilterList
 import app.himon.icons.materialsymbols.rounded.TravelExplore
 import app.himon.presentation.browse.SourceOptionsDialog
@@ -29,6 +30,7 @@ fun sourcesTab(): TabContent {
 
     return TabContent(
         titleRes = MR.strings.label_sources,
+        icon = MaterialSymbols.Rounded.Explore,
         actions = listOf(
             AppBar.Action(
                 title = stringResource(MR.strings.action_global_search),
@@ -62,6 +64,7 @@ fun sourcesTab(): TabContent {
                         viewModel.toggleSource(source)
                         viewModel.closeDialog()
                     },
+                    onEdit = { name, icon -> viewModel.edit(source, name, icon) },
                     onDismiss = viewModel::closeDialog,
                 )
             }

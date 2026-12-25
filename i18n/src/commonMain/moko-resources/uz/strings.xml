@@ -62,7 +62,6 @@
     <string name="label_downloaded">Yuklangan</string>
     <string name="off">Oʻchiq</string>
     <string name="action_sort_count">Jami qismlar</string>
-    <string name="on">Yoniq</string>
     <string name="action_sort_last_series_update">Oxirgi yangilanish tekshiruvi</string>
     <string name="label_warning">Ogohlantirish</string>
     <string name="confirm_lock_change">O\'zgartirishni tasdiqlash uchun autentifikatsiya qiling</string>
@@ -76,7 +75,6 @@
     <string name="action_install">O\'rnatish</string>
     <string name="action_save">Saqlash</string>
     <string name="app_not_available">Hozir ilovaga kirish iloji yo\'q</string>
-    <string name="pref_category_general">Asosiy</string>
     <string name="pref_category_reader">Rider</string>
     <string name="pref_appearance_summary">Mavzu, sana va vaqt formati</string>
     <string name="pref_reader_summary">O\'qish rejimi, ko\'rinish, navigatsiya</string>
@@ -109,7 +107,6 @@
     <string name="pref_date_format">Sana formati</string>
     <string name="theme_tidalwave">Toshgan to\'lqin</string>
     <string name="action_start_downloading_now">Yuklashni boshlash</string>
-    <string name="action_display_comfortable_grid">Qulay ko\'rinish</string>
     <string name="theme_monet">O\'zgaruvchan</string>
     <string name="action_resume">Davom ettirish</string>
     <string name="action_sort_issue_fetch_date">Oxirgi bob sanasi</string>
@@ -119,7 +116,6 @@
     <string name="action_cancel_all">Barchasini bekor qilish</string>
     <string name="action_remove_everything">Barchasini o\'chirish</string>
     <string name="action_display">Ko\'rsatish</string>
-    <string name="action_display_grid">Ixcham ko\'rinish</string>
     <string name="action_cancel">Bekor qilish</string>
     <string name="theme_dark">Yoniq</string>
     <string name="action_retry">Takrorlash</string>
@@ -156,7 +152,6 @@
     <string name="pref_dark_theme_pure_black">Qop-qora qorong\'u rejim</string>
     <string name="action_open_random_series">Tasodifiy qismni ochish</string>
     <string name="action_display_list">Ro\'yhat</string>
-    <string name="action_display_cover_only_grid">Nomsiz ko\'rinish</string>
     <string name="action_display_download_badge">Yuklab olingan boblar</string>
     <string name="action_show_errors">Tafsilotlarni ko\'rish uchun bosing</string>
     <string name="theme_tako">Tako</string>
@@ -182,7 +177,6 @@
     <string name="untrusted_extension_message">Bu kengaytma ishonchsiz sertifikat tomonidan imzolangan va faollashtirilmagan. \n \nZararli kengaytma Mihonda saqlanadigan barcha hisobga kirish ma\'lumotlarini o\'qishi, yoki ixtiyoriy kodni bajarishi mumkin. \n \nBu sertifikatga ishonish orqali, ushbu xavflarni qabul qilasiz.</string>
     <string name="pref_dual_page_invert_summary">Agar keng sahifalarning bo\'linishi o\'qish yo\'nalishiga mos kelmasa</string>
     <string name="pref_fullscreen">To\'liq ekran rejimi</string>
-    <string name="pref_dual_page_split">Keng sahifalarni bo\'lish</string>
     <string name="pref_dual_page_invert">Keng sahifalarni teskarisiga ajratish</string>
     <string name="pref_crop_borders">Chetlarini kesish</string>
     <string name="pref_color_filter_mode">Rang filtri rejimi</string>
@@ -198,7 +192,6 @@
     <string name="ext_update">Yangilash</string>
     <string name="pref_show_page_number">Sahifa raqamini ko\'rsatish</string>
     <string name="update_6hour">Har 6 soatda</string>
-    <string name="pref_reader_navigation">Navigatsiya</string>
     <string name="landscape">Landshaft</string>
     <string name="update_48hour">Har 2 kunda</string>
     <string name="ext_uninstall">O\'chirish</string>
@@ -243,7 +236,6 @@
     <string name="ext_installed">O\'rnatildi</string>
     <string name="ext_info_version">Versiya</string>
     <string name="pref_double_tap_anim_speed">Ikki marta bosilganda animatsiya tezligi</string>
-    <string name="pref_custom_brightness">Foydalanuvchi tanlagan yoruqlik</string>
     <string name="network_not_metered">Faqat cheksiz tarmoq orqali</string>
     <string name="include">O\'z ichiga oladi: %s</string>
     <string name="pref_cutout_short">Kesilgan maydondagi ma\'lumotni ko\'rsatish</string>
@@ -257,7 +249,6 @@
     <string name="tapping_inverted_horizontal">Gorizontal</string>
     <string name="tapping_inverted_vertical">Vertikal</string>
     <string name="tapping_inverted_both">Ikkala taraf</string>
-    <string name="pref_reader_actions">Amallar</string>
     <string name="pref_read_with_long_tap">Uzoq teginishda ko\'rsatiladigan variantlar</string>
     <string name="webtoon_viewer">Vebtun</string>
     <string name="pref_viewer_nav">Tegish qismlari</string>
@@ -273,7 +264,6 @@
     <string name="disabled_nav">O\'chirilgan</string>
     <string name="nav_zone_prev">Oldingi</string>
     <string name="vertical_plus_viewer">Uzluksiz vertikal</string>
-    <string name="pager_viewer">Sahifabay</string>
     <string name="white_background">Oq</string>
     <string name="tapping_inverted_none">Yo\'q</string>
     <string name="pref_create_folder_per_series_summary">Qism nomiga asoslanib papka yaratish</string>
@@ -281,7 +271,6 @@
     <string name="left_to_right_viewer">Chapdan o\'ngga</string>
     <string name="pref_read_with_volume_keys">Ovoz tugmalari</string>
     <string name="gray_background">Kulrang</string>
-    <string name="pref_viewer_type">O\'qish rejimi</string>
     <string name="kindlish_nav">Kindle-simon</string>
     <string name="edge_nav">Chekkalar</string>
     <string name="right_and_left_nav">O\'ng va chap</string>
@@ -324,15 +313,12 @@
     <string name="disabled">O\'chirilgan</string>
     <string name="zoom_start_left">Chapdan</string>
     <string name="pref_remove_exclude_categories">Istisno qilingan toifalar</string>
-    <string name="pref_navigate_pan">Keng rasmlarga teginishda panoramalash</string>
     <string name="scale_type_original_size">Original o\'lcham</string>
     <string name="pref_zoom_start">Kattalashtirishning boshlang\'ich pozitsiyasi</string>
     <string name="scale_type_smart_fit">Aqlli</string>
     <string name="zoom_start_right">O\'ngdan</string>
     <string name="zoom_start_center">Markazda</string>
     <string name="pref_always_show_issue_transition">Boblar aro o\'tish</string>
-    <string name="pref_category_reading_mode">O\'qish rejimi</string>
-    <string name="pref_category_reading">O\'qish</string>
     <string name="scale_type_fit_height">Uzunasiga</string>
     <string name="pref_webtoon_side_padding">Yon bo\'shliq</string>
     <string name="pref_remove_bookmarked_issues">Xatchopli boblarni o\'chirish</string>

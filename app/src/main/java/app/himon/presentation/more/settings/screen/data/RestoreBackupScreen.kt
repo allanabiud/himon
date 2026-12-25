@@ -2,8 +2,9 @@ package app.himon.presentation.more.settings.screen.data
 
 import android.content.Context
 import android.net.Uri
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -28,9 +29,10 @@ import app.himon.data.backup.restore.RestoreOptions
 import app.himon.i18n.MR
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.WarningBanner
-import app.himon.presentation.core.components.LabeledCheckbox
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.LazyColumnWithAction
-import app.himon.presentation.core.components.SectionCard
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
@@ -83,14 +85,13 @@ fun RestoreBackupScreen(uri: String) {
 
             if (state.canRestore) {
                 item {
-                    SectionCard {
+                    SettingsGroup(modifier = Modifier.padding(top = MaterialTheme.padding.small)) {
                         RestoreOptions.options.forEach { option ->
-                            LabeledCheckbox(
+                            val checked = option.getter(state.options)
+                            SwitchItem(
                                 label = stringResource(option.label),
-                                checked = option.getter(state.options),
-                                onCheckedChange = {
-                                    viewModel.toggle(option.setter, it)
-                                },
+                                checked = checked,
+                                onClick = { viewModel.toggle(option.setter, !checked) },
                             )
                         }
                     }
@@ -108,10 +109,12 @@ private fun LazyListScope.errorMessageItem(
     error: Any?,
 ) {
     item {
-        SectionCard {
-            Column(
-                modifier = Modifier.padding(horizontal = MaterialTheme.padding.medium),
-                verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
+        SettingsGroup(modifier = Modifier.padding(top = MaterialTheme.padding.small)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(GroupedRows.rowColor)
+                    .padding(MaterialTheme.padding.medium),
             ) {
                 val msg = buildAnnotatedString {
                     when (error) {

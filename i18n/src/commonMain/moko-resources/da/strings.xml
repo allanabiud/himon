@@ -19,8 +19,6 @@
     <string name="action_rename_category">Omdøb kategori</string>
     <string name="action_edit_cover">Rediger omslag</string>
     <string name="action_view_issues">Se kapitler</string>
-    <string name="action_display_comfortable_grid">Komfortabelt grid</string>
-    <string name="action_display_cover_only_grid">Kun covers som grid</string>
     <string name="information_empty_library">Dit bibliotek er tomt</string>
     <string name="information_empty_category">Du har ikke nogen kategorier. Tryk på plusset for at oprette en og organisere dit bibliotek.</string>
     <string name="label_more">Mere</string>
@@ -74,7 +72,6 @@
     <string name="action_migrate">Migrere</string>
     <string name="action_display">Vis</string>
     <string name="action_display_mode">Visningsmåde</string>
-    <string name="action_display_grid">Kompakt grid</string>
     <string name="action_display_list">Liste</string>
     <string name="action_display_download_badge">Downloaded kapitler</string>
     <string name="action_move_category">Vælg kategorier</string>
@@ -108,7 +105,6 @@
     <string name="action_start_downloading_now">Start download nu</string>
     <string name="loading">Loader…</string>
     <string name="app_not_available">App ikke tilgængelig</string>
-    <string name="pref_category_general">Generelt</string>
     <string name="pref_category_appearance">Udseende</string>
     <string name="pref_category_downloads">Downloads</string>
     <string name="action_close">Luk</string>
@@ -195,14 +191,10 @@
     <string name="label_downloaded">Nedhentet</string>
     <string name="ext_info_version">Version</string>
     <string name="delete_downloaded">Slet nedhentede</string>
-    <string name="action_apply">Anvend</string>
     <string name="scale_type_fit_width">Tilpas bredde</string>
     <string name="pref_reader_theme">Baggrundsfarve</string>
     <string name="ext_info_language">Sprog</string>
-    <string name="pref_viewer_type">Standardlæsetilstand</string>
-    <string name="action_revert_to_default">Nulstil til standard</string>
     <string name="ext_install">Installér</string>
-    <string name="on">Til</string>
     <string name="disabled_nav">Deaktiveret</string>
     <string name="action_search_hint">Søg…</string>
     <string name="nav_zone_next">Næste</string>
@@ -254,7 +246,6 @@
     <string name="pref_category_delete_issues">Slet kapitler</string>
     <string name="pref_create_backup">Opret sikkerhedskopi</string>
     <string name="rotation_portrait">Stående</string>
-    <string name="pref_category_reading">Læser</string>
     <string name="channel_ext_updates">Udvidelsesopdateringer</string>
     <string name="creating_backup_error">Sikkerhedskopiering mislykkedes</string>
     <string name="rotation_free">Fri</string>
@@ -266,7 +257,6 @@
     <string name="spen_next_page">Næste side</string>
     <string name="exception_offline">Ingen internetforbindelse</string>
     <string name="label_data">Data</string>
-    <string name="pref_category_reading_mode">Læsetilstand</string>
     <string name="remove_series">Du er ved at fjerne \"%s\" fra dit bibliotek</string>
     <string name="pref_highest">Højeste</string>
     <string name="pref_low">Lav</string>

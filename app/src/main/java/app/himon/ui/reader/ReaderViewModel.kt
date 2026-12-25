@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import app.himon.core.common.preference.toggle
 import app.himon.core.common.util.system.logcat
 import app.himon.core.metro.AppCoroutineScope
 import app.himon.data.cache.CoverCache
@@ -42,7 +41,7 @@ import app.himon.domain.series.model.readingMode
 import app.himon.domain.source.interactor.GetIncognitoState
 import app.himon.domain.source.model.toSourceIssue
 import app.himon.domain.source.service.SourceManager
-import app.himon.local.image.LocalCoverManager
+import app.himon.local.LocalSources
 import app.himon.local.isLocal
 import app.himon.source.Source
 import app.himon.ui.reader.loader.DownloadPageLoader
@@ -121,7 +120,7 @@ class ReaderViewModel(
     private val setSeriesViewerFlags: SetSeriesViewerFlags,
     private val getIncognitoState: GetIncognitoState,
     private val libraryPreferences: LibraryPreferences,
-    private val coverManager: LocalCoverManager,
+    private val localSources: LocalSources,
     private val updateSeries: UpdateSeries,
     private val coverCache: CoverCache,
     private val issueCache: IssueCache,
@@ -815,15 +814,17 @@ class ReaderViewModel(
     /**
      * Returns the viewer position used by this series or the default one.
      */
-    fun getSeriesReadingMode(resolveDefault: Boolean = true): Int {
-        val default = readerPreferences.defaultReadingMode.get()
+    fun getSeriesReadingMode(): Int {
         val readingMode = ReadingMode.fromPreference(series?.readingMode?.toInt())
-        return when {
-            resolveDefault && readingMode == ReadingMode.DEFAULT ->
-                ReadingMode.fromPreference(default).adaptTo(series?.readingDirection).flagValue
-            else -> series?.readingMode?.toInt() ?: default
-        }
+        return if (readingMode == ReadingMode.DEFAULT) defaultReadingMode.flagValue else readingMode.flagValue
     }
+
+    /**
+     * The mode this series is read in unless another one was picked for it.
+     */
+    val defaultReadingMode: ReadingMode
+        get() = ReadingMode.fromPreference(readerPreferences.defaultReadingMode.get())
+            .adaptTo(series?.readingDirection)
 
     private var readingModeJob: Job? = null
 
@@ -852,12 +853,12 @@ class ReaderViewModel(
     /**
      * Returns the orientation type used by this series or the default one.
      */
-    fun getSeriesOrientation(resolveDefault: Boolean = true): Int {
-        val default = readerPreferences.defaultOrientationType.get()
+    fun getSeriesOrientation(): Int {
         val orientation = ReaderOrientation.fromPreference(series?.readerOrientation?.toInt())
-        return when {
-            resolveDefault && orientation == ReaderOrientation.DEFAULT -> default
-            else -> series?.readerOrientation?.toInt() ?: default
+        return if (orientation == ReaderOrientation.DEFAULT) {
+            readerPreferences.defaultOrientationType.get()
+        } else {
+            orientation.flagValue
         }
     }
 
@@ -886,15 +887,6 @@ class ReaderViewModel(
         }
     }
 
-    fun toggleCropBorders(): Boolean {
-        val isPagerType = ReadingMode.isPagerType(getSeriesReadingMode())
-        return if (isPagerType) {
-            readerPreferences.cropBorders.toggle()
-        } else {
-            readerPreferences.cropBordersWebtoon.toggle()
-        }
-    }
-
     /**
      * Generate a filename for the given [series] and [page]
      */
@@ -910,24 +902,19 @@ class ReaderViewModel(
         ) + filenameSuffix
     }
 
+    /**
+     * Shows or hides the reader's bars, along with the options that open above them.
+     */
     fun showMenus(visible: Boolean) {
-        mutableState.update { it.copy(menuVisible = visible) }
+        mutableState.update { it.copy(menuVisible = visible, optionsVisible = visible && it.optionsVisible) }
     }
 
-    fun openReadingModeSelectDialog() {
-        mutableState.update { it.copy(dialog = Dialog.ReadingModeSelect) }
-    }
-
-    fun openOrientationModeSelectDialog() {
-        mutableState.update { it.copy(dialog = Dialog.OrientationModeSelect) }
+    fun showOptions(visible: Boolean) {
+        mutableState.update { it.copy(optionsVisible = visible) }
     }
 
     fun openPageDialog(page: ReaderPage) {
         mutableState.update { it.copy(dialog = Dialog.PageActions(page)) }
-    }
-
-    fun openSettingsDialog() {
-        mutableState.update { it.copy(dialog = Dialog.Settings) }
     }
 
     fun closeDialog() {
@@ -1025,7 +1012,7 @@ class ReaderViewModel(
         viewModelScope.launch {
             val result = appScope.async {
                 try {
-                    series.editCover(coverManager, stream(), updateSeries, coverCache)
+                    series.editCover(localSources, stream(), updateSeries, coverCache)
                     if (series.isLocal() || series.favorite) {
                         SetAsCoverResult.Success
                     } else {
@@ -1082,6 +1069,7 @@ class ReaderViewModel(
         val currentPage: Int = -1,
         val dialog: Dialog? = null,
         val menuVisible: Boolean = false,
+        val optionsVisible: Boolean = false,
     ) {
         val currentIssue: ReaderIssue?
             get() = viewerIssues?.currIssue
@@ -1091,9 +1079,6 @@ class ReaderViewModel(
     }
 
     sealed interface Dialog {
-        data object Settings : Dialog
-        data object ReadingModeSelect : Dialog
-        data object OrientationModeSelect : Dialog
         data class PageActions(val page: ReaderPage) : Dialog
     }
 

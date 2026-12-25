@@ -6,16 +6,11 @@ import app.himon.core.common.util.system.ImageUtil
 import app.himon.local.io.LocalSourceFileSystem
 import app.himon.util.storage.DiskUtil
 import com.hippo.unifile.UniFile
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.SingleIn
 import java.io.InputStream
 
 private const val DEFAULT_COVER_NAME = "cover.jpg"
 
-@Inject
-@SingleIn(AppScope::class)
-class LocalCoverManager(
+internal class LocalCoverManager(
     private val context: Context,
     private val fileSystem: LocalSourceFileSystem,
 ) {

@@ -7,7 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import app.himon.di.appGraph
@@ -27,7 +28,8 @@ internal class StorageStep : OnboardingStep {
 
     private var _isComplete by mutableStateOf(false)
 
-    override val icon: ImageVector = MaterialSymbols.Rounded.Folder
+    @Composable
+    override fun icon(): Painter = rememberVectorPainter(MaterialSymbols.Rounded.Folder)
 
     override val isComplete: Boolean
         get() = _isComplete

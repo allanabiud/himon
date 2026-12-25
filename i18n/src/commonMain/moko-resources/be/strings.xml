@@ -18,8 +18,6 @@
     <string name="action_display_show_tabs">Паказваць укладкі катэгорый</string>
     <string name="action_display_download_badge">Спампаваныя раздзелы</string>
     <string name="action_display_list">Спіс</string>
-    <string name="action_display_comfortable_grid">Зручная сетка</string>
-    <string name="action_display_grid">Кампактная сетка</string>
     <string name="action_display">Адлюстраванне</string>
     <string name="action_display_mode">Рэжым адлюстравання</string>
     <string name="action_migrate">Міграваць</string>
@@ -147,7 +145,6 @@
     <string name="pref_category_downloads">Пампоўкі</string>
     <string name="pref_category_reader">Чытанка</string>
     <string name="pref_category_library">Бібліятэка</string>
-    <string name="pref_category_general">Агульныя</string>
     <string name="app_not_available">Праграма недаступная</string>
     <string name="loading">Загрузка…</string>
     <string name="action_start_downloading_now">Пачаць спампоўку зараз</string>
@@ -167,7 +164,6 @@
     <string name="pref_cutout_short">Паказваць змесціва ў вобласці выраза</string>
     <string name="pref_dual_page_invert_summary">Калі размяшчэнне палоў падзеленай старонкі не адпавядае напрамку чытання</string>
     <string name="pref_dual_page_invert">Інвертаваць размяшчэнне палоў падзеленай старонкі</string>
-    <string name="pref_dual_page_split">Падзяляць шырокія старонкі напалову</string>
     <string name="pref_show_navigation_mode_summary">Кароткачасова паказваць пры адкрыцці чытанкі</string>
     <string name="pref_show_navigation_mode">Паказваць накладанне зон дотыку</string>
     <string name="pref_fullscreen">На ўвесь экран</string>
@@ -175,7 +171,6 @@
     <string name="untrusted_extension_message">Шкодныя пашырэнні могуць счытваць любыя захаваныя ўліковыя даныя або выконваць адвольны код.\n\nДавяраючы гэтаму пашырэнню, вы прымаеце гэтыя рызыкі.</string>
     <string name="untrusted_extension">Ненадзейнае пашырэнне</string>
     <string name="pref_viewer_nav">Зоны дотыку</string>
-    <string name="pager_viewer">Пастаронкава</string>
     <string name="vertical_plus_viewer">Рулон з прамежкамі</string>
     <string name="webtoon_viewer">Рулон</string>
     <string name="vertical_viewer">Пастаронкава (вертыкальна)</string>
@@ -189,7 +184,6 @@
     <string name="edge_nav">Краі</string>
     <string name="kindlish_nav">Kindle-падобны</string>
     <string name="l_nav">L-падобны</string>
-    <string name="pref_viewer_type">Прадвызначаны рэжым чытання</string>
     <string name="automatic_background">Аўта</string>
     <string name="black_background">Чорны</string>
     <string name="gray_background">Шэры</string>
@@ -198,7 +192,6 @@
     <string name="pref_create_folder_per_series_summary">Ствараць тэчкі ў адпаведнасці з назвай твора</string>
     <string name="pref_create_folder_per_series">Захоўваць старонкі ў асобныя тэчкі</string>
     <string name="pref_read_with_long_tap">Паказваць дзеянні пры доўгім дотыку</string>
-    <string name="pref_reader_actions">Дзеянні</string>
     <string name="tapping_inverted_both">Па абедзвум</string>
     <string name="tapping_inverted_vertical">Вертыкальна</string>
     <string name="tapping_inverted_horizontal">Гарызантальна</string>
@@ -206,7 +199,6 @@
     <string name="pref_read_with_tapping_inverted">Інвертаваць зоны дотыку</string>
     <string name="pref_read_with_volume_keys_inverted">Інвертаваць клавішы гучнасці</string>
     <string name="pref_read_with_volume_keys">Клавішы гучнасці</string>
-    <string name="pref_reader_navigation">Навігацыя</string>
     <string name="pref_skip_filtered_issues">Пропускаць адфільтраваныя раздзелы</string>
     <string name="pref_skip_read_issues">Пропускаць прачытаныя раздзелы</string>
     <string name="pref_keep_screen_on">Не выключаць экран</string>
@@ -218,9 +210,7 @@
     <string name="pref_color_filter_mode">Рэжым змешвання колернага фільтра</string>
     <string name="pref_custom_color_filter">Уласны колерны фільтр</string>
     <string name="pref_grayscale">Адценні шэрага</string>
-    <string name="pref_custom_brightness">Уласная яркасць</string>
     <string name="off">Выключана</string>
-    <string name="on">Уключана</string>
     <string name="pref_crop_borders">Абразаць палі</string>
     <string name="pref_show_reading_mode_summary">Ненадоўга паказваць бягучы рэжым пры адкрыцці чытанкі</string>
     <string name="pref_show_reading_mode">Паказваць рэжым чытання</string>
@@ -270,8 +260,6 @@
     <string name="pref_highest">Найвышэйшая</string>
     <string name="pref_hide_threshold">Адчувальнасць хавання меню пры пракрутцы</string>
     <string name="pref_webtoon_side_padding">Бакавы водступ</string>
-    <string name="pref_category_reading">Чытанне</string>
-    <string name="pref_category_reading_mode">Рэжым чытання</string>
     <string name="pref_always_show_issue_transition">Заўсёды паказваць пераход раздзелаў</string>
     <string name="color_filter_a_value">Празрыстасць</string>
     <string name="color_filter_b_value">Сіні</string>
@@ -295,7 +283,6 @@
     <string name="action_sort_last_series_update">Апошняя праверка абнаўлення</string>
     <string name="action_sort_unread_count">Колькасць непрачытаных</string>
     <string name="extension_api_error">Не ўдалося атрымаць даступныя пашырэнні</string>
-    <string name="action_display_cover_only_grid">Сетка вокладак</string>
     <string name="ext_app_info">Звесткі пра праграму</string>
     <string name="action_sort_count">Усяго твораў</string>
     <string name="action_display_language_badge">Мова</string>
@@ -333,12 +320,10 @@
     <string name="action_copy_to_clipboard">Скапіяваць у буфер абмену</string>
     <string name="action_display_unread_badge">Непрачытаныя раздзелы</string>
     <string name="action_display_show_continue_reading_button">Кнопка «Працягнуць чытанне»</string>
-    <string name="action_apply">Ужыць</string>
     <string name="action_ok">ОК</string>
     <string name="action_notes">Нататкі</string>
     <string name="action_move_to_bottom_all_for_series">Перамясціць серыю ў канец</string>
     <string name="action_edit_notes">Рэдагаваць нататкі</string>
-    <string name="action_revert_to_default">Скінуць налады</string>
     <string name="action_webview_close_tab">Закрыць укладку</string>
     <string name="action_not_now">Не зараз</string>
     <string name="action_add_anyway">Усё адно дадаць</string>
@@ -396,7 +381,6 @@
     <string name="ext_permission_install_apps_warning">Для ўсталёўкі пашырэнняў патрабуюцца дазволы. Націсніце сюды, каб даць іх.</string>
     <string name="ext_installer_shizuku_unavailable_dialog">Усталюйце і запусціце Shizuku, каб выкарыстоўваць яго як усталёўнік пашырэнняў.</string>
     <string name="ext_revoke_trust">Адклікаць давер да ненадзейных пашырэнняў</string>
-    <string name="pref_page_rotate">Паварочваць шырокія старонкі пад памер экрана</string>
     <string name="pref_page_rotate_invert">Адлюстроўваць арыентацыю павернутых шырокіх старонак</string>
     <string name="pref_double_tap_zoom">Падвойны дотык для павелічэння</string>
     <string name="pref_flash_page">Мігаць пры змене старонкі</string>
@@ -410,7 +394,6 @@
     <string name="pref_flash_style_white_black">Белым і чорным</string>
     <string name="pref_skip_dupe_issues">Пропускаць дубляваныя раздзелы</string>
     <string name="disabled_nav">Адключана</string>
-    <string name="pref_navigate_pan">Панарамаванне шырокіх выяў</string>
     <string name="pref_landscape_zoom">Аўтаматычна павялічваць шырокія выявы</string>
     <string name="rotation_reverse_portrait">Зваротная кніжная</string>
     <string name="pref_webtoon_disable_zoom_out">Адключыць памяншэнне маштабу</string>
@@ -600,7 +583,6 @@
     <string name="dialog_with_checkbox_reset">Скінуць усе раздзелы для гэтага твора</string>
     <string name="picture_saved">Выява захавана</string>
     <string name="error_saving_picture">Памылка захавання выявы</string>
-    <string name="custom_filter">Уласны фільтр</string>
     <string name="set_as_cover">Усталяваць як вокладку</string>
     <string name="cover_updated">Вокладка адноўлена</string>
     <string name="share_page_info">%1$s: %2$s, старонка %3$d</string>
@@ -608,8 +590,6 @@
     <string name="no_next_issue">Наступны раздзел не знойдзены</string>
     <string name="decode_image_error">Не ўдалося загрузіць выяву</string>
     <string name="confirm_set_image_as_cover">Выкарыстаць як вокладку?</string>
-    <string name="pref_category_for_this_series">Для гэтай серыі</string>
-    <string name="viewer">Рэжым чытання</string>
     <string name="transition_finished">Скончана:</string>
     <string name="transition_current">Бягучая:</string>
     <string name="transition_next">Наступная:</string>
@@ -752,7 +732,6 @@
     <string name="supportUsScreen.currentlySupportedBy">Зараз Mihon падтрымліваюць %d+ спонсараў. Мы ўдзячныя кожнаму з вас. Зробім Mihon яшчэ лепей разам.</string>
     <string name="transition_animation_cube_inside">Куб (унутры)</string>
     <string name="transition_animation_cube_outside">Куб (звонку)</string>
-    <string name="pref_vertical_navigator">Ужыць вертыкальную навігацыю па раздзелах у</string>
     <string name="downloading_with_progress">Пампуецца… (%d%%)</string>
     <string name="extensionStoresScreen.addStore.processing">Апрацоўка…</string>
     <string name="donationCampaign.paragraph2">Вы можаце падтрымаць праект праз Patreon (рэкамендуецца) ці OpenCollective. Калі ў вас ёсць пытанні або вы хочаце скарыстацца іншымі спосабамі падтрымкі, пішыце мне на Discord-сервер Mihon.</string>
@@ -783,7 +762,6 @@
     <string name="action.addExtensionStore">Дадаць краму пашырэнняў</string>
     <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (рэкамендуецца)</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Размясціць вертыкальную навігацыю злева</string>
     <string name="extensionStoresScreen.deleteStore.title">Выдаліць краму пашырэнняў</string>
     <string name="theme_tokyonight">Tokyo Night</string>
     <string name="extensionStoresScreen.addStore.alreadyExists">Гэтая крама пашырэнняў ужо дададзена</string>

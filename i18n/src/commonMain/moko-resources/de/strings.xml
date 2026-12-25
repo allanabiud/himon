@@ -43,7 +43,6 @@
     <string name="action_open_in_browser">Im Browser öffnen</string>
     <string name="action_display_mode">Anzeigemodus</string>
     <string name="action_display">Anzeige</string>
-    <string name="action_display_grid">Kacheln</string>
     <string name="action_display_list">Liste</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_sort">Sortierung</string>
@@ -54,7 +53,6 @@
     <string name="action_restore">Wiederherstellen</string>
     <string name="loading">Wird geladen…</string>
     <string name="app_not_available">App nicht verfügbar</string>
-    <string name="pref_category_general">Allgemein</string>
     <string name="pref_category_reader">Leser</string>
     <string name="pref_category_downloads">Downloads</string>
     <string name="pref_category_advanced">Erweitert</string>
@@ -78,16 +76,13 @@
     <string name="pref_page_transitions">Animierte Seitenübergänge</string>
     <string name="pref_show_page_number">Seitennummer anzeigen</string>
     <string name="pref_crop_borders">Rand abschneiden</string>
-    <string name="pref_custom_brightness">Benutzerdefinierte Helligkeit</string>
     <string name="pref_custom_color_filter">Benutzerdefinierten Farbfilter</string>
     <string name="pref_keep_screen_on">Bildschirm anlassen</string>
-    <string name="pref_reader_navigation">Navigation</string>
     <string name="pref_read_with_volume_keys">Lautstärketasten</string>
     <string name="pref_read_with_volume_keys_inverted">Lautstärketasten umkehren</string>
     <string name="pref_reader_theme">Hintergrundfarbe</string>
     <string name="white_background">Weiß</string>
     <string name="black_background">Schwarz</string>
-    <string name="pref_viewer_type">Standard-Lesemodus</string>
     <string name="left_to_right_viewer">Seiten (links nach rechts)</string>
     <string name="right_to_left_viewer">Seiten (rechts nach links)</string>
     <string name="vertical_viewer">Seiten (vertikal)</string>
@@ -163,7 +158,6 @@
     <string name="dialog_with_checkbox_reset">Alle Kapitel dieses Eintrags zurücksetzen</string>
     <string name="snack_add_to_library">Zur Bibliothek hinzufügen?</string>
     <string name="picture_saved">Bild gespeichert</string>
-    <string name="custom_filter">Eigener Filter</string>
     <string name="set_as_cover">Als Vorschaubild festlegen</string>
     <string name="cover_updated">Vorschaubild geändert</string>
     <string name="issue_progress">Seite: %1$d</string>
@@ -217,7 +211,6 @@
     <string name="untrusted_extension">Nicht vertrauenswürdige Erweiterung</string>
     <string name="pref_double_tap_anim_speed">Animationsgeschwindigkeit beim Doppeltippen</string>
     <string name="migration_dialog_what_to_include">Wähle zu beinhaltende Daten</string>
-    <string name="pager_viewer">Seiten</string>
     <string name="source_not_installed">Quelle nicht installiert: %1$s</string>
     <string name="transition_finished">Beendet:</string>
     <string name="transition_current">Aktuell:</string>
@@ -285,7 +278,6 @@
     <string name="channel_ext_updates">Erweiterungsupdates</string>
     <string name="updating_library">Bibliothek wird aktualisiert</string>
     <string name="pref_skip_filtered_issues">Gefilterte Kapitel überspringen</string>
-    <string name="pref_category_reading">Beim Lesen</string>
     <string name="label_sources">Quellen</string>
     <string name="action_select_inverse">Auswahl umkehren</string>
     <string name="vertical_plus_viewer">Langer Streifen mit Lücken</string>
@@ -311,8 +303,6 @@
     <string name="restore_duration">%1$02d min, %2$02d s</string>
     <string name="downloaded_only_summary">Filtert alle Einträge in deiner Bibliothek</string>
     <string name="gray_background">Grau</string>
-    <string name="viewer">Lesemodus</string>
-    <string name="pref_category_for_this_series">Für diese Serie</string>
     <string name="battery_optimization_setting_activity_not_found">Geräteeinstellungen konnten nicht geöffnet werden</string>
     <string name="pref_refresh_library_covers">Bibliothekscover aktualisieren</string>
     <string name="sort_by_upload_date">Nach Uploaddatum</string>
@@ -322,7 +312,6 @@
     <string name="pref_library_update_refresh_metadata_summary">Auf neue Cover und Details überprüfen, wenn die Bibliothek aktualisiert wird</string>
     <string name="pref_library_update_refresh_metadata">Metadaten automatisch aktualisieren</string>
     <string name="action_migrate">Migrieren</string>
-    <string name="action_display_comfortable_grid">Komfortable Kacheln</string>
     <string name="tabs_header">Registerkarten</string>
     <string name="action_display_show_tabs">Kategorienreiter anzeigen</string>
     <string name="page_list_empty_error">Keine Seiten gefunden</string>
@@ -344,7 +333,6 @@
     <string name="download_insufficient_space">Herunterladen von Kapiteln aufgrund von zu wenig Speicherplatz nicht möglich</string>
     <string name="action_global_search_query">Überall nach „%1$s“ suchen</string>
     <string name="action_sort_date_added">Hinzufügedatum</string>
-    <string name="pref_category_reading_mode">Lesemodus</string>
     <string name="pref_category_theme">Thema</string>
     <string name="channel_complete">Abgeschlossen</string>
     <string name="channel_progress">Fortschritt</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Nach Upload-Datum</string>
     <string name="action_display_show_number_of_items">Anzahl der Elemente anzeigen</string>
     <string name="right_and_left_nav">Rechts und Links</string>
-    <string name="pref_dual_page_split">Breite Seiten aufteilen</string>
     <string name="pref_dual_page_invert_summary">Falls die Platzierung der aufgeteilten Seiten nicht mit der Leserichtung übereinstimmt</string>
     <string name="pref_dual_page_invert">Platzierung aufgeteilter Seiten umkehren</string>
     <string name="backup_restore_content_full">Du musst jegliche fehlende Erweiterungen installieren und dich anschließend bei den Tracking-Anbietern einloggen, um sie zu benutzen.</string>
@@ -408,7 +395,6 @@
     <string name="pref_create_folder_per_series_summary">Erstellt Ordner nach den Titeln der Einträge</string>
     <string name="pref_create_folder_per_series">Seiten in separaten Ordnern speichern</string>
     <string name="rotation_type">Ausrichtung</string>
-    <string name="pref_reader_actions">Aktionen</string>
     <string name="pref_grayscale">Graustufen</string>
     <string name="notification_incognito_text">Inkognito-Modus deaktivieren</string>
     <string name="automatic_background">Automatisch</string>
@@ -421,7 +407,6 @@
     <string name="issue_not_found">Kapitel nicht gefunden</string>
     <string name="restrictions">Einschränkungen: %s</string>
     <string name="off">Aus</string>
-    <string name="on">An</string>
     <string name="error_sharing_cover">Fehler beim Teilen des Covers</string>
     <string name="error_saving_cover">Fehler beim Speichern des Covers</string>
     <string name="cover_saved">Cover gespeichert</string>
@@ -484,9 +469,7 @@
     <string name="on_hiatus">Unterbrochen</string>
     <string name="publishing_finished">Veröffentlichung abgeschlossen</string>
     <string name="action_show_series">Eintrag anzeigen</string>
-    <string name="action_display_cover_only_grid">Nur-Cover-Kacheln</string>
     <string name="pref_landscape_zoom">Bei breiten Bildern automatisch hineinzoomen</string>
-    <string name="pref_navigate_pan">Innerhalb breiter Seiten navigieren</string>
     <string name="pref_update_only_started">Nicht begonnene Einträge überspringen</string>
     <string name="skipped_reason_completed">Übersprungen, da die Serie abgeschlossen ist</string>
     <string name="skipped_reason_not_caught_up">Übersprungen, weil es ungelesene Kapitel gibt</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">In die Zwischenablage kopieren</string>
     <string name="action_update_category">Kategorie aktualisieren</string>
     <string name="overlay_header">Overlay</string>
-    <string name="pref_page_rotate">Breite Seiten drehen, damit sie passen</string>
     <string name="pref_page_rotate_invert">Ausrichtung gedrehter breiter Seiten spiegeln</string>
     <string name="pref_debug_info">Debug-Info</string>
     <string name="pref_issue_swipe_end">Kapitel beim Streichen nach rechts</string>
@@ -613,8 +595,6 @@
     <string name="pref_flash_page">Bei Umblättern aufleuchten</string>
     <string name="label_data_storage">Daten und Speicher</string>
     <string name="action_create">Erstellen</string>
-    <string name="action_apply">Anwenden</string>
-    <string name="action_revert_to_default">Auf Standard zurücksetzen</string>
     <string name="no_scanlators_found">Keine Scanlationgruppe gefunden</string>
     <string name="scanlator">Scanlator</string>
     <string name="pref_storage_usage">Speichernutzung</string>
@@ -768,8 +748,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Möchtest du dieses Erweiterungsdepot hinzufügen?</string>
     <string name="extensionStoresScreen.deleteStore.title">Erweiterungsdepot entfernen</string>
     <string name="extensionStoresScreen.deleteStore.body">Möchtest du das Erweiterungsdepot \"%1$s\" (%2$s) entfernen?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Vertikalen Navigator auf der linken Seite platzieren</string>
-    <string name="pref_vertical_navigator">Verwende vertikalen Kapitelnavigator in</string>
     <string name="pref_vertical_navigator_height">Höhe des vertikalen Navigators</string>
     <string name="theme_tokyonight">Tokyo Night</string>
     <string name="downloading_with_progress">Wird heruntergeladen… (%d%%)</string>

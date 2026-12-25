@@ -1943,7 +1943,7 @@ open class WebGpuViewer(
 
     protected open fun moveRight() {
         viewerState.getPage(0)?.let { page ->
-            if (paged.navigateToPan) {
+            if (paged.tapThroughZoomed) {
                 val minX = page.minX(page.scale)
                 val maxX = page.maxX(page.scale)
                 // Where a running pan is headed, else where it sits.
@@ -1964,7 +1964,7 @@ open class WebGpuViewer(
 
     protected open fun moveLeft() {
         viewerState.getPage(0)?.let { page ->
-            if (paged.navigateToPan) {
+            if (paged.tapThroughZoomed) {
                 val minX = page.minX(page.scale)
                 val maxX = page.maxX(page.scale)
                 val currentX = page.animationTargetX ?: page.x

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="on">ஆன்</string>
     <string name="off">அணை</string>
     <string name="scanlator">ச்கேன்லேட்டர்</string>
     <string name="label_more">மேலும்</string>
@@ -53,10 +52,7 @@
     <string name="action_migrate">குடியேறவும்</string>
     <string name="action_display_mode">காட்சி முறை</string>
     <string name="action_display">காட்சி</string>
-    <string name="action_display_grid">கச்சிதமான கட்டம்</string>
-    <string name="action_display_comfortable_grid">வசதியான கட்டம்</string>
     <string name="action_display_list">பட்டியல்</string>
-    <string name="action_display_cover_only_grid">கவர்-மட்டும் கட்டம்</string>
     <string name="action_display_download_badge">பதிவிறக்கம் செய்யப்பட்ட அத்தியாயங்கள்</string>
     <string name="action_display_language_badge">மொழி</string>
     <string name="pref_category_advanced">மேம்பட்ட</string>
@@ -144,7 +140,6 @@
     <string name="action_disable">முடக்கு</string>
     <string name="action_pin">முள்</string>
     <string name="action_unpin">மூள்நீக்கு</string>
-    <string name="action_apply">இடு</string>
     <string name="action_cancel">ரத்துசெய்</string>
     <string name="action_ok">சரி</string>
     <string name="action_display_show_number_of_items">பொருட்களின் எண்ணிக்கையைக் காட்டு</string>
@@ -165,7 +160,6 @@
     <string name="action_share">பங்கு</string>
     <string name="action_save">சேமி</string>
     <string name="action_reset">மீட்டமை</string>
-    <string name="action_revert_to_default">இயல்புநிலைக்கு திரும்பவும்</string>
     <string name="action_close">மூடு</string>
     <string name="action_show_errors">விவரங்களைக் காண தட்டவும்</string>
     <string name="action_restore">மீட்டமை</string>
@@ -212,7 +206,6 @@
     <string name="theme_dark">இருண்ட</string>
     <string name="onboarding_guides_new_user">%s க்கு புதியதா? தொடங்கும் வழிகாட்டியைப் பார்க்க பரிந்துரைக்கிறோம்.</string>
     <string name="onboarding_guides_returning_user">%s ஐ மீண்டும் நிறுவுகிறீர்களா?</string>
-    <string name="pref_category_general">பொது</string>
     <string name="pref_category_appearance">தோற்றம்</string>
     <string name="pref_category_library">நூலகம்</string>
     <string name="pref_category_reader">வாசகர்</string>
@@ -308,10 +301,8 @@
     <string name="ext_installer_shizuku_unavailable_dialog">சிசுகுவை நீட்டிப்பு நிறுவியாகப் பயன்படுத்த சிசுகுவை நிறுவி தொடங்கவும்.</string>
     <string name="ext_revoke_trust">நம்பகமான அறியப்படாத நீட்டிப்புகளைத் திரும்பப் பெறுங்கள்</string>
     <string name="untrusted_extension_message">தீங்கிழைக்கும் நீட்டிப்புகள் சேமிக்கப்பட்ட உள்நுழைவு நற்சான்றிதழ்களைப் படிக்கலாம் அல்லது தன்னிச்சையான குறியீட்டை இயக்கலாம்.\n\n இந்த நீட்டிப்பை நம்புவதன் மூலம், இந்த அபாயங்களை நீங்கள் ஏற்றுக்கொள்கிறீர்கள்.</string>
-    <string name="pref_dual_page_split">பரந்த பக்கங்களைப் பிரிக்கவும்</string>
     <string name="pref_dual_page_invert">பிளவு பக்க வேலைவாய்ப்பு தலைகீழ்</string>
     <string name="pref_dual_page_invert_summary">பிளவு அகலமான பக்கங்களின் இடம் வாசிப்பு திசையுடன் பொருந்தவில்லை என்றால்</string>
-    <string name="pref_page_rotate">பொருத்தமாக பரந்த பக்கங்களை சுழற்றுங்கள்</string>
     <string name="pref_page_rotate_invert">சுழற்றப்பட்ட அகலமான பக்கங்களின் புரட்டல் நோக்குநிலை</string>
     <string name="pref_double_tap_zoom">பெரிதாக்க இரட்டை தட்டவும்</string>
     <string name="pref_cutout_short">கட்அவுட் பகுதியில் உள்ளடக்கத்தைக் காட்டு</string>
@@ -334,7 +325,6 @@
     <string name="pref_show_reading_mode_summary">வாசகர் திறக்கப்படும்போது தற்போதைய பயன்முறையை சுருக்கமாகக் காட்டு</string>
     <string name="filter_mode_overlay">மேலடுக்கு</string>
     <string name="pref_crop_borders">பயிர் எல்லைகள்</string>
-    <string name="pref_custom_brightness">தனிப்பயன் ஒளி</string>
     <string name="pref_grayscale">கிரேச்கேல்</string>
     <string name="pref_inverted_colors">தலைகீழ்</string>
     <string name="filter_mode_multiply">பெருக்கவும்</string>
@@ -347,7 +337,6 @@
     <string name="pref_skip_read_issues">வாசிப்பு குறிக்கப்பட்ட அத்தியாயங்களைத் தவிர்க்கவும்</string>
     <string name="pref_skip_filtered_issues">வடிகட்டப்பட்ட அத்தியாயங்களைத் தவிர்க்கவும்</string>
     <string name="pref_skip_dupe_issues">நகல் அத்தியாயங்களைத் தவிர்க்கவும்</string>
-    <string name="pref_reader_navigation">வானோடல்</string>
     <string name="pref_read_with_volume_keys">தொகுதி விசைகள்</string>
     <string name="pref_read_with_volume_keys_inverted">தொகுதி விசைகள் தலைகீழ்</string>
     <string name="pref_read_with_tapping_inverted">தட்டல் மண்டலங்களைத் தலைகீழ்</string>
@@ -355,7 +344,6 @@
     <string name="tapping_inverted_horizontal">கிடைமட்டமாக</string>
     <string name="tapping_inverted_vertical">செங்குத்து</string>
     <string name="tapping_inverted_both">இரண்டும்</string>
-    <string name="pref_reader_actions">செயல்கள்</string>
     <string name="pref_read_with_long_tap">நீண்ட தட்டில் செயல்களைக் காட்டு</string>
     <string name="pref_create_folder_per_series">பக்கங்களை தனி கோப்புறைகளில் சேமிக்கவும்</string>
     <string name="pref_reader_theme">பின்னணி நிறம்</string>
@@ -363,7 +351,6 @@
     <string name="gray_background">சாம்பல்</string>
     <string name="black_background">கருப்பு</string>
     <string name="automatic_background">தானி</string>
-    <string name="pref_viewer_type">இயல்புநிலை வாசிப்பு முறை</string>
     <string name="l_nav">எல் வடிவ</string>
     <string name="kindlish_nav">கின்டெல்-இச்</string>
     <string name="edge_nav">விளிம்பு</string>
@@ -378,7 +365,6 @@
     <string name="vertical_viewer">பேச் செய்யப்பட்ட (செங்குத்து)</string>
     <string name="webtoon_viewer">நீண்ட துண்டு</string>
     <string name="vertical_plus_viewer">இடைவெளிகளுடன் நீண்ட துண்டு</string>
-    <string name="pager_viewer">பேச்</string>
     <string name="pref_viewer_nav">மண்டலங்களைத் தட்டவும்</string>
     <string name="pref_image_scale_type">அளவிலான வகை</string>
     <string name="scale_type_fit_screen">திரை பொருத்தம்</string>
@@ -387,7 +373,6 @@
     <string name="scale_type_fit_height">பொருத்தமான உயரத்திற்கு</string>
     <string name="scale_type_original_size">அசல் அளவு</string>
     <string name="scale_type_smart_fit">அறிவுள்ள பொருத்தம்</string>
-    <string name="pref_navigate_pan">பரந்த படங்களை பான்</string>
     <string name="pref_landscape_zoom">தானாகவே பரந்த படங்களாக பெரிதாக்கவும்</string>
     <string name="pref_zoom_start">சூம் தொடக்க நிலை</string>
     <string name="zoom_start_automatic">தானியங்கி</string>
@@ -417,8 +402,6 @@
     <string name="color_filter_b_value">நீலம்</string>
     <string name="color_filter_a_value">அகர</string>
     <string name="pref_always_show_issue_transition">எப்போதும் அத்தியாய மாற்றத்தைக் காட்டுங்கள்</string>
-    <string name="pref_category_reading_mode">படித்தல் பயன்முறை</string>
-    <string name="pref_category_reading">படித்தல்</string>
     <string name="pref_webtoon_side_padding">பக்க திணிப்பு</string>
     <string name="pref_hide_threshold">சுருளில் மெனுவை மறைப்பதற்கான உணர்திறன்</string>
     <string name="pref_highest">அதிகபட்சம்</string>
@@ -572,7 +555,6 @@
     <string name="dialog_with_checkbox_reset">இந்த நுழைவுக்கான அனைத்து அத்தியாயங்களையும் மீட்டமைக்கவும்</string>
     <string name="picture_saved">படம் சேமிக்கப்பட்டது</string>
     <string name="error_saving_picture">படம் சேமிப்பதில் பிழை</string>
-    <string name="custom_filter">தனிப்பயன் வடிகட்டி</string>
     <string name="set_as_cover">கவர் அமைக்கவும்</string>
     <string name="cover_updated">கவர் புதுப்பிக்கப்பட்டது</string>
     <string name="share_page_info">%1$s: %2$s, பக்கம் %3$d</string>
@@ -580,8 +562,6 @@
     <string name="no_next_issue">அடுத்த அத்தியாயம் காணப்படவில்லை</string>
     <string name="decode_image_error">படத்தை ஏற்ற முடியவில்லை</string>
     <string name="confirm_set_image_as_cover">இந்த படத்தை கவர் கலையாகப் பயன்படுத்தவா?</string>
-    <string name="pref_category_for_this_series">இந்த தொடருக்கு</string>
-    <string name="viewer">படித்தல் பயன்முறை</string>
     <string name="transition_finished">முடிந்தது:</string>
     <string name="transition_current">நடப்பு:</string>
     <string name="transition_next">அடுத்து:</string>

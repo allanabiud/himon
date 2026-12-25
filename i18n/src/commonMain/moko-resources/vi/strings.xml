@@ -39,7 +39,6 @@
     <string name="action_open_in_browser">Mở trong trình duyệt</string>
     <string name="action_display_mode">Chế độ hiển thị</string>
     <string name="action_display">Hiển thị</string>
-    <string name="action_display_grid">Lưới thu gọn</string>
     <string name="action_display_list">Danh sách</string>
     <string name="action_cancel">Hủy</string>
     <string name="action_sort">Sắp xếp</string>
@@ -48,7 +47,6 @@
     <string name="action_save">Lưu</string>
     <string name="action_reset">Làm mới</string>
     <string name="loading">Đang tải…</string>
-    <string name="pref_category_general">Chung</string>
     <string name="pref_category_reader">Trình đọc</string>
     <string name="pref_category_downloads">Tải xuống</string>
     <string name="pref_category_advanced">Nâng cao</string>
@@ -68,15 +66,12 @@
     <string name="pref_fullscreen">Toàn màn hình</string>
     <string name="pref_page_transitions">Hoạt ảnh chuyển trang</string>
     <string name="pref_show_page_number">Hiện số trang</string>
-    <string name="pref_custom_brightness">Tùy chỉnh độ sáng</string>
     <string name="pref_custom_color_filter">Bộ lọc màu tùy chỉnh</string>
     <string name="pref_keep_screen_on">Giữ màn hình bật</string>
-    <string name="pref_reader_navigation">Điều hướng</string>
     <string name="pref_read_with_volume_keys">Phím âm lượng</string>
     <string name="pref_reader_theme">Màu nền</string>
     <string name="white_background">Trắng</string>
     <string name="black_background">Đen</string>
-    <string name="pref_viewer_type">Kiểu đọc mặc định</string>
     <string name="left_to_right_viewer">Phân trang (trái sang phải)</string>
     <string name="right_to_left_viewer">Phân trang (phải sang trái)</string>
     <string name="vertical_viewer">Phân trang (chiều dọc)</string>
@@ -144,7 +139,6 @@
     <string name="dialog_with_checkbox_reset">Đặt lại mọi chương của truyện này</string>
     <string name="snack_add_to_library">Thêm vào thư viện?</string>
     <string name="picture_saved">Đã lưu ảnh</string>
-    <string name="custom_filter">Bộ lọc tùy chỉnh</string>
     <string name="set_as_cover">Đặt làm ảnh bìa</string>
     <string name="cover_updated">Đã cập nhật ảnh bìa</string>
     <string name="issue_progress">Trang: %1$d</string>
@@ -195,7 +189,6 @@
     <string name="pref_double_tap_anim_speed">Tốc độ nhấn đúp hình ảnh động</string>
     <string name="pref_crop_borders">Cắt viền</string>
     <string name="pref_read_with_volume_keys_inverted">Đảo ngược phím âm lượng</string>
-    <string name="pager_viewer">Trang</string>
     <string name="double_tap_anim_speed_0">Không có hiệu ứng</string>
     <string name="double_tap_anim_speed_normal">Bình thường</string>
     <string name="double_tap_anim_speed_fast">Nhanh</string>
@@ -245,7 +238,6 @@
     <string name="battery_optimization_disabled">Tối ưu pin đã được tắt</string>
     <string name="pref_disable_battery_optimization_summary">Giúp cập nhật và sao lưu thư viện trong nền</string>
     <string name="pref_disable_battery_optimization">Tắt tối ưu pin</string>
-    <string name="pref_category_reading">Đang đọc</string>
     <string name="pref_always_show_issue_transition">Luôn hiển thị chuyển tiếp chương</string>
     <string name="pref_skip_filtered_issues">Bỏ qua các chương đã lọc</string>
     <string name="filter_mode_screen">Màn hình</string>
@@ -282,7 +274,6 @@
     <string name="action_menu">Mục chính</string>
     <string name="label_sources">Nguồn</string>
     <string name="label_more">Thêm</string>
-    <string name="pref_category_reading_mode">Kiểu đọc</string>
     <string name="vertical_plus_viewer">Cuộc dọc có khoảng cách</string>
     <string name="pref_show_reading_mode_summary">Hiển thị nhanh chế độ hiện tại khi mở trình đọc</string>
     <string name="pref_show_reading_mode">Hiển thị chế độ đọc</string>
@@ -292,7 +283,6 @@
     <string name="action_pin">Ghim</string>
     <string name="action_disable">Tắt</string>
     <string name="action_display_show_tabs">Hiện các thẻ danh mục</string>
-    <string name="action_display_comfortable_grid">Lưới</string>
     <string name="action_migrate">Chuyển nguồn</string>
     <string name="action_start">Bắt đầu</string>
     <string name="action_disable_all">Tắt tất cả</string>
@@ -339,8 +329,6 @@
     <string name="recent_series_time">Ch.%1$s-%2$s</string>
     <string name="loader_not_implemented_error">Nguồn không tìm thấy</string>
     <string name="page_list_empty_error">Trang không tìm thấy</string>
-    <string name="viewer">Chế độ đọc</string>
-    <string name="pref_category_for_this_series">Dành cho phần truyện này</string>
     <string name="share_page_info">%1$s:%2$s,trang %3$d</string>
     <string name="no_issues_error">Không tìm thấy chương</string>
     <string name="set_issue_settings_as_default">Đặt làm mặc định</string>
@@ -389,7 +377,6 @@
     <string name="gray_background">Xám</string>
     <string name="pref_create_folder_per_series_summary">Tạo thư mục dựa theo tên truyện</string>
     <string name="pref_create_folder_per_series">Lưu lại trang trong thư mục riêng</string>
-    <string name="pref_reader_actions">Hành động</string>
     <string name="tapping_inverted_both">Cả hai</string>
     <string name="tapping_inverted_vertical">Dọc</string>
     <string name="tapping_inverted_horizontal">Ngang</string>
@@ -398,7 +385,6 @@
     <string name="pref_grayscale">Ảnh đen trắng</string>
     <string name="pref_dual_page_invert_summary">Nếu vị trí của phần tách trang rộng không khớp với hướng đọc</string>
     <string name="pref_dual_page_invert">Đảo ngược vị trí tách trang</string>
-    <string name="pref_dual_page_split">Tách các trang đôi</string>
     <string name="pref_show_navigation_mode_summary">Hiển thị nhanh các vùng chạm khi trình đọc được mở</string>
     <string name="pref_show_navigation_mode">Hiển thị khu vực nhấn</string>
     <string name="exclude">Loại trừ:%s</string>
@@ -422,7 +408,6 @@
     <string name="local_filter_order_by">Xếp theo</string>
     <string name="local_invalid_format">Định dạng chương hợp lệ</string>
     <string name="issue_not_found">Không tìm thấy chương</string>
-    <string name="on">Bật</string>
     <string name="off">Tắt</string>
     <string name="restrictions">Hạn chế: %s</string>
     <string name="information_empty_category_dialog">Bạn chưa có danh mục nào.</string>
@@ -485,8 +470,6 @@
     <string name="pref_update_only_started">Bỏ qua chuyện chưa bắt đầu đọc</string>
     <string name="pref_landscape_zoom">Tự động phóng ảnh rộng</string>
     <string name="action_show_series">Hiển thị truyện</string>
-    <string name="pref_navigate_pan">Xoay ảnh rộng</string>
-    <string name="action_display_cover_only_grid">Lưới chỉ mỗi bìa</string>
     <string name="rotation_reverse_portrait">Đảo ngược chân dung</string>
     <string name="skipped_reason_completed">Đã bỏ qua vì bộ truyện đã hoàn thành</string>
     <string name="skipped_reason_not_caught_up">Đã bỏ qua vì vẫn còn chương chưa đọc</string>
@@ -578,7 +561,6 @@
     <string name="action_copy_to_clipboard">Sao chép vào bảng tạm</string>
     <string name="seconds_short">%d giây</string>
     <string name="hour_short">%d giờ</string>
-    <string name="pref_page_rotate">Quay những trang rộng để vừa màn hình</string>
     <string name="pref_page_rotate_invert">Lật hướng của các trang rộng đã xoay</string>
     <string name="overlay_header">Phủ lên</string>
     <string name="not_applicable">N/A</string>
@@ -605,9 +587,7 @@
     <string name="pref_storage_location_info">Được sử dụng để sao lưu tự động, tải chương và nguồn cục bộ.</string>
     <string name="onboarding_guides_new_user">Mới với %s sao? Chúng tôi khuyên bạn nên xem hướng dẫn bắt đầu.</string>
     <string name="onboarding_action_finish">Bắt đầu</string>
-    <string name="action_apply">Áp dụng</string>
     <string name="onboarding_permission_notifications">Quyền thông báo</string>
-    <string name="action_revert_to_default">Đặt về mặc định</string>
     <string name="onboarding_permission_install_apps">Cài đặt quyền ứng dụng</string>
     <string name="onboarding_heading">Xin chào!</string>
     <string name="action_menu_overflow_description">Thêm tùy chọn</string>
@@ -768,8 +748,6 @@
     <string name="extensionStores">Cửa hàng tiện ích mở rộng</string>
     <string name="extensionStoresScreen.deleteStore.title">Xóa cửa hàng tiện ích mở rộng</string>
     <string name="extensionStoresScreen.deleteStore.body">Bạn có muốn xóa cửa hàng phần mở rộng \"%1$s\" (%2$s) không?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Đặt thanh điều hướng dọc ở phía bên trái</string>
-    <string name="pref_vertical_navigator">Sử dụng thanh điều hướng dọc trong</string>
     <string name="pref_vertical_navigator_height">Chiều cao thanh điều hướng dọc</string>
     <string name="theme_tokyonight">Đêm Tokyo</string>
     <string name="downloading_with_progress">Đang tải xuống… (%d%%)</string>

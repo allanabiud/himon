@@ -102,7 +102,7 @@ fun AdaptiveSheet(
                         enabled = enableImplicitDismiss && remember { derivedStateOf { alpha > 0f } }.value,
                         onBack = internalOnDismissRequest,
                     )
-                    content()
+                    MenuRowColors(content)
                 },
             )
 
@@ -179,7 +179,9 @@ fun AdaptiveSheet(
                         flingBehavior = flingBehavior,
                     )
                     .navigationBarsPadding()
-                    .statusBarsPadding(),
+                    .statusBarsPadding()
+                    .padding(horizontal = 12.dp)
+                    .padding(bottom = 12.dp),
                 shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 content = {
@@ -187,7 +189,7 @@ fun AdaptiveSheet(
                         enabled = enableImplicitDismiss && anchoredDraggableState.targetValue == 0,
                         onBack = internalOnDismissRequest,
                     )
-                    content()
+                    MenuRowColors(content)
                 },
             )
 

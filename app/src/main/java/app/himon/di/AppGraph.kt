@@ -35,6 +35,7 @@ import app.himon.domain.ui.UiPreferences
 import app.himon.extension.ExtensionManager
 import app.himon.extension.util.ExtensionInstallActivity
 import app.himon.extension.util.ExtensionSourceContext
+import app.himon.local.LocalSources
 import app.himon.network.NetworkHelper
 import app.himon.network.NetworkPreferences
 import app.himon.ui.base.delegate.SecureActivityDelegateImpl
@@ -95,6 +96,7 @@ interface AppGraph : ViewModelGraph {
     val extensionStoreRepository: ExtensionStoreRepository
 
     val sourceManager: SourceManager
+    val localSources: LocalSources
     val extensionManager: ExtensionManager
     val issueCache: IssueCache
     val coverCache: CoverCache

@@ -48,7 +48,6 @@
     <string name="action_open_in_browser">Aberi in s\'esploradore (browser)</string>
     <string name="action_display_mode">Modalidade de visualizatzione</string>
     <string name="action_display">Visualizatzione</string>
-    <string name="action_display_grid">Grìllia cumpata</string>
     <string name="action_display_list">Lista</string>
     <string name="action_display_download_badge">Capìtulos iscarrigados</string>
     <string name="action_cancel">Annulla</string>
@@ -60,7 +59,6 @@
     <string name="action_restore">Riprìstina</string>
     <string name="loading">Carrighende…</string>
     <string name="app_not_available">Aplicatzione non disponìbile</string>
-    <string name="pref_category_general">Generales</string>
     <string name="pref_category_reader">Leghidore</string>
     <string name="pref_category_downloads">Iscarrigamentos</string>
     <string name="pref_category_advanced">Avantzadas</string>
@@ -96,22 +94,18 @@
     <string name="pref_double_tap_anim_speed">Lestresa de s\'animatzione de su tocu dòpiu</string>
     <string name="pref_show_page_number">Ammustra su nùmeru de sa pàgina</string>
     <string name="pref_crop_borders">Sega sos oros</string>
-    <string name="pref_custom_brightness">Luminosidade personalizada</string>
     <string name="pref_custom_color_filter">Filtru de colore personalizadu</string>
     <string name="pref_keep_screen_on">Mantene s\'ischermu allutu</string>
-    <string name="pref_reader_navigation">Navigatzione</string>
     <string name="pref_read_with_volume_keys">Teclas de su volume</string>
     <string name="pref_read_with_volume_keys_inverted">Fùrria sas teclas de su volume</string>
     <string name="pref_read_with_long_tap">Ammustra sas atziones cun su tocu longu</string>
     <string name="pref_reader_theme">Colore de isfundu</string>
     <string name="white_background">Arbu/biancu</string>
     <string name="black_background">Nieddu</string>
-    <string name="pref_viewer_type">Modalidade de leghidura predefinida</string>
     <string name="left_to_right_viewer">Pro pàgina (dae manca a destra)</string>
     <string name="right_to_left_viewer">Pro pàgina (dae destra a manca)</string>
     <string name="vertical_viewer">Pro pàgina (verticale)</string>
     <string name="webtoon_viewer">Verticale longu</string>
-    <string name="pager_viewer">Impaginadu</string>
     <string name="pref_image_scale_type">Casta de iscala</string>
     <string name="scale_type_fit_screen">Adata a s\'ischermu</string>
     <string name="scale_type_stretch">Prena s\'ischermu</string>
@@ -192,7 +186,6 @@
     <string name="dialog_with_checkbox_reset">Reseta totu sos capìtulos pro custu elementu</string>
     <string name="snack_add_to_library">Annànghere a sa biblioteca?</string>
     <string name="picture_saved">Immàgine sarvada</string>
-    <string name="custom_filter">Filtru personalizadu</string>
     <string name="set_as_cover">Imposta comente cobertedda</string>
     <string name="cover_updated">Cobertedda agiornada</string>
     <string name="issue_progress">Pàgina: %1$d</string>
@@ -284,7 +277,6 @@
     <string name="action_move_to_bottom">Manda a fundu</string>
     <string name="channel_ext_updates">Agiornamentos de sas estensiones</string>
     <string name="updating_library">Agiornende sa biblioteca</string>
-    <string name="pref_category_reading">Leghende</string>
     <string name="pref_skip_filtered_issues">Brinca sos capìtulos filtrados</string>
     <string name="label_sources">Fontes</string>
     <string name="pref_webtoon_side_padding">Distantziamentu laterale</string>
@@ -310,9 +302,7 @@
     <string name="restore_duration">%1$02d min e %2$02d seg</string>
     <string name="local_source_help_guide">Ghia a sas fontes locales</string>
     <string name="downloaded_only_summary">Filtrat totu sos elementos in sa biblioteca tua</string>
-    <string name="pref_category_for_this_series">Pro custa sèrie</string>
     <string name="gray_background">Murru</string>
-    <string name="viewer">Modalidade de leghidura</string>
     <string name="battery_optimization_setting_activity_not_found">Abertura de sas impostatziones de sistema fallida</string>
     <string name="pref_refresh_library_covers">Annoa sas coberteddas de sa biblioteca</string>
     <string name="sort_by_upload_date">Pro data de carrigamentu</string>
@@ -322,7 +312,6 @@
     <string name="pref_library_update_refresh_metadata_summary">Verìfica si b\'est una cobertedda noa o bi sunt detàllios noos cando agiornas sa biblioteca</string>
     <string name="pref_library_update_refresh_metadata">Annoa automaticamente sos metadatos</string>
     <string name="action_migrate">Tràmuda</string>
-    <string name="action_display_comfortable_grid">Grìllia discansosa</string>
     <string name="page_list_empty_error">Peruna pàgina agatada</string>
     <string name="tabs_header">Ischedas</string>
     <string name="action_display_show_tabs">Ammustra sas ischedas de sas categorias</string>
@@ -343,7 +332,6 @@
     <string name="whats_new">Ite b\'at de nou</string>
     <string name="download_insufficient_space">Iscarrigamentu de sos capìtulos fallidu pro neghe de su pagu ispàtziu lìberu in su discu</string>
     <string name="action_global_search_query">Chirca \"%1$s\" globalmente</string>
-    <string name="pref_category_reading_mode">Modalidade de leghidura</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Data de annanghidura</string>
     <string name="channel_complete">Acabada</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Pro data de carrigamentu</string>
     <string name="action_display_show_number_of_items">Ammustra su nùmeru de elementos</string>
     <string name="right_and_left_nav">Destra e manca</string>
-    <string name="pref_dual_page_split">Partzi sas pàginas largas</string>
     <string name="pref_dual_page_invert_summary">Si sa positzione de sas pàginas largas partzidas non currispondet a sa diretzione de leghidura</string>
     <string name="pref_dual_page_invert">Fùrria su positzionamentu de sas pàginas partzidas</string>
     <string name="backup_restore_content_full">A pustis dias pòdere dèpere installare sas estensiones chi mancant e atzèdere a sos servìtzios de arrastamentu pro los pòdere impreare.</string>
@@ -408,7 +395,6 @@
     <string name="rotation_type">Rotatzione</string>
     <string name="pref_create_folder_per_series_summary">Creat cartellas in base a su tìtulu de sos elementos</string>
     <string name="pref_create_folder_per_series">Sarva sas pàginas in cartellas separadas</string>
-    <string name="pref_reader_actions">Atziones</string>
     <string name="pref_grayscale">Iscala de murros</string>
     <string name="notification_incognito_text">Disabìlita sa modalidade anònima</string>
     <string name="automatic_background">Automàticu</string>
@@ -420,7 +406,6 @@
     <string name="local_invalid_format">Formadu de su capìtulu non vàlidu</string>
     <string name="issue_not_found">Capìtulu no agatadu</string>
     <string name="off">Istudadu</string>
-    <string name="on">Allutu</string>
     <string name="restrictions">Restritziones: %s</string>
     <string name="error_sharing_cover">B\'at àpidu un\'errore cumpartende sa cobertedda</string>
     <string name="error_saving_cover">B\'at àpidu un\'errore sarvende sa cobertedda</string>
@@ -485,9 +470,7 @@
     <string name="cancelled">Annullada</string>
     <string name="action_show_series">Ammustra s\'elementu</string>
     <string name="pref_landscape_zoom">Ismànnia in automàticu sas immàgines largas</string>
-    <string name="action_display_cover_only_grid">Grìllia cun coberteddas ebbia</string>
     <string name="pref_update_only_started">No incumintzadas</string>
-    <string name="pref_navigate_pan">Iscurre sas pàginas largas</string>
     <string name="skipped_reason_completed">Brincadu ca sa sèrie est acabada</string>
     <string name="skipped_reason_not_caught_up">Brincadu ca bi sunt capìtulos non lèghidos</string>
     <string name="skipped_reason_not_started">Brincadu ca non bi sunt capìtulos lèghidos</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Còpia in punta de billete</string>
     <string name="action_update_category">Agiorna sa categoria</string>
     <string name="overlay_header">Istratu superiore</string>
-    <string name="pref_page_rotate">Gira sas pàginas largas pro las adatare</string>
     <string name="pref_page_rotate_invert">Fùrria s\'orientamentu de sas pàginas largas giradas</string>
     <string name="pref_double_tap_zoom">Tocu dòpiu pro ismanniare</string>
     <string name="pref_issue_swipe_end">Capìtulu iscurrende a destra</string>
@@ -608,8 +590,6 @@
     <string name="relative_time_span_never">Mai</string>
     <string name="pref_flash_page_summ">Mìnimat s\'efetu pantasma in ischermos cun tinta eletrònica</string>
     <string name="pref_storage_location_info">Impreadu pro sas còpias de seguresa automàticas, sos iscarrigamentos de sos capìtulos e s\'orìgine locale.</string>
-    <string name="action_apply">Àplica</string>
-    <string name="action_revert_to_default">Riprìstina a sos valores predefinidos</string>
     <string name="action_menu_overflow_description">Prus optziones</string>
     <string name="last_auto_backup_info">Ùrtima còpia de seguresa automàtica: %s</string>
     <string name="selected">Seletzionadu</string>

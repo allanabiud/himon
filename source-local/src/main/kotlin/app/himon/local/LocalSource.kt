@@ -12,6 +12,7 @@ import app.himon.core.metadata.comicinfo.COMIC_INFO_FILE
 import app.himon.core.metadata.comicinfo.ComicInfo
 import app.himon.core.metadata.comicinfo.copyFromComicInfo
 import app.himon.domain.series.model.Series
+import app.himon.domain.source.model.LocalSourceIcon
 import app.himon.i18n.MR
 import app.himon.local.image.LocalCoverManager
 import app.himon.local.io.Archive
@@ -28,9 +29,6 @@ import app.himon.source.model.SourceIssue
 import app.himon.source.model.SourceSeries
 import app.himon.util.lang.compareToCaseInsensitiveNaturalOrder
 import com.hippo.unifile.UniFile
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -46,18 +44,19 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Instant
 import app.himon.domain.source.model.Source as DomainSource
 
-@Inject
-@SingleIn(AppScope::class)
-class LocalSource(
+class LocalSource internal constructor(
     private val context: Context,
     private val fileSystem: LocalSourceFileSystem,
     private val coverManager: LocalCoverManager,
     private val xml: XML,
+    override val id: Long,
+    name: String,
+    /** Of the folder, if it's one that was added to the one in the storage location. */
+    val path: String?,
+    val icon: LocalSourceIcon,
 ) : Source() {
 
-    override val name: String = context.stringResource(MR.strings.local_source)
-
-    override val id: Long = ID
+    override val name: String = name.ifBlank { context.stringResource(MR.strings.local_source) }
 
     override val isPersonalServer: Boolean = true
 
@@ -100,10 +99,19 @@ class LocalSource(
             (if (sort?.isAscending == false) sorted.reversed() else sorted).toSeriesPage()
         }
 
-    private fun getSeriesDirectories(): List<UniFile> = fileSystem.getFilesInBaseDirectory()
-        // Filter out files that are hidden and is not a folder
-        .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
-        .distinctBy { it.name }
+    private fun checkFolder() {
+        if (fileSystem.getBaseDirectory() == null) {
+            throw Exception(context.stringResource(MR.strings.local_folder_not_found))
+        }
+    }
+
+    private fun getSeriesDirectories(): List<UniFile> {
+        if (path != null) checkFolder()
+        return fileSystem.getFilesInBaseDirectory()
+            // Filter out files that are hidden and is not a folder
+            .filter { it.isDirectory && !it.name.orEmpty().startsWith('.') }
+            .distinctBy { it.name }
+    }
 
     private fun List<UniFile>.sortedByName() =
         sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() })
@@ -121,6 +129,8 @@ class LocalSource(
 
     override suspend fun getSeries(series: SourceSeries, known: List<SourceIssue>): SeriesUpdate =
         withContext(Dispatchers.IO) {
+            // Its issues would be taken as deleted
+            checkFolder()
             setDetails(series)
             SeriesUpdate(series, getIssues(series))
         }
@@ -244,6 +254,10 @@ class LocalSource(
         }
     }
 
+    fun updateCover(seriesKey: String, stream: InputStream) {
+        coverManager.update(seriesKey, stream)
+    }
+
     private fun createCover(issue: SourceIssue, series: SourceSeries): UniFile? {
         return try {
             when (val format = getFormat(issue.key)) {
@@ -293,8 +307,8 @@ class LocalSource(
     }
 }
 
-fun Series.isLocal(): Boolean = source == LocalSource.ID
+fun Series.isLocal(): Boolean = isLocalId(source)
 
-fun Source.isLocal(): Boolean = id == LocalSource.ID
+fun Source.isLocal(): Boolean = isLocalId(id)
 
-fun DomainSource.isLocal(): Boolean = id == LocalSource.ID
+fun DomainSource.isLocal(): Boolean = isLocalId(id)

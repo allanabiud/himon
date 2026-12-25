@@ -1,12 +1,14 @@
 package app.himon.presentation.series.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +27,9 @@ import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Star
 import app.himon.icons.materialsymbols.roundedfilled.Star
 import app.himon.presentation.components.AdaptiveSheet
-import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.clickableNoIndication
@@ -68,18 +72,25 @@ internal fun IssueRatingsSheet(
     onDismissRequest: () -> Unit,
 ) {
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
-        LazyColumn {
-            item { ListGroupHeader(text = stringResource(MR.strings.rating_title)) }
-            items(issues, key = { it.id }) { issue ->
+        LazyColumn(contentPadding = PaddingValues(bottom = 12.dp)) {
+            item {
+                GroupTitle(
+                    text = stringResource(MR.strings.rating_title),
+                    modifier = Modifier.padding(horizontal = GroupedRows.SidePadding),
+                )
+            }
+            itemsIndexed(issues, key = { _, issue -> issue.id }) { index, issue ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .groupedRow(index, issues.size)
+                        .heightIn(min = GroupedRows.MinHeight)
                         .padding(start = MaterialTheme.padding.medium, end = MaterialTheme.padding.extraSmall),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = issue.name,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.weight(1f),
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 2,

@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,7 +41,8 @@ import app.himon.icons.materialsymbols.rounded.Person
 import app.himon.icons.materialsymbols.rounded.Translate
 import app.himon.icons.materialsymbols.roundedfilled.Brush
 import app.himon.presentation.components.AdaptiveSheet
-import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.clickableNoIndication
@@ -153,7 +155,7 @@ private fun NamesSheet(
     onDismissRequest: () -> Unit,
 ) {
     AdaptiveSheet(onDismissRequest = onDismissRequest) {
-        LazyColumn(contentPadding = PaddingValues(vertical = MaterialTheme.padding.small)) {
+        LazyColumn(contentPadding = PaddingValues(bottom = 12.dp)) {
             groups.forEach { nameGroup(it, onClick) }
         }
     }
@@ -163,30 +165,33 @@ private fun LazyListScope.nameGroup(group: NameGroup, onClick: (String) -> Unit)
     if (group.names.isEmpty()) return
     item {
         Row(
-            modifier = Modifier.padding(start = MaterialTheme.padding.medium),
+            modifier = Modifier.padding(start = 26.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 imageVector = group.icon,
                 contentDescription = null,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            ListGroupHeader(text = stringResource(group.title))
+            GroupTitle(text = stringResource(group.title))
         }
     }
-    items(group.names) { name ->
+    itemsIndexed(group.names) { index, name ->
         val context = LocalContext.current
         Text(
             text = name,
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier
                 .fillMaxWidth()
+                .groupedRow(index, group.names.size)
                 .combinedClickable(
                     onLongClick = { context.copyToClipboard(name, name) },
                     onClick = { onClick(name) },
                 )
-                .padding(horizontal = MaterialTheme.padding.medium, vertical = MaterialTheme.padding.small),
+                .padding(horizontal = MaterialTheme.padding.medium, vertical = 14.dp),
         )
     }
 }

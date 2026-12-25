@@ -41,7 +41,6 @@
     <string name="action_open_in_browser">Openen in browser</string>
     <string name="action_display_mode">Weergavemodus</string>
     <string name="action_display">Weergave</string>
-    <string name="action_display_grid">Compact raster</string>
     <string name="action_display_list">Lijst</string>
     <string name="action_cancel">Annuleren</string>
     <string name="action_sort">Sorteren</string>
@@ -51,7 +50,6 @@
     <string name="action_reset">Opnieuw instellen</string>
     <string name="action_restore">Herstellen</string>
     <string name="loading">Laden…</string>
-    <string name="pref_category_general">Algemeen</string>
     <string name="pref_category_reader">Lezer</string>
     <string name="pref_category_downloads">Downloads</string>
     <string name="pref_category_advanced">Geavanceerd</string>
@@ -70,13 +68,11 @@
     <string name="pref_page_transitions">Animeer pagina-overgangen</string>
     <string name="pref_show_page_number">Toon paginanummer</string>
     <string name="pref_crop_borders">Randen bijsnijden</string>
-    <string name="pref_custom_brightness">Aangepaste helderheid</string>
     <string name="pref_custom_color_filter">Aangepast kleurfilter</string>
     <string name="pref_read_with_volume_keys">Volumeknoppen</string>
     <string name="pref_reader_theme">Achtergrondkleur</string>
     <string name="white_background">Wit</string>
     <string name="black_background">Zwart</string>
-    <string name="pref_viewer_type">Standaard leesmodus</string>
     <string name="left_to_right_viewer">Links naar rechts</string>
     <string name="right_to_left_viewer">Rechts naar links</string>
     <string name="vertical_viewer">Verticaal</string>
@@ -132,7 +128,6 @@
     <string name="dialog_with_checkbox_reset">Stel alle hoofdstukken voor dit item opnieuw in</string>
     <string name="snack_add_to_library">Toevoegen aan bibliotheek?</string>
     <string name="picture_saved">Afbeelding opgeslagen</string>
-    <string name="custom_filter">Aangepast filter</string>
     <string name="set_as_cover">Instellen als omslagfoto</string>
     <string name="cover_updated">Omslagfoto bijgewerkt</string>
     <string name="issue_progress">Pagina: %1$d</string>
@@ -158,7 +153,6 @@
     <string name="pref_category_about">Over</string>
     <string name="landscape">Liggend</string>
     <string name="charging">Aan het opladen</string>
-    <string name="pref_reader_navigation">Navigatie</string>
     <string name="pref_read_with_volume_keys_inverted">Draai volumeknoppen om</string>
     <string name="pref_image_scale_type">Schaalmodus</string>
     <string name="scale_type_fit_screen">Aanpassen aan scherm</string>
@@ -211,7 +205,6 @@
     <string name="untrusted_extension_message">Kwaadaardige extensies kunnen alle opgeslagen inloggegevens uitlezen of arbitraire code uitvoeren. \n \nDoor deze extensie te vertrouwen accepteer je deze risico\'s.</string>
     <string name="pref_double_tap_anim_speed">Dubbeltik animatiesnelheid</string>
     <string name="pref_read_with_long_tap">Weergeven bij lang tikken</string>
-    <string name="pager_viewer">Gepagineerd</string>
     <string name="double_tap_anim_speed_0">Geen animatie</string>
     <string name="double_tap_anim_speed_normal">Normaal</string>
     <string name="double_tap_anim_speed_fast">Snel</string>
@@ -301,7 +294,6 @@
     <string name="creating_backup_error">Back-up mislukt</string>
     <string name="backup_in_progress">Er wordt al een back-up gemaakt</string>
     <string name="restore_duration">%1$02d min, %2$02d sec</string>
-    <string name="pref_category_reading">Lezen</string>
     <string name="pref_always_show_issue_transition">Hoofdstukovergangen altijd weergeven</string>
     <string name="vertical_plus_viewer">Lange strip met gaten</string>
     <string name="pref_skip_filtered_issues">Gefilterde hoofdstukken overslaan</string>
@@ -309,8 +301,6 @@
     <string name="hide_notification_content">Meldingsinhoud verbergen</string>
     <string name="action_move_to_top">Verplaats naar top</string>
     <string name="action_unpin">Lospinnen</string>
-    <string name="viewer">Leesmodus</string>
-    <string name="pref_category_for_this_series">Voor deze serie</string>
     <string name="battery_optimization_setting_activity_not_found">Kon de apparaatinstellingen niet openen</string>
     <string name="pref_webtoon_side_padding">Opvulling zijkant</string>
     <string name="gray_background">Grijs</string>
@@ -328,7 +318,6 @@
     <string name="pref_library_update_refresh_metadata">Metadata automatisch bijwerken</string>
     <string name="action_disable">Uitzetten</string>
     <string name="action_display_show_tabs">Toon categorietabbladen</string>
-    <string name="action_display_comfortable_grid">Comfortabel raster</string>
     <string name="action_migrate">Migreren</string>
     <string name="action_start">Beginnen</string>
     <string name="action_disable_all">Alles uitzetten</string>
@@ -343,7 +332,6 @@
     <string name="download_insufficient_space">Kon hoofdstukken niet downloaden omdat er te weinig opslagruimte is</string>
     <string name="action_global_search_query">Overal zoeken naar \"%1$s\"</string>
     <string name="whats_new">Wat is er nieuw</string>
-    <string name="pref_category_reading_mode">Leesmodus</string>
     <string name="pref_category_theme">Thema</string>
     <string name="action_sort_date_added">Datum toegevoegd</string>
     <string name="channel_complete">Voltooid</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Op uploaddatum</string>
     <string name="action_display_show_number_of_items">Aantal items tonen</string>
     <string name="right_and_left_nav">Rechts en links</string>
-    <string name="pref_dual_page_split">Brede pagina\'s opsplitsen</string>
     <string name="backup_restore_content_full">Je zal mogelijk missende extensies opnieuw moeten installeren en opnieuw moeten inloggen bij trackingdiensten om deze weer te gebruiken.</string>
     <string name="nav_zone_right">Rechts</string>
     <string name="nav_zone_left">Links</string>
@@ -410,7 +397,6 @@
     <string name="automatic_background">Automatisch</string>
     <string name="pref_create_folder_per_series_summary">Mappen aanmaken op basis van titel</string>
     <string name="pref_create_folder_per_series">Pagina\'s opslaan in aparte mappen</string>
-    <string name="pref_reader_actions">Acties</string>
     <string name="pref_grayscale">Grijstinten</string>
     <string name="cancel_all_for_series">Alles annuleren voor deze serie</string>
     <string name="error_no_match">Geen overeenkomst gevonden</string>
@@ -426,7 +412,6 @@
     <string name="local_invalid_format">Ongeldig hoofstukkenformaat</string>
     <string name="tracking_guide">Trackinghandleiding</string>
     <string name="off">Uit</string>
-    <string name="on">Aan</string>
     <string name="categorized_display_settings">Instellingen per categorie voor sorteren en weergeven</string>
     <string name="information_empty_category_dialog">Er zijn nog geen categorieën.</string>
     <string name="action_start_downloading_now">Begin nu met downloaden</string>
@@ -486,9 +471,7 @@
     <string name="skipped_reason_not_caught_up">Overgeslagen want er zijn geen ongelezen hoofdstukken</string>
     <string name="skipped_reason_not_started">Overgeslagen want er zijn geen gelezen hoofdstukken</string>
     <string name="pref_landscape_zoom">Zoom liggende afbeelding</string>
-    <string name="pref_navigate_pan">Tik om door brede afbeeldingen te scrollen</string>
     <string name="action_show_series">Laat item zien</string>
-    <string name="action_display_cover_only_grid">Alleen-cover rooster</string>
     <string name="rotation_reverse_portrait">Omgedraaid portret-modus</string>
     <string name="action_move_to_top_all_for_series">Breng serie naar boven</string>
     <string name="pref_update_only_started">Geen gelezen hoofdstukken</string>
@@ -579,7 +562,6 @@
     <string name="pref_issue_swipe_start">Hoofdstuk bij links vegen</string>
     <string name="unlock_app_title">Ontgrendel %s</string>
     <string name="pref_issue_swipe_end">Hoofdstuk bij rechts vegen</string>
-    <string name="pref_page_rotate">Roteer brede pagina\'s zodat ze passen</string>
     <string name="create_backup_file_error">Kon een backup-bestand niet creëren</string>
     <string name="library_sync_complete">Bibliotheeksynchronisatie beëindigd</string>
     <string name="information_required_plain">*vereist</string>
@@ -618,8 +600,6 @@
     <string name="action_menu_overflow_description">Meer opties</string>
     <string name="action_bar_up_description">Navigeer omhoog</string>
     <string name="scanlator">Scanlator</string>
-    <string name="action_apply">Toepassen</string>
-    <string name="action_revert_to_default">Naar standaard terugkeren</string>
     <string name="pref_onboarding_guide">Onboardinggids</string>
     <string name="onboarding_heading">Welkom!</string>
     <string name="ext_revoke_trust">Vertrouwde onbekende extensies intrekken</string>
@@ -756,7 +736,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Wil je onderstaande extensiewinkel toevoegen?</string>
     <string name="extensionStoresScreen.deleteStore.title">Extensiewinkel verwijderen</string>
     <string name="extensionStoresScreen.deleteStore.body">Wil je de extensiewinkel \"%1$s\" (%2$s) verwijderen?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Plaats verticale navigator aan de linkerkant</string>
     <string name="supportUsScreen.perks">Donateurs krijgen toegang tot exclusieve kanalen, met meer voordelen in de toekomst.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (bij voorkeur)</string>
     <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>

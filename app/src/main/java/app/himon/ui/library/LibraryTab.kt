@@ -42,6 +42,7 @@ import app.himon.presentation.core.screens.EmptyScreenAction
 import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.library.DeleteLibrarySeriesDialog
 import app.himon.presentation.library.LibrarySettingsDialog
+import app.himon.presentation.library.components.ContinueReadingSection
 import app.himon.presentation.library.components.LibraryContent
 import app.himon.presentation.library.components.LibraryToolbar
 import app.himon.presentation.more.onboarding.GETTING_STARTED_URL
@@ -158,6 +159,20 @@ fun LibraryTab() {
                     categories = state.displayedCategories,
                     searchQuery = state.searchQuery,
                     selection = state.selection,
+                    getContinueReading = { category ->
+                        val issues = state.getIssuesToContinue(category)
+                        val section: @Composable (Modifier) -> Unit = { modifier ->
+                            ContinueReadingSection(
+                                issues = issues,
+                                style = state.continueReadingStyle,
+                                onClickIssue = { issue ->
+                                    context.startActivity(ReaderActivity.newIntent(context, issue.seriesId, issue.id))
+                                },
+                                modifier = modifier,
+                            )
+                        }
+                        section.takeIf { issues.isNotEmpty() }
+                    },
                     contentPadding = contentPadding,
                     currentPage = state.coercedActiveCategoryIndex,
                     hasActiveFilters = state.hasActiveFilters,

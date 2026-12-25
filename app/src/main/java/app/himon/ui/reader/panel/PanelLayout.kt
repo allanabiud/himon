@@ -30,14 +30,21 @@ object PanelLayout {
         val readable = distinctBalloons +
             text.values.filter { it.rows > 0 && it.lineHeight <= lettering }.map { it.area }
         val panels = panelsOf(found, readable, artwork, gutters, isRightToLeft, isSpread)
+        val certainty = certaintyOf(panels, found)
         val isTextShown = text.values.filter { it.rows > 0 }.all { block -> panels.any { block.area.isMostlyOn(it) } }
+        val showAll = panels.isEmpty() || (artwork.isShownBy(panels, isSpread) && isTextShown)
         return GuidedPage(
             panels = panels,
             text = sort(text.keys.toList(), isRightToLeft, isSpread).map(text::getValue),
             ratio = ratio,
             lettering = lettering,
-            certainty = certaintyOf(panels, found),
-            showAll = panels.isEmpty() || (artwork.isShownBy(panels, isSpread) && isTextShown),
+            certainty = if (certainty == Certainty.DOUBTFUL && showAll && fitTogether(panels, distinctBalloons)) {
+                Certainty.SURE
+            } else {
+                certainty
+            },
+            showAll = showAll,
+            hasBalloons = distinctBalloons.isNotEmpty(),
         )
     }
 
@@ -46,7 +53,8 @@ object PanelLayout {
      * model didn't find itself come from clear lines and gaps between the others.
      */
     fun certaintyOf(panels: List<Panel>, found: List<FoundPanel>): Certainty {
-        val scores = panels.mapNotNull { panel ->
+        // One filling the page is shown like a page without panels
+        val scores = panels.filter { it.area < PAGE_AREA }.mapNotNull { panel ->
             found.filter { it.score >= MIN_HINT_SCORE && it.area.isSameAs(panel) }.maxOfOrNull { it.score }
         }
         val doubtful = scores.count { it < SURE_SCORE }
@@ -57,6 +65,15 @@ object PanelLayout {
             else -> Certainty.SURE
         }
     }
+
+    /**
+     * Whether [panels] lie beside each other rather than on one another, on a page with [balloons]. Those are rarely
+     * wrong when they also show all of the page.
+     */
+    private fun fitTogether(panels: List<Panel>, balloons: List<Panel>): Boolean =
+        balloons.isNotEmpty() && panels.all { panel ->
+            panels.none { it != panel && it.overlap(panel) > MAX_FITTING_OVERLAP * minOf(it.area, panel.area) }
+        }
 
     /**
      * The panels among those [found], given with the likeliest first. It's empty for a page to be shown whole. The
@@ -83,12 +100,31 @@ object PanelLayout {
         )
         // A lone panel is a full page picture, part of a title page or the only one found
         if (panels.size < 2) return emptyList()
-        val separate = gutters.split(panels) { part -> all.any { it.area.isSameAs(part) } }
+        val separate = gutters.split(splitBackground(panels, artwork, isSpread)) { part ->
+            all.any { it.area.isSameAs(part) }
+        }
         val complete = artwork.addLeftOut(separate, isSpread) { panel ->
             text.any { it.isOn(panel) } || all.any { it.area.isSameAs(panel) && it.isLikely(text, all, artwork) }
         }
         val ordered = inReadingOrder(joinStrips(complete, balloons, isSpread), isRightToLeft, isSpread)
         return joinAlike(widenToBalloons(ordered, text))
+    }
+
+    /**
+     * Replaces a picture filling the page behind several panels with the parts of it between them, as those are panels
+     * without borders of their own. A picture with a single such part, or whose parts touch, is one that the others are
+     * set into.
+     */
+    private fun splitBackground(panels: List<Panel>, artwork: PageArtwork, isSpread: Boolean): List<Panel> {
+        val background = panels.find { it.area >= PAGE_AREA } ?: return panels
+        val others = panels - background
+        if (isSpread || others.size < MIN_PANELS_IN_FRONT) return panels
+        val parts = artwork.partsLeftOutBy(others, MIN_BACKGROUND_PART)
+        val isOnePicture = parts.size < 2 || parts.any { part ->
+            val surroundings = Panel(part.left - EDGE, part.top - EDGE, part.right + EDGE, part.bottom + EDGE)
+            parts.any { it != part && it.overlap(surroundings) > 0 }
+        }
+        return if (isOnePicture) panels else others + parts
     }
 
     /**
@@ -359,7 +395,10 @@ object PanelLayout {
         }
 
         return sort(insets.keys.toList(), isRightToLeft, isSpread).flatMap { panel ->
-            val (before, after) = insets.getValue(panel).partition { it.isAtStartOf(panel, isRightToLeft) }
+            // Going to a picture filling the page midway would look like leaving the panels
+            val (before, after) = insets.getValue(panel).partition {
+                panel.area < PAGE_AREA && it.isAtStartOf(panel, isRightToLeft)
+            }
             sort(before, isRightToLeft) + panel + sort(after, isRightToLeft)
         }
     }
@@ -439,6 +478,7 @@ object PanelLayout {
     private const val DOUBTFUL_SHARE = 0.25f
     private const val MANY_DOUBTFUL = 3
     private const val VERY_SURE_SCORE = 0.85f
+    private const val MAX_FITTING_OVERLAP = 0.2f
     private const val MIN_CORNER_SCORE = 0.5f
     private const val MAX_REACH = 0.015f
     private const val MIN_TEXTLESS_SCORE = 0.65f
@@ -450,6 +490,9 @@ object PanelLayout {
     private const val MIN_SIDE = 0.03f
     private const val DUPLICATE_OVERLAP = 0.6f
     private const val FULL_BLEED_AREA = 0.9f
+    private const val PAGE_AREA = 0.8f
+    private const val MIN_PANELS_IN_FRONT = 3
+    private const val MIN_BACKGROUND_PART = 0.12f
     private const val EDGE = 0.03f
     private const val GROUP_SHARE = 0.8f
     private const val STRIP_SIDE = 0.06f

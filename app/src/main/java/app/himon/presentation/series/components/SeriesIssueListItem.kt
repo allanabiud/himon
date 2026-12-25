@@ -1,5 +1,6 @@
 package app.himon.presentation.series.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -40,10 +40,10 @@ import app.himon.icons.materialsymbols.rounded.FileDownloadOff
 import app.himon.icons.materialsymbols.rounded.RemoveDone
 import app.himon.icons.materialsymbols.roundedfilled.Bookmark
 import app.himon.icons.materialsymbols.roundedfilled.Circle
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.DISABLED_ALPHA
 import app.himon.presentation.core.components.material.SECONDARY_ALPHA
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.core.util.selectedBackground
 import me.saket.swipe.SwipeableActionsBox
 
 @Composable
@@ -85,20 +85,20 @@ fun SeriesIssueListItem(
     )
 
     SwipeableActionsBox(
-        modifier = Modifier.clipToBounds(),
+        modifier = modifier,
         startActions = listOfNotNull(start),
         endActions = listOfNotNull(end),
         swipeThreshold = swipeActionThreshold,
         backgroundUntilSwipeThreshold = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
         Row(
-            modifier = modifier
-                .selectedBackground(selected)
+            modifier = Modifier
+                .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else GroupedRows.rowColor)
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 )
-                .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp),
+                .padding(start = 12.dp, top = 8.dp, end = 4.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             cover()
@@ -106,7 +106,7 @@ fun SeriesIssueListItem(
                 modifier = Modifier
                     .padding(start = 12.dp)
                     .weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -143,7 +143,7 @@ fun SeriesIssueListItem(
                     }
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         onTextLayout = { textHeight = it.size.height },
@@ -152,7 +152,7 @@ fun SeriesIssueListItem(
                 }
 
                 Row {
-                    val subtitleStyle = MaterialTheme.typography.bodySmall
+                    val subtitleStyle = MaterialTheme.typography.bodyMedium
                         .merge(
                             color = LocalContentColor.current
                                 .copy(alpha = if (read) DISABLED_ALPHA else SECONDARY_ALPHA),

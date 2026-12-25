@@ -6,7 +6,8 @@ import app.himon.domain.source.model.StubSource
 import app.himon.domain.source.repository.StubSourceRepository
 import app.himon.domain.source.service.SourceManager
 import app.himon.extension.ExtensionManager
-import app.himon.local.LocalSource
+import app.himon.local.LocalSources
+import app.himon.local.isLocal
 import app.himon.source.Source
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -16,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -29,7 +31,7 @@ class AndroidSourceManager(
     @AppCoroutineScope private val scope: CoroutineScope,
     private val extensionManager: ExtensionManager,
     private val sourceRepository: StubSourceRepository,
-    private val localSource: LocalSource,
+    private val localSources: LocalSources,
     private val downloadManager: Lazy<DownloadManager>,
 ) : SourceManager {
 
@@ -46,11 +48,9 @@ class AndroidSourceManager(
 
     init {
         scope.launch {
-            extensionManager.loadedExtensionsFlow
-                .collectLatest { extensions ->
-                    val mutableMap = ConcurrentHashMap<Long, Source>(
-                        mapOf(LocalSource.ID to localSource),
-                    )
+            combine(extensionManager.loadedExtensionsFlow, localSources.subscribe(), ::Pair)
+                .collectLatest { (extensions, locals) ->
+                    val mutableMap = ConcurrentHashMap<Long, Source>(locals.associateBy { it.id })
                     extensions.forEach { extension ->
                         extension.sources.forEach {
                             mutableMap[it.id] = it
@@ -118,6 +118,8 @@ class AndroidSourceManager(
             registerStubSource(it)
             return it
         }
-        return StubSource(id = id, language = "", name = "")
+        val stub = StubSource(id = id, language = "", name = "")
+        // Of a folder that was removed
+        return if (stub.isLocal()) StubSource.from(localSources.main).copy(id = id) else stub
     }
 }

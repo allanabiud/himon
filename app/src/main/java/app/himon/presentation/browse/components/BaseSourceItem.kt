@@ -41,7 +41,7 @@ fun BaseSourceItem(
 }
 
 private val defaultIcon: @Composable RowScope.(Source) -> Unit = { source ->
-    SourceIcon(source = source, modifier = Modifier.size(48.dp))
+    SourceIcon(source = source, modifier = Modifier.size(40.dp))
 }
 
 private val defaultContent: @Composable RowScope.(Source, String?) -> Unit = { source, sourceLangString ->
@@ -54,15 +54,17 @@ private val defaultContent: @Composable RowScope.(Source, String?) -> Unit = { s
             text = source.name,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
         )
-        if (sourceLangString != null) {
+        val detail = source.path ?: sourceLangString
+        if (detail != null) {
             Text(
                 modifier = Modifier.secondaryItemAlpha(),
-                text = sourceLangString,
+                text = detail,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.bodySmall,
+                // The end tells folders apart best
+                overflow = if (source.path != null) TextOverflow.StartEllipsis else TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
     }

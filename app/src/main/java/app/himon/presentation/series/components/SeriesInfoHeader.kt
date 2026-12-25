@@ -3,10 +3,8 @@ package app.himon.presentation.series.components
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.graphics.res.animatedVectorResource
-import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
-import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,11 +15,13 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DropdownMenuItem
@@ -46,7 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -55,16 +55,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import app.himon.R
 import app.himon.di.appGraph
 import app.himon.domain.series.model.Creator
 import app.himon.domain.series.model.Series
@@ -77,7 +76,6 @@ import app.himon.icons.materialsymbols.rounded.Close
 import app.himon.icons.materialsymbols.rounded.DoneAll
 import app.himon.icons.materialsymbols.rounded.EditNote
 import app.himon.icons.materialsymbols.rounded.Favorite
-import app.himon.icons.materialsymbols.rounded.Folder
 import app.himon.icons.materialsymbols.rounded.Public
 import app.himon.icons.materialsymbols.rounded.Schedule
 import app.himon.icons.materialsymbols.roundedfilled.Favorite
@@ -86,13 +84,15 @@ import app.himon.icons.materialsymbols.roundedfilled.Warning
 import app.himon.local.isLocal
 import app.himon.presentation.components.DropdownMenu
 import app.himon.presentation.components.SourceSymbol
-import app.himon.presentation.core.components.material.DISABLED_ALPHA
-import app.himon.presentation.core.components.material.TextButton
+import app.himon.presentation.components.imageVector
+import app.himon.presentation.components.localIcon
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.pluralStringResource
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.clickableNoIndication
 import app.himon.presentation.core.util.secondaryItemAlpha
+import app.himon.presentation.library.components.CommonSeriesItemDefaults
 import app.himon.source.Source
 import app.himon.util.system.copyToClipboard
 import coil3.compose.AsyncImage
@@ -118,6 +118,7 @@ fun SeriesInfoBox(
     unreadCount: Int,
     averageRating: Double?,
     onRatingClick: () -> Unit,
+    coverState: SeriesCoverState,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -160,6 +161,7 @@ fun SeriesInfoBox(
                     unreadCount = unreadCount,
                     averageRating = averageRating,
                     onRatingClick = onRatingClick,
+                    coverState = coverState,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -174,6 +176,7 @@ fun SeriesInfoBox(
                     unreadCount = unreadCount,
                     averageRating = averageRating,
                     onRatingClick = onRatingClick,
+                    coverState = coverState,
                     onCoverClick = onCoverClick,
                     doSearch = doSearch,
                 )
@@ -192,9 +195,13 @@ fun SeriesActionRow(
     onEditNotes: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val defaultActionButtonColor = MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
-
-    Row(modifier = modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+    Row(
+        modifier = modifier
+            .padding(horizontal = GroupedRows.SidePadding)
+            .padding(top = 16.dp)
+            .clip(RoundedCornerShape(GroupedRows.CornerSize)),
+        horizontalArrangement = Arrangement.spacedBy(GroupedRows.RowGap),
+    ) {
         SeriesActionButton(
             title = if (favorite) {
                 stringResource(MR.strings.in_library)
@@ -202,21 +209,21 @@ fun SeriesActionRow(
                 stringResource(MR.strings.add_to_library)
             },
             icon = if (favorite) MaterialSymbols.RoundedFilled.Favorite else MaterialSymbols.Rounded.Favorite,
-            color = if (favorite) MaterialTheme.colorScheme.primary else defaultActionButtonColor,
+            color = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
             onClick = onAddToLibraryClicked,
             onLongClick = onEditCategory,
         )
         SeriesActionButton(
             title = stringResource(MR.strings.action_notes),
             icon = MaterialSymbols.Rounded.EditNote,
-            color = defaultActionButtonColor,
+            color = MaterialTheme.colorScheme.onSurface,
             onClick = onEditNotes,
         )
         if (onWebViewClicked != null) {
             SeriesActionButton(
                 title = stringResource(MR.strings.action_web_view),
                 icon = MaterialSymbols.Rounded.Public,
-                color = defaultActionButtonColor,
+                color = MaterialTheme.colorScheme.onSurface,
                 onClick = onWebViewClicked,
                 onLongClick = onWebViewLongClicked,
             )
@@ -250,9 +257,11 @@ fun ExpandableSeriesDescription(
             expanded = expanded,
             notes = notes,
             onEditNotesClicked = onEditNotes,
+            hasExpandedContent = creators.isNotEmpty() || characters.isNotEmpty() || teams.isNotEmpty(),
+            onToggle = { onExpanded(!expanded) },
             modifier = Modifier
-                .padding(top = 8.dp)
-                .clickableNoIndication { onExpanded(!expanded) },
+                .padding(horizontal = GroupedRows.SidePadding)
+                .padding(top = GroupedRows.GroupGap),
         ) {
             SeriesPeople(
                 creators = creators,
@@ -266,7 +275,6 @@ fun ExpandableSeriesDescription(
             Box(
                 modifier = Modifier
                     .padding(top = 8.dp)
-                    .padding(vertical = 12.dp)
                     .animateContentSize(animationSpec = spring())
                     .fillMaxWidth(),
             ) {
@@ -340,22 +348,27 @@ private fun SeriesAndSourceTitlesLarge(
     unreadCount: Int,
     averageRating: Double?,
     onRatingClick: () -> Unit,
+    coverState: SeriesCoverState,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, top = appBarPadding + 16.dp, end = 16.dp),
+            .padding(start = 16.dp, top = appBarPadding, end = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         SeriesCover.Book(
-            modifier = Modifier.fillMaxWidth(0.65f),
+            modifier = Modifier
+                .fillMaxWidth(0.65f)
+                .seriesCover(coverState),
+            shape = CommonSeriesItemDefaults.CoverShape,
             data = ImageRequest.Builder(LocalContext.current)
                 .data(series)
                 .crossfade(true)
                 .build(),
             contentDescription = stringResource(MR.strings.series_cover),
+            onSuccess = { coverState.painter = it.painter },
             onClick = onCoverClick,
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -386,25 +399,29 @@ private fun SeriesAndSourceTitlesSmall(
     unreadCount: Int,
     averageRating: Double?,
     onRatingClick: () -> Unit,
+    coverState: SeriesCoverState,
     onCoverClick: () -> Unit,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, top = appBarPadding + 16.dp, end = 16.dp),
+            .padding(start = 16.dp, top = appBarPadding, end = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SeriesCover.Book(
             modifier = Modifier
-                .sizeIn(maxWidth = 112.dp)
-                .align(Alignment.Top),
+                .sizeIn(maxWidth = 136.dp)
+                .align(Alignment.Top)
+                .seriesCover(coverState),
+            shape = CommonSeriesItemDefaults.CoverShape,
             data = ImageRequest.Builder(LocalContext.current)
                 .data(series)
                 .crossfade(true)
                 .build(),
             contentDescription = stringResource(MR.strings.series_cover),
+            onSuccess = { coverState.painter = it.painter },
             onClick = onCoverClick,
         )
         SeriesContentInfo(
@@ -449,6 +466,7 @@ private fun SeriesContentInfo(
         ) {
             Text(
                 text = title.ifBlank { stringResource(MR.strings.unknown_title) },
+                fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.clickableNoIndication(
                     onLongClick = {
@@ -570,7 +588,7 @@ private fun SourceIcon(source: Source) {
         .padding(end = MaterialTheme.padding.small)
         .size(16.dp)
     if (source.isLocal()) {
-        Icon(imageVector = MaterialSymbols.Rounded.Folder, contentDescription = null, modifier = modifier)
+        Icon(imageVector = source.localIcon.imageVector, contentDescription = null, modifier = modifier)
     } else {
         SourceSymbol(
             sourceId = source.id,
@@ -634,6 +652,8 @@ private fun SeriesSummary(
     notes: String,
     expanded: Boolean,
     onEditNotesClicked: () -> Unit,
+    hasExpandedContent: Boolean,
+    onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     expandedContent: @Composable () -> Unit,
 ) {
@@ -647,14 +667,18 @@ private fun SeriesSummary(
     // Left out when collapsed, as it would show below a short description
     val showExpandedContent by remember { derivedStateOf { animProgress > 0f } }
     var infoHeight by remember { mutableIntStateOf(0) }
+    val rowColor = GroupedRows.rowColor
     Layout(
-        modifier = modifier.clipToBounds(),
+        modifier = modifier
+            .clip(RoundedCornerShape(GroupedRows.CornerSize))
+            .background(rowColor)
+            .clickableNoIndication(onClick = onToggle)
+            .padding(top = 14.dp),
         contents = listOf(
             {
                 Text(
-                    // Shows at least 4 lines if no notes, the last of them faded
-                    // when there are notes show 6
-                    text = if (notes.isBlank()) "\n\n\n" else "\n\n\n\n\n",
+                    // Shows up to 3 lines, or 5 when there are notes
+                    text = if (notes.isBlank()) "\n\n" else "\n\n\n\n",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             },
@@ -686,41 +710,40 @@ private fun SeriesSummary(
                 }
             },
             {
-                val colors = listOf(Color.Transparent, MaterialTheme.colorScheme.background)
-                Box(
-                    modifier = Modifier.background(Brush.verticalGradient(colors = colors)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    val image = AnimatedImageVector.animatedVectorResource(R.drawable.animated_caret_flip)
-                    Icon(
-                        painter = rememberAnimatedVectorPainter(image, !expanded),
-                        contentDescription = stringResource(
-                            if (expanded) MR.strings.series_info_collapse else MR.strings.series_info_expand,
-                        ),
-                        tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.background(Brush.radialGradient(colors = colors.asReversed())),
-                    )
-                }
+                Text(
+                    text = stringResource(
+                        if (expanded) MR.strings.series_info_collapse else MR.strings.series_info_expand,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(rowColor)
+                        .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 14.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge,
+                )
             },
         ),
-    ) { (shrunk, actual, scrim), constraints ->
+    ) { (shrunk, actual, toggle), constraints ->
         val shrunkHeight = shrunk.single()
             .measure(constraints)
             .height
-        val heightDelta = infoHeight - shrunkHeight
-        val scrimHeight = 24.dp.roundToPx()
-
         val actualPlaceable = actual.single()
             .measure(constraints)
-        val scrimPlaceable = scrim.single()
-            .measure(Constraints.fixed(width = constraints.maxWidth, height = scrimHeight))
+        val isExpandable = hasExpandedContent || infoHeight > shrunkHeight
+        val collapsedHeight = minOf(shrunkHeight, infoHeight)
+        val shownHeight = collapsedHeight + ((infoHeight - collapsedHeight) * animProgress).roundToInt()
+        if (!isExpandable) {
+            return@Layout layout(constraints.maxWidth, shownHeight + 14.dp.roundToPx()) {
+                actualPlaceable.place(0, 0)
+            }
+        }
 
-        val currentHeight = shrunkHeight + ((heightDelta + scrimHeight) * animProgress).roundToInt()
-        layout(constraints.maxWidth, currentHeight) {
+        val togglePlaceable = toggle.single()
+            .measure(constraints)
+        layout(constraints.maxWidth, shownHeight + togglePlaceable.height) {
             actualPlaceable.place(0, 0)
-
-            val scrimY = currentHeight - scrimHeight
-            scrimPlaceable.place(0, scrimY)
+            // Covers the rest of the text
+            togglePlaceable.place(0, shownHeight)
         }
     }
 }
@@ -750,25 +773,27 @@ private fun RowScope.SeriesActionButton(
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
 ) {
-    TextButton(
-        onClick = onClick,
-        modifier = Modifier.weight(1f),
-        onLongClick = onLongClick,
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .background(GroupedRows.rowColor)
+            .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 4.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = title,
-                color = color,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
-            )
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(24.dp),
+        )
+        Text(
+            text = title,
+            color = color,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium,
+        )
     }
 }

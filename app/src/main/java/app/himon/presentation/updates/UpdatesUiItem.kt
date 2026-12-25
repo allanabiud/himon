@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -36,11 +38,12 @@ import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.roundedfilled.Bookmark
 import app.himon.icons.materialsymbols.roundedfilled.Circle
 import app.himon.presentation.components.relativeDateText
-import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.DISABLED_ALPHA
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.core.util.selectedBackground
 import app.himon.presentation.series.components.DotSeparatorText
 import app.himon.presentation.series.components.IssueDownloadAction
 import app.himon.presentation.series.components.IssueDownloadIndicator
@@ -83,34 +86,41 @@ internal fun LazyListScope.updatesUiItems(
     onClickUpdate: (UpdatesItem) -> Unit,
     onDownloadIssue: (List<UpdatesItem>, IssueDownloadAction) -> Unit,
 ) {
-    items(
+    itemsIndexed(
         items = uiModels,
-        contentType = {
-            when (it) {
+        contentType = { _, item ->
+            when (item) {
                 is UpdatesUiModel.Header -> "header"
                 is UpdatesUiModel.Item -> "item"
             }
         },
-        key = {
-            when (it) {
-                is UpdatesUiModel.Header -> "updatesHeader-${it.hashCode()}"
-                is UpdatesUiModel.Item -> "updates-${it.item.update.seriesId}-${it.item.update.issueId}"
+        key = { _, item ->
+            when (item) {
+                is UpdatesUiModel.Header -> "updatesHeader-${item.hashCode()}"
+                is UpdatesUiModel.Item -> "updates-${item.item.update.seriesId}-${item.item.update.issueId}"
             }
         },
-    ) { item ->
+    ) { index, item ->
         when (item) {
             is UpdatesUiModel.Header -> {
-                ListGroupHeader(
-                    modifier = Modifier.animateItem(),
+                GroupTitle(
                     text = relativeDateText(item.date),
+                    modifier = Modifier
+                        .animateItem()
+                        .padding(horizontal = GroupedRows.SidePadding),
                 )
             }
             is UpdatesUiModel.Item -> {
                 val updatesItem = item.item
                 UpdatesUiItem(
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier
+                        .animateItem()
+                        .groupedRow(
+                            isFirst = uiModels.getOrNull(index - 1) !is UpdatesUiModel.Item,
+                            isLast = uiModels.getOrNull(index + 1) !is UpdatesUiModel.Item,
+                            isSelected = updatesItem.selected,
+                        ),
                     update = updatesItem.update,
-                    selected = updatesItem.selected,
                     readProgress = updatesItem.update.lastPageRead
                         .takeIf { !updatesItem.update.read && it > 0L }
                         ?.let {
@@ -143,7 +153,6 @@ internal fun LazyListScope.updatesUiItems(
 @Composable
 private fun UpdatesUiItem(
     update: UpdatesWithRelations,
-    selected: Boolean,
     readProgress: String?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -159,7 +168,6 @@ private fun UpdatesUiItem(
 
     Row(
         modifier = modifier
-            .selectedBackground(selected)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = {
@@ -167,15 +175,16 @@ private fun UpdatesUiItem(
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 },
             )
-            .height(56.dp)
-            .padding(horizontal = MaterialTheme.padding.medium),
+            .height(64.dp)
+            .padding(start = 12.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SeriesCover.Square(
             modifier = Modifier
-                .padding(vertical = 6.dp)
+                .padding(vertical = 10.dp)
                 .fillMaxHeight(),
             data = update.coverData,
+            shape = RoundedCornerShape(12.dp),
             onClick = onClickCover,
         )
 
@@ -187,7 +196,7 @@ private fun UpdatesUiItem(
             Text(
                 text = update.seriesTitle,
                 maxLines = 1,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
                 color = LocalContentColor.current.copy(alpha = textAlpha),
                 overflow = TextOverflow.Ellipsis,
             )
@@ -217,7 +226,7 @@ private fun UpdatesUiItem(
                 Text(
                     text = update.issueName,
                     maxLines = 1,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = LocalContentColor.current.copy(alpha = textAlpha),
                     overflow = TextOverflow.Ellipsis,
                     onTextLayout = { textHeight = it.size.height },
@@ -229,6 +238,7 @@ private fun UpdatesUiItem(
                     Text(
                         text = readProgress,
                         maxLines = 1,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = LocalContentColor.current.copy(alpha = DISABLED_ALPHA),
                         overflow = TextOverflow.Ellipsis,
                     )

@@ -1,35 +1,32 @@
 package app.himon.presentation.updates
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.toMutableStateList
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastForEachIndexed
+import androidx.compose.ui.util.fastForEach
 import app.himon.core.common.preference.TriState
-import app.himon.core.common.preference.getAndSet
 import app.himon.domain.updates.service.UpdatesPreferences
 import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.automirroredrounded.Label
+import app.himon.icons.materialsymbols.rounded.Bookmark
+import app.himon.icons.materialsymbols.rounded.DownloadDone
+import app.himon.icons.materialsymbols.rounded.FilterList
+import app.himon.icons.materialsymbols.rounded.Group
+import app.himon.icons.materialsymbols.rounded.MarkEmailUnread
+import app.himon.icons.materialsymbols.rounded.PlayCircle
 import app.himon.presentation.category.visualName
 import app.himon.presentation.components.TabbedDialog
-import app.himon.presentation.components.TabbedDialogPaddings
-import app.himon.presentation.core.components.SettingsItemsPaddings
+import app.himon.presentation.components.TabbedDialogPage
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.IconTab
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.components.TriStateItem
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
@@ -44,18 +41,14 @@ fun UpdatesFilterDialog(
 ) {
     TabbedDialog(
         onDismissRequest = onDismissRequest,
-        tabTitles = listOf(
-            stringResource(MR.strings.action_filter),
-            stringResource(MR.strings.categories),
+        tabs = listOf(
+            IconTab(stringResource(MR.strings.action_filter), MaterialSymbols.Rounded.FilterList),
+            IconTab(stringResource(MR.strings.categories), MaterialSymbols.AutoMirroredRounded.Label),
         ),
     ) { page ->
-        Column(
-            modifier = Modifier
-                .padding(vertical = TabbedDialogPaddings.Vertical)
-                .verticalScroll(rememberScrollState()),
-        ) {
+        TabbedDialogPage {
             when (page) {
-                0 -> FilterSheet(viewModel = viewModel)
+                0 -> FilterSheet(preferences = viewModel.updatesPreferences)
                 1 -> CategoryFilterSheet(viewModel = viewModel)
             }
         }
@@ -63,82 +56,50 @@ fun UpdatesFilterDialog(
 }
 
 @Composable
-private fun ColumnScope.FilterSheet(
-    viewModel: UpdatesSettingsViewModel,
-) {
-    val filterDownloaded by viewModel.updatesPreferences.filterDownloaded.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.label_downloaded),
-        state = filterDownloaded,
-        onClick = { viewModel.toggleFilter(UpdatesPreferences::filterDownloaded) },
-    )
-
-    val filterUnread by viewModel.updatesPreferences.filterUnread.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_unread),
-        state = filterUnread,
-        onClick = { viewModel.toggleFilter(UpdatesPreferences::filterUnread) },
-    )
-
-    val filterStarted by viewModel.updatesPreferences.filterStarted.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.label_started),
-        state = filterStarted,
-        onClick = { viewModel.toggleFilter(UpdatesPreferences::filterStarted) },
-    )
-
-    val filterBookmarked by viewModel.updatesPreferences.filterBookmarked.collectAsState()
-    TriStateItem(
-        label = stringResource(MR.strings.action_filter_bookmarked),
-        state = filterBookmarked,
-        onClick = { viewModel.toggleFilter(UpdatesPreferences::filterBookmarked) },
-    )
-
-    HorizontalDivider(modifier = Modifier.padding(MaterialTheme.padding.small))
-
-    val filterExcludedScanlators by viewModel.updatesPreferences.filterExcludedScanlators.collectAsState()
-
-    fun toggleScanlatorFilter() = viewModel.updatesPreferences.filterExcludedScanlators.getAndSet { !it }
-
-    Row(
-        modifier = Modifier
-            .clickable { toggleScanlatorFilter() }
-            .fillMaxWidth()
-            .padding(horizontal = SettingsItemsPaddings.Horizontal),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Text(
-            text = stringResource(MR.strings.action_filter_excluded_scanlators),
-            color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.bodyMedium,
+private fun FilterSheet(preferences: UpdatesPreferences) {
+    SettingsGroup(title = stringResource(MR.strings.filter_issues_header)) {
+        TriStateItem(
+            label = stringResource(MR.strings.label_downloaded),
+            icon = MaterialSymbols.Rounded.DownloadDone,
+            pref = preferences.filterDownloaded,
         )
-
-        Switch(
-            checked = filterExcludedScanlators,
-            onCheckedChange = { toggleScanlatorFilter() },
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_unread),
+            icon = MaterialSymbols.Rounded.MarkEmailUnread,
+            pref = preferences.filterUnread,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.label_started),
+            icon = MaterialSymbols.Rounded.PlayCircle,
+            pref = preferences.filterStarted,
+        )
+        TriStateItem(
+            label = stringResource(MR.strings.action_filter_bookmarked),
+            icon = MaterialSymbols.Rounded.Bookmark,
+            pref = preferences.filterBookmarked,
+        )
+    }
+    SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
+        SwitchItem(
+            label = stringResource(MR.strings.action_filter_excluded_scanlators),
+            icon = MaterialSymbols.Rounded.Group,
+            pref = preferences.filterExcludedScanlators,
         )
     }
 }
 
 @Composable
-private fun ColumnScope.CategoryFilterSheet(
+private fun CategoryFilterSheet(
     viewModel: UpdatesSettingsViewModel,
 ) {
     Text(
-        stringResource(MR.strings.pref_filter_update_categories_details),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(
-                horizontal = SettingsItemsPaddings.Horizontal,
-                vertical = SettingsItemsPaddings.Vertical,
-            ),
+        text = stringResource(MR.strings.pref_filter_update_categories_details),
+        modifier = Modifier.padding(start = 26.dp, end = 26.dp, top = 16.dp, bottom = 12.dp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.bodyMedium,
     )
 
-    HorizontalDivider(modifier = Modifier.padding(MaterialTheme.padding.extraSmall))
-
     val allCategories by viewModel.getCategories.subscribe().collectAsState(initial = emptyList())
-
     if (allCategories.isEmpty()) {
         // since it includes the system category, this should only happen when loading is required
         LoadingScreen(modifier = Modifier.padding(16.dp))
@@ -148,26 +109,16 @@ private fun ColumnScope.CategoryFilterSheet(
     val excluded by viewModel.updatesPreferences.filterExcludedCategories.collectAsState()
     val included by viewModel.updatesPreferences.filterIncludedCategories.collectAsState()
 
-    val selected = remember {
-        allCategories.map { category ->
-            when (category.id) {
-                in included -> TriState.ENABLED_IS
-                in excluded -> TriState.ENABLED_NOT
-                else -> TriState.DISABLED
-            }
-        }.toMutableStateList()
-    }
-
-    Column {
-        allCategories.fastForEachIndexed { idx, category ->
-            val state = selected[idx]
+    SettingsGroup {
+        allCategories.fastForEach { category ->
             TriStateItem(
                 label = category.visualName,
-                state = state,
-                onClick = {
-                    selected[idx] = state.next()
-                    viewModel.cycleCategory(category)
+                state = when (category.id) {
+                    in included -> TriState.ENABLED_IS
+                    in excluded -> TriState.ENABLED_NOT
+                    else -> TriState.DISABLED
                 },
+                onChange = { viewModel.setCategoryFilter(category, it) },
             )
         }
     }

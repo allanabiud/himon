@@ -1,6 +1,9 @@
 package app.himon.ui.browse.extension.details
 
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -22,17 +25,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import app.himon.core.navigation.LocalNavigator
 import app.himon.di.appGraph
 import app.himon.i18n.MR
 import app.himon.presentation.components.AppBar
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.ScrollbarLazyColumn
+import app.himon.presentation.core.components.SettingsRow
+import app.himon.presentation.core.components.SwitchItem
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.LoadingScreen
+import app.himon.presentation.core.util.plus
 import app.himon.presentation.more.settings.widget.ListPreferenceWidget
-import app.himon.presentation.more.settings.widget.SwitchPreferenceWidget
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
 import app.himon.presentation.util.formattedMessage
 import app.himon.source.ConnectionCheck
 import app.himon.source.LibraryScan
@@ -67,11 +74,17 @@ fun SourcePreferencesScreen(sourceId: Long) {
             )
         },
     ) { contentPadding ->
-        ScrollbarLazyColumn(contentPadding = contentPadding) {
-            items(source.settings, key = { it.key }) { SettingItem(it, store) }
+        ScrollbarLazyColumn(contentPadding = contentPadding + PaddingValues(vertical = 12.dp)) {
+            val checks = listOf(source is ConnectionCheck, source is LibraryScan).count { it }
+            itemsIndexed(source.settings, key = { _, setting -> setting.key }) { index, setting ->
+                Box(modifier = Modifier.groupedRow(index, source.settings.size)) { SettingItem(setting, store) }
+            }
             if (source is ConnectionCheck) {
                 item {
                     SourceActionItem(
+                        modifier = Modifier
+                            .padding(top = GroupedRows.GroupGap)
+                            .groupedRow(0, checks),
                         title = stringResource(MR.strings.action_check_connection),
                         running = stringResource(MR.strings.connection_checking),
                         done = stringResource(MR.strings.connection_works),
@@ -82,6 +95,9 @@ fun SourcePreferencesScreen(sourceId: Long) {
             if (source is LibraryScan) {
                 item {
                     SourceActionItem(
+                        modifier = Modifier
+                            .padding(top = if (checks == 1) GroupedRows.GroupGap else 0.dp)
+                            .groupedRow(checks - 1, checks),
                         title = stringResource(MR.strings.action_scan_library),
                         running = stringResource(MR.strings.library_scan_running),
                         done = stringResource(MR.strings.library_scan_done),
@@ -99,13 +115,13 @@ private fun SettingItem(setting: Setting, store: SettingsStore) {
         is Setting.Text -> {
             var value by remember { mutableStateOf(store.getString(setting.key).orEmpty()) }
             var isEditing by rememberSaveable { mutableStateOf(false) }
-            TextPreferenceWidget(
-                title = setting.title,
-                subtitle = setting.summary
+            SettingsRow(
+                label = setting.title,
+                hint = setting.summary
                     ?: value.ifEmpty { stringResource(MR.strings.not_set) }
                         .takeUnless { setting.isSecret && value.isNotEmpty() }
                     ?: SECRET_PLACEHOLDER,
-                onPreferenceClick = { isEditing = true },
+                onClick = { isEditing = true },
             )
             if (isEditing) {
                 TextSettingDialog(
@@ -121,13 +137,13 @@ private fun SettingItem(setting: Setting, store: SettingsStore) {
         }
         is Setting.Toggle -> {
             var isOn by remember { mutableStateOf(store.getBoolean(setting.key, setting.default)) }
-            SwitchPreferenceWidget(
-                title = setting.title,
-                subtitle = setting.summary,
+            SwitchItem(
+                label = setting.title,
+                hint = setting.summary,
                 checked = isOn,
-                onCheckedChanged = {
-                    isOn = it
-                    store.putBoolean(setting.key, it)
+                onClick = {
+                    isOn = !isOn
+                    store.putBoolean(setting.key, isOn)
                 },
             )
         }
@@ -203,15 +219,17 @@ private fun SourceActionItem(
     running: String,
     done: String,
     action: suspend () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var result by remember { mutableStateOf<String?>(null) }
-    TextPreferenceWidget(
-        title = title,
-        subtitle = result,
+    SettingsRow(
+        modifier = modifier,
+        label = title,
+        hint = result,
         enabled = result != running,
-        onPreferenceClick = {
+        onClick = {
             result = running
             scope.launch {
                 result = try {

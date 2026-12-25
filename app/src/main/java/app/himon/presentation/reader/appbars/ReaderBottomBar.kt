@@ -1,66 +1,157 @@
 package app.himon.presentation.reader.appbars
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
-import app.himon.icons.custommaterialsymbols.CustomMaterialSymbols
-import app.himon.icons.custommaterialsymbols.rounded.CropOff
 import app.himon.icons.materialsymbols.MaterialSymbols
-import app.himon.icons.materialsymbols.rounded.Crop
 import app.himon.icons.materialsymbols.rounded.Settings
+import app.himon.icons.materialsymbols.rounded.ViewCarousel
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.ui.reader.setting.ReaderOrientation
+import app.himon.ui.reader.setting.ReaderMode
 import app.himon.ui.reader.setting.ReadingMode
 
+/**
+ * Switches how the issue is read, and opens what goes above the bar.
+ */
 @Composable
 fun ReaderBottomBar(
-    readingMode: ReadingMode,
-    onClickReadingMode: () -> Unit,
-    orientation: ReaderOrientation,
-    onClickOrientation: () -> Unit,
-    cropEnabled: Boolean,
-    onClickCropBorder: () -> Unit,
-    onClickSettings: () -> Unit,
+    modes: List<ReaderMode>,
+    selectedMode: ReaderMode,
+    pagedReadingMode: ReadingMode,
+    onSelectMode: (ReaderMode) -> Unit,
+    isFilmstripShown: Boolean,
+    onToggleFilmstrip: () -> Unit,
+    areOptionsShown: Boolean,
+    onToggleOptions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .pointerInput(Unit) {},
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = ReaderBarColor,
     ) {
-        IconButton(onClick = onClickReadingMode) {
-            Icon(
-                imageVector = readingMode.icon,
-                contentDescription = stringResource(MR.strings.viewer),
-            )
-        }
-
-        IconButton(onClick = onClickOrientation) {
-            Icon(
-                imageVector = orientation.icon,
-                contentDescription = stringResource(MR.strings.rotation_type),
-            )
-        }
-
-        IconButton(onClick = onClickCropBorder) {
-            Icon(
-                imageVector = if (cropEnabled) MaterialSymbols.Rounded.Crop else CustomMaterialSymbols.Rounded.CropOff,
-                contentDescription = stringResource(MR.strings.pref_crop_borders),
-            )
-        }
-
-        IconButton(onClick = onClickSettings) {
-            Icon(
-                imageVector = MaterialSymbols.Rounded.Settings,
-                contentDescription = stringResource(MR.strings.action_settings),
-            )
+        Row(
+            modifier = Modifier
+                .height(ReaderBarHeight)
+                .padding(horizontal = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(modifier = Modifier.selectableGroup()) {
+                modes.forEach {
+                    ModeButton(
+                        title = stringResource(it.titleRes),
+                        icon = it.icon(pagedReadingMode),
+                        isSelected = it == selectedMode,
+                        onClick = { onSelectMode(it) },
+                    )
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                VerticalDivider(
+                    modifier = Modifier
+                        .padding(end = 4.dp)
+                        .height(28.dp),
+                )
+                BarToggle(
+                    title = stringResource(MR.strings.action_page_previews),
+                    icon = MaterialSymbols.Rounded.ViewCarousel,
+                    isOn = isFilmstripShown,
+                    onClick = onToggleFilmstrip,
+                )
+                BarToggle(
+                    title = stringResource(MR.strings.action_settings),
+                    icon = MaterialSymbols.Rounded.Settings,
+                    isOn = areOptionsShown,
+                    onClick = onToggleOptions,
+                )
+            }
         }
     }
 }
+
+@Composable
+private fun ModeButton(
+    title: String,
+    icon: ImageVector,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .clip(CircleShape)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = title },
+        color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+        contentColor = with(MaterialTheme.colorScheme) { if (isSelected) onPrimary else onSurface },
+    ) {
+        Row(
+            modifier = Modifier
+                .height(ButtonHeight)
+                .widthIn(min = ModeButtonMinWidth)
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(24.dp))
+            AnimatedVisibility(visible = isSelected) {
+                Text(
+                    text = title,
+                    modifier = Modifier.padding(start = 8.dp),
+                    maxLines = 1,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BarToggle(
+    title: String,
+    icon: ImageVector,
+    isOn: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .size(ButtonHeight)
+            .clip(CircleShape)
+            .toggleable(value = isOn, role = Role.Switch, onValueChange = { onClick() }),
+        color = if (isOn) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+        contentColor = with(MaterialTheme.colorScheme) { if (isOn) onSecondaryContainer else onSurface },
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = title,
+            modifier = Modifier.padding(12.dp),
+        )
+    }
+}
+
+private val ButtonHeight = 48.dp
+private val ModeButtonMinWidth = 52.dp

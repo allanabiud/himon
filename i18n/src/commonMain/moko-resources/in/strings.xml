@@ -51,11 +51,9 @@
     <string name="action_save">Simpan</string>
     <string name="action_reset">Atur ulang</string>
     <string name="name">Nama</string>
-    <string name="action_display_grid">Grid kompak</string>
     <string name="action_restore">Pulihkan</string>
     <string name="loading">Memuat…</string>
     <string name="app_not_available">Aplikasi tidak tersedia</string>
-    <string name="pref_category_general">Umum</string>
     <string name="pref_category_reader">Pembaca</string>
     <string name="pref_category_downloads">Unduhan</string>
     <string name="pref_category_advanced">Lanjutan</string>
@@ -80,13 +78,11 @@
     <string name="pref_show_page_number">Tampilkan nomor halaman</string>
     <string name="pref_crop_borders">Potong pinggiran</string>
     <string name="pref_keep_screen_on">Biarkan layar tetap menyala</string>
-    <string name="pref_reader_navigation">Navigasi</string>
     <string name="pref_read_with_volume_keys">Tombol volume</string>
     <string name="pref_read_with_volume_keys_inverted">Balikkan tombol volume</string>
     <string name="pref_reader_theme">Warna latar</string>
     <string name="white_background">Putih</string>
     <string name="black_background">Hitam</string>
-    <string name="pref_viewer_type">Mode baca bawaan</string>
     <string name="left_to_right_viewer">Berhalaman (kiri ke kanan)</string>
     <string name="right_to_left_viewer">Berhalaman (kanan ke kiri)</string>
     <string name="vertical_viewer">Berhalaman (vertikal)</string>
@@ -162,7 +158,6 @@
     <string name="dialog_with_checkbox_reset">Setel ulang semua bab untuk entri ini</string>
     <string name="snack_add_to_library">Tambahkan ke pustaka?</string>
     <string name="picture_saved">Gambar disimpan</string>
-    <string name="custom_filter">Filter khusus</string>
     <string name="set_as_cover">Terapkan sebagai sampul</string>
     <string name="cover_updated">Sampul telah diperbarui</string>
     <string name="issue_progress">Halaman: %1$d</string>
@@ -215,7 +210,6 @@
     <string name="migration_dialog_what_to_include">Pilih data yang ikut dipindah</string>
     <string name="migrate">Pindah</string>
     <string name="copy">Salin</string>
-    <string name="pager_viewer">Halaman</string>
     <string name="source_not_installed">Sumber tidak terpasang: %1$s</string>
     <string name="transition_finished">Selesai:</string>
     <string name="transition_current">Saat ini:</string>
@@ -282,7 +276,6 @@
     <string name="pref_disable_battery_optimization_summary">Membantu pembaruan pustaka dan pencadangan di latar belakang</string>
     <string name="label_sources">Sumber</string>
     <string name="channel_ext_updates">Pembaruan ekstensi</string>
-    <string name="pref_category_reading">Membaca</string>
     <string name="information_webview_required">WebView diperlukan agar aplikasi dapat berfungsi</string>
     <string name="recent_series_time">Bab %1$s - %2$s</string>
     <string name="updating_library">Memperbarui pustaka</string>
@@ -308,9 +301,7 @@
     <string name="restore_in_progress">Pemulihan masih dalam proses</string>
     <string name="backup_in_progress">Pencadangan masih dalam proses</string>
     <string name="restore_duration">%1$02d menit, %2$02d detik</string>
-    <string name="viewer">Mode membaca</string>
     <string name="gray_background">Abu-abu</string>
-    <string name="pref_category_for_this_series">Untuk seri ini</string>
     <string name="battery_optimization_setting_activity_not_found">Tidak dapat membuka pengaturan perangkat</string>
     <string name="pref_refresh_library_covers">Muat ulang sampul pustaka</string>
     <string name="pref_library_update_refresh_metadata_summary">Periksa sampul dan detail baru saat memperbarui pustaka</string>
@@ -320,7 +311,6 @@
     <string name="backup_restore_missing_sources">Sumber yang hilang:</string>
     <string name="invalid_backup_file">File cadangan tidak valid:</string>
     <string name="sort_by_upload_date">Menurut tanggal pengunggahan</string>
-    <string name="action_display_comfortable_grid">Grid nyaman</string>
     <string name="tabs_header">Tab</string>
     <string name="action_display_show_tabs">Tampilkan tab kategori</string>
     <string name="page_list_empty_error">Halaman tidak ditemukan</string>
@@ -341,7 +331,6 @@
     <string name="whats_new">Apa yang baru</string>
     <string name="download_insufficient_space">Tidak dapat mengunduh bab karena ruang penyimpanan rendah</string>
     <string name="action_global_search_query">Pencarian untuk \"%1$s\" secara global</string>
-    <string name="pref_category_reading_mode">Mode membaca</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Tanggal ditambahkan</string>
     <string name="channel_complete">Lengkap</string>
@@ -382,7 +371,6 @@
     <string name="none">Kosong</string>
     <string name="action_show_errors">Ketuk untuk melihat detail</string>
     <string name="action_sort_issue_fetch_date">Tanggal bab dimasukkan</string>
-    <string name="pref_reader_actions">Aksi</string>
     <string name="nav_zone_right">Kanan</string>
     <string name="nav_zone_left">Kiri</string>
     <string name="nav_zone_next">Lanjut</string>
@@ -392,7 +380,6 @@
     <string name="pref_create_folder_per_series_summary">Membuat folder menurut judul entri</string>
     <string name="exclude">Kecuali: %s</string>
     <string name="include">Termasuk: %s</string>
-    <string name="pref_dual_page_split">Membagi halaman lebar</string>
     <string name="cancel_all_for_series">Batal semua untuk seri ini</string>
     <string name="update_check_eol">Versi Android ini tidak lagi didukung</string>
     <string name="clipboard_copy_error">Gagal menyalin ke papan klip</string>
@@ -423,7 +410,6 @@
     <string name="cover_saved">Sampul disimpan</string>
     <string name="series_cover">Sampul</string>
     <string name="off">Matikan</string>
-    <string name="on">Aktif</string>
     <string name="tracking_guide">Panduan pelacakan</string>
     <string name="categorized_display_settings">Pengaturan per-kategori untuk urutan</string>
     <string name="information_empty_category_dialog">Anda belum memiliki kategori apapun.</string>
@@ -468,7 +454,6 @@
     <string name="backup_info">Anda juga harus menyimpan salinan cadangan di tempat lain. Cadangan mungkin berisi data sensitif termasuk kata sandi yang tersimpan; berhati-hatilah jika berbagi.</string>
     <string name="pref_verbose_logging">Pencatatan berlebihan</string>
     <string name="pref_custom_color_filter">Filter warna kustom</string>
-    <string name="pref_custom_brightness">Atur kecerahan</string>
     <string name="action_display_language_badge">Bahasa</string>
     <string name="update_72hour">Tiap 3 hari</string>
     <string name="connected_to_wifi">Hanya pada Wi-FI</string>
@@ -484,13 +469,11 @@
     <string name="library_errors_help">Untuk bantuan cara memperbaiki kesalahan pembaruan pustaka, lihat %1$s</string>
     <string name="save_issue_as_cbz">Simpan sebagai arsip CBZ</string>
     <string name="action_show_series">Lihat entri</string>
-    <string name="action_display_cover_only_grid">Grid sampul saja</string>
     <string name="pref_update_only_started">Lewati dafter yang belum mulai dibaca</string>
     <string name="skipped_reason_completed">Dilewati karena seri telah selesai</string>
     <string name="skipped_reason_not_caught_up">Dilewati karena ada bab yang belum dibaca</string>
     <string name="skipped_reason_not_started">Dilewati karena tidak ada bab yang dibaca</string>
     <string name="pref_landscape_zoom">Secara otomatis melebarkan gambar</string>
-    <string name="pref_navigate_pan">Geser gambar lebar</string>
     <string name="rotation_reverse_portrait">Layar tegak terbalik</string>
     <string name="action_move_to_top_all_for_series">Pindahkan seri ke atas</string>
     <string name="disabled_nav">Dinonaktifkan</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Salin ke papan klip</string>
     <string name="action_update_category">Perbarui kategori</string>
     <string name="overlay_header">Lapisan awal</string>
-    <string name="pref_page_rotate">Memutar halaman lebar agar pas</string>
     <string name="pref_page_rotate_invert">Orientasi balik halaman lebar yang diputar</string>
     <string name="pref_debug_info">Info debug</string>
     <string name="pref_issue_swipe_end">Bab tentang geser ke kanan</string>
@@ -610,8 +592,6 @@
     <string name="action_create">Buat</string>
     <string name="relative_time_span_never">Tidak pernah</string>
     <string name="pref_flash_page_summ">Mengurangi ghosting pada tampilan e-ink</string>
-    <string name="action_apply">Terapkan</string>
-    <string name="action_revert_to_default">Kembalikan ke default</string>
     <string name="last_auto_backup_info">Terakhir dicadangkan secara otomatis: %s</string>
     <string name="no_scanlators_found">Tidak ditemukan pemindai</string>
     <string name="scanlator">Pemindai</string>
@@ -755,7 +735,6 @@
     <string name="extensionStoresScreen.deleteStore.title">Hapus ekstensi</string>
     <string name="extensionStoresScreen.deleteStore.body">Apakah Anda ingin menghapus ekstensi \"%1$s\" (%2$s)?</string>
     <string name="extensionStoresScreen.addStoreInput.inputLabel">Menyimpan indeks URL</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Letakkan navigator vertikal di sisi kiri</string>
     <string name="download_bookmarked">Ditandai</string>
     <string name="supportUsScreen.perks">Patrons mendapatkan akses ke saluran eksklusif, dengan lebih banyak keuntungan yang akan datang.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (disarankan)</string>
@@ -797,7 +776,6 @@
     <string name="downloading_with_progress">Mengunduh… (%d%%)</string>
     <string name="pref_load_ahead_only_over_wifi">Muat data lebih awal hanya melalui Wi-Fi</string>
     <string name="pref_load_ahead_only_over_wifi_summary">Menghemat data seluler dengan hanya memuat halaman yang berdekatan dengan halaman yang sedang Anda baca</string>
-    <string name="pref_vertical_navigator">Gunakan navigator bab vertikal di</string>
     <string name="pref_vertical_navigator_height">Tinggi navigator vertikal</string>
     <string name="pref_high_quality_renderer">Gunakan perender berkualitas tinggi</string>
     <string name="pref_transition_animation">Animasi transisi</string>

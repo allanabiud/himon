@@ -1,6 +1,7 @@
 package app.himon.ui.reader.viewer
 
 import app.himon.ui.reader.setting.ReaderPreferences
+import app.himon.ui.reader.setting.ReadingMode
 import app.himon.ui.reader.viewer.ReaderPageImageView.ZoomStartPosition
 import app.himon.ui.reader.viewer.navigation.DisabledNavigation
 import app.himon.ui.reader.viewer.navigation.EdgeNavigation
@@ -19,12 +20,15 @@ data class NavigationSettings(
     val inverted: ReaderPreferences.TappingInvertMode,
 ) {
 
-    fun navigator(
-        isReversed: Boolean,
-        default: (ReaderPreferences.TappingInvertMode, Boolean) -> ViewerNavigation,
-    ): ViewerNavigation {
+    fun navigator(readingMode: ReadingMode): ViewerNavigation {
+        val isReversed = readingMode == ReadingMode.RIGHT_TO_LEFT
         return when (mode) {
-            ReaderPreferences.NavigationMode.DEFAULT -> default(inverted, isReversed)
+            ReaderPreferences.NavigationMode.DEFAULT ->
+                if (readingMode.direction == ReadingMode.Direction.Vertical) {
+                    LNavigation(inverted, isReversed)
+                } else {
+                    RightAndLeftNavigation(inverted, isReversed)
+                }
             ReaderPreferences.NavigationMode.L_SHAPED -> LNavigation(inverted, isReversed)
             ReaderPreferences.NavigationMode.KINDLISH -> KindlishNavigation(inverted, isReversed)
             ReaderPreferences.NavigationMode.EDGE -> EdgeNavigation(inverted, isReversed)

@@ -36,7 +36,6 @@
     <string name="action_sort">Ordenar</string>
     <string name="action_install">Instalar</string>
     <string name="loading">Cargando…</string>
-    <string name="pref_category_general">General</string>
     <string name="pref_category_reader">Visor</string>
     <string name="pref_category_downloads">Descargas</string>
     <string name="pref_category_advanced">Avanzado</string>
@@ -55,14 +54,11 @@
     <string name="pref_fullscreen">Pantalla completa</string>
     <string name="pref_page_transitions">Transiciones de página animadas</string>
     <string name="pref_show_page_number">Mostrar el número de página</string>
-    <string name="pref_custom_brightness">Utilizar brillo personalizado</string>
     <string name="pref_keep_screen_on">Mantener la pantalla encendida</string>
-    <string name="pref_reader_navigation">Navegación</string>
     <string name="pref_read_with_volume_keys">Con las teclas de volumen</string>
     <string name="pref_reader_theme">Color de fondo</string>
     <string name="white_background">Blanco</string>
     <string name="black_background">Negro</string>
-    <string name="pref_viewer_type">Sentido de lectura normal</string>
     <string name="left_to_right_viewer">Por páginas, de izquierda a derecha</string>
     <string name="right_to_left_viewer">Por páginas, de derecha a izquierda</string>
     <string name="vertical_viewer">Por páginas, de arriba abajo</string>
@@ -145,7 +141,6 @@
     <string name="download_notifier_download_paused">Descarga pausada</string>
     <string name="confirm_set_image_as_cover">¿Usar esta imagen como portada?</string>
     <string name="action_display">Apariencia</string>
-    <string name="action_display_grid">Cuadrícula compacta</string>
     <string name="action_display_list">Lista</string>
     <string name="action_share">Compartir</string>
     <string name="action_save">Guardar</string>
@@ -183,7 +178,6 @@
     <string name="error_category_exists">¡Ya existe una categoría con este nombre!</string>
     <string name="snack_add_to_library">¿Añadir manga a la biblioteca?</string>
     <string name="picture_saved">Imagen guardada</string>
-    <string name="custom_filter">Filtro personalizado</string>
     <string name="set_as_cover">Poner como portada</string>
     <string name="cover_updated">Se ha actualizado la portada de la serie</string>
     <string name="notification_cover_update_failed">Error al actualizar la portada</string>
@@ -227,7 +221,6 @@
     <string name="transition_pages_error">Error al cargar páginas: %1$s</string>
     <string name="migration_dialog_what_to_include">Elige qué datos incluir</string>
     <string name="pref_double_tap_anim_speed">Velocidad de animación de doble toque</string>
-    <string name="pager_viewer">Por páginas</string>
     <string name="pref_read_with_long_tap">Menú de pulsación prolongada</string>
     <string name="action_open_in_web_view">Abrir en WebView</string>
     <string name="pref_skip_read_issues">Saltar capítulos leídos</string>
@@ -286,7 +279,6 @@
     <string name="updating_library">Actualizando biblioteca</string>
     <string name="channel_ext_updates">Actualizaciones de extensiones</string>
     <string name="pref_skip_filtered_issues">Saltar capítulos excluidos por filtros</string>
-    <string name="pref_category_reading">Lectura</string>
     <string name="label_sources">Fuentes</string>
     <string name="action_select_inverse">Invertir selección</string>
     <string name="vertical_plus_viewer">Tira vertical discontinua</string>
@@ -311,8 +303,6 @@
     <string name="check_for_updates">Buscar actualizaciones</string>
     <string name="local_source_help_guide">Guía de fuente local</string>
     <string name="downloaded_only_summary">Filtra todos los elementos de tu biblioteca para ver solo los que estén disponibles sin conexión</string>
-    <string name="viewer">Modo de lectura</string>
-    <string name="pref_category_for_this_series">Para esta serie</string>
     <string name="gray_background">Gris</string>
     <string name="battery_optimization_setting_activity_not_found">No se pudieron abrir los ajustes del dispositivo</string>
     <string name="pref_refresh_library_covers">Actualizar las portadas de la biblioteca</string>
@@ -321,7 +311,6 @@
     <string name="invalid_backup_file">El archivo de copia de seguridad no parece estar bien:</string>
     <string name="pref_library_update_refresh_metadata_summary">Comprueba si hay una nueva portada, información y descripción al actualizar la biblioteca</string>
     <string name="pref_library_update_refresh_metadata">Actualizar automáticamente los metadatos</string>
-    <string name="action_display_comfortable_grid">Cuadrícula amplia</string>
     <string name="action_migrate">Migrar</string>
     <string name="tabs_header">Pestañas</string>
     <string name="action_display_show_tabs">Mostrar pestañas de categorías</string>
@@ -343,7 +332,6 @@
     <string name="whats_new">Novedades</string>
     <string name="download_insufficient_space">No se pudo descargar ningún capítulo, queda muy poco espacio</string>
     <string name="action_global_search_query">Buscar por «%1$s» en todas las fuentes</string>
-    <string name="pref_category_reading_mode">Modo de lectura</string>
     <string name="pref_category_theme">Esquema de colores</string>
     <string name="action_sort_date_added">Por antigüedad en la biblioteca</string>
     <string name="channel_complete">Terminadas</string>
@@ -395,7 +383,6 @@
     <string name="nav_zone_prev">Anterior</string>
     <string name="pref_dual_page_invert_summary">Si la partición de la página ancha no coincide con la dirección de lectura</string>
     <string name="pref_dual_page_invert">Dividir la página partida en la dirección contraria</string>
-    <string name="pref_dual_page_split">Partir en dos las páginas anchas</string>
     <string name="pref_show_navigation_mode_summary">Muestra una vista previa de las zonas al abrir el visor</string>
     <string name="pref_show_navigation_mode">Ver superposición con zonas de toque</string>
     <string name="exclude">Excluir: %s</string>
@@ -408,7 +395,6 @@
     <string name="rotation_type">Tipo de rotación</string>
     <string name="pref_create_folder_per_series_summary">Crea carpetas según el título de la obra</string>
     <string name="pref_create_folder_per_series">Guardar las páginas en carpetas independientes</string>
-    <string name="pref_reader_actions">Acciones</string>
     <string name="pref_grayscale">Escala de grises</string>
     <string name="restore_miui_warning">Es posible que las funciones de copia de respaldo y restauración no funcionen correctamente si la opción «Optimización de MIUI» está desactivada.</string>
     <string name="theme_midnightdusk">Crepúsculo de medianoche</string>
@@ -439,7 +425,6 @@
     <string name="tracking_guide">Guía de seguimiento</string>
     <string name="automatic_background">Automático</string>
     <string name="off">No</string>
-    <string name="on">Sí</string>
     <string name="categorized_display_settings">Establecer el tipo de orden para cada categoría</string>
     <string name="label_background_activity">Actividad en segundo plano</string>
     <string name="getting_started_guide">Guía de introducción</string>
@@ -484,8 +469,6 @@
     <string name="publishing_finished">Publicación finalizada</string>
     <string name="cancelled">Cancelada</string>
     <string name="action_show_series">Ver la obra</string>
-    <string name="pref_navigate_pan">Desplazarse por el resto de la página antes de cambiar</string>
-    <string name="action_display_cover_only_grid">Cuadrícula sólo de portadas</string>
     <string name="pref_landscape_zoom">Acercar la vista en horizontal</string>
     <string name="pref_update_only_started">Saltarse títulos sin empezar</string>
     <string name="skipped_reason_completed">Omitido, ya que su publicación ha terminado</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Copiar al portapapeles</string>
     <string name="action_update_category">Actualizar categoría</string>
     <string name="overlay_header">Superposición</string>
-    <string name="pref_page_rotate">Girar las páginas anchas para adaptarlas a la pantalla</string>
     <string name="pref_page_rotate_invert">Girar las páginas anchas en la dirección opuesta</string>
     <string name="pref_debug_info">Información de depuración</string>
     <string name="pref_issue_swipe_start">Al deslizar a la izquierda en un capítulo</string>
@@ -613,8 +595,6 @@
     <string name="pref_flash_page">Parpadear a blanco al cambiar de página</string>
     <string name="label_data_storage">Datos y almacenamiento</string>
     <string name="pref_storage_usage">Almacenamiento utilizado</string>
-    <string name="action_apply">Aplicar</string>
-    <string name="action_revert_to_default">Restablecer vista</string>
     <string name="action_create">Crear</string>
     <string name="no_scanlators_found">No se ha encontrado ningún equipo de traducción</string>
     <string name="scanlator">Equipo de traducción</string>
@@ -768,5 +748,4 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">¿Seguro que quieres añadir este listado de extensiones?</string>
     <string name="extensionStoresScreen.deleteStore.title">Quitar listado de extensiones</string>
     <string name="extensionStoresScreen.deleteStore.body">¿Seguro que quieres quitar el listado de extensiones «%1$s» (%2$s)?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Ubicar la interfaz de navegación en el margen izquierdo</string>
 </resources>

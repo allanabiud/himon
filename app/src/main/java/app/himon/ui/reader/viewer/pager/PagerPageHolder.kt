@@ -109,6 +109,7 @@ class PagerPageHolder(
         isFocusedOnPanel = focus != null
         isPinched = false
         super.focusOn(focus, animate)
+        viewer.onShownAreaChanged(this)
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
@@ -245,6 +246,7 @@ class PagerPageHolder(
 
     override fun onImageLoaded() {
         super.onImageLoaded()
+        viewer.onShownAreaChanged(this)
         if (!isFindingPanels) progressIndicator?.hide()
     }
 
@@ -261,7 +263,9 @@ class PagerPageHolder(
      */
     override fun onScaleChanged(newScale: Float) {
         super.onScaleChanged(newScale)
-        viewer.activity.hideMenu()
+        viewer.onShownAreaChanged(this)
+        // Guided reading zooms by itself after a page is picked from the menu
+        if (!isMovingToPanel) viewer.activity.hideMenu()
     }
 
     private fun showErrorLayout(error: Throwable?) {

@@ -1,7 +1,8 @@
 package app.himon.presentation.more.onboarding
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import app.himon.i18n.MR
@@ -18,7 +19,8 @@ internal class GuidesStep(
     private val onRestoreBackup: () -> Unit,
 ) : OnboardingStep {
 
-    override val icon: ImageVector = MaterialSymbols.Rounded.LocalLibrary
+    @Composable
+    override fun icon(): Painter = rememberVectorPainter(MaterialSymbols.Rounded.LocalLibrary)
 
     override val isComplete: Boolean = true
 

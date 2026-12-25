@@ -1,11 +1,12 @@
 package app.himon.presentation.more.onboarding
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 
 internal interface OnboardingStep {
 
-    val icon: ImageVector
+    @Composable
+    fun icon(): Painter
 
     val isComplete: Boolean
 

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,14 +31,16 @@ import app.himon.presentation.browse.components.BaseSourceItem
 import app.himon.presentation.browse.components.SourceIcon
 import app.himon.presentation.core.components.Badge
 import app.himon.presentation.core.components.BadgeGroup
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.ScrollbarLazyColumn
 import app.himon.presentation.core.components.Scroller.STICKY_HEADER_KEY_PREFIX
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.components.material.topSmallPaddingValues
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.screens.LoadingScreen
-import app.himon.presentation.core.theme.header
 import app.himon.presentation.core.util.plus
 import app.himon.presentation.core.util.secondaryItemAlpha
 import app.himon.ui.browse.migration.sources.MigrateSourceViewModel
@@ -93,13 +96,12 @@ private fun MigrateSourceList(
             Row(
                 modifier = Modifier
                     .background(MaterialTheme.colorScheme.background)
-                    .padding(start = MaterialTheme.padding.medium),
+                    .padding(horizontal = GroupedRows.SidePadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
+                GroupTitle(
                     text = stringResource(MR.strings.migration_selection_prompt),
                     modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.header,
                 )
 
                 IconButton(onClick = onToggleSortingMode) {
@@ -129,12 +131,14 @@ private fun MigrateSourceList(
             }
         }
 
-        items(
+        itemsIndexed(
             items = list,
-            key = { (source, _) -> "migrate-${source.id}" },
-        ) { (source, count) ->
+            key = { _, (source, _) -> "migrate-${source.id}" },
+        ) { index, (source, count) ->
             MigrateSourceItem(
-                modifier = Modifier.animateItem(),
+                modifier = Modifier
+                    .animateItem()
+                    .groupedRow(index, list.size),
                 source = source,
                 count = count,
                 onClickItem = { onClickItem(source) },
@@ -158,9 +162,9 @@ private fun MigrateSourceItem(
         showLanguageInContent = source.lang != "",
         onClickItem = onClickItem,
         onLongClickItem = onLongClickItem,
-        icon = { SourceIcon(source = source, modifier = Modifier.size(48.dp)) },
+        icon = { SourceIcon(source = source, modifier = Modifier.size(40.dp)) },
         action = {
-            BadgeGroup {
+            BadgeGroup(modifier = Modifier.padding(end = 8.dp)) {
                 Badge(text = "$count")
             }
         },
@@ -174,7 +178,7 @@ private fun MigrateSourceItem(
                     text = source.name.ifBlank { source.id.toString() },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),

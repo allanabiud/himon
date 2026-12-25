@@ -24,7 +24,6 @@
     <string name="action_download">ダウンロード</string>
     <string name="action_bookmark">章にブックマークを追加</string>
     <string name="action_remove_bookmark">章のブックマークを削除</string>
-    <string name="action_display_grid">コンパクト グリッド</string>
     <string name="action_display_list">リスト</string>
     <string name="action_sort">ソート</string>
     <string name="label_extensions">拡張機能</string>
@@ -54,7 +53,6 @@
     <string name="action_restore">復元</string>
     <string name="loading">読み込み中…</string>
     <string name="app_not_available">アプリが利用できません</string>
-    <string name="pref_category_general">一般</string>
     <string name="pref_category_downloads">ダウンロード</string>
     <string name="pref_category_advanced">その他</string>
     <string name="pref_category_about">アプリについて</string>
@@ -86,20 +84,16 @@
     <string name="pref_page_transitions">ページ遷移エフェクトを表示</string>
     <string name="pref_double_tap_anim_speed">ダブルタップアニメーション速度</string>
     <string name="pref_crop_borders">クロップボーダー</string>
-    <string name="pref_custom_brightness">カスタムの明るさ</string>
     <string name="pref_custom_color_filter">カスタムカラーフィルター</string>
-    <string name="pref_reader_navigation">ナビゲーション</string>
     <string name="pref_read_with_volume_keys">音量キー</string>
     <string name="pref_read_with_volume_keys_inverted">音量キーを反転</string>
     <string name="pref_reader_theme">背景色</string>
     <string name="white_background">白</string>
     <string name="black_background">ブラック</string>
-    <string name="pref_viewer_type">既定のビューアモード</string>
     <string name="left_to_right_viewer">ページ分割 (左から右)</string>
     <string name="right_to_left_viewer">ページ分割 (右から左)</string>
     <string name="vertical_viewer">ページ分割 (上から下)</string>
     <string name="webtoon_viewer">縦長のストリップ</string>
-    <string name="pager_viewer">ページに分ける</string>
     <string name="pref_image_scale_type">スケールの種類</string>
     <string name="scale_type_fit_screen">画面サイズに合わせる</string>
     <string name="scale_type_stretch">ストレッチ</string>
@@ -189,7 +183,6 @@
     <string name="dialog_with_checkbox_reset">この項目の章をすべてリセット</string>
     <string name="snack_add_to_library">ライブラリに追加しますか？</string>
     <string name="picture_saved">画像を保存しました</string>
-    <string name="custom_filter">カスタムフィルター</string>
     <string name="set_as_cover">表紙として設定</string>
     <string name="cover_updated">表紙を更新しました</string>
     <string name="issue_progress">ページ: %1$d</string>
@@ -281,7 +274,6 @@
     <string name="backup_restore_missing_sources">ソースがありません:</string>
     <string name="invalid_backup_file">無効なバックアップファイル：</string>
     <string name="pref_webtoon_side_padding">余白</string>
-    <string name="pref_category_reading">読書中</string>
     <string name="pref_always_show_issue_transition">常に章の切り替えを表示</string>
     <string name="vertical_plus_viewer">ギャップ付き縦長のストリップ</string>
     <string name="gray_background">グレー</string>
@@ -303,7 +295,6 @@
     <string name="action_unpin">ピン留めを外す</string>
     <string name="action_pin">ピン留め</string>
     <string name="action_display_show_tabs">カテゴリータブを表示</string>
-    <string name="action_display_comfortable_grid">快適グリッド</string>
     <string name="action_migrate">移行</string>
     <string name="action_disable_all">すべて無効にする</string>
     <string name="action_enable_all">すべて有効にする</string>
@@ -313,7 +304,6 @@
     <string name="information_webview_outdated">互換性向上のため、WebView アプリをアップデートしてください</string>
     <string name="information_webview_required">アプリの動作には WebView が必要です</string>
     <string name="updating_library">ライブラリを更新中</string>
-    <string name="viewer">ビューアモード</string>
     <string name="series_info_collapse">詳細を非表示</string>
     <string name="channel_ext_updates">拡張機能の更新</string>
     <string name="information_cloudflare_bypass_failure">Cloudflare のバイパスに失敗しました</string>
@@ -321,7 +311,6 @@
     <string name="notification_issues_multiple">第 %1$s 章</string>
     <string name="recent_series_time">第 %1$s 章 - 第 %2$s 章</string>
     <string name="page_list_empty_error">ページが見つかりません</string>
-    <string name="pref_category_for_this_series">このシリーズでは</string>
     <string name="add_to_library">ライブラリに追加</string>
     <string name="sort_by_upload_date">アップロード日付順</string>
     <string name="series_info_expand">詳細を表示</string>
@@ -341,7 +330,6 @@
     <string name="label_network">ネットワーク</string>
     <string name="pref_read_with_tapping_inverted">タップでのページめくりを反転</string>
     <string name="whats_new">更新情報</string>
-    <string name="pref_category_reading_mode">読み方</string>
     <string name="channel_complete">完了</string>
     <string name="channel_progress">進捗</string>
     <string name="download_insufficient_space">空き領域不足のため、章をダウンロードできませんでした</string>
@@ -384,7 +372,6 @@
     <string name="action_asc">昇順</string>
     <string name="pref_dual_page_invert_summary">分割された幅広いページの配置が読む方向と一致しない場合は有効にしてください</string>
     <string name="pref_dual_page_invert">分割ページの配置を反転</string>
-    <string name="pref_dual_page_split">幅広いページの分割</string>
     <string name="backup_restore_content_full">後で手動で必要な拡張機能をインストールし、使用したい追跡サービスにログインしてください。</string>
     <string name="nav_zone_right">右</string>
     <string name="nav_zone_left">左</string>
@@ -420,10 +407,8 @@
     <string name="automatic_background">自動</string>
     <string name="pref_create_folder_per_series_summary">項目のタイトルに基づいてフォルダーを作成</string>
     <string name="pref_create_folder_per_series">ページを別々のフォルダーに保存</string>
-    <string name="pref_reader_actions">操作</string>
     <string name="pref_grayscale">グレースケール</string>
     <string name="off">オフ</string>
-    <string name="on">オン</string>
     <string name="categorized_display_settings">カテゴリーごとの並べ替え設定</string>
     <string name="restrictions">制限: %s</string>
     <string name="cancel_all_for_series">このシリーズのすべてをキャンセル</string>
@@ -484,13 +469,11 @@
     <string name="cancelled">キャンセル済み</string>
     <string name="on_hiatus">休載中</string>
     <string name="action_show_series">項目を表示</string>
-    <string name="action_display_cover_only_grid">表紙グリッド</string>
     <string name="pref_update_only_started">読み始めていない作品をスキップ</string>
     <string name="skipped_reason_not_caught_up">未読の章がある為スキップしました</string>
     <string name="pref_landscape_zoom">横長の画像に自動でズームイン</string>
     <string name="skipped_reason_completed">完結済みの為スキップしました</string>
     <string name="skipped_reason_not_started">読了した章がない為スキップしました</string>
-    <string name="pref_navigate_pan">幅広い画像を左右に移動</string>
     <string name="rotation_reverse_portrait">縦向き（反転）</string>
     <string name="action_move_to_top_all_for_series">シリーズをトップに移動</string>
     <string name="disabled_nav">無効</string>
@@ -582,7 +565,6 @@
     <string name="pref_hide_in_library_items">ライブラリにある項目を非表示</string>
     <string name="action_update_category">カテゴリーを更新</string>
     <string name="overlay_header">オーバーレイ</string>
-    <string name="pref_page_rotate">画面に合わせるように幅広いページを回転</string>
     <string name="pref_page_rotate_invert">回転した幅広いページの向きを反転</string>
     <string name="pref_debug_info">デバッグ情報</string>
     <string name="pref_issue_swipe_start">左にスワイプする章</string>
@@ -614,8 +596,6 @@
     <string name="pref_storage_usage">使用中のストレージ領域</string>
     <string name="label_data_storage">データとストレージ</string>
     <string name="action_create">作成</string>
-    <string name="action_apply">適用</string>
-    <string name="action_revert_to_default">デフォルトに戻す</string>
     <string name="no_scanlators_found">スキャンレーターが見つかりませんでした</string>
     <string name="scanlator">スキャンレーター</string>
     <string name="exclude_scanlators">スキャンレーターを除外</string>
@@ -758,9 +738,7 @@
     <string name="supportUsScreen.contactForDetailsMessage">代替案や関連するご質問については、Discord サーバーにご参加ください。</string>
     <string name="supportUsScreen.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">閉じる</string>
-    <string name="pref_vertical_navigator">垂直な章ナビゲーターを使用</string>
     <string name="pref_vertical_navigator_height">垂直ナビゲーターの高さ</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">垂直ナビゲーターを左側に配置</string>
     <string name="migrationConfigScreen.hideUnmatchedTitle">一致しない項目を非表示</string>
     <string name="migrationConfigScreen.enhancedOptionsWarning">これらの選択肢は時間がかかり危険であり、情報源からの制限につながる可能性があります</string>
     <string name="migrationConfigScreen.hideWithoutUpdatesTitle">新しい章がない項目を非表示</string>

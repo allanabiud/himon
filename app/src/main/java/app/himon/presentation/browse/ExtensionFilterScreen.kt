@@ -3,16 +3,19 @@ package app.himon.presentation.browse
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import app.himon.i18n.MR
 import app.himon.presentation.components.AppBar
+import app.himon.presentation.core.components.SwitchItem
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
-import app.himon.presentation.more.settings.widget.SwitchPreferenceWidget
+import app.himon.presentation.core.util.plus
 import app.himon.ui.browse.extension.ExtensionFilterState
 import app.himon.util.system.LocaleHelper
 
@@ -54,14 +57,16 @@ private fun ExtensionFilterContent(
 ) {
     val context = LocalContext.current
     LazyColumn(
-        contentPadding = contentPadding,
+        contentPadding = contentPadding + PaddingValues(vertical = 12.dp),
     ) {
-        items(state.languages) { language ->
-            SwitchPreferenceWidget(
-                modifier = Modifier.animateItem(),
-                title = LocaleHelper.getSourceDisplayName(language, context),
+        itemsIndexed(state.languages) { index, language ->
+            SwitchItem(
+                modifier = Modifier
+                    .animateItem()
+                    .groupedRow(index, state.languages.size),
+                label = LocaleHelper.getSourceDisplayName(language, context),
                 checked = language in state.enabledLanguages,
-                onCheckedChanged = { onClickLang(language) },
+                onClick = { onClickLang(language) },
             )
         }
     }

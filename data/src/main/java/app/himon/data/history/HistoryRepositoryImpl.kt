@@ -36,6 +36,12 @@ class HistoryRepositoryImpl(
             .awaitAsOneOrNull()
     }
 
+    override fun getUnfinished(limit: Long): Flow<List<History>> {
+        return database.historyQueries
+            .getUnfinished(limit, HistoryMapper::mapHistory)
+            .subscribeToList()
+    }
+
     override suspend fun getTotalReadDuration(): Long {
         return database.historyQueries
             .getReadDuration()

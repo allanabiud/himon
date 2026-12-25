@@ -3,6 +3,7 @@ package app.himon.presentation.history
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -25,7 +26,9 @@ import app.himon.presentation.components.AppBarTitle
 import app.himon.presentation.components.SearchToolbar
 import app.himon.presentation.components.relativeDateText
 import app.himon.presentation.core.components.FastScrollLazyColumn
-import app.himon.presentation.core.components.ListGroupHeader
+import app.himon.presentation.core.components.GroupTitle
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
@@ -120,27 +123,34 @@ private fun HistoryScreenContent(
     FastScrollLazyColumn(
         contentPadding = contentPadding,
     ) {
-        items(
+        itemsIndexed(
             items = history,
-            key = { "history-${it.hashCode()}" },
-            contentType = {
-                when (it) {
+            key = { _, item -> "history-${item.hashCode()}" },
+            contentType = { _, item ->
+                when (item) {
                     is HistoryUiModel.Header -> "header"
                     is HistoryUiModel.Item -> "item"
                 }
             },
-        ) { item ->
+        ) { index, item ->
             when (item) {
                 is HistoryUiModel.Header -> {
-                    ListGroupHeader(
-                        modifier = Modifier.animateItem(),
+                    GroupTitle(
                         text = relativeDateText(item.date),
+                        modifier = Modifier
+                            .animateItem()
+                            .padding(horizontal = GroupedRows.SidePadding),
                     )
                 }
                 is HistoryUiModel.Item -> {
                     val value = item.item
                     HistoryItem(
-                        modifier = Modifier.animateItem(),
+                        modifier = Modifier
+                            .animateItem()
+                            .groupedRow(
+                                isFirst = history.getOrNull(index - 1) !is HistoryUiModel.Item,
+                                isLast = history.getOrNull(index + 1) !is HistoryUiModel.Item,
+                            ),
                         history = value,
                         timeFormatter = timeFormatter,
                         onClickCover = { onClickCover(value) },

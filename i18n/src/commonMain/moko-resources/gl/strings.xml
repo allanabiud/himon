@@ -15,8 +15,6 @@
     <string name="pref_remove_after_marked_as_read">Despois de marcar manualmente como lido</string>
     <string name="pref_category_delete_issues">Eliminar capítulos</string>
     <string name="pref_webtoon_side_padding">Recheo lateral</string>
-    <string name="pref_category_reading">Lendo</string>
-    <string name="pref_category_reading_mode">Modo de lectura</string>
     <string name="pref_always_show_issue_transition">Mostrar sempre transición de capítulo</string>
     <string name="color_filter_a_value">A</string>
     <string name="color_filter_b_value">B</string>
@@ -41,13 +39,11 @@
     <string name="scale_type_stretch">Estirar</string>
     <string name="scale_type_fit_screen">Axustar á pantalla</string>
     <string name="pref_image_scale_type">Tipo de escala</string>
-    <string name="pager_viewer">Paxinado</string>
     <string name="vertical_plus_viewer">Tira vertical con espacios</string>
     <string name="webtoon_viewer">Tira vertical</string>
     <string name="vertical_viewer">Por páxinas (vertical)</string>
     <string name="right_to_left_viewer">Páxinas (De dereita a esquerda)</string>
     <string name="left_to_right_viewer">Por páxinas (de esquerda a dereita)</string>
-    <string name="pref_viewer_type">Modo de lectura por defecto</string>
     <string name="black_background">Negro</string>
     <string name="gray_background">Gris</string>
     <string name="white_background">Branco</string>
@@ -55,7 +51,6 @@
     <string name="pref_read_with_long_tap">Amosar cun toque longo</string>
     <string name="pref_read_with_volume_keys_inverted">Invertir teclas de volume</string>
     <string name="pref_read_with_volume_keys">Teclas de volume</string>
-    <string name="pref_reader_navigation">Navegación</string>
     <string name="pref_skip_filtered_issues">Saltar capítulos filtrados</string>
     <string name="pref_skip_read_issues">Saltar capítulos marcados como lidos</string>
     <string name="pref_keep_screen_on">Manter a pantalla acesa</string>
@@ -66,7 +61,6 @@
     <string name="filter_mode_overlay">Superposición</string>
     <string name="pref_color_filter_mode">Modo de mestura do filtro de cor</string>
     <string name="pref_custom_color_filter">Filtro de cor personalizado</string>
-    <string name="pref_custom_brightness">Brillo presonalizado</string>
     <string name="pref_crop_borders">Recortar bordes</string>
     <string name="pref_show_reading_mode_summary">Amosar brevemente o modo actual cando se abre o lector</string>
     <string name="pref_show_reading_mode">Amosar modo de lectura</string>
@@ -129,7 +123,6 @@
     <string name="pref_category_downloads">Descargas</string>
     <string name="pref_category_reader">Lector</string>
     <string name="pref_category_library">Biblioteca</string>
-    <string name="pref_category_general">Xeral</string>
     <string name="app_not_available">Aplicación non dispoñible</string>
     <string name="loading">Cargando…</string>
     <string name="action_webview_refresh">Recargar</string>
@@ -152,9 +145,7 @@
     <string name="action_disable">Deshabilitar</string>
     <string name="action_display_show_tabs">Amosar laretas de categorías</string>
     <string name="action_display_download_badge">Capítulos descargados</string>
-    <string name="action_display_comfortable_grid">Cuadrícula ampla</string>
     <string name="action_display_list">Lista</string>
-    <string name="action_display_grid">Cuadrícula compacta</string>
     <string name="action_display">Amosar</string>
     <string name="action_display_mode">Modo de visualización</string>
     <string name="action_migrate">Migrar</string>
@@ -317,7 +308,6 @@
     <string name="ext_installer_shizuku_unavailable_dialog">Instala e inicia Shizuku para utilizalo como instalador de extensións.</string>
     <string name="automatic_background">Automático</string>
     <string name="l_nav">En forma de L</string>
-    <string name="pref_navigate_pan">Desprazarse polas imaxes anchas</string>
     <string name="restoring_backup_canceled">Cancelouse a restauración</string>
     <string name="label_network">Rede</string>
     <string name="backup_in_progress">Xa se está facendo unha copia de seguridade</string>
@@ -392,7 +382,6 @@
     <string name="no_results_found">Non se atoparon resultados</string>
     <string name="action_search_hint">Procurar…</string>
     <string name="action_display_language_badge">Idioma</string>
-    <string name="action_display_cover_only_grid">Cuadrícula con só portadas</string>
     <string name="date">Data</string>
     <string name="popular">Popular</string>
     <string name="action_open_random_series">Abrir un elemento ao azar</string>
@@ -401,7 +390,6 @@
     <string name="pref_lowest">A máis baixa</string>
     <string name="ext_info_language">Idioma</string>
     <string name="ext_installer_pref">Instalador</string>
-    <string name="on">Activado</string>
     <string name="off">Desactivado</string>
     <string name="pref_viewer_nav">Zonas de toque</string>
     <string name="rotation_reverse_portrait">Vertical inverso</string>
@@ -425,10 +413,8 @@
     <string name="action_show_errors">Preme para ver os detalles do erro</string>
     <string name="restrictions">Restricións: %s</string>
     <string name="categorized_display_settings">Opcións de ordenación e visualización por categoría</string>
-    <string name="pref_dual_page_split">Separar as páxinas anchas</string>
     <string name="pref_dual_page_invert">Inverter a posición das páxinas separadas</string>
     <string name="tapping_inverted_none">Non</string>
-    <string name="pref_reader_actions">Accións</string>
     <string name="pref_highest">A máis alta</string>
     <string name="pref_remove_exclude_categories">Categorías excluídas</string>
     <string name="pref_high">Alta</string>
@@ -476,8 +462,6 @@
     <string name="series_info_expand">Máis</string>
     <string name="display_mode_issue">Capítulo %1$s</string>
     <string name="issue_error">Erro</string>
-    <string name="custom_filter">Filtro personalizado</string>
-    <string name="pref_category_for_this_series">Para esta serie</string>
     <string name="label_completed_titles">Elementos rematados</string>
     <string name="not_applicable">Non dispoñible</string>
     <string name="notification_size_warning">As actualizacións grandes perxudican ás fontes e poden supoñer actualizacións máis lentas e un maior uso da batería. Preme para saber máis.</string>
@@ -563,7 +547,6 @@
     <string name="confirm_set_image_as_cover">Queres usar esta imaxe como portada?</string>
     <string name="error_category_exists">Xa hai unha categoría con este nome!</string>
     <string name="dialog_with_checkbox_reset">Reiniciar tódolos capítulos deste elemento</string>
-    <string name="viewer">Modo de lectura</string>
     <string name="updating_library">Actualizando a biblioteca</string>
     <string name="updates_last_update_info">Última actualización da biblioteca: %s</string>
     <string name="recent_series_time">Cap. %1$s - %2$s</string>
@@ -581,7 +564,6 @@
     <string name="action_update_category">Actualizar categoría</string>
     <string name="pref_hide_in_library_items">Ocultar elementos que xa estén na biblioteca</string>
     <string name="action_copy_to_clipboard">Copiar ao portapapeis</string>
-    <string name="pref_page_rotate">Xirar as páxinas anchas para adaptalas á pantalla</string>
     <string name="pref_page_rotate_invert">Voltear a orientación das páxinas anchas xiradas</string>
     <string name="overlay_header">Superposición</string>
     <string name="pref_issue_swipe_start">Acción de arrastrar á esquerda</string>
@@ -605,10 +587,8 @@
     <string name="scanlator">Equipo de tradución</string>
     <string name="label_data_storage">Datos e almacenamento</string>
     <string name="unlock_app_title">Desbloquear %s</string>
-    <string name="action_apply">Aplicar</string>
     <string name="action_ok">Aceptar</string>
     <string name="action_move_to_bottom_all_for_series">Mover ao último posto</string>
-    <string name="action_revert_to_default">Restablecer os axustes por defecto</string>
     <string name="pref_onboarding_guide">Guía de benvida</string>
     <string name="onboarding_heading">Dámosche a benvida!</string>
     <string name="onboarding_action_finish">Comecemos</string>

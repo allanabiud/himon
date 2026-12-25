@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -44,12 +45,12 @@ import app.himon.presentation.browse.components.SourceIcon
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.AppBarActions
 import app.himon.presentation.core.components.LazyColumnWithAction
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.screens.LoadingScreen
-import app.himon.presentation.core.util.selectedBackground
 import app.himon.util.system.toast
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
@@ -172,12 +173,17 @@ fun ClearDatabaseScreen() {
                         actionEnabled = s.selection.isNotEmpty(),
                         onClickAction = viewModel::showConfirmation,
                     ) {
-                        items(s.items) { sourceWithCount ->
+                        itemsIndexed(s.items) { index, sourceWithCount ->
                             ClearDatabaseItem(
                                 source = sourceWithCount.source,
                                 count = sourceWithCount.count,
                                 isSelected = s.selection.contains(sourceWithCount.id),
                                 onClickSelect = { viewModel.toggleSelection(sourceWithCount.source) },
+                                modifier = Modifier.groupedRow(
+                                    index = index,
+                                    count = s.items.size,
+                                    isSelected = s.selection.contains(sourceWithCount.id),
+                                ),
                             )
                         }
                     }
@@ -193,19 +199,19 @@ private fun ClearDatabaseItem(
     count: Long,
     isSelected: Boolean,
     onClickSelect: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
-            .selectedBackground(isSelected)
+        modifier = modifier
             .clickable(onClick = onClickSelect)
-            .padding(horizontal = 8.dp)
-            .height(56.dp),
+            .padding(horizontal = 12.dp)
+            .height(64.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SourceIcon(source = source)
         Column(
             modifier = Modifier
-                .padding(start = 8.dp)
+                .padding(start = 16.dp)
                 .weight(1f),
         ) {
             Text(

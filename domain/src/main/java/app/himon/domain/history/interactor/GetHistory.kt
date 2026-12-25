@@ -15,6 +15,13 @@ class GetHistory(
         return repository.getHistoryBySeriesId(seriesId)
     }
 
+    suspend fun awaitLastOpenedIssueId(seriesId: Long): Long? {
+        return await(seriesId)
+            .filter { it.readAt != null }
+            .maxByOrNull { it.readAt!! }
+            ?.issueId
+    }
+
     fun subscribe(query: String): Flow<List<HistoryWithRelations>> {
         return repository.getHistory(query)
     }

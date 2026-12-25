@@ -1,48 +1,30 @@
 package app.himon.presentation.components
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastForEachIndexed
-import app.himon.i18n.MR
-import app.himon.icons.materialsymbols.MaterialSymbols
-import app.himon.icons.materialsymbols.rounded.MoreVert
-import app.himon.presentation.core.components.material.TabText
-import app.himon.presentation.core.i18n.stringResource
+import app.himon.presentation.core.components.IconTab
+import app.himon.presentation.core.components.IconTabs
 import kotlinx.coroutines.launch
-
-object TabbedDialogPaddings {
-    val Horizontal = 24.dp
-    val Vertical = 8.dp
-}
 
 @Composable
 fun TabbedDialog(
     onDismissRequest: () -> Unit,
-    tabTitles: List<String>,
+    tabs: List<IconTab>,
     modifier: Modifier = Modifier,
-    tabOverflowMenuContent: (@Composable ColumnScope.(() -> Unit) -> Unit)? = null,
-    pagerState: PagerState = rememberPagerState { tabTitles.size },
+    pagerState: PagerState = rememberPagerState { tabs.size },
     content: @Composable (Int) -> Unit,
 ) {
     AdaptiveSheet(
@@ -52,24 +34,12 @@ fun TabbedDialog(
         val scope = rememberCoroutineScope()
 
         Column {
-            Row {
-                PrimaryTabRow(
-                    modifier = Modifier.weight(1f),
-                    selectedTabIndex = pagerState.currentPage,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                ) {
-                    tabTitles.fastForEachIndexed { index, tab ->
-                        Tab(
-                            selected = pagerState.currentPage == index,
-                            onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                            text = { TabText(text = tab) },
-                            unselectedContentColor = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-
-                tabOverflowMenuContent?.let { MoreMenu(it) }
-            }
+            IconTabs(
+                tabs = tabs,
+                selectedIndex = pagerState.currentPage,
+                onSelect = { scope.launch { pagerState.animateScrollToPage(it) } },
+                modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 4.dp),
+            )
 
             HorizontalPager(
                 modifier = Modifier.animateContentSize(),
@@ -81,23 +51,16 @@ fun TabbedDialog(
     }
 }
 
+/**
+ * A page of a [TabbedDialog] made of settings groups.
+ */
 @Composable
-private fun MoreMenu(
-    content: @Composable ColumnScope.(() -> Unit) -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    Box(modifier = Modifier.wrapContentSize(Alignment.TopStart)) {
-        IconButton(onClick = { expanded = true }) {
-            Icon(
-                imageVector = MaterialSymbols.Rounded.MoreVert,
-                contentDescription = stringResource(MR.strings.label_more),
-            )
-        }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-        ) {
-            content { expanded = false }
-        }
-    }
+fun TabbedDialogPage(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(bottom = 16.dp),
+        content = content,
+    )
 }

@@ -151,7 +151,6 @@
     <string name="action_start_downloading_now">Жүктеуді қазір бастау</string>
     <string name="loading">Жүктелуде…</string>
     <string name="app_not_available">Қолданба қолжетімсіз</string>
-    <string name="pref_category_general">Жалпы</string>
     <string name="pref_date_format">Күн пішімі</string>
     <string name="pref_manage_notifications">Хабарландыруларды басқару</string>
     <string name="pref_category_security">Қауіпсіздік пен құпиялық</string>
@@ -179,18 +178,14 @@
     <string name="ext_installer_shizuku_stopped">Shizuku қосылмаған</string>
     <string name="pref_dual_page_invert_summary">Қос бетті бөлу оқу бағытына сәйкес келмесе</string>
     <string name="pref_show_reading_mode">Оқу режимін көрсету</string>
-    <string name="on">Қосулы</string>
     <string name="ext_downloading">Жүктелуде</string>
     <string name="off">Өшірулі</string>
-    <string name="pref_custom_brightness">Өзгермелі жарықтық</string>
     <string name="pref_grayscale">Сұр реңктері</string>
     <string name="pref_inverted_colors">Төңкерілген</string>
     <string name="pref_custom_color_filter">Өзгермелі түс фильтрі</string>
     <string name="network_not_metered">Тек шексіз желіде</string>
     <string name="ext_info_version">Нұсқа</string>
     <string name="ext_info_language">Тіл</string>
-    <string name="action_display_comfortable_grid">Ыңғайлы кесте</string>
-    <string name="action_display_cover_only_grid">Атаусыз кесте</string>
     <string name="pref_library_update_refresh_metadata">Метадеректерді автоматты түрде жаңарту</string>
     <string name="pref_library_update_categories_details">Шығарылған санаттардағы жазбалар енгізілген санаттарда болса да жаңартылмайды.</string>
     <string name="all">Барлығы</string>
@@ -204,13 +199,11 @@
     <string name="ext_installer_shizuku_unavailable_dialog">Shizuku-ны кеңейту орнатушысы ретінде пайдалану үшін Shizuku-ны орнатып іске қосыңыз.</string>
     <string name="pref_show_navigation_mode">Түрту аймақтарының қабаттасуын көрсету</string>
     <string name="pref_show_navigation_mode_summary">Оқыма ашылғаннан кейін қысқаша көрсету</string>
-    <string name="pref_dual_page_split">Қең беттерді бөлу</string>
     <string name="pref_show_page_number">Бет нөмірін көрсету</string>
     <string name="pref_color_filter_mode">Жарықты сүзу режимі</string>
     <string name="pref_update_only_completely_read">Тарауы оқылмаған топтаманы өткізе беру</string>
     <string name="pref_update_only_non_completed">«Аяқталған» күйімен</string>
     <string name="pref_dual_page_invert">Қос бетті бөлуді инверттеу</string>
-    <string name="action_display_grid">Ықшам кесте</string>
     <string name="pref_show_reading_mode_summary">Оқыма ашылғаннан кейін оқу түрін қысқаша көрсету</string>
     <string name="pref_crop_borders">Кесу жиектері</string>
     <string name="extension_api_error">Кеңейтулер тізімін алу сәтсіз өтті</string>
@@ -232,7 +225,6 @@
     <string name="completed">Аяқталған</string>
     <string name="pref_clear_history">Тарихты тазалау</string>
     <string name="download_notifier_title_error">Қателік</string>
-    <string name="pref_category_reading">Оқылуда</string>
     <string name="recent_series_time">Тарау %1$s - %2$s</string>
     <string name="pref_skip_read_issues">Оқылды деп белгіленген тарауларды өткізіп жіберу</string>
     <string name="delete_category_confirmation">«%s» деген санатты жойғыңыз келеді ме?</string>
@@ -245,7 +237,6 @@
     <string name="filter_mode_multiply">Көбейту</string>
     <string name="filter_mode_screen">Экран</string>
     <string name="pref_keep_screen_on">Экранды қосулы ұстау</string>
-    <string name="pref_reader_navigation">Шарлау</string>
     <string name="zoom_start_left">Сол</string>
     <string name="right_and_left_nav">Оң мен сол</string>
     <string name="zoom_start_right">Оң</string>
@@ -260,10 +251,8 @@
     <string name="pref_zoom_start">Үлкейтудің бастапқы қалпы</string>
     <string name="black_background">Қара</string>
     <string name="automatic_background">Автоматты</string>
-    <string name="pref_reader_actions">Әрекеттер</string>
     <string name="pref_read_with_long_tap">Ұзақ түртуде көрсету</string>
     <string name="gray_background">Сұр</string>
-    <string name="pref_viewer_type">Әдепкі оқу режимі</string>
     <string name="pref_highest">Ең жоғары</string>
     <string name="pref_remove_exclude_categories">Саналмайтын санаттар</string>
     <string name="pref_remove_after_marked_as_read">Қолмен оқылған деп белгіленгеннен кейін</string>
@@ -309,7 +298,6 @@
     <string name="double_tap_anim_speed_0">Анимациясыз</string>
     <string name="double_tap_anim_speed_fast">Жылдам</string>
     <string name="zoom_start_automatic">Автоматты</string>
-    <string name="pref_category_reading_mode">Оқу режимі</string>
     <string name="fifth_to_last">Соңғы оқылғаннан бесінші тарау</string>
     <string name="pref_category_auto_download">Авто-жүктеу</string>
     <string name="pref_download_new">Жаңа тарауларды жүктеу</string>
@@ -328,7 +316,6 @@
     <string name="edge_nav">Шеті</string>
     <string name="pref_read_with_volume_keys">Дыбыс пернелері</string>
     <string name="tapping_inverted_both">Екеуі де</string>
-    <string name="pref_navigate_pan">Кең суретті басқанда панорамалау</string>
     <string name="l_nav">L тәріздес</string>
     <string name="action_search_hint">Іздеу…</string>
     <string name="pref_hide_threshold">Айналдырғандағы мәзірді жасыру сезгіштігі</string>
@@ -337,7 +324,6 @@
     <string name="pref_viewer_nav">Басу аймағы</string>
     <string name="pref_read_with_volume_keys_inverted">Теріс дыбыс пернелері</string>
     <string name="tapping_inverted_none">Жоқ</string>
-    <string name="pager_viewer">Беттеп</string>
     <string name="tracking_guide">Аңду нұсқамасы</string>
     <string name="pref_incognito_mode_summary">Оқу тарихын тоқтатады</string>
     <string name="backup_created">Сақтық көшірме құрылды</string>
@@ -481,8 +467,6 @@
     <string name="error_category_exists">Бұндай санат атауы әлдеқашан бар!</string>
     <string name="picture_saved">Сурет сақталды</string>
     <string name="set_as_cover">Мұқабаға қою</string>
-    <string name="pref_category_for_this_series">Осы туынды үшін</string>
-    <string name="viewer">Оқу түрі</string>
     <string name="transition_current">Қазіргі:</string>
     <string name="share_page_info">%1$s: %2$s, бет %3$d</string>
     <string name="issue_progress">Бет: %1$d</string>
@@ -530,7 +514,6 @@
     <string name="download_notifier_text_only_wifi">Wi-Fi байланысы жоқ</string>
     <string name="download_notifier_download_paused">Жүктеулер тоқтатылды</string>
     <string name="appwidget_unavailable_locked">Биометриялық бұғаттау қосылып тұрғанда виджет қолжетімді емес</string>
-    <string name="custom_filter">Жеке сүзгі</string>
     <string name="notification_size_warning">Көп жаңалтулар саны дереккөздер жұмысын баяулата және батарея жұмысын өтімін көбейте алады. Көбірек білу үшін басыңыз.</string>
     <string name="notification_issues_single">%1$s-Тарау</string>
     <string name="download_queue_size_warning">Ескерту: Көп жүктеулер саны дереккөздер жұмысын баяулата алады және/немесе %s бұғатталына алады. Толығырақ оқу үшін басыңыз.</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Айырбастау буферіне көшіріп алу</string>
     <string name="pref_hide_in_library_items">Кітапханада бар туындыларды жасыру</string>
     <string name="overlay_header">Қабаттасу</string>
-    <string name="pref_page_rotate">Кең беттерді сыйғызу үшін бұрыңыз</string>
     <string name="pref_page_rotate_invert">Бұрылған кең беттерді аудару бағдары</string>
     <string name="pref_debug_info">Дебаг туралы ақпарат</string>
     <string name="label_data_storage">Дерек пен жад</string>

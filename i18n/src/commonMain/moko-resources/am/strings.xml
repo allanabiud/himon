@@ -52,7 +52,6 @@
     <string name="pref_category_downloads">ውርዶች</string>
     <string name="pref_category_reader">አንባቢ</string>
     <string name="pref_category_library">ቤተ መጻሕፍት</string>
-    <string name="pref_category_general">ጄኔራል</string>
     <string name="app_not_available">መተግበሪያ አይገኝም</string>
     <string name="loading">በመጫን ላይ…</string>
     <string name="action_webview_refresh">አድስ</string>
@@ -75,9 +74,7 @@
     <string name="action_disable">አሰናክል</string>
     <string name="action_display_show_tabs">የምድብ ትሮችን አሳይ</string>
     <string name="action_display_download_badge">ባጆችን ያውርዱ</string>
-    <string name="action_display_comfortable_grid">ምቹ ፍርግርግ</string>
     <string name="action_display_list">ዝርዝር</string>
-    <string name="action_display_grid">የታመቀ ፍርግርግ</string>
     <string name="action_display">ማሳያ</string>
     <string name="action_display_mode">የማሳያ ሁነታ</string>
     <string name="action_migrate">ፍልሰት</string>
@@ -149,8 +146,6 @@
     <string name="pref_remove_after_marked_as_read">በእጅ እንደተነበበ ምልክት ከተደረገ በኋላ</string>
     <string name="pref_category_delete_issues">ምዕራፎችን ሰርዝ</string>
     <string name="pref_webtoon_side_padding">የጎን ሽፋን</string>
-    <string name="pref_category_reading">ንባብ</string>
-    <string name="pref_category_reading_mode">የንባብ ሁነታ</string>
     <string name="pref_always_show_issue_transition">ሁልጊዜ የምዕራፍ ሽግግርን ያሳዩ</string>
     <string name="rotation_force_landscape">የመሬት ገጽታን ያስገድዱ</string>
     <string name="rotation_force_portrait">የግዳጅ ምስል</string>
@@ -171,13 +166,11 @@
     <string name="scale_type_stretch">ዘርጋ</string>
     <string name="scale_type_fit_screen">የአካል ብቃት ማያ ገጽ</string>
     <string name="pref_image_scale_type">ልኬት ዓይነት</string>
-    <string name="pager_viewer">ተለጠፈ</string>
     <string name="vertical_plus_viewer">ቀጣይነት ያለው አቀባዊ</string>
     <string name="webtoon_viewer">ዌብቱን</string>
     <string name="vertical_viewer">አቀባዊ</string>
     <string name="right_to_left_viewer">ከቀኝ ወደ ግራ</string>
     <string name="left_to_right_viewer">ከግራ ወደ ቀኝ</string>
-    <string name="pref_viewer_type">ነባሪ የንባብ ሁነታ</string>
     <string name="black_background">ጥቁር</string>
     <string name="gray_background">ግራጫ</string>
     <string name="white_background">ነጭ</string>
@@ -185,7 +178,6 @@
     <string name="pref_read_with_long_tap">ረጅም መታ መገናኛ</string>
     <string name="pref_read_with_volume_keys_inverted">የድምጽ ቁልፎችን ገልብጥ</string>
     <string name="pref_read_with_volume_keys">የድምፅ ቁልፎች</string>
-    <string name="pref_reader_navigation">አሰሳ</string>
     <string name="pref_skip_filtered_issues">የተጣራ ምዕራፎችን ይዝለሉ</string>
     <string name="pref_skip_read_issues">የተነበቡ ምልክት የተደረገባቸውን ምዕራፎች ይዝለሉ</string>
     <string name="pref_keep_screen_on">ማያ ገጹን ያብሩ</string>
@@ -196,7 +188,6 @@
     <string name="filter_mode_overlay">ተደራቢ</string>
     <string name="pref_color_filter_mode">የቀለም ማጣሪያ ድብልቅ ሁነታ</string>
     <string name="pref_custom_color_filter">ብጁ ቀለም ማጣሪያ</string>
-    <string name="pref_custom_brightness">ብጁ ብሩህነት</string>
     <string name="pref_crop_borders">የሰብል ድንበሮች</string>
     <string name="pref_show_reading_mode_summary">አንባቢ ሲከፈት የአሁኑን ሁነታ በአጭሩ ያሳዩ</string>
     <string name="pref_show_reading_mode">የንባብ ሁነታን አሳይ</string>

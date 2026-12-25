@@ -33,6 +33,7 @@ fun LibraryPager(
     contentPadding: PaddingValues,
     hasActiveFilters: Boolean,
     selection: Set<Long>,
+    getContinueReading: (Category) -> (@Composable (Modifier) -> Unit)?,
     searchQuery: String?,
     onGlobalSearchClicked: () -> Unit,
     getCategoryForPage: (Int) -> Category,
@@ -65,6 +66,7 @@ fun LibraryPager(
             return@HorizontalPager
         }
 
+        val continueReading = getContinueReading(category)
         val displayMode by getDisplayMode(page)
         val columns by if (displayMode != LibraryDisplayMode.List) {
             val configuration = LocalConfiguration.current
@@ -84,6 +86,7 @@ fun LibraryPager(
                     items = items,
                     contentPadding = contentPadding,
                     selection = selection,
+                    continueReading = continueReading,
                     onClick = onClickSeries,
                     onLongClick = onLongClickSeries,
                     onClickContinueReading = onClickContinueReading,
@@ -98,6 +101,7 @@ fun LibraryPager(
                     columns = columns,
                     contentPadding = contentPadding,
                     selection = selection,
+                    continueReading = continueReading,
                     onClick = onClickSeries,
                     onLongClick = onLongClickSeries,
                     onClickContinueReading = onClickContinueReading,
@@ -111,6 +115,7 @@ fun LibraryPager(
                     columns = columns,
                     contentPadding = contentPadding,
                     selection = selection,
+                    continueReading = continueReading,
                     onClick = onClickSeries,
                     onLongClick = onLongClickSeries,
                     onClickContinueReading = onClickContinueReading,

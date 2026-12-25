@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,8 +31,8 @@ fun BaseSeriesListItem(
     Row(
         modifier = modifier
             .clickable(onClick = onClickItem)
-            .height(56.dp)
-            .padding(horizontal = MaterialTheme.padding.medium),
+            .height(64.dp)
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         cover()
@@ -43,9 +44,10 @@ fun BaseSeriesListItem(
 private val defaultCover: @Composable RowScope.(Series, () -> Unit) -> Unit = { series, onClick ->
     SeriesCover.Square(
         modifier = Modifier
-            .padding(vertical = MaterialTheme.padding.small)
+            .padding(vertical = 10.dp)
             .fillMaxHeight(),
         data = series,
+        shape = RoundedCornerShape(12.dp),
         onClick = onClick,
     )
 }
@@ -58,7 +60,7 @@ private val defaultContent: @Composable RowScope.(Series) -> Unit = {
                 .padding(start = MaterialTheme.padding.medium),
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
         )
     }
 }

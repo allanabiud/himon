@@ -38,7 +38,6 @@
     <string name="action_open_in_browser">Apri nel browser</string>
     <string name="action_display_mode">Modalità di visualizzazione</string>
     <string name="action_display">Visualizzazione</string>
-    <string name="action_display_grid">Griglia compatta</string>
     <string name="action_display_list">Lista</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_sort">Ordina</string>
@@ -46,7 +45,6 @@
     <string name="action_share">Condividi</string>
     <string name="action_save">Salva</string>
     <string name="loading">Caricamento…</string>
-    <string name="pref_category_general">Generale</string>
     <string name="pref_category_reader">Lettore</string>
     <string name="pref_category_downloads">Download</string>
     <string name="pref_category_advanced">Avanzate</string>
@@ -66,15 +64,12 @@
     <string name="pref_fullscreen">Schermo Intero</string>
     <string name="pref_page_transitions">Animare le transizioni di pagina</string>
     <string name="pref_show_page_number">Mostra numero pagina</string>
-    <string name="pref_custom_brightness">Luminosità personalizzata</string>
     <string name="pref_custom_color_filter">Filtro colore personalizzato</string>
     <string name="pref_keep_screen_on">Mantieni lo schermo acceso</string>
-    <string name="pref_reader_navigation">Navigazione</string>
     <string name="pref_read_with_volume_keys">Tasti volume</string>
     <string name="pref_reader_theme">Colore sfondo</string>
     <string name="white_background">Bianco</string>
     <string name="black_background">Nero</string>
-    <string name="pref_viewer_type">Modalità di lettura predefinita</string>
     <string name="left_to_right_viewer">Per pagina (da sinistra a destra)</string>
     <string name="right_to_left_viewer">Per pagina (da destra a sinistra)</string>
     <string name="vertical_viewer">Per pagina (verticale)</string>
@@ -140,7 +135,6 @@
     <string name="dialog_with_checkbox_remove_description">Questo rimuoverà la data lettura di questo capitolo. Sei sicuro?</string>
     <string name="dialog_with_checkbox_reset">Reimposta tutti i capitoli di questa voce</string>
     <string name="picture_saved">Immagine salvata</string>
-    <string name="custom_filter">Filtro personalizzato</string>
     <string name="set_as_cover">Imposta come copertina</string>
     <string name="cover_updated">Copertina aggiornata</string>
     <string name="issue_progress">Pagina: %1$d</string>
@@ -204,7 +198,6 @@
     <string name="untrusted_extension">Estensione non attendibile</string>
     <string name="untrusted_extension_message">Le estensioni dannose possono leggere le credenziali di accesso memorizzate o eseguire codice arbitrario. \n \nFidandoti di questa estensione, accetti questi rischi.</string>
     <string name="pref_double_tap_anim_speed">Velocità animazioni doppio tocco</string>
-    <string name="pager_viewer">Per pagina</string>
     <string name="double_tap_anim_speed_0">Senza animazione</string>
     <string name="double_tap_anim_speed_normal">Normale</string>
     <string name="double_tap_anim_speed_fast">Veloce</string>
@@ -285,7 +278,6 @@
     <string name="action_menu">Menù</string>
     <string name="label_sources">Fonti</string>
     <string name="updating_library">Libreria in aggiornamento</string>
-    <string name="pref_category_reading">In Lettura</string>
     <string name="pref_skip_filtered_issues">Salta capitoli filtrati</string>
     <string name="action_pin">Fissa</string>
     <string name="in_library">Nella libreria</string>
@@ -306,8 +298,6 @@
     <string name="backup_in_progress">Il backup è già in corso</string>
     <string name="label_downloaded_only">Solo scaricati</string>
     <string name="information_webview_required">WebView è necessaria per il funzionamento dell\'app</string>
-    <string name="viewer">Modalità di lettura</string>
-    <string name="pref_category_for_this_series">Per questa serie</string>
     <string name="local_source_help_guide">Guida alle fonti locali</string>
     <string name="downloaded_only_summary">Filtra tutte le voci nella tua libreria</string>
     <string name="check_for_updates">Controlla aggiornamenti</string>
@@ -324,7 +314,6 @@
     <string name="pref_library_update_refresh_metadata_summary">Controlla nuove copertine e descrizioni durante l\'aggiornamento della libreria</string>
     <string name="pref_library_update_refresh_metadata">Ricarica metadati automaticamente</string>
     <string name="action_display_show_tabs">Mostra schede delle categorie</string>
-    <string name="action_display_comfortable_grid">Griglia confortevole</string>
     <string name="action_migrate">Migra</string>
     <string name="action_disable_all">Disabilita tutto</string>
     <string name="action_enable_all">Abilita tutto</string>
@@ -343,7 +332,6 @@
     <string name="action_start">Inizia</string>
     <string name="action_global_search_query">Ricerca «%1$s» globalmente</string>
     <string name="download_insufficient_space">Impossibile scaricare i capitoli a causa dello spazio di archiviazione insufficiente</string>
-    <string name="pref_category_reading_mode">Modalità di lettura</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Data di aggiunta</string>
     <string name="channel_progress">Progresso</string>
@@ -382,7 +370,6 @@
     <string name="action_order_by_upload_date">Per data di caricamento</string>
     <string name="action_display_show_number_of_items">Mostra numero elementi</string>
     <string name="right_and_left_nav">Destra e Sinistra</string>
-    <string name="pref_dual_page_split">Dividi le pagine larghe</string>
     <string name="pref_dual_page_invert_summary">Se il posizionamento delle pagine larghe divise non corrisponde alla direzione di lettura</string>
     <string name="pref_dual_page_invert">Inverti il posizionamento delle pagine divise</string>
     <string name="backup_restore_content_full">Potresti aver bisogno di installare estensioni mancanti ed accedere ai servizi di tracking per utilizzarle.</string>
@@ -411,7 +398,6 @@
     <string name="pref_create_folder_per_series_summary">Crea cartelle in base al titolo delle voci</string>
     <string name="cancel_all_for_series">Annulla tutti per questa serie</string>
     <string name="pref_create_folder_per_series">Salva pagine in cartelle separate</string>
-    <string name="pref_reader_actions">Azioni</string>
     <string name="pref_grayscale">Scala di grigi</string>
     <string name="error_no_match">Nessun risultato trovato</string>
     <string name="local_filter_order_by">Ordina per</string>
@@ -424,7 +410,6 @@
     <string name="unread">Non letti</string>
     <string name="categorized_display_settings">Impostazioni di ordinamento per categoria</string>
     <string name="information_empty_category_dialog">Non hai ancora nessuna categoria.</string>
-    <string name="on">Attivo</string>
     <string name="restrictions">Restrizioni: %s</string>
     <string name="series_cover">Copertina</string>
     <string name="local_invalid_format">Formato capitolo non valido</string>
@@ -484,9 +469,7 @@
     <string name="on_hiatus">In pausa</string>
     <string name="publishing_finished">Pubblicazione terminata</string>
     <string name="action_show_series">Mostra voce</string>
-    <string name="pref_navigate_pan">Scorri le immagini larghe</string>
     <string name="pref_landscape_zoom">Ingrandisci automaticamente le immagini larghe</string>
-    <string name="action_display_cover_only_grid">Griglia con solo copertine</string>
     <string name="pref_update_only_started">Che non sono state iniziate</string>
     <string name="skipped_reason_completed">Saltato perché la serie è completa</string>
     <string name="skipped_reason_not_caught_up">Saltato perché ci sono capitoli non letti</string>
@@ -582,7 +565,6 @@
     <string name="action_copy_to_clipboard">Copia negli appunti</string>
     <string name="action_update_category">Aggiorna categoria</string>
     <string name="overlay_header">Sovrimpressione</string>
-    <string name="pref_page_rotate">Ruota le pagine larghe per adattarle allo schermo</string>
     <string name="pref_page_rotate_invert">Capovolgi l\'orientamento delle pagine larghe ruotate</string>
     <string name="pref_debug_info">Informazioni di debug</string>
     <string name="pref_double_tap_zoom">Doppio tocco per ingrandire</string>
@@ -610,9 +592,7 @@
     <string name="label_data_storage">Dati e archiviazione</string>
     <string name="onboarding_storage_action_select">Scegli una cartella</string>
     <string name="onboarding_action_finish">Iniziamo</string>
-    <string name="action_apply">Applica</string>
     <string name="onboarding_permission_notifications">Permessi di notifica</string>
-    <string name="action_revert_to_default">Reimposta predefiniti</string>
     <string name="onboarding_permission_install_apps">Permessi per installare app</string>
     <string name="onboarding_heading">Ti diamo il benvenuto!</string>
     <string name="action_menu_overflow_description">Altre opzioni</string>

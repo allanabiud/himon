@@ -1,7 +1,6 @@
 package app.himon.ui.updates
 
 import androidx.lifecycle.ViewModel
-import app.himon.core.common.preference.Preference
 import app.himon.core.common.preference.TriState
 import app.himon.core.common.preference.getAndSet
 import app.himon.domain.category.interactor.GetCategories
@@ -20,24 +19,12 @@ class UpdatesSettingsViewModel(
     val getCategories: GetCategories,
 ) : ViewModel() {
 
-    val includedCategories = updatesPreferences.filterIncludedCategories
-    val excludedCategories = updatesPreferences.filterExcludedCategories
-
-    fun cycleCategory(category: Category) {
-        when (category.id) {
-            in includedCategories.get() -> {
-                includedCategories.getAndSet { it - category.id }
-                excludedCategories.getAndSet { it + category.id }
-            }
-
-            in excludedCategories.get() -> excludedCategories.getAndSet { it - category.id }
-            else -> includedCategories.getAndSet { it + category.id }
+    fun setCategoryFilter(category: Category, state: TriState) {
+        updatesPreferences.filterIncludedCategories.getAndSet {
+            if (state == TriState.ENABLED_IS) it + category.id else it - category.id
         }
-    }
-
-    fun toggleFilter(preference: (UpdatesPreferences) -> Preference<TriState>) {
-        preference(updatesPreferences).getAndSet {
-            it.next()
+        updatesPreferences.filterExcludedCategories.getAndSet {
+            if (state == TriState.ENABLED_NOT) it + category.id else it - category.id
         }
     }
 }

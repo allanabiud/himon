@@ -3,6 +3,7 @@ package app.himon.presentation.more.settings.widget
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.window.DialogProperties
 import app.himon.i18n.MR
 import app.himon.presentation.core.components.LabeledCheckbox
+import app.himon.presentation.core.components.SettingsRow
 import app.himon.presentation.core.i18n.stringResource
 
 @Composable
@@ -29,11 +31,12 @@ fun <T> MultiSelectListPreferenceWidget(
 ) {
     var isDialogShown by remember { mutableStateOf(false) }
 
-    TextPreferenceWidget(
-        title = title,
-        subtitle = subtitle,
+    SettingsRow(
+        label = title,
+        hint = subtitle,
+        hintColor = MaterialTheme.colorScheme.primary,
         icon = icon,
-        onPreferenceClick = { isDialogShown = true },
+        onClick = { isDialogShown = true },
     )
 
     if (isDialogShown) {

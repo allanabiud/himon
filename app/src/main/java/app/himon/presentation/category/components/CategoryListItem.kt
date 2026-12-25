@@ -3,8 +3,8 @@ package app.himon.presentation.category.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import app.himon.domain.category.model.Category
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
@@ -29,41 +30,37 @@ fun ReorderableCollectionItemScope.CategoryListItem(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ElevatedCard(modifier = modifier) {
-        Row(
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(onClick = onRename)
+            .heightIn(min = 64.dp)
+            .padding(horizontal = MaterialTheme.padding.extraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = MaterialSymbols.Rounded.DragHandle,
+            contentDescription = null,
             modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onRename)
-                .padding(vertical = MaterialTheme.padding.small)
-                .padding(
-                    start = MaterialTheme.padding.small,
-                    end = MaterialTheme.padding.medium,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+                .draggableHandle()
+                .padding(12.dp),
+        )
+        Text(
+            text = category.name,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        IconButton(onClick = onRename) {
             Icon(
-                imageVector = MaterialSymbols.Rounded.DragHandle,
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(MaterialTheme.padding.medium)
-                    .draggableHandle(),
+                imageVector = MaterialSymbols.Rounded.Edit,
+                contentDescription = stringResource(MR.strings.action_rename_category),
             )
-            Text(
-                text = category.name,
-                modifier = Modifier.weight(1f),
+        }
+        IconButton(onClick = onDelete) {
+            Icon(
+                imageVector = MaterialSymbols.Rounded.Delete,
+                contentDescription = stringResource(MR.strings.action_delete),
             )
-            IconButton(onClick = onRename) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Edit,
-                    contentDescription = stringResource(MR.strings.action_rename_category),
-                )
-            }
-            IconButton(onClick = onDelete) {
-                Icon(
-                    imageVector = MaterialSymbols.Rounded.Delete,
-                    contentDescription = stringResource(MR.strings.action_delete),
-                )
-            }
         }
     }
 }

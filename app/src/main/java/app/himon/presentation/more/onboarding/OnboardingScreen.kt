@@ -15,12 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -76,12 +77,19 @@ fun OnboardingScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (currentStep != 0) {
-                    OutlinedButton(onClick = { currentStep-- }) {
+                    FilledTonalButton(
+                        onClick = { currentStep-- },
+                        modifier = Modifier.height(ButtonHeight),
+                        shape = ButtonShape,
+                    ) {
                         Text(text = stringResource(MR.strings.action_webview_back))
                     }
                 }
                 Button(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(ButtonHeight),
+                    shape = ButtonShape,
                     enabled = steps[currentStep].isComplete,
                     onClick = {
                         if (isLastStep) {
@@ -179,15 +187,22 @@ private fun StepPage(step: OnboardingStep) {
     ) {
         Row(
             modifier = Modifier.padding(horizontal = MaterialTheme.padding.large),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = step.icon,
-                contentDescription = null,
-                modifier = Modifier.size(34.dp),
-                tint = MaterialTheme.colorScheme.primary,
-            )
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(18.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = step.icon(),
+                    contentDescription = null,
+                    modifier = Modifier.size(30.dp),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            }
             Text(
                 text = step.title(),
                 style = MaterialTheme.typography.headlineMedium,
@@ -204,3 +219,6 @@ private fun StepPage(step: OnboardingStep) {
         step.Content()
     }
 }
+
+private val ButtonHeight = 56.dp
+private val ButtonShape = RoundedCornerShape(20.dp)

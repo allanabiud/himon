@@ -8,6 +8,10 @@ data class Source(
     val name: String,
     val isStub: Boolean,
     val isPinned: Boolean = false,
+    /** Of the folder a local source reads, if it was added by the user. */
+    val path: String? = null,
+    /** Of a local source. */
+    val localIcon: LocalSourceIcon = LocalSourceIcon.FOLDER,
 ) {
 
     val visualName: String

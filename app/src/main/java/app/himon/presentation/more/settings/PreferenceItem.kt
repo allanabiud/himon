@@ -1,181 +1,149 @@
 package app.himon.presentation.more.settings
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.structuralEqualityPolicy
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import app.himon.presentation.core.components.BaseSliderItem
+import app.himon.presentation.core.components.PictureChoices
+import app.himon.presentation.core.components.SettingsRow
+import app.himon.presentation.core.components.SliderItem
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.more.settings.widget.EditTextPreferenceWidget
 import app.himon.presentation.more.settings.widget.InfoWidget
 import app.himon.presentation.more.settings.widget.ListPreferenceWidget
 import app.himon.presentation.more.settings.widget.MultiSelectListPreferenceWidget
-import app.himon.presentation.more.settings.widget.PrefsHorizontalPadding
-import app.himon.presentation.more.settings.widget.PrefsVerticalPadding
-import app.himon.presentation.more.settings.widget.SwitchPreferenceWidget
-import app.himon.presentation.more.settings.widget.TextPreferenceWidget
-import app.himon.presentation.more.settings.widget.TitleFontSize
 import kotlinx.coroutines.launch
 
-val LocalPreferenceHighlighted = compositionLocalOf(structuralEqualityPolicy()) { false }
-val LocalPreferenceMinHeight = compositionLocalOf(structuralEqualityPolicy()) { 56.dp }
+@Composable
+internal fun PreferenceItem(item: Preference.PreferenceItem<*, *>) {
+    val scope = rememberCoroutineScope()
+    when (item) {
+        is Preference.PreferenceItem.SwitchPreference -> {
+            val value by item.preference.collectAsState()
+            SwitchItem(
+                label = item.title,
+                hint = item.subtitle,
+                icon = item.icon,
+                isNested = item.isNested,
+                checked = value,
+                onClick = {
+                    scope.launch {
+                        if (item.onValueChanged(!value)) {
+                            item.preference.set(!value)
+                        }
+                    }
+                },
+            )
+        }
+        is Preference.PreferenceItem.SliderPreference -> {
+            val value by item.preference.collectAsState()
+            SliderItem(
+                value = value,
+                valueRange = item.valueRange,
+                steps = item.steps,
+                label = item.title,
+                hint = item.subtitle,
+                icon = item.icon,
+                valueString = item.valueText(value),
+                isNested = item.isNested,
+                onChange = { newValue ->
+                    scope.launch {
+                        if (item.onValueChanged(newValue)) {
+                            item.preference.set(newValue)
+                        }
+                    }
+                },
+            )
+        }
+        is Preference.PreferenceItem.ListPreference<*> -> {
+            val value by item.preference.collectAsState()
+            ListPreferenceWidget(
+                value = value,
+                title = item.title,
+                subtitle = item.internalSubtitleProvider(value, item.entries),
+                icon = item.icon,
+                isNested = item.isNested,
+                entries = item.entries,
+                onValueChange = { newValue ->
+                    scope.launch {
+                        if (item.internalOnValueChanged(newValue!!)) {
+                            item.internalSet(newValue)
+                        }
+                    }
+                },
+            )
+        }
+        is Preference.PreferenceItem.ChoicePreference<*> -> ChoicePreferenceItem(item)
+        is Preference.PreferenceItem.PicturePreference<*> -> PicturePreferenceItem(item)
+        is Preference.PreferenceItem.MultiSelectListPreference<*> -> {
+            val values by item.preference.collectAsState()
+            MultiSelectListPreferenceWidget(
+                values = values,
+                title = item.title,
+                subtitle = item.internalSubtitleProvider(values, item.entries),
+                icon = item.icon,
+                entries = item.entries,
+                onValuesChange = { newValues ->
+                    scope.launch {
+                        if (item.internalOnValueChanged(newValues)) {
+                            item.internalSet(newValues)
+                        }
+                    }
+                },
+            )
+        }
+        is Preference.PreferenceItem.TextPreference -> {
+            SettingsRow(
+                label = item.title,
+                hint = item.subtitle,
+                icon = item.icon,
+                trailing = item.widget,
+                onClick = item.onClick,
+            )
+        }
+        is Preference.PreferenceItem.EditTextPreference -> {
+            val values by item.preference.collectAsState()
+            EditTextPreferenceWidget(
+                title = item.title,
+                subtitle = item.subtitle,
+                icon = item.icon,
+                value = values,
+                onConfirm = {
+                    val accepted = item.onValueChanged(it)
+                    if (accepted) item.preference.set(it)
+                    accepted
+                },
+            )
+        }
+        is Preference.PreferenceItem.InfoPreference -> {
+            InfoWidget(text = item.title)
+        }
+        is Preference.PreferenceItem.CustomPreference -> {
+            item.content()
+        }
+    }
+}
 
 @Composable
-fun StatusWrapper(
-    item: Preference.PreferenceItem<*, *>,
-    highlightKey: String?,
-    content: @Composable () -> Unit,
-) {
-    val enabled = item.visible
-    val highlighted = item.title == highlightKey
-    AnimatedVisibility(
-        visible = enabled,
-        enter = expandVertically() + fadeIn(),
-        exit = shrinkVertically() + fadeOut(),
-        content = {
-            CompositionLocalProvider(
-                LocalPreferenceHighlighted provides highlighted,
-                content = content,
-            )
-        },
+private fun <T> ChoicePreferenceItem(item: Preference.PreferenceItem.ChoicePreference<T>) {
+    val scope = rememberCoroutineScope()
+    ListPreferenceWidget(
+        value = item.value,
+        title = item.title,
+        subtitle = item.subtitle,
+        icon = item.icon,
+        entries = item.entries,
+        onValueChange = { scope.launch { item.onValueChanged(it) } },
     )
 }
 
 @Composable
-internal fun PreferenceItem(
-    item: Preference.PreferenceItem<*, *>,
-    highlightKey: String?,
-) {
+private fun <T> PicturePreferenceItem(item: Preference.PreferenceItem.PicturePreference<T>) {
     val scope = rememberCoroutineScope()
-    StatusWrapper(
-        item = item,
-        highlightKey = highlightKey,
-    ) {
-        when (item) {
-            is Preference.PreferenceItem.SwitchPreference -> {
-                val value by item.preference.collectAsState()
-                SwitchPreferenceWidget(
-                    modifier = if (item.isNested) Modifier.padding(start = PrefsHorizontalPadding) else Modifier,
-                    title = item.title,
-                    subtitle = item.subtitle,
-                    icon = item.icon,
-                    checked = value,
-                    onCheckedChanged = { newValue ->
-                        scope.launch {
-                            if (item.onValueChanged(newValue)) {
-                                item.preference.set(newValue)
-                            }
-                        }
-                    },
-                )
-            }
-            is Preference.PreferenceItem.SliderPreference -> {
-                val value by item.preference.collectAsState()
-                BaseSliderItem(
-                    value = value,
-                    valueRange = item.valueRange,
-                    steps = item.steps,
-                    title = item.title,
-                    subtitle = item.subtitle,
-                    valueString = item.valueText(value),
-                    onChange = { newValue ->
-                        scope.launch {
-                            if (item.onValueChanged(newValue)) {
-                                item.preference.set(newValue)
-                            }
-                        }
-                    },
-                    titleStyle = MaterialTheme.typography.titleLarge.copy(fontSize = TitleFontSize),
-                    modifier = Modifier.padding(
-                        horizontal = PrefsHorizontalPadding,
-                        vertical = PrefsVerticalPadding,
-                    ),
-                )
-            }
-            is Preference.PreferenceItem.ListPreference<*> -> {
-                val value by item.preference.collectAsState()
-                ListPreferenceWidget(
-                    value = value,
-                    title = item.title,
-                    subtitle = item.internalSubtitleProvider(value, item.entries),
-                    icon = item.icon,
-                    entries = item.entries,
-                    onValueChange = { newValue ->
-                        scope.launch {
-                            if (item.internalOnValueChanged(newValue!!)) {
-                                item.internalSet(newValue)
-                            }
-                        }
-                    },
-                )
-            }
-            is Preference.PreferenceItem.BasicListPreference -> {
-                ListPreferenceWidget(
-                    value = item.value,
-                    title = item.title,
-                    subtitle = item.subtitleProvider(item.value, item.entries),
-                    icon = item.icon,
-                    entries = item.entries,
-                    onValueChange = { scope.launch { item.onValueChanged(it) } },
-                )
-            }
-            is Preference.PreferenceItem.MultiSelectListPreference<*> -> {
-                val values by item.preference.collectAsState()
-                MultiSelectListPreferenceWidget(
-                    values = values,
-                    title = item.title,
-                    subtitle = item.internalSubtitleProvider(values, item.entries),
-                    icon = item.icon,
-                    entries = item.entries,
-                    onValuesChange = { newValues ->
-                        scope.launch {
-                            if (item.internalOnValueChanged(newValues)) {
-                                item.internalSet(newValues)
-                            }
-                        }
-                    },
-                )
-            }
-            is Preference.PreferenceItem.TextPreference -> {
-                TextPreferenceWidget(
-                    title = item.title,
-                    subtitle = item.subtitle,
-                    icon = item.icon,
-                    widget = item.widget,
-                    onPreferenceClick = item.onClick,
-                )
-            }
-            is Preference.PreferenceItem.EditTextPreference -> {
-                val values by item.preference.collectAsState()
-                EditTextPreferenceWidget(
-                    title = item.title,
-                    subtitle = item.subtitle,
-                    icon = item.icon,
-                    value = values,
-                    onConfirm = {
-                        val accepted = item.onValueChanged(it)
-                        if (accepted) item.preference.set(it)
-                        accepted
-                    },
-                )
-            }
-            is Preference.PreferenceItem.InfoPreference -> {
-                InfoWidget(text = item.title)
-            }
-            is Preference.PreferenceItem.CustomPreference -> {
-                item.content()
-            }
-        }
-    }
+    PictureChoices(
+        choices = item.choices,
+        selected = item.value,
+        onSelect = { scope.launch { item.onValueChanged(it) } },
+        columns = item.columns,
+    )
 }

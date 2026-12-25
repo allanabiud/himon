@@ -50,7 +50,6 @@
     <string name="action_open_in_web_view">Otvoriť vo WebView</string>
     <string name="action_display_mode">Režim zobrazenia</string>
     <string name="action_display">Zobraziť</string>
-    <string name="action_display_grid">Kompaktná mriežka</string>
     <string name="action_display_list">List</string>
     <string name="action_display_download_badge">Stiahnuté kapitoly</string>
     <string name="action_cancel">Zrušiť</string>
@@ -62,7 +61,6 @@
     <string name="action_restore">Obnoviť</string>
     <string name="loading">Načítava sa…</string>
     <string name="app_not_available">Aplikácia nedostupná</string>
-    <string name="pref_category_general">Všeobecné</string>
     <string name="pref_category_reader">Prehliadač</string>
     <string name="pref_category_downloads">Sťahovanie</string>
     <string name="pref_category_advanced">Rozšírené</string>
@@ -98,7 +96,6 @@
     <string name="pref_double_tap_anim_speed">Rýchlosť animácie pre dvojité ťuknutie</string>
     <string name="pref_show_page_number">Zobraziť číslo strany</string>
     <string name="pref_crop_borders">Orezať okraje</string>
-    <string name="pref_custom_brightness">Vlastný jas</string>
     <string name="pref_custom_color_filter">Vlastný farebný filter</string>
     <string name="pref_color_filter_mode">Farebný filter: režim splynutia</string>
     <string name="filter_mode_overlay">Prekrytie</string>
@@ -108,19 +105,16 @@
     <string name="filter_mode_darken">Spáliť / Stmaviť</string>
     <string name="pref_keep_screen_on">Nechať obrazovku zapnutú</string>
     <string name="pref_skip_read_issues">Preskočiť kapitoly označené ako prečítané</string>
-    <string name="pref_reader_navigation">Navigácia</string>
     <string name="pref_read_with_volume_keys">Tlačidlá hlasitosti</string>
     <string name="pref_read_with_volume_keys_inverted">Invertovať tlačidlá hlasitosti</string>
     <string name="pref_read_with_long_tap">Zobrazenie pri dlhom podržaní</string>
     <string name="pref_reader_theme">Farba pozadia</string>
     <string name="white_background">Biela</string>
     <string name="black_background">Čierna</string>
-    <string name="pref_viewer_type">Predvolený režim čítania</string>
     <string name="left_to_right_viewer">Zľava doprava</string>
     <string name="right_to_left_viewer">Sprava doľava</string>
     <string name="vertical_viewer">Vertikálne</string>
     <string name="webtoon_viewer">Ako Webtoon - Zhora dole a strany sa spájajú do jednej dlhej</string>
-    <string name="pager_viewer">Stránkovanie</string>
     <string name="pref_image_scale_type">Mód škálovania</string>
     <string name="scale_type_fit_screen">Prispôsobiť obrazovke</string>
     <string name="scale_type_stretch">natiahnuť</string>
@@ -207,7 +201,6 @@
     <string name="dialog_with_checkbox_reset">Resetovať všetky kapitoly mangy</string>
     <string name="snack_add_to_library">Pridať mangu do knižnice?</string>
     <string name="picture_saved">Obrázok bol uložený</string>
-    <string name="custom_filter">Vlastný filter</string>
     <string name="set_as_cover">Nastaviť ako obal</string>
     <string name="cover_updated">Obal bol aktualizovaný</string>
     <string name="issue_progress">Strana: %1$d</string>
@@ -278,12 +271,10 @@
     <string name="theme_yinyang">Yin a Yang</string>
     <string name="pref_category_appearance">Vzhľad</string>
     <string name="action_migrate">Migrovať</string>
-    <string name="action_display_comfortable_grid">Komfortná mriežka</string>
     <string name="action_display_show_tabs">Zobraziť karty kategórií</string>
     <string name="action_display_show_number_of_items">Zobraziť počet položiek</string>
     <string name="action_order_by_upload_date">Podľa dátumu nahratia</string>
     <string name="action_start">Začať</string>
-    <string name="action_display_cover_only_grid">Mriežka len s obalmi</string>
     <string name="action_display_language_badge">Jazyk</string>
     <string name="action_pin">Pripnúť</string>
     <string name="cancel_all_for_series">Zrušiť všetko pre túto sériu</string>
@@ -412,8 +403,6 @@
     <string name="vertical_plus_viewer">Nepretržité vertikálne</string>
     <string name="pref_viewer_nav">Dotykové zóny</string>
     <string name="pref_landscape_zoom">Priblížiť obrázok na šírku</string>
-    <string name="pref_category_reading">Čítanie</string>
-    <string name="pref_category_for_this_series">Pre túto sériu</string>
     <string name="pref_webtoon_side_padding">Bočné odsadenie</string>
     <string name="pref_category_auto_download">Automatické sťahovanie</string>
     <string name="source_empty_screen">Nenašiel sa žiadny zdroj</string>
@@ -421,7 +410,6 @@
     <string name="pref_clear_history">Vymazať históriu</string>
     <string name="error_saving_cover">Chyba pri ukladaní obalu</string>
     <string name="set_issue_settings_as_default">Nastaviť ako predvolené</string>
-    <string name="pref_category_reading_mode">Režim čítania</string>
     <string name="channel_new_issues">Aktualizácie kapitol</string>
     <string name="clear_database_source_item_count">V databáze je manga %1$d, ktorá sa nenachádza v knižnici</string>
     <string name="updating_library">Aktualizácia knižnice</string>
@@ -476,7 +464,6 @@
     <string name="getting_started_guide">Príručka pre začiatočníkov</string>
     <string name="notification_incognito_text">Zakázať režim inkognito</string>
     <string name="series_info_collapse">Menej</string>
-    <string name="pref_dual_page_split">Rozdelenie na dve strany</string>
     <string name="action_sort_last_series_update">Posledná aktualizácia</string>
     <string name="action_remove_everything">Odstrániť všetko</string>
     <string name="internal_error">InternalError: Skontrolujte záznmy pre ďalšie informácie</string>
@@ -491,7 +478,6 @@
     <string name="issue_settings">Nastavenia kapitoly</string>
     <string name="also_set_issue_settings_for_library">Taktiež nastaviť pre všetky mangy v mojej knižnici</string>
     <string name="source_filter_empty_screen">Nenašiel sa žiadny nainštalovaný zdroj</string>
-    <string name="pref_navigate_pan">Prejsť na posúvanie</string>
     <string name="downloaded_issues">Stiahnuté kapitoly</string>
     <string name="migration_help_guide">Príručka k migrácií zdrojov</string>
     <string name="pref_reset_viewer_flags_success">Všetky nastavenia čítačky sa obnovia</string>
@@ -500,7 +486,6 @@
     <string name="battery_optimization_disabled">Optimalizácia batérie je už vypnutá</string>
     <string name="battery_optimization_setting_activity_not_found">Nepodarilo sa otvoriť nastavenia zariadenia</string>
     <string name="about_dont_kill_my_app">Niektorí výrobcovia majú ďalšie obmedzenia aplikácií, ktoré vypínajú služby na pozadí. Na tejto webovej stránke nájdete viac informácií o tom, ako to opraviť.</string>
-    <string name="viewer">Režim čítania</string>
     <string name="error_saving_picture">Chyba pri ukladaní obrázka</string>
     <string name="appwidget_unavailable_locked">Widget nie je k dispozícii, keď je povolený zámok aplikácie</string>
     <string name="local_filter_order_by">Zoradiť podľa</string>
@@ -508,7 +493,6 @@
     <string name="exclude">Vylúčiť: %s</string>
     <string name="pinned_sources">Pripnuté</string>
     <string name="issue_not_found">Kapitola sa nenašla</string>
-    <string name="on">Zap.</string>
     <string name="issue_settings_updated">Aktualizované predvolené nastavenia kapitol</string>
     <string name="pref_inverted_colors">Inverzný</string>
     <string name="theme_lavender">Levanduľa</string>
@@ -520,7 +504,6 @@
     <string name="download_queue_size_warning">Upozornenie: Veľké hromadné sťahovanie môže viesť k spomaleniu zdrojov a/alebo blokovaniu %s. Klepnutím sa dozviete viac.</string>
     <string name="notification_size_warning">Veľké aktualizácie poškodzujú zdroje a môžu viesť k pomalším aktualizáciám a tiež k zvýšeniu spotreby batérie. Klepnutím sa dozviete viac.</string>
     <string name="creating_backup_error">Zálohovanie zlyhalo</string>
-    <string name="pref_reader_actions">Akcie</string>
     <string name="custom_cover">Vlastný obal</string>
     <string name="action_move_to_top_all_for_series">Presunúť sériu na začiatok</string>
     <string name="are_you_sure">Ste si istí?</string>
@@ -541,7 +524,6 @@
     <string name="label_started">Začaté</string>
     <string name="action_search_hint">Hľadať…</string>
     <string name="action_open_random_series">Otvoriť náhodný záznam</string>
-    <string name="action_apply">Použiť</string>
     <string name="action_sort_random">Náhodné</string>
     <string name="action_update_category">Aktualizovať kategóriu</string>
     <string name="action_copy_to_clipboard">Kopírovať do schránky</string>
@@ -568,7 +550,6 @@
     <string name="action_display_show_continue_reading_button">Pokračovať v čítaní tlačidlo</string>
     <string name="action_notes">Poznámky</string>
     <string name="action_edit_notes">Upraviť poznámky</string>
-    <string name="action_revert_to_default">Vrátiť na predvolené</string>
     <string name="action_webview_close_tab">Zatvoriť kartu</string>
     <string name="action_not_now">Nie teraz</string>
     <string name="action_add_anyway">Ajtak pridať</string>
@@ -616,7 +597,6 @@
     <string name="pref_disallow_non_ascii_filenames_details">Zaručí kompatibilitu s niektorými úložiskami, ktoré nepodporujú kódovanie Unicode. Keď je táto možnosť zvolená, budete musieť manuálne premenovať priečinky zdrojov a mangy tak, že nahradíte znaky, ktoré nie sú podporované v kódovaní ASCII, ich malými hexadecimálnymi reprezentáciami. Súbory kapitol netreba premenovávať.</string>
     <string name="ext_permission_install_apps_warning">Na inštaláciu rozšírení sú potrebné povolenia. Ťuknite sem, aby ste ich udelili.</string>
     <string name="ext_revoke_trust">Odstrániť status \"dôveryhodné\" z neznámych rozšírení</string>
-    <string name="pref_page_rotate">Otočiť široké strany, aby sa zmestili</string>
     <string name="pref_page_rotate_invert">Preklopiť orientáciu otočených širokých strán</string>
     <string name="pref_double_tap_zoom">Dvojťuk pre priblíženie</string>
     <string name="pref_flash_page">Prebliknúť pri zmene strany</string>

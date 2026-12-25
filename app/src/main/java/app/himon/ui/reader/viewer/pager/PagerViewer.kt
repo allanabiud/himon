@@ -7,9 +7,13 @@ import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.asAndroidColorFilter
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.children
@@ -90,6 +94,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     private val adapter = PagerViewerAdapter(this, pagerItems)
 
     private val tracker = PagerPageTracker(activity, pagerItems, ::setIssuesInternal) { page, forward ->
+        shownPart = getPageHolder(page)?.shownArea() ?: FullArea
         guidedReading.onPageSelected(page, forward)
         if (!guidedReading.isActive) getPageHolder(page)?.onPageSelected(forward)
     }
@@ -101,6 +106,19 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         get() = tracker.currentPage
 
     val guidedReading = GuidedReading(this, scope)
+
+    // Until a page tells, it may take the whole screen
+    private var shownPart by mutableStateOf(FullArea)
+
+    override val shownArea: Rect
+        get() = shownPart
+
+    /**
+     * Called when [holder] shows its page or a part of it somewhere else on the screen.
+     */
+    fun onShownAreaChanged(holder: PagerPageHolder) {
+        if (holder.page === currentPage) shownPart = holder.shownArea() ?: FullArea
+    }
 
     private val pagerListener = object : ViewPager.SimpleOnPageChangeListener() {
         override fun onPageSelected(position: Int) {
@@ -266,44 +284,29 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     protected open val isReversed = false
 
     override fun moveForward() {
-        if (guidedReading.move(forward = true)) return
+        if (guidedReading.move(forward = true) || moveThroughZoomed(forward = true)) return
         if (isReversed) moveLeft() else moveRight()
     }
 
     override fun moveBackward() {
-        if (guidedReading.move(forward = false)) return
+        if (guidedReading.move(forward = false) || moveThroughZoomed(forward = false)) return
         if (isReversed) moveRight() else moveLeft()
     }
 
-    private val canPanPages: Boolean
-        get() = paged.navigateToPan && !guidedReading.isActive
-
-    /**
-     * Moves to the page at the right.
-     */
-    private fun moveRight() {
-        if (pager.currentItem != adapter.count - 1) {
-            val holder = (tracker.currentPage as? ReaderPage)?.let(::getPageHolder)
-            if (holder != null && canPanPages && holder.canPanRight()) {
-                holder.panRight()
-            } else {
-                turnPage(1)
-            }
-        }
+    private fun moveThroughZoomed(forward: Boolean): Boolean {
+        val settings = paged
+        if (!settings.tapThroughZoomed || guidedReading.isActive) return false
+        val path = if (isReversed) settings.zoomPathRightToLeft else settings.zoomPath
+        val holder = (currentPage as? ReaderPage)?.let(::getPageHolder) ?: return false
+        return holder.moveThroughZoomed(path, forward)
     }
 
-    /**
-     * Moves to the page at the left.
-     */
+    private fun moveRight() {
+        if (pager.currentItem != adapter.count - 1) turnPage(1)
+    }
+
     private fun moveLeft() {
-        if (pager.currentItem != 0) {
-            val holder = (tracker.currentPage as? ReaderPage)?.let(::getPageHolder)
-            if (holder != null && canPanPages && holder.canPanLeft()) {
-                holder.panLeft()
-            } else {
-                turnPage(-1)
-            }
-        }
+        if (pager.currentItem != 0) turnPage(-1)
     }
 
     /**
@@ -347,6 +350,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
 }
 
 private const val FADE_MILLIS = 200L
+private val FullArea = Rect(0f, 0f, 1f, 1f)
 
 /**
  * Keeps [requestDisallowInterceptTouchEvent] from reaching Compose. Its interop filter cancels the

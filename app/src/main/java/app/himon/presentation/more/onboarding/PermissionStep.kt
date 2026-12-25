@@ -9,13 +9,11 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +23,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
@@ -45,7 +45,6 @@ import app.himon.icons.materialsymbols.rounded.VerifiedUser
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
-import app.himon.presentation.core.util.secondaryItemAlpha
 import app.himon.presentation.util.rememberRequestPackageInstallsPermissionState
 import app.himon.util.system.launchRequestPackageInstallsPermission
 import app.himon.util.system.telemetryIncluded
@@ -55,7 +54,8 @@ internal class PermissionStep : OnboardingStep {
     private var notificationGranted by mutableStateOf(false)
     private var batteryGranted by mutableStateOf(false)
 
-    override val icon: ImageVector = MaterialSymbols.Rounded.VerifiedUser
+    @Composable
+    override fun icon(): Painter = rememberVectorPainter(MaterialSymbols.Rounded.VerifiedUser)
 
     override val isComplete: Boolean = true
 
@@ -177,14 +177,11 @@ internal class PermissionStep : OnboardingStep {
                 Icon(
                     imageVector = MaterialSymbols.Rounded.Check,
                     contentDescription = stringResource(MR.strings.onboarding_permission_granted),
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
-                        .padding(horizontal = 24.dp, vertical = 9.dp)
-                        .size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                    tint = MaterialTheme.colorScheme.primary,
                 )
             } else {
-                OutlinedButton(onClick = onButtonClick) {
+                FilledTonalButton(onClick = onButtonClick, shape = RoundedCornerShape(14.dp)) {
                     Text(stringResource(MR.strings.onboarding_permission_action_grant))
                 }
             }

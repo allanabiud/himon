@@ -20,9 +20,9 @@ import app.himon.data.backup.create.BackupOptions
 import app.himon.i18n.MR
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.WarningBanner
-import app.himon.presentation.core.components.LabeledCheckbox
 import app.himon.presentation.core.components.LazyColumnWithAction
-import app.himon.presentation.core.components.SectionCard
+import app.himon.presentation.core.components.SettingsGroup
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.components.material.Scaffold
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.util.system.DeviceUtil
@@ -94,13 +94,13 @@ fun CreateBackupScreen() {
             }
 
             item {
-                SectionCard(MR.strings.label_library) {
+                SettingsGroup(title = stringResource(MR.strings.label_library)) {
                     Options(BackupOptions.libraryOptions, state, viewModel)
                 }
             }
 
             item {
-                SectionCard(MR.strings.label_settings) {
+                SettingsGroup(title = stringResource(MR.strings.label_settings)) {
                     Options(BackupOptions.settingsOptions, state, viewModel)
                 }
             }
@@ -115,12 +115,11 @@ private fun Options(
     model: CreateBackupViewModel,
 ) {
     options.forEach { option ->
-        LabeledCheckbox(
+        val checked = option.getter(state.options)
+        SwitchItem(
             label = stringResource(option.label),
-            checked = option.getter(state.options),
-            onCheckedChange = {
-                model.toggle(option.setter, it)
-            },
+            checked = checked,
+            onClick = { model.toggle(option.setter, !checked) },
             enabled = option.enabled(state.options),
         )
     }

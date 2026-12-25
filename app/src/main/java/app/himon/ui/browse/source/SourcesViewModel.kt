@@ -7,7 +7,12 @@ import app.himon.core.common.util.system.logcat
 import app.himon.domain.source.interactor.GetEnabledSources
 import app.himon.domain.source.interactor.ToggleSource
 import app.himon.domain.source.interactor.ToggleSourcePin
+import app.himon.domain.source.model.LocalSourceIcon
 import app.himon.domain.source.model.Source
+import app.himon.i18n.MR
+import app.himon.local.LocalSources
+import app.himon.local.isLocal
+import dev.icerock.moko.resources.StringResource
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -35,6 +40,7 @@ class SourcesViewModel(
     private val getEnabledSources: GetEnabledSources,
     private val toggleSource: ToggleSource,
     private val toggleSourcePin: ToggleSourcePin,
+    private val localSources: LocalSources,
 ) : ViewModel() {
 
     private val _events = Channel<Event>(Int.MAX_VALUE)
@@ -65,6 +71,10 @@ class SourcesViewModel(
         toggleSourcePin.await(source)
     }
 
+    fun edit(source: Source, name: String, icon: LocalSourceIcon) {
+        localSources.edit(source.id, name, icon)
+    }
+
     fun showSourceDialog(source: Source) {
         dialog.update { Dialog(source) }
     }
@@ -86,5 +96,22 @@ class SourcesViewModel(
         val items: List<Source> = listOf(),
     ) {
         val isEmpty = items.isEmpty()
+
+        val sections: List<Pair<Section, List<Source>>> = items
+            .groupBy {
+                when {
+                    it.isPinned -> Section.PINNED
+                    it.isLocal() -> Section.LOCAL
+                    else -> Section.REMOTE
+                }
+            }
+            .toList()
+            .sortedBy { (section) -> section }
+    }
+
+    enum class Section(val titleRes: StringResource) {
+        PINNED(MR.strings.pinned_sources),
+        LOCAL(MR.strings.local_sources),
+        REMOTE(MR.strings.remote_sources),
     }
 }

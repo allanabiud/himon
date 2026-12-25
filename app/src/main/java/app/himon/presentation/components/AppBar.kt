@@ -168,11 +168,13 @@ fun AppBarTitle(
     title: String?,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    fontWeight: FontWeight? = null,
 ) {
     Column(modifier = modifier) {
         title?.let {
             Text(
                 text = it,
+                fontWeight = fontWeight,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

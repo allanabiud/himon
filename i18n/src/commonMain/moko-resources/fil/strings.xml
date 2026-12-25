@@ -20,9 +20,7 @@
     <string name="action_disable">Di-paganahin</string>
     <string name="action_display_show_tabs">Ipakita ang mga tab ng kategorya</string>
     <string name="action_display_download_badge">Bilang ng kabanatang na-download</string>
-    <string name="action_display_comfortable_grid">Kumportableng grid</string>
     <string name="action_display_list">Listahan</string>
-    <string name="action_display_grid">Siksik na grid</string>
     <string name="action_display">Pagpapakita</string>
     <string name="action_display_mode">Istilo ng pagpapakita</string>
     <string name="action_migrate">Ilipat</string>
@@ -103,7 +101,6 @@
     <string name="pref_category_downloads">Pag-download</string>
     <string name="pref_category_reader">Pagbasa</string>
     <string name="pref_category_library">Aklatan</string>
-    <string name="pref_category_general">Pangkalahatan</string>
     <string name="loading">Naglo-load…</string>
     <string name="app_not_available">Hindi magagamit ang app</string>
     <string name="second_to_last">Pangalawa sa huling kabanata</string>
@@ -112,7 +109,6 @@
     <string name="pref_remove_after_marked_as_read">Pagkatapos na manu-manong namarka bilang nabasa na</string>
     <string name="pref_remove_after_read">Pagkatapos basahin, awtomatikong burahin</string>
     <string name="pref_webtoon_side_padding">Kapal ng gilid</string>
-    <string name="pref_category_reading">Pagbabasa</string>
     <string name="pref_always_show_issue_transition">Ipakita palagi ang paglipat-kabanata</string>
     <string name="color_filter_r_value">Pula</string>
     <string name="color_filter_g_value">Berde</string>
@@ -137,13 +133,11 @@
     <string name="scale_type_stretch">Banatin</string>
     <string name="scale_type_fit_screen">Pagkasyahin sa screen</string>
     <string name="pref_image_scale_type">Uri ng pagsasalaki</string>
-    <string name="pager_viewer">Nakapahina</string>
     <string name="vertical_plus_viewer">Pahabang strip na may puwang</string>
     <string name="webtoon_viewer">Pahabang strip</string>
     <string name="vertical_viewer">Pahina (patayo)</string>
     <string name="right_to_left_viewer">Pahina (kanan pakaliwa)</string>
     <string name="left_to_right_viewer">Pahina (kaliwa pakanan)</string>
-    <string name="pref_viewer_type">Default na pagbasa</string>
     <string name="black_background">Itim</string>
     <string name="gray_background">Abo</string>
     <string name="white_background">Puti</string>
@@ -151,7 +145,6 @@
     <string name="pref_read_with_long_tap">Ipakita ang mga aksyon sa mahabang tap</string>
     <string name="pref_read_with_volume_keys_inverted">Baligtarin ang pindutan ng volume</string>
     <string name="pref_read_with_volume_keys">Pindutan ng volume</string>
-    <string name="pref_reader_navigation">Nabigasyon</string>
     <string name="pref_skip_filtered_issues">Laktawan ang mga naisala na kabanata</string>
     <string name="pref_skip_read_issues">Laktawan ang mga kabanatang nabasa na</string>
     <string name="pref_keep_screen_on">Panatilihing nakabukas ang screen</string>
@@ -162,7 +155,6 @@
     <string name="filter_mode_overlay">Nakapatong (Overlay)</string>
     <string name="pref_color_filter_mode">Blend mode ng filter ng kulay</string>
     <string name="pref_custom_color_filter">Custom na filter ng kulay</string>
-    <string name="pref_custom_brightness">Custom na liwanag (brightness)</string>
     <string name="pref_crop_borders">Gupitin ang gilid</string>
     <string name="pref_show_reading_mode_summary">Mabilis na ipakita ang kasalukuyang ginagamit kapag nakabukas ang reader</string>
     <string name="pref_show_reading_mode">Ipakita ang paraan ng pagbasa</string>
@@ -218,7 +210,6 @@
     <string name="fifth_to_last">Panlima sa huling kabanata</string>
     <string name="fourth_to_last">Pang-apat sa huling kabanata</string>
     <string name="third_to_last">Pangatlo sa huling kabanata</string>
-    <string name="pref_category_reading_mode">Pagbasa</string>
     <string name="pref_category_theme">Tema</string>
     <string name="action_sort_date_added">Petsa ng pagdagdag</string>
     <string name="tapping_inverted_both">Pareho</string>
@@ -263,15 +254,12 @@
     <string name="transition_next">Susunod:</string>
     <string name="transition_current">Kasalukuyan:</string>
     <string name="transition_finished">Natapos:</string>
-    <string name="viewer">Mode ng pagbasa</string>
-    <string name="pref_category_for_this_series">Para sa seryeng ito</string>
     <string name="confirm_set_image_as_cover">Gamiting cover art ang larawang ito?</string>
     <string name="decode_image_error">Di mai-load ang larawan</string>
     <string name="no_next_issue">Di makita ang susunod na kabanata</string>
     <string name="issue_progress">Pahina: %1$d</string>
     <string name="cover_updated">Na-update ang pabalat</string>
     <string name="set_as_cover">Gawin itong pabalat</string>
-    <string name="custom_filter">Custom na pansala</string>
     <string name="picture_saved">Na-save na ang larawan</string>
     <string name="dialog_with_checkbox_reset">I-reset ang lahat ng kabanata sa entry na ito</string>
     <string name="dialog_with_checkbox_remove_description">Tatanggalin nito ang petsa ng pagbasa sa kabanatang ito. Sigurado ka ba?</string>
@@ -381,7 +369,6 @@
     <string name="action_order_by_issue_number">Kabanata</string>
     <string name="action_order_by_upload_date">Petsa in-upload</string>
     <string name="right_and_left_nav">Kaliwa at Kanan</string>
-    <string name="pref_dual_page_split">Hatiin ang mga malalapad na pahina</string>
     <string name="action_display_show_number_of_items">Ipakita ang bilang ng mga aytem</string>
     <string name="pref_dual_page_invert_summary">Kung sakaling hindi sumasakto sa direksyon ng pagbabasa ang paghahati sa malalapad na pahina</string>
     <string name="pref_dual_page_invert">Baligtarin ang paghahati sa pahina</string>
@@ -407,7 +394,6 @@
     <string name="rotation_portrait">Patayo</string>
     <string name="pref_create_folder_per_series_summary">Gumagawa ng mga folder ayon sa pamagat ng entry</string>
     <string name="pref_create_folder_per_series">I-save ang mga pahina sa magkakaibang folder</string>
-    <string name="pref_reader_actions">Gawain</string>
     <string name="rotation_type">Pag-ikot</string>
     <string name="pref_grayscale">Maabo</string>
     <string name="notification_incognito_text">Di-paganahin ang Incognito na mode</string>
@@ -425,7 +411,6 @@
     <string name="cover_saved">Na-save na ang pabalat</string>
     <string name="series_cover">Pabalat</string>
     <string name="off">Naka-off</string>
-    <string name="on">Naka-on</string>
     <string name="categorized_display_settings">Mga setting ng bawat kategorya para sa pagbubukod-bukod</string>
     <string name="information_empty_category_dialog">Wala ka pang kategorya.</string>
     <string name="tracking_guide">Gabay sa pag-track</string>
@@ -484,13 +469,11 @@
     <string name="on_hiatus">Naka-hiatus</string>
     <string name="cancelled">Kinansela</string>
     <string name="action_show_series">Ipakita ang entry</string>
-    <string name="action_display_cover_only_grid">Pabalat lamang na grid</string>
     <string name="skipped_reason_completed">Nilaktawan dahil kumpleto na ang serye</string>
     <string name="pref_update_only_started">Laktawan ang hindi nasimulang mga entry</string>
     <string name="skipped_reason_not_caught_up">Nilaktawan dahil may di pa nabasang mga kabanata</string>
     <string name="skipped_reason_not_started">Nilaktawan dahil wala pang nabasang mga kabanata</string>
     <string name="pref_landscape_zoom">Awtomatikong mag-zoom sa mga malalawak na larawan</string>
-    <string name="pref_navigate_pan">I-pan ang mga malalapad na larawan</string>
     <string name="rotation_reverse_portrait">Baligtad na patayo</string>
     <string name="action_move_to_top_all_for_series">Ilagay sa taas ang serye</string>
     <string name="disabled_nav">Nakasara</string>
@@ -581,7 +564,6 @@
     <string name="action_copy_to_clipboard">Kopyahin sa clipboard</string>
     <string name="pref_hide_in_library_items">Itago ang mga entry na nasa aklatan na</string>
     <string name="action_update_category">I-update ang kategorya</string>
-    <string name="pref_page_rotate">I-rotate ang malalawak na pahina upang magkasya</string>
     <string name="pref_page_rotate_invert">I-flip ang oryentasyon ng mga pinaikot na malalawak na pahina</string>
     <string name="overlay_header">Nakapatong (Overlay)</string>
     <string name="pref_debug_info">Impormasyon sa pag-debug</string>
@@ -613,8 +595,6 @@
     <string name="relative_time_span_never">Hindi kailanman</string>
     <string name="last_auto_backup_info">Huling awtomatikong na-back up: %s</string>
     <string name="pref_storage_usage">Paggamit ng storage</string>
-    <string name="action_apply">Ilapat</string>
-    <string name="action_revert_to_default">Ibalik sa default</string>
     <string name="no_scanlators_found">Walang scanlator ang nahanap</string>
     <string name="scanlator">Scanlator</string>
     <string name="exclude_scanlators">Ibukod ang mga scanlator</string>
@@ -768,8 +748,6 @@
     <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Gusto mo bang idagdag ang extension store na nasa ibaba?</string>
     <string name="extensionStoresScreen.deleteStore.title">Tanggalin ang extension store</string>
     <string name="extensionStoresScreen.deleteStore.body">Gusto mo bang tanggalin ang extension store na \"%1$s\" (%2$s)?</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Ilagay ang vertical na navigator sa kaliwa</string>
-    <string name="pref_vertical_navigator">Gamitin ang vertical na navigator sa</string>
     <string name="pref_vertical_navigator_height">Taas ng vertical na navigator</string>
     <string name="downloading_with_progress">Dina-download… (%d%%)</string>
     <string name="pref_filter_update_categories_details">Hindi ipapakita ang mga update sa mga nakabukod na kategorya, kahit kabilang pa ang mga ito sa mga napiling kategorya.</string>

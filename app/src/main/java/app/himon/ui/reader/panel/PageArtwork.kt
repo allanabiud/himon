@@ -33,12 +33,7 @@ class PageArtwork(
             for (row in area.rows) isFree[row].fill(false, area.columns.first, area.columns.last + 1)
 
             val gap = area.withoutBlankEdges() ?: return@repeat
-            val panel = Panel(
-                left = gap.columns.first.toFloat() / columns,
-                top = gap.rows.first.toFloat() / rows,
-                right = (gap.columns.last + 1f) / columns,
-                bottom = (gap.rows.last + 1f) / rows,
-            )
+            val panel = gap.toPanel()
             val width = if (isSpread) panel.width * 2 else panel.width
             val size = width * panel.height
             when {
@@ -56,6 +51,17 @@ class PageArtwork(
             }
         }
         return all
+    }
+
+    /** The parts at least [minArea] large that [panels] leave out, with the one most drawn on first. */
+    fun partsLeftOutBy(panels: List<Panel>, minArea: Float): List<Panel> {
+        val isFree = Array(rows) { BooleanArray(columns) { true } }
+        panels.forEach { isFree.clear(it) }
+        return generateSequence {
+            largestDrawnArea(isFree)?.also { area ->
+                for (row in area.rows) isFree[row].fill(false, area.columns.first, area.columns.last + 1)
+            }
+        }.map { it.toPanel() }.takeWhile { it.area >= minArea }.toList()
     }
 
     /** Whether [panels] leave out nothing large enough to be a panel. */
@@ -121,6 +127,13 @@ class PageArtwork(
         if (drawnRows.isEmpty() || drawnColumns.isEmpty()) return null
         return Cells(drawnColumns.first()..drawnColumns.last(), drawnRows.first()..drawnRows.last())
     }
+
+    private fun Cells.toPanel() = Panel(
+        left = columns.first.toFloat() / this@PageArtwork.columns,
+        top = rows.first.toFloat() / this@PageArtwork.rows,
+        right = (columns.last + 1f) / this@PageArtwork.columns,
+        bottom = (rows.last + 1f) / this@PageArtwork.rows,
+    )
 
     private fun Cells.drawnShare(): Float {
         val count = rows.count() * columns.count()

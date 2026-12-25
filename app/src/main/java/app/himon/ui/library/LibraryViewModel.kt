@@ -23,11 +23,15 @@ import app.himon.domain.base.BasePreferences
 import app.himon.domain.category.interactor.GetCategories
 import app.himon.domain.category.interactor.SetSeriesCategories
 import app.himon.domain.category.model.Category
+import app.himon.domain.history.interactor.GetHistory
 import app.himon.domain.history.interactor.GetNextIssues
+import app.himon.domain.history.interactor.GetUnfinishedIssues
+import app.himon.domain.history.model.UnfinishedIssue
 import app.himon.domain.issue.interactor.GetBookmarkedIssuesBySeriesId
 import app.himon.domain.issue.interactor.GetIssuesBySeriesId
 import app.himon.domain.issue.interactor.SetReadStatus
 import app.himon.domain.issue.model.Issue
+import app.himon.domain.library.model.ContinueReadingStyle
 import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.library.model.LibrarySeries
 import app.himon.domain.library.model.LibrarySort
@@ -45,6 +49,7 @@ import app.himon.domain.source.model.StubSource
 import app.himon.domain.source.service.SourceManager
 import app.himon.feature.library.matches
 import app.himon.local.isLocal
+import app.himon.presentation.components.localIcon
 import app.himon.presentation.library.components.LibraryToolbarTitle
 import app.himon.presentation.series.DownloadAction
 import app.himon.util.issue.getNextUnread
@@ -63,6 +68,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -82,6 +89,8 @@ class LibraryViewModel(
     private val getCategories: GetCategories,
     private val getNextIssues: GetNextIssues,
     private val getIssuesBySeriesId: GetIssuesBySeriesId,
+    private val getHistory: GetHistory,
+    getUnfinishedIssues: GetUnfinishedIssues,
     private val getBookmarkedIssuesBySeriesId: GetBookmarkedIssuesBySeriesId,
     private val setReadStatus: SetReadStatus,
     private val updateSeries: UpdateSeries,
@@ -108,6 +117,7 @@ class LibraryViewModel(
         libraryPreferences.categoryTabs.changes(),
         libraryPreferences.categoryNumberOfItems.changes(),
         libraryPreferences.showContinueReadingButton.changes(),
+        libraryPreferences.continueReadingStyle.changes(),
         ::DisplayPreferences,
     )
 
@@ -162,11 +172,18 @@ class LibraryViewModel(
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope + subscriberGate, SharingStarted.Eagerly, null)
 
+    private val unfinishedIssues = libraryPreferences.continueReadingStyle.changes()
+        .map { it != ContinueReadingStyle.HIDDEN }
+        .distinctUntilChanged()
+        .flatMapLatest { if (it) getUnfinishedIssues.subscribe() else flowOf(emptyList()) }
+        .stateIn(viewModelScope + subscriberGate, SharingStarted.Eagerly, emptyList())
+
     val state: StateFlow<State> = combine(
         library,
+        unfinishedIssues,
         combine(searchQuery, selection, dialog, ::Triple),
         combine(activeCategoryIndex, displayPreferences, hasActiveFilters, ::Triple),
-    ) { library, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters) ->
+    ) { library, unfinished, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters) ->
         State(
             isLoading = library == null,
             searchQuery = searchQuery,
@@ -175,7 +192,9 @@ class LibraryViewModel(
             showCategoryTabs = display.showCategoryTabs,
             showSeriesCount = display.showSeriesCount,
             showSeriesContinueButton = display.showSeriesContinueButton,
+            continueReadingStyle = display.continueReadingStyle,
             dialog = dialog,
+            unfinishedIssues = unfinished,
             libraryData = library?.data ?: LibraryData(),
             activeCategoryIndex = activeCategoryIndex,
             groupedFavorites = library?.groupedFavorites.orEmpty(),
@@ -187,6 +206,7 @@ class LibraryViewModel(
         val showCategoryTabs: Boolean,
         val showSeriesCount: Boolean,
         val showSeriesContinueButton: Boolean,
+        val continueReadingStyle: ContinueReadingStyle,
     )
 
     private data class Library(
@@ -350,6 +370,7 @@ class LibraryViewModel(
                         lang = source.language,
                         name = source.name,
                         isStub = source is StubSource,
+                        localIcon = source.localIcon,
                     )
                 }
             val downloadCounts = downloadManager.getDownloadCounts(librarySeries.map { it.series })
@@ -397,8 +418,14 @@ class LibraryViewModel(
 
     suspend fun getNextUnreadIssue(series: Series): Issue? {
         val issues = getIssuesBySeriesId.await(series.id, applyScanlatorFilter = true)
+        val lastOpenedId = getHistory.awaitLastOpenedIssueId(series.id)
         return withContext(Dispatchers.Default) {
-            issues.getNextUnread(series, preferences.downloadedOnly.get(), downloadManager)
+            issues.getNextUnread(
+                series = series,
+                downloadedOnly = preferences.downloadedOnly.get(),
+                downloadManager = downloadManager,
+                lastOpenedId = lastOpenedId,
+            )
         }
     }
 
@@ -702,7 +729,9 @@ class LibraryViewModel(
         val showCategoryTabs: Boolean = false,
         val showSeriesCount: Boolean = false,
         val showSeriesContinueButton: Boolean = false,
+        val continueReadingStyle: ContinueReadingStyle = ContinueReadingStyle.CARDS,
         val dialog: Dialog? = null,
+        private val unfinishedIssues: List<UnfinishedIssue> = emptyList(),
         val libraryData: LibraryData = LibraryData(),
         private val activeCategoryIndex: Int = 0,
         private val groupedFavorites: Map<Category, List</* LibraryItem */ Long>> = emptyMap(),
@@ -721,6 +750,23 @@ class LibraryViewModel(
         val selectionMode = selection.isNotEmpty()
 
         val selectedSeries by lazy { selection.mapNotNull { libraryData.favoritesById[it]?.librarySeries?.series } }
+
+        /**
+         * Those of the series in [category], and in the default one also those of series outside the library. Left out
+         * of search results and filtered series.
+         */
+        fun getIssuesToContinue(category: Category): List<UnfinishedIssue> {
+            if (!searchQuery.isNullOrEmpty() || hasActiveFilters) return emptyList()
+            return unfinishedIssues
+                .filter { (series) ->
+                    if (series.favorite) {
+                        category.id in libraryData.favoritesById[series.id]?.librarySeries?.categories.orEmpty()
+                    } else {
+                        category.isSystemCategory
+                    }
+                }
+                .take(MAX_ISSUES_TO_CONTINUE)
+        }
 
         fun getItemsForCategoryId(categoryId: Long?): List<LibraryItem> {
             if (categoryId == null) return emptyList()
@@ -756,3 +802,6 @@ class LibraryViewModel(
         }
     }
 }
+
+/** In each category. */
+private const val MAX_ISSUES_TO_CONTINUE = 20

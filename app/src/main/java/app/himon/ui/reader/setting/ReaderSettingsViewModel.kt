@@ -11,8 +11,6 @@ import app.himon.ui.reader.viewer.LongStripSettings
 import app.himon.ui.reader.viewer.NavigationSettings
 import app.himon.ui.reader.viewer.PagedSettings
 import app.himon.ui.reader.viewer.ViewerNavigation
-import app.himon.ui.reader.viewer.navigation.LNavigation
-import app.himon.ui.reader.viewer.navigation.RightAndLeftNavigation
 import app.himon.ui.reader.viewer.pager.SimplePagedSettings
 import app.himon.ui.reader.viewer.webgpu.WebGpuLongStripSettings
 import app.himon.ui.reader.viewer.webgpu.WebGpuPagedSettings
@@ -29,6 +27,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.stateIn
 import kotlin.time.Duration.Companion.seconds
@@ -51,10 +50,8 @@ class ReaderSettingsViewModel(
     /**
      * The reading mode the viewer is made for, with the default resolved.
      */
-    val readingMode = combine(seriesFlow, preferences.defaultReadingMode.changes()) { series, default ->
-        ReadingMode.fromPreference(series?.readingMode?.toInt())
-            .takeIf { it != ReadingMode.DEFAULT }
-            ?: ReadingMode.fromPreference(default)
+    val readingMode = combine(seriesFlow, preferences.defaultReadingMode.changes()) { _, _ ->
+        ReadingMode.fromPreference(readerViewModel.getSeriesReadingMode())
     }
         .stateIn(
             viewModelScope,
@@ -66,6 +63,39 @@ class ReaderSettingsViewModel(
      * Whether the viewers are the WebGPU ones.
      */
     val isWebGpu = basePreferences.highQualityRenderer
+
+    /**
+     * The modes that can be read in, as the WebGPU viewers can't go through panels.
+     */
+    val readerModes: List<ReaderMode>
+        get() = if (isWebGpu.get()) ReaderMode.entries - ReaderMode.PANELS else ReaderMode.entries
+
+    val readerMode = combine(
+        readingMode,
+        preferences.guidedReading.changes(),
+        isWebGpu.changes(),
+        ::toReaderMode,
+    )
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            toReaderMode(readingMode.value, preferences.guidedReading.get(), isWebGpu.get()),
+        )
+
+    /**
+     * The mode pages turn in, kept while a long strip is read.
+     */
+    val pagedReadingMode = readingMode
+        .runningFold(ReadingMode.LEFT_TO_RIGHT) { last, new ->
+            if (new.type is ReadingMode.ViewerType.Pager) new else last
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ReadingMode.LEFT_TO_RIGHT)
+
+    private fun toReaderMode(readingMode: ReadingMode, guidedReading: Boolean, isWebGpu: Boolean) = when {
+        readingMode.type is ReadingMode.ViewerType.Webtoon -> ReaderMode.SCROLL
+        guidedReading && !isWebGpu -> ReaderMode.PANELS
+        else -> ReaderMode.PAGES
+    }
 
     val general = settings(
         preferences.readerTheme,
@@ -100,18 +130,12 @@ class ReaderSettingsViewModel(
     }
 
     /**
-     * The custom brightness, 0 when it's off.
+     * The custom brightness, 0 for the system's.
      */
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    val brightness: StateFlow<Int> = preferences.customBrightness.changes()
-        .flatMapLatest { enabled ->
-            if (enabled) preferences.customBrightnessValue.changes().sample(0.1.seconds) else flowOf(0)
-        }
-        .stateIn(
-            viewModelScope,
-            SharingStarted.Eagerly,
-            if (preferences.customBrightness.get()) preferences.customBrightnessValue.get() else 0,
-        )
+    @OptIn(FlowPreview::class)
+    val brightness: StateFlow<Int> = preferences.brightness.changes()
+        .sample(0.1.seconds)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, preferences.brightness.get())
 
     /**
      * Settings every paged viewer uses.
@@ -121,7 +145,9 @@ class ReaderSettingsViewModel(
         preferences.zoomStart,
         preferences.cropBorders,
         preferences.landscapeZoom,
-        preferences.navigateToPan,
+        preferences.tapThroughZoomed,
+        preferences.zoomPath,
+        preferences.zoomPathRightToLeft,
         preferences.navigationModePager,
         preferences.pagerNavInverted,
     ) {
@@ -132,7 +158,9 @@ class ReaderSettingsViewModel(
                 cropBorders = cropBorders.get(),
                 landscapeZoom = landscapeZoom.get(),
             ),
-            navigateToPan = navigateToPan.get(),
+            tapThroughZoomed = tapThroughZoomed.get(),
+            zoomPath = zoomPath.get(),
+            zoomPathRightToLeft = zoomPathRightToLeft.get(),
             navigation = NavigationSettings(
                 ReaderPreferences.NavigationMode.fromValue(navigationModePager.get()),
                 pagerNavInverted.get(),
@@ -317,14 +345,7 @@ class ReaderSettingsViewModel(
             } else {
                 paged.map { it.navigation }
             }
-            val isReversed = viewerMode.readingMode == ReadingMode.RIGHT_TO_LEFT
-            val defaultNavigation: (ReaderPreferences.TappingInvertMode, Boolean) -> ViewerNavigation =
-                if (viewerMode.readingMode.direction == ReadingMode.Direction.Vertical) {
-                    ::LNavigation
-                } else {
-                    ::RightAndLeftNavigation
-                }
-            settings.distinctUntilChanged().map { it.navigator(isReversed, defaultNavigation) }
+            settings.distinctUntilChanged().map { it.navigator(viewerMode.readingMode) }
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -335,7 +356,26 @@ class ReaderSettingsViewModel(
         viewerMode.value = ViewerMode(readingMode, isWebGpu.get())
     }
 
-    fun setReadingMode(readingMode: ReadingMode) = readerViewModel.setSeriesReadingMode(readingMode)
+    fun setReaderMode(mode: ReaderMode) {
+        if (mode == readerMode.value) return
+        if (mode != ReaderMode.SCROLL) preferences.guidedReading.set(mode == ReaderMode.PANELS)
+        val isPaged = readingMode.value.type is ReadingMode.ViewerType.Pager
+        when {
+            mode == ReaderMode.SCROLL -> {
+                val default = readerViewModel.defaultReadingMode
+                setReadingMode(default.takeIf { it.type is ReadingMode.ViewerType.Webtoon } ?: ReadingMode.WEBTOON)
+            }
+            !isPaged -> setReadingMode(pagedReadingMode.value)
+        }
+    }
+
+    /**
+     * Reads the series in [readingMode], which leaves it to follow the default where that is the same.
+     */
+    fun setReadingMode(readingMode: ReadingMode) {
+        val default = readerViewModel.defaultReadingMode
+        readerViewModel.setSeriesReadingMode(if (readingMode == default) ReadingMode.DEFAULT else readingMode)
+    }
 
     fun setOrientation(orientation: ReaderOrientation) = readerViewModel.setSeriesOrientationType(orientation)
 

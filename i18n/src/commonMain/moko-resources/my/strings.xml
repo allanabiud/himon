@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="on">ဖွင့်သည်။</string>
     <string name="off">ပိတ်သည်။</string>
     <string name="selected">ရွေးချယ်ထားပြီး</string>
     <string name="not_selected">မရွေးချယ်ထားပါ။</string>
@@ -51,7 +50,6 @@
     <string name="onboarding_permission_action_grant">ခွင့်ပြုခြင်း</string>
     <string name="onboarding_guides_new_user">%s ကို ခုမှ စသုံးသူးလား? စတင်အသုံးပြုနည်းလမ်းညွှန်ကို ကြည့်ရှုရန် အကြံပြုပါတယ်။</string>
     <string name="onboarding_guides_returning_user">ပြန်လည်အသုံးပြုသူများအတွက်လမ်းညွှန်</string>
-    <string name="pref_category_general">ယေဘူယျ</string>
     <string name="pref_category_appearance">ပုံစံ</string>
     <string name="pref_category_library">စာကြည့်တိုက်</string>
     <string name="pref_category_reader">စာဖတ်သူ</string>
@@ -104,7 +102,6 @@
     <string name="action_display_language_badge">ဘာသာစကားဘေ့ခ််ပြသမည်</string>
     <string name="action_display_show_tabs">ထပ်အလုံးပြသရန်</string>
     <string name="action_display_show_number_of_items">ပစ္စည်းအရေအတွက်ပြသရန်</string>
-    <string name="action_apply">လုပ်ဆောင်မည်။</string>
     <string name="action_cancel">မလုပ်ဆောင်ပါ</string>
     <string name="action_ok">အိုကေ</string>
     <string name="action_remove">ဖယ်ရှားပါ</string>
@@ -117,10 +114,7 @@
     <string name="action_migrate">အချက်အလက်ပြောင်းရွှေ့မည်</string>
     <string name="action_display_mode">ပြသမှု ပုံစံ</string>
     <string name="action_display">ပြသမည်</string>
-    <string name="action_display_grid">ဂရစ်အဖြစ်ပြသမည်</string>
-    <string name="action_display_comfortable_grid">သက်တောင့်သက်သာရှိသောဂရစ်အဖြစ်ပြသမည်</string>
     <string name="action_display_list">စာရင်းအဖြစ်ပြသမည်</string>
-    <string name="action_display_cover_only_grid">အကဲဖြတ်စာမျက်နှာသာပြသသောဂရစ်</string>
     <string name="action_display_download_badge">ဒေါင်းလုဒ်ဘေ့ခ််ပြသမည်</string>
     <string name="action_cancel_all">အားလုံးဖျက်မည်</string>
     <string name="cancel_all_for_series">ဤအကြောင်းအရာအားလုံးကိုဖျက်မည်</string>
@@ -139,7 +133,6 @@
     <string name="action_move_to_top_all_for_series">စီးရီးများကို အပေါ်သို့သို့ရွှေ့မည်</string>
     <string name="action_save">သိမ်းမည်</string>
     <string name="action_reset">ပြန်လည်သတ်မှတ်မည်</string>
-    <string name="action_revert_to_default">ပုံမှန်ပြန်အလွဲမပြင်</string>
     <string name="action_close">ပိတ်မည်</string>
     <string name="action_webview_forward">ရှေ့သို့</string>
     <string name="action_webview_refresh">Refresh</string>

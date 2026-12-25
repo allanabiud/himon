@@ -1,19 +1,16 @@
 package app.himon.ui.browse.source.browse
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -23,16 +20,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.himon.core.common.preference.TriState
 import app.himon.i18n.MR
+import app.himon.icons.materialsymbols.MaterialSymbols
+import app.himon.icons.materialsymbols.rounded.CollectionsBookmark
+import app.himon.icons.materialsymbols.rounded.FilterList
+import app.himon.icons.materialsymbols.rounded.GridView
 import app.himon.presentation.components.DisplayModeItems
 import app.himon.presentation.components.TabbedDialog
-import app.himon.presentation.components.TabbedDialogPaddings
+import app.himon.presentation.components.TabbedDialogPage
 import app.himon.presentation.components.columnsPreference
-import app.himon.presentation.core.components.CheckboxItem
-import app.himon.presentation.core.components.CollapsibleBox
-import app.himon.presentation.core.components.SelectItem
+import app.himon.presentation.core.components.ChoiceItem
+import app.himon.presentation.core.components.ExpandableItem
+import app.himon.presentation.core.components.GroupedRows
+import app.himon.presentation.core.components.IconTab
+import app.himon.presentation.core.components.SettingsGroup
 import app.himon.presentation.core.components.SortItem
+import app.himon.presentation.core.components.SwitchItem
 import app.himon.presentation.core.components.TextItem
 import app.himon.presentation.core.components.TriStateItem
+import app.himon.presentation.core.components.groupedRow
 import app.himon.presentation.core.components.material.Button
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.collectAsState
@@ -47,16 +52,15 @@ fun SourceSettingsDialog(
     filters: List<Filter>,
     onDismissRequest: () -> Unit,
 ) {
-    val pages = buildList {
-        if (filters.isNotEmpty()) add(MR.strings.action_filter)
-        add(MR.strings.action_display)
-    }
+    val filterTab = IconTab(stringResource(MR.strings.action_filter), MaterialSymbols.Rounded.FilterList)
+    val displayTab = IconTab(stringResource(MR.strings.action_display), MaterialSymbols.Rounded.GridView)
+    val tabs = if (filters.isEmpty()) listOf(displayTab) else listOf(filterTab, displayTab)
 
     TabbedDialog(
         onDismissRequest = onDismissRequest,
-        tabTitles = pages.map { stringResource(it) },
+        tabs = tabs,
     ) { page ->
-        if (pages[page] == MR.strings.action_filter) {
+        if (tabs[page] == filterTab) {
             FilterPage(
                 filters = filters,
                 onReset = viewModel::resetFilters,
@@ -76,21 +80,20 @@ private fun DisplayPage(viewModel: BrowseSourceViewModel) {
     val columnsPreference = columnsPreference(viewModel.portraitColumns, viewModel.landscapeColumns)
     val columns by columnsPreference.collectAsState()
 
-    Column(
-        modifier = Modifier
-            .padding(vertical = TabbedDialogPaddings.Vertical)
-            .verticalScroll(rememberScrollState()),
-    ) {
+    TabbedDialogPage {
         DisplayModeItems(
             displayMode = viewModel.displayMode,
             onDisplayModeChange = { viewModel.displayMode = it },
             columns = columns,
             onColumnsChange = columnsPreference::set,
         )
-        CheckboxItem(
-            label = stringResource(MR.strings.pref_hide_in_library_items),
-            pref = viewModel.hideInLibraryItems,
-        )
+        SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
+            SwitchItem(
+                label = stringResource(MR.strings.pref_hide_in_library_items),
+                icon = MaterialSymbols.Rounded.CollectionsBookmark,
+                pref = viewModel.hideInLibraryItems,
+            )
+        }
     }
 }
 
@@ -103,33 +106,32 @@ private fun FilterPage(
     // The filters hold the choices themselves, which Compose can't see changing
     var revision by remember { mutableIntStateOf(0) }
 
-    LazyColumn {
-        stickyHeader {
-            Row(
-                modifier = Modifier
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .padding(8.dp),
-            ) {
-                TextButton(onClick = onReset) {
-                    Text(
-                        text = stringResource(MR.strings.action_reset),
-                        style = LocalTextStyle.current.copy(
-                            color = MaterialTheme.colorScheme.primary,
-                        ),
-                    )
-                }
-
-                Spacer(modifier = Modifier.weight(1f))
-
-                Button(onClick = onFilter) {
-                    Text(stringResource(MR.strings.action_filter))
+    Column {
+        LazyColumn(
+            modifier = Modifier.weight(1f, fill = false),
+            contentPadding = PaddingValues(vertical = 8.dp),
+        ) {
+            itemsIndexed(filters) { index, filter ->
+                Box(modifier = Modifier.groupedRow(index, filters.size)) {
+                    FilterItem(filter, revision, onUpdate = { revision++ })
                 }
             }
-            HorizontalDivider()
         }
-
-        items(filters) {
-            FilterItem(it, revision, onUpdate = { revision++ })
+        Row(
+            modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            FilledTonalButton(onClick = onReset, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(MR.strings.action_reset))
+            }
+            Button(
+                onClick = onFilter,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(MR.strings.action_filter))
+            }
         }
     }
 }
@@ -138,13 +140,14 @@ private fun FilterPage(
 private fun FilterItem(filter: Filter, revision: Int, onUpdate: () -> Unit) {
     when (filter) {
         is Filter.Toggle -> {
-            CheckboxItem(
+            SwitchItem(
                 label = filter.name,
                 checked = filter.isOn,
-            ) {
-                filter.isOn = !filter.isOn
-                onUpdate()
-            }
+                onClick = {
+                    filter.isOn = !filter.isOn
+                    onUpdate()
+                },
+            )
         }
         is Filter.TriState -> {
             TriStateItem(
@@ -154,14 +157,15 @@ private fun FilterItem(filter: Filter, revision: Int, onUpdate: () -> Unit) {
                     Filter.TriState.State.INCLUDED -> TriState.ENABLED_IS
                     Filter.TriState.State.EXCLUDED -> TriState.ENABLED_NOT
                 },
-            ) {
-                filter.state = when (filter.state) {
-                    Filter.TriState.State.IGNORED -> Filter.TriState.State.INCLUDED
-                    Filter.TriState.State.INCLUDED -> Filter.TriState.State.EXCLUDED
-                    Filter.TriState.State.EXCLUDED -> Filter.TriState.State.IGNORED
-                }
-                onUpdate()
-            }
+                onChange = {
+                    filter.state = when (it) {
+                        TriState.DISABLED -> Filter.TriState.State.IGNORED
+                        TriState.ENABLED_IS -> Filter.TriState.State.INCLUDED
+                        TriState.ENABLED_NOT -> Filter.TriState.State.EXCLUDED
+                    }
+                    onUpdate()
+                },
+            )
         }
         is Filter.Text -> {
             TextItem(
@@ -173,20 +177,22 @@ private fun FilterItem(filter: Filter, revision: Int, onUpdate: () -> Unit) {
             }
         }
         is Filter.Choice -> {
-            SelectItem(
+            ChoiceItem(
                 label = filter.name,
-                options = filter.options.toTypedArray(),
-                selectedIndex = filter.selected,
-            ) {
-                filter.selected = it
-                onUpdate()
-            }
+                options = filter.options.withIndex().associate { (index, option) -> index to option },
+                selected = filter.selected,
+                onSelect = {
+                    filter.selected = it
+                    onUpdate()
+                },
+            )
         }
         is Filter.Sort -> {
-            CollapsibleBox(
-                heading = filter.name,
+            ExpandableItem(
+                label = filter.name,
+                hint = filter.options.getOrNull(filter.selected),
             ) {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(GroupedRows.RowGap)) {
                     filter.options.forEachIndexed { index, option ->
                         SortItem(
                             label = option,
@@ -202,10 +208,8 @@ private fun FilterItem(filter: Filter, revision: Int, onUpdate: () -> Unit) {
             }
         }
         is Filter.Group -> {
-            CollapsibleBox(
-                heading = filter.name,
-            ) {
-                Column {
+            ExpandableItem(label = filter.name, hint = null) {
+                Column(verticalArrangement = Arrangement.spacedBy(GroupedRows.RowGap)) {
                     filter.filters.forEach { FilterItem(it, revision, onUpdate) }
                 }
             }

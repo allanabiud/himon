@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">Himon</string>
 
     <!-- Generic strings -->
-    <string name="on">On</string>
     <string name="off">Off</string>
     <string name="selected">Selected</string>
     <string name="not_selected">Not selected</string>
@@ -52,6 +51,12 @@
     <string name="action_filter">Filter</string>
     <string name="action_filter_bookmarked">Bookmarked</string>
     <string name="action_filter_unread">Unread</string>
+    <string name="filter_any">Any</string>
+    <string name="filter_yes">Yes</string>
+    <string name="filter_no">No</string>
+    <string name="filter_series_header">Show series that are</string>
+    <string name="filter_issues_header">Show issues that are</string>
+    <string name="sort_header">Sort by</string>
     <!-- reserved for #4048 -->
     <string name="action_sort_alpha">Alphabetically</string>
     <string name="action_sort_count">Total series</string>
@@ -95,7 +100,9 @@
     <string name="action_open_random_series">Open random series</string>
     <string name="action_add_category">Add category</string>
     <string name="action_edit_categories">Edit categories</string>
+    <string name="categories_order_hint">Drag to change the order</string>
     <string name="action_rename_category">Rename category</string>
+    <string name="action_edit_source">Edit source</string>
     <string name="action_move_category">Set categories</string>
     <string name="delete_category_confirmation">Do you wish to delete the category \"%s\"?</string>
     <string name="delete_category">Delete category</string>
@@ -118,21 +125,25 @@
     <string name="action_migrate">Migrate</string>
     <string name="action_display_mode">Display mode</string>
     <string name="action_display">Display</string>
-    <string name="action_display_grid">Compact grid</string>
-    <string name="action_display_comfortable_grid">Comfortable grid</string>
+    <string name="display_mode_grid">Grid</string>
     <string name="action_display_list">List</string>
-    <string name="action_display_cover_only_grid">Cover-only grid</string>
+    <string name="grid_titles">Titles in the grid</string>
+    <string name="grid_titles_on_cover">On the cover</string>
+    <string name="grid_titles_below_cover">Below the cover</string>
+    <string name="grid_titles_hidden">Hidden</string>
     <string name="action_display_download_badge">Downloaded issues</string>
     <string name="action_display_unread_badge">Unread issues</string>
     <string name="action_display_source_badge">Source</string>
     <string name="action_display_language_badge">Language</string>
     <string name="action_display_show_tabs">Show category tabs</string>
     <string name="action_display_show_number_of_items">Show number of items</string>
+    <string name="continue_reading_covers">Covers</string>
+    <string name="continue_reading_cards">Cards</string>
+    <string name="continue_reading_hidden">Hidden</string>
     <string name="action_display_show_continue_reading_button">Continue reading button</string>
     <string name="action_disable">Disable</string>
     <string name="action_pin">Pin</string>
     <string name="action_unpin">Unpin</string>
-    <string name="action_apply">Apply</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel_all">Cancel all</string>
@@ -154,7 +165,6 @@
     <string name="action_share">Share</string>
     <string name="action_save">Save</string>
     <string name="action_reset">Reset</string>
-    <string name="action_revert_to_default">Revert to default</string>
     <!-- missing undo feature after Compose rewrite #7454 -->
     <string name="action_close">Close</string>
     <string name="action_show_errors">Tap to see details</string>
@@ -208,7 +218,6 @@
 
     <!-- Preferences -->
       <!-- Subsections -->
-    <string name="pref_category_general">General</string>
     <string name="pref_category_appearance">Appearance</string>
     <string name="pref_category_library">Library</string>
     <string name="pref_category_reader">Reader</string>
@@ -406,17 +415,60 @@
     <string name="pref_fullscreen">Fullscreen</string>
     <string name="pref_show_navigation_mode">Show tap zones overlay</string>
     <string name="pref_show_navigation_mode_summary">Briefly show when reader is opened</string>
-    <string name="pref_dual_page_split">Split wide pages</string>
     <string name="pref_dual_page_invert">Invert split page placement</string>
     <string name="pref_dual_page_invert_summary">If the placement of the split wide pages don\'t match reading direction</string>
-    <string name="pref_page_rotate">Rotate wide pages to fit</string>
     <string name="pref_page_rotate_invert">Flip orientation of rotated wide pages</string>
     <string name="pref_double_tap_zoom">Double tap to zoom</string>
-    <string name="pref_category_guided">Guided</string>
-    <string name="pref_category_guided_reading">Guided reading</string>
-    <string name="pref_guided_double_tap">Double tap</string>
-    <string name="guided_double_tap_focus">Focus on panel</string>
-    <string name="guided_double_tap_zoom">Zoom</string>
+    <string name="reader_mode_pages">Pages</string>
+    <string name="reader_mode_panels">Panels</string>
+    <string name="reader_mode_scroll">Scroll</string>
+    <string name="action_page_previews">Page previews</string>
+    <string name="action_page_actions">Page actions</string>
+    <string name="reader_options_reading">Reading</string>
+    <string name="reader_options_page">Page</string>
+    <string name="reader_options_screen">Screen</string>
+    <string name="reader_options_controls">Controls</string>
+    <string name="reading_direction">Reading direction</string>
+    <string name="direction_left_to_right">Left to right</string>
+    <string name="direction_right_to_left">Right to left</string>
+    <string name="direction_top_to_bottom">Top to bottom</string>
+    <string name="zoomed_in_header">When zoomed in</string>
+    <string name="pref_tap_through_zoomed">Tap through the page</string>
+    <string name="pref_tap_through_zoomed_summary">Then on to the next page</string>
+    <string name="pref_zoom_path">Way through the page</string>
+    <string name="zoom_path_across_from_left">Across, from left</string>
+    <string name="zoom_path_down_from_left">Down, from left</string>
+    <string name="zoom_path_across_from_right">Across, from right</string>
+    <string name="zoom_path_down_from_right">Down, from right</string>
+    <string name="panel_by_panel_header">Panel by panel</string>
+    <string name="pref_whole_page">Show the whole page</string>
+    <string name="whole_page_never">Never</string>
+    <string name="whole_page_first">First</string>
+    <string name="whole_page_after">After its panels</string>
+    <string name="whole_page_first_and_after">First and after</string>
+    <string name="around_panel_header">Around the panel</string>
+    <string name="pref_strip_gaps">Gaps between pages</string>
+    <string name="zoom_header">Zoom</string>
+    <string name="page_size_header">Size</string>
+    <string name="pref_wide_pages">Wide pages</string>
+    <string name="wide_pages_as_they_are">As they are</string>
+    <string name="wide_pages_split">Split in two</string>
+    <string name="wide_pages_rotate">Rotate to fit</string>
+    <string name="light_and_color_header">Light and color</string>
+    <string name="pref_brightness">Brightness</string>
+    <string name="brightness_system">System</string>
+    <string name="pref_colors">Colors</string>
+    <string name="colors_normal">Normal</string>
+    <string name="tap_zones_header">Tap zones: green is next, orange is back</string>
+    <string name="pref_page_slider">Page slider</string>
+    <string name="pref_page_slider_strip">Page slider in long strips</string>
+    <string name="page_slider_bottom">At the bottom</string>
+    <string name="page_slider_left">On the left</string>
+    <string name="page_slider_right">On the right</string>
+    <string name="tap_zones_strip_header">Tap zones in long strips</string>
+    <string name="buttons_and_bars_header">Buttons and bars</string>
+    <string name="pref_read_by_default_as">Read by default as</string>
+    <string name="renderer_header">Renderer</string>
     <string name="pref_guided_care">When unsure of the panels</string>
     <string name="guided_care_careful">Careful</string>
     <string name="guided_care_balanced">Balanced</string>
@@ -429,8 +481,6 @@
     <string name="pref_guided_move_through_text_summary">Zooms in on text that would be too small to read</string>
     <string name="pref_guided_panel_before_text">Show the panel before its text</string>
     <string name="pref_guided_panel_after_text">Show the panel after its text</string>
-    <string name="pref_guided_whole_page_first">Show the whole page first</string>
-    <string name="pref_guided_whole_page_after">Show the whole page after its panels</string>
     <string name="pref_cutout_short">Show content in cutout area</string>
     <string name="pref_page_transitions">Animate page transitions</string>
     <string name="pref_load_ahead_only_over_wifi">Load ahead only on Wi-Fi</string>
@@ -446,9 +496,7 @@
     <string name="pref_flash_style_white_black">White and Black</string>
     <string name="pref_double_tap_anim_speed">Double tap animation speed</string>
     <string name="pref_show_page_number">Show page number</string>
-    <string name="pref_vertical_navigator">Use vertical issue navigator in</string>
     <string name="pref_vertical_navigator_height">Vertical navigator height</string>
-    <string name="pref_webtoon_vertical_navigator_on_left">Place vertical navigator on the left side</string>
     <string name="pref_show_reading_mode">Show reading mode</string>
     <string name="pref_show_reading_mode_summary">Briefly show current mode when reader is opened</string>
     <string name="pref_high_quality_renderer">Use high quality renderer</string>
@@ -456,7 +504,6 @@
     <string name="pref_crop_instead_of_zoom">Crop instead of zoom</string>
     <string name="pref_fast_rendering_only">Disable tiles</string>
     <string name="pref_hold_until_final">Show all tiles together</string>
-    <string name="pref_custom_brightness">Custom brightness</string>
     <string name="pref_grayscale">Grayscale</string>
     <string name="pref_inverted_colors">Inverted</string>
     <string name="pref_custom_color_filter">Custom color filter</string>
@@ -470,7 +517,6 @@
     <string name="pref_skip_read_issues">Skip issues marked read</string>
     <string name="pref_skip_filtered_issues">Skip filtered issues</string>
     <string name="pref_skip_dupe_issues">Skip duplicate issues</string>
-    <string name="pref_reader_navigation">Navigation</string>
     <string name="pref_read_with_volume_keys">Volume keys</string>
     <string name="pref_read_with_volume_keys_inverted">Invert volume keys</string>
     <string name="pref_read_with_tapping_inverted">Invert tap zones</string>
@@ -478,7 +524,6 @@
     <string name="tapping_inverted_horizontal">Horizontal</string>
     <string name="tapping_inverted_vertical">Vertical</string>
     <string name="tapping_inverted_both">Both</string>
-    <string name="pref_reader_actions">Actions</string>
     <string name="pref_read_with_long_tap">Show actions on long tap</string>
     <string name="pref_create_folder_per_series">Save pages into separate folders</string>
     <string name="pref_create_folder_per_series_summary">Creates folders according to series title</string>
@@ -487,7 +532,6 @@
     <string name="gray_background">Gray</string>
     <string name="black_background">Black</string>
     <string name="automatic_background">Auto</string>
-    <string name="pref_viewer_type">Default reading mode</string>
     <string name="l_nav">L shaped</string>
     <string name="kindlish_nav">Kindle-ish</string>
     <string name="edge_nav">Edge</string>
@@ -502,7 +546,6 @@
     <string name="vertical_viewer">Paged (vertical)</string>
     <string name="webtoon_viewer">Long strip</string>
     <string name="vertical_plus_viewer">Long strip with gaps</string>
-    <string name="pager_viewer">Paged</string>
     <string name="pref_viewer_nav">Tap zones</string>
     <string name="pref_image_scale_type">Scale type</string>
     <string name="scale_type_fit_screen">Fit screen</string>
@@ -511,7 +554,6 @@
     <string name="scale_type_fit_height">Fit height</string>
     <string name="scale_type_original_size">Original size</string>
     <string name="scale_type_smart_fit">Smart fit</string>
-    <string name="pref_navigate_pan">Pan wide images</string>
     <string name="pref_landscape_zoom">Automatically zoom into wide images</string>
     <string name="pref_zoom_start">Zoom start position</string>
     <string name="zoom_start_automatic">Automatic</string>
@@ -534,8 +576,6 @@
     <string name="color_filter_b_value">Blue</string>
     <string name="color_filter_a_value">Alpha</string>
     <string name="pref_always_show_issue_transition">Always show issue transition</string>
-    <string name="pref_category_reading_mode">Reading mode</string>
-    <string name="pref_category_reading">Reading</string>
     <string name="pref_webtoon_side_padding">Side padding</string>
     <string name="pref_hide_threshold">Sensitivity for hiding menu on scroll</string>
     <string name="pref_highest">Highest</string>
@@ -575,7 +615,6 @@
     <string name="pref_tile_filters">Tile filters</string>
     <string name="pref_upscaler">Upscaler</string>
     <string name="pref_downscaler">Downscaler</string>
-    <string name="action_choose_shader">Choose shader</string>
     <string name="pref_disable_double_tap_gestures">Disable double tap gestures</string>
     <string name="action_add_shader">Add shader</string>
     <string name="image_filter_invalid">Couldn\'t add shader</string>
@@ -619,6 +658,12 @@
 
       <!-- Data and storage section -->
     <string name="pref_storage_location">Storage location</string>
+    <string name="pref_local_folders">Extra local folders</string>
+    <string name="pref_local_folders_info">Each one is read like the local folder in the storage location, with a folder for every series, and gets its own place in Browse. Tap one to change its name or icon.</string>
+    <string name="pref_add_local_folder">Add a folder</string>
+    <string name="remove_local_folder">Remove folder?</string>
+    <string name="remove_local_folder_info">%s and its comics stay on your device. Series from it stay in your library, but can\'t be opened until you add the folder again.</string>
+    <string name="local_folder_not_found">The folder of this source can\'t be found. If it\'s on an SD card, check that the card is in.</string>
     <string name="pref_storage_location_info">Used for automatic backups, issue downloads, and local source.</string>
     <string name="pref_create_backup">Create backup</string>
     <string name="pref_restore_backup">Restore backup</string>
@@ -742,6 +787,18 @@
     <string name="local_source">Local source</string>
     <string name="other_source">Other</string>
     <string name="pinned_sources">Pinned</string>
+    <string name="local_sources">Local</string>
+    <string name="source_icon_folder">Folder</string>
+    <string name="source_icon_sd_card">SD card</string>
+    <string name="source_icon_hard_drive">Hard drive</string>
+    <string name="source_icon_box">Box</string>
+    <string name="source_icon_shelves">Shelves</string>
+    <string name="source_icon_book">Book</string>
+    <string name="source_icon_open_book">Open book</string>
+    <string name="source_icon_collection">Collection</string>
+    <string name="source_icon_reader">Reader</string>
+    <string name="source_icon_star">Star</string>
+    <string name="remote_sources">Remote</string>
     <string name="action_global_search_hint">Global search…</string>
     <string name="action_global_search_query">Search for \"%1$s\" globally</string>
     <string name="latest">Latest</string>
@@ -796,8 +853,8 @@
     <string name="unknown_title">Unknown title</string>
     <string name="possible_duplicates_title">Possible duplicates</string>
     <string name="possible_duplicates_summary">You have series in your library with a similar name.\n\nSelect a series to migrate or add anyway.</string>
-    <string name="series_info_expand">More</string>
-    <string name="series_info_collapse">Less</string>
+    <string name="series_info_expand">Show more</string>
+    <string name="series_info_collapse">Show less</string>
     <string name="delete_downloads_for_series">Delete downloaded issues?</string>
     <string name="copied_to_clipboard">Copied to clipboard:\n%1$s</string>
     <string name="clipboard_copy_error">Failed to copy to clipboard</string>
@@ -828,6 +885,8 @@
     <string name="issue_settings">Issue settings</string>
     <string name="confirm_set_issue_settings">Are you sure you want to save these settings as default?</string>
     <string name="also_set_issue_settings_for_library">Also apply to all series in my library</string>
+    <string name="issue_names_header">Issue names</string>
+    <string name="issue_settings_header">These settings</string>
     <string name="set_issue_settings_as_default">Set as default</string>
     <string name="no_issues_error">No issues found</string>
     <string name="are_you_sure">Are you sure?</string>
@@ -855,16 +914,16 @@
     <string name="error_saving_picture">Error saving picture</string>
 
     <!-- Reader activity -->
-    <string name="custom_filter">Custom filter</string>
     <string name="set_as_cover">Set as cover</string>
     <string name="cover_updated">Cover updated</string>
     <string name="share_page_info">%1$s: %2$s, page %3$d</string>
     <string name="issue_progress">Page: %1$d</string>
+    <string name="issue_progress_of">Page %1$d of %2$d</string>
+    <string name="issue_progress_of_short">%1$d of %2$d</string>
+    <string name="continue_reading">Continue reading</string>
     <string name="no_next_issue">Next issue not found</string>
     <string name="decode_image_error">The image couldn\'t be loaded</string>
     <string name="confirm_set_image_as_cover">Use this image as cover art?</string>
-    <string name="pref_category_for_this_series">For this series</string>
-    <string name="viewer">Reading mode</string>
     <string name="transition_finished">Finished:</string>
     <string name="transition_current">Current:</string>
     <string name="transition_next">Next:</string>
