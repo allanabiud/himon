@@ -194,6 +194,17 @@ class DownloadManager(
     }
 
     /**
+     * Returns those that are neither downloaded nor queued.
+     *
+     * @param issues the issues to query, all of [series].
+     */
+    fun filterMissing(series: Series, issues: List<Issue>): List<Issue> {
+        val queued = getQueuedDownloadsByIssueId()
+        val downloaded = getDownloadedIssueIds(issues, series)
+        return issues.filterNot { it.id in queued || it.id in downloaded }
+    }
+
+    /**
      * Returns true if the issue is downloaded.
      *
      * @param issueName the name of the issue to query.

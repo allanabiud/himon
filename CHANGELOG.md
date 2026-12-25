@@ -28,6 +28,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Fixed
 - Fix the progress bar missing in Continue reading for some comics
 - Fix comics staying in Continue reading of YACReader after marking them as unread
+- Fix issues of series outside the library showing up in its Continue reading
 - Fix guided reading not showing that it's finding panels after jumping to another page
 - Fix a single issue in Continue reading never showing as a cover
 

@@ -38,8 +38,8 @@ class IssuesToContinueTest {
     }
 
     @Test
-    fun `issues of series outside the library are in the default category`() {
-        state.getIssuesToContinue(default) shouldBe listOf(uncategorized, outsideLibrary)
+    fun `issues of series outside the library are left out`() {
+        state.getIssuesToContinue(default) shouldBe listOf(uncategorized)
     }
 
     @Test

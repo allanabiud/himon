@@ -14,7 +14,6 @@ import com.allanabiud.himon.core.common.utils.mutate
 import com.allanabiud.himon.core.metro.AppCoroutineScope
 import com.allanabiud.himon.core.preference.PreferenceMutableState
 import com.allanabiud.himon.core.preference.asState
-import com.allanabiud.himon.core.util.fastFilterNot
 import com.allanabiud.himon.data.cache.CoverCache
 import com.allanabiud.himon.data.download.DownloadCache
 import com.allanabiud.himon.data.download.DownloadManager
@@ -455,8 +454,7 @@ class LibraryViewModel(
         val seriesList = selectedSeries
         appScope.launch {
             seriesList.forEach { series ->
-                val issues = getNextIssues.await(series.id)
-                    .filterNotQueuedOrDownloaded(series)
+                val issues = downloadManager.filterMissing(series, getNextIssues.await(series.id))
                     .let { if (amount != null) it.take(amount) else it }
 
                 downloadManager.downloadIssues(series, issues)
@@ -469,16 +467,9 @@ class LibraryViewModel(
         appScope.launch {
             seriesList.forEach { series ->
                 val issues = getBookmarkedIssuesBySeriesId.await(series.id)
-                    .filterNotQueuedOrDownloaded(series)
-                downloadManager.downloadIssues(series, issues)
+                downloadManager.downloadIssues(series, downloadManager.filterMissing(series, issues))
             }
         }
-    }
-
-    private fun List<Issue>.filterNotQueuedOrDownloaded(series: Series): List<Issue> {
-        val queuedDownloads = downloadManager.getQueuedDownloadsByIssueId()
-        val downloadedIssueIds = downloadManager.getDownloadedIssueIds(this, series)
-        return fastFilterNot { it.id in queuedDownloads || it.id in downloadedIssueIds }
     }
 
     /**
@@ -536,7 +527,7 @@ class LibraryViewModel(
         val selected = state.value.selectedIssues.filterNot { it.series.isLocal() }
         appScope.launch {
             selected.groupBy({ it.series }, { it.issue }).forEach { (series, issues) ->
-                downloadManager.downloadIssues(series, issues.filterNotQueuedOrDownloaded(series))
+                downloadManager.downloadIssues(series, downloadManager.filterMissing(series, issues))
             }
         }
         clearSelection()
@@ -847,19 +838,12 @@ class LibraryViewModel(
 
         val selectedSeries by lazy { selection.mapNotNull { libraryData.favoritesById[it]?.librarySeries?.series } }
 
-        /**
-         * Those of the series in [category], and in the default one also those of series outside the library. Left out
-         * of search results and filtered series.
-         */
+        /** Those of the series in [category]. Left out of search results and filtered series. */
         fun getIssuesToContinue(category: Category): List<UnfinishedIssue> {
             if (!searchQuery.isNullOrEmpty() || hasActiveFilters) return emptyList()
             return unfinishedIssues
                 .filter { (series) ->
-                    if (series.favorite) {
-                        category.id in libraryData.favoritesById[series.id]?.librarySeries?.categories.orEmpty()
-                    } else {
-                        category.isSystemCategory
-                    }
+                    category.id in libraryData.favoritesById[series.id]?.librarySeries?.categories.orEmpty()
                 }
                 .take(MAX_ISSUES_TO_CONTINUE)
         }
