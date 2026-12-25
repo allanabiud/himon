@@ -30,10 +30,9 @@ class Progress(private val api: YacReaderApi) {
             val path = it.issue.key
             val comic = comics[path] ?: return@forEach
             when (val state = it.state) {
-                // The server keeps the page of a comic that's marked as unread but wasn't read to the end
-                ReadingState.Unread -> when {
-                    comic.read -> api.setRead(path, false)
-                    comic.pageIndex > 0 -> api.setPage(path, 0)
+                // Going back to the first page would leave it among the comics to continue
+                ReadingState.Unread -> if (comic.read || comic.pageIndex > 0 || comic.lastTimeOpened > 0) {
+                    api.setRead(path, false)
                 }
                 is ReadingState.OnPage -> {
                     // Marking it as unread also resets the page

@@ -3,6 +3,7 @@ package com.allanabiud.himon.yacreader
 import com.allanabiud.himon.source.model.IssueProgress
 import com.allanabiud.himon.source.model.ReadingState
 import com.allanabiud.himon.source.model.SourceIssue
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.runTest
@@ -80,10 +81,18 @@ class ProgressTest {
     }
 
     @Test
-    fun `marks a started comic as unread by going back to its first page`() = runTest {
+    fun `marks a started comic as unread`() = runTest {
         comic = """"current_page":13,"read":false,"last_time_opened":100"""
         send(ReadingState.Unread)
-        changes shouldContainExactly listOf("POST /v2$COMIC/update currentPage:1")
+        comic = """"current_page":1,"read":false,"last_time_opened":100"""
+        send(ReadingState.Unread)
+        changes shouldContainExactly List(2) { """PATCH /v3$COMIC {"read":false}""" }
+    }
+
+    @Test
+    fun `leaves an unopened comic alone`() = runTest {
+        send(ReadingState.Unread)
+        changes.shouldBeEmpty()
     }
 
     @Test

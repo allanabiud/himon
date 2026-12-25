@@ -62,8 +62,9 @@ class YacReaderApi(
             getItems("$path/content").filter { it.isComic }.distinctBy { it.id }
         }
 
-    /** The comics that were opened but not finished. */
-    suspend fun getReading(library: Library): List<Item> = getItems("/library/${library.id}/reading")
+    /** The comics left partway. The server also lists those that were opened but are still on the first page. */
+    suspend fun getReading(library: Library): List<Item> =
+        getItems("/library/${library.id}/reading").filter { it.pageIndex > 0 }
 
     suspend fun getFavorites(library: Library): List<Item> =
         getItems("/library/${library.id}/favs").filter { it.isComic }
@@ -112,7 +113,7 @@ class YacReaderApi(
     }
 
     /**
-     * Marking a read comic as unread also resets its page.
+     * Marking a comic as unread also resets its page and when it was opened.
      */
     suspend fun setRead(comicPath: String, read: Boolean) {
         request("/v3$comicPath", "PATCH", """{"read":$read}""".toRequestBody("application/json".toMediaType()))
