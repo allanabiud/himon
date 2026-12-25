@@ -281,9 +281,10 @@ class GuidedReading(
         }
     }
 
-    /** Leaves [page] to be shown whole. */
+    /** Leaves [page] to be shown whole until it's opened again. */
     private fun onPanelsNotFound(page: ReaderPage, error: Throwable): GuidedPage {
         logcat(LogPriority.ERROR, error) { "Failed to find the panels of page ${page.number}" }
+        panels.remove(page)
         return GuidedPage.Unknown
     }
 
