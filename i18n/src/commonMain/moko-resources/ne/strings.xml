@@ -11,7 +11,6 @@
     <string name="app_not_available">एप उपलब्ध छैन</string>
     <string name="loading">लोड हुँदैछ …</string>
     <string name="action_webview_refresh">रिफ्रेस गर्नुहोस्</string>
-    <string name="action_webview_forward">अगाडि</string>
     <string name="action_webview_back">पछाडि</string>
     <string name="action_restore">रिस्टोर गर्नुहोस्</string>
     <string name="action_reset">रिसेट गर्नुहोस्</string>
@@ -97,7 +96,6 @@
     <string name="label_settings">सेटिंग्स</string>
     <string name="label_more">अरू</string>
     <string name="name">नाम</string>
-    <string name="information_cloudflare_bypass_failure">Cloudflare लाई बाइपास गर्न असफल भयो</string>
     <string name="action_display_mode">प्रदर्शन मोड</string>
     <string name="action_select_inverse">उल्टो चयन गर्नुहोस्</string>
     <string name="action_sort_date_added">राखिएको मिती</string>
@@ -147,7 +145,6 @@
     <string name="action_show_errors">विवरणहरू हेर्न ट्याप गर्नुहोस्</string>
     <string name="action_sort">क्रमबद्ध</string>
     <string name="cancel_all_for_series">यी श्रृङ्खलाका सबै रद्द गर्नुहोस्</string>
-    <string name="action_open_in_web_view">WebView मा खोल्नुहोस्</string>
     <string name="confirm_lock_change">परिवर्तन पुष्टि गर्न प्रमाणित गर्नुहोस्</string>
     <string name="label_default">पूर्वनिर्धारित</string>
     <string name="pref_tablet_ui_mode">ट्याब्लेट UI</string>
@@ -173,8 +170,6 @@
     <string name="ext_trust">विश्वास</string>
     <string name="obsolete_extension_message">यो एक्सटेन्शन अब उपलब्ध छैन। यसले राम्ररी काम नगर्न सक्छ र एपमा समस्या ल्याउन सक्छ। यसलाई अनइन्स्टल गर्न सिफारिस गरिन्छ।</string>
     <string name="ext_install_service_notif">एक्सटेन्शन स्थापना गर्दै…</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku चलिरहेको छैन</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Shizuku लाई एक्सटेन्शन इंस्टलरको रूपमा प्रयोग गर्न Shizuku स्थापना गर्नुहोस् र सुरु गर्नुहोस्।</string>
     <string name="pref_show_navigation_mode">नेभिगेसन लेआउट ओभरले देखाउनुहोस्</string>
     <string name="pref_dual_page_invert">विभाजित पृष्ठ प्लेसमेन्ट उल्टाउनुहोस्</string>
     <string name="pref_cutout_short">कटआउट क्षेत्रमा सामग्री देखाउनुहोस्</string>
@@ -265,7 +260,6 @@
     <string name="pref_remove_bookmarked_issues">पुस्तकचिनो लगाइएका अध्यायहरू हटाउन अनुमति दिनुहोस्</string>
     <string name="last_read_issue">अन्तिम पढिएको अध्याय</string>
     <string name="restore_completed">रिस्टोर सम्पन्न भयो</string>
-    <string name="pref_clear_cookies">कुकीहरू खाली गर्नुहोस्</string>
     <string name="creating_backup_error">ब्याकअप असफल भयो</string>
     <string name="pref_dns_over_https">HTTPS (DoH) माथि DNS</string>
     <string name="requires_app_restart">प्रभाव पार्न एप फेरि सुरु गर्न आवश्यक छ</string>
@@ -317,7 +311,6 @@
     <string name="fifth_to_last">अन्तिम पढिएको अध्याय भन्दा ४ अध्याय अघि</string>
     <string name="pref_download_new_categories_details">बहिष्कृत गरिएका वर्गको इन्ट्री समावेश गरिएका वर्गमा भए पनि डाउनलोड गरिने छैन।</string>
     <string name="pref_create_backup">ब्याकअप सिर्जना गर्नुहोस्</string>
-    <string name="cookies_cleared">कुकीहरू खाली गरियो</string>
     <string name="label_data">डेटा</string>
     <string name="cache_delete_error">खाली गर्दा त्रुटि भयो</string>
     <string name="download_notifier_unknown_error">अप्रत्याशित त्रुटिका कारण अध्याय डाउनलोड गर्न सकिएन</string>
@@ -325,7 +318,6 @@
     <string name="scale_type_original_size">मूल आकार</string>
     <string name="pref_zoom_start">जूम सुरु स्थिति</string>
     <string name="pref_auto_clear_issue_cache">एप खोलेमा अध्याय cache खाली गर्नुहोस्</string>
-    <string name="information_webview_outdated">राम्रो संगतताको लागि कृपया WebView एप अपडेट गर्नुहोस्</string>
     <string name="pref_update_only_completely_read">नपढेको अध्याय(हरू) सँग</string>
     <string name="pref_viewer_nav">ट्याप क्षेत्रहरू</string>
     <string name="pref_image_scale_type">स्केल को प्रकार</string>
@@ -466,7 +458,6 @@
     <string name="channel_errors">त्रुटिहरू</string>
     <string name="skipped_reason_not_started">कुनै अध्याय नपढेकाले छोडियो</string>
     <string name="notification_size_warning">ठूला अपडेटले स्रोतहरूलाई हानि पुर्‍याउँछ र यसले ढिलो अपडेट्स निम्त्याउन सक्छ र ब्याट्रीको प्रयोग पनि बढाउँछ। थप जान्न ट्याप गर्नुहोस्।</string>
-    <string name="information_webview_required">एप काम गर्नका लागि WebView आवश्यक छ</string>
     <string name="action_move_to_top_all_for_series">श्रृङ्खलालाई शीर्षमा सर्नुहोस्</string>
     <string name="rotation_reverse_portrait">पोर्ट्रेट उल्ट्याउनु</string>
     <string name="skipped_reason_not_caught_up">नपढिएका अध्यायहरू भएका कारण छोडियो</string>
@@ -524,11 +515,9 @@
     <string name="information_no_entries_found">यस वर्गमा कुनै इन्ट्रीहरू फेला परेनन्</string>
     <string name="unknown_title">अज्ञात शीर्षक</string>
     <string name="invalid_location">अवैध स्थान: %s</string>
-    <string name="pref_clear_webview_data">WebView डेटा खाली गर्नुहोस्</string>
     <string name="crash_screen_title">उफ्!</string>
     <string name="label_read_duration">पढेको अवधि</string>
     <string name="pref_reset_viewer_flags_error">रिडर सेटिंग्स रिसेट गर्न सकिएन</string>
-    <string name="webview_data_deleted">WebView डेटा खाली गरियो</string>
     <string name="source_filter_empty_screen">कुनै स्थापित स्रोत फेला परेन</string>
     <string name="custom_cover">कस्टम आवरण</string>
     <string name="popular">लोकप्रिय</string>
@@ -553,14 +542,11 @@
     <string name="skipped_reason_not_always_update">श्रृङ्खलालाई अपडेट आवश्यक नपर्ने भएकोले छोडियो</string>
     <string name="information_required_plain">*आवश्यक</string>
     <string name="remove_series">तपाईं आफ्नो पुस्तकालयबाट \"%s\" हटाउन लाग्दै हुनुहुन्छ</string>
-    <string name="pref_reset_user_agent_string">पूर्वनिर्धारित user agent string रिसेट गर्नुहोस्</string>
     <string name="seconds_short">%dसे</string>
     <string name="minute_short">%dमि</string>
     <string name="pref_hide_in_library_items">पहिले नै पुस्तकालयमा रहेका इन्ट्रीहरू लुकाउनुहोस्</string>
     <string name="action_copy_to_clipboard">क्लिपबोर्डमा प्रतिलिपि गर्नुहोस्</string>
     <string name="pref_invalidate_download_cache">Reindex डाउनलोड्स</string>
-    <string name="pref_user_agent_string">पूर्वनिर्धारित user agent string</string>
-    <string name="error_user_agent_string_invalid">अवैध user agent string</string>
     <string name="day_short">%dदि</string>
     <string name="hour_short">%dघ</string>
     <string name="action_update_category">वर्ग अपडेट गर्नुहोस्</string>
@@ -576,11 +562,9 @@
     <string name="library_sync_complete">पुस्तकालय सिंक सम्पन्न भयो</string>
     <string name="syncing_library">पुस्तकालय सिंक गर्दै</string>
     <string name="download_cache_invalidated">डाउनलोड इन्डेक्स अवैध भयो</string>
-    <string name="information_cloudflare_help">Cloudflare सम्बन्धित मद्दतको लागि यहाँ ट्याप गर्नुहोस्</string>
     <string name="create_backup_file_error">ब्याकअप फाइल सिर्जना गर्न असफल भयो</string>
     <string name="exception_offline">इन्टरनेट जडान छैन</string>
     <string name="exception_unknown_host">%s मा पुग्न सकिएन</string>
-    <string name="exception_http">HTTP %d, WebView मा वेबसाइट जाँच गर्नुहोस्</string>
     <string name="unlock_app_title">अनलक %s</string>
     <string name="action_move_to_bottom_all_for_series">श्रृङ्खलालाई तल सार्नुहोस्</string>
     <string name="notification_updating_progress">पुस्तकालय अपडेट गर्दै... (%s)</string>
@@ -596,7 +580,6 @@
     <string name="file_null_uri_error">फाइल पिकर एपमा फाइल फर्काउन असफल भयो</string>
     <string name="selected">चयन गरिएको</string>
     <string name="not_selected">चयन नगरिएको</string>
-    <string name="scanlator">स्क्यानलेटर</string>
     <string name="action_menu_overflow_description">अरु मेनु</string>
     <string name="onboarding_heading">स्वागत छ!</string>
     <string name="onboarding_action_next">अर्को</string>
@@ -622,8 +605,6 @@
     <string name="ext_revoke_trust">विश्वसनीय अज्ञात एक्सटेन्शनहरू रद्द गर्नुहोस्</string>
     <string name="pref_storage_location">भण्डारण स्थान</string>
     <string name="available_disk_space_info">उपलब्ध: %1$s / कुल: %2$s</string>
-    <string name="exclude_scanlators">स्क्यानलेटर समावेश नगर्नुहोस्</string>
-    <string name="no_scanlators_found">कुनै स्क्यानलेटर फेला परेन</string>
     <string name="pref_storage_usage">भण्डारण प्रयोग</string>
     <string name="no_location_set">कुनै भण्डारण स्थान सेट गरिएको छैन</string>
     <string name="pref_storage_location_info">स्वचालित ब्याकअप, अध्याय डाउनलोड, र स्थानीय स्रोतको लागि प्रयोग गरिन्छ।</string>
@@ -644,14 +625,8 @@
     <string name="invalid_backup_file_unknown">ब्याकअप फाइल बिग्रिएको छ</string>
     <string name="pref_download_new_unread_issues_only">पढेका डुप्लिकेट अध्यायहरू डाउनलोड गर्न छोड्नुहोस्</string>
     <string name="action_sort_random">ऱ्याण्डम</string>
-    <string name="onboarding_permission_crashlytics">Crash logs पठाउनुहोस्</string>
-    <string name="pref_firebase">Analytics र Crash logs</string>
-    <string name="firebase_summary">Crash logs र Analytics पठाउँदा हामीलाई समस्याहरू पहिचान र समाधान गर्न, कार्यसम्पादन सुधार गर्न, र भविष्यका अपडेट्समा तपाईंको आवश्यकताहरूसँग थप सान्दर्भिक बनाउन अनुमति दिनेछ</string>
-    <string name="onboarding_permission_analytics_description">अनुप्रयोग सुविधाहरू सुधार गर्न बेनामी उपयोग डेटा पठाउनुहोस्।</string>
     <string name="non_library_settings">सबै पढेको इन्ट्री</string>
-    <string name="onboarding_permission_analytics">Analytics लाई अनुमति दिनुहोस्</string>
     <string name="pref_security">सुरक्षा</string>
-    <string name="onboarding_permission_crashlytics_description">विकासकर्ताहरूलाई अज्ञात Crash logs पठाउनुहोस्।</string>
     <string name="pref_incognito_mode_extension_summary">एक्सटेन्शनमा पढिएको इतिहास रोक्नुहोस्</string>
     <string name="label_auto">अटो</string>
     <string name="pref_mark_duplicate_read_issue_read">पढिएको अध्यायको डुप्लिकेटलाई पढिएको रूपमा चिन्ह लगाउनुहोस्</string>
@@ -688,7 +663,6 @@
     <string name="migrationConfigScreen.selectPinnedLabel">पिन गरिएको स्रोतहरू चयन गर्नुहोस्</string>
     <string name="migrationConfigScreen.continueButtonText">जारी</string>
     <string name="migrationConfigScreen.dataToMigrateHeader">स्थानान्तरण गर्नुपर्ने डेटा</string>
-    <string name="action_webview_close_tab">ट्याब बन्द गर्नुहोस्</string>
     <string name="pref_disallow_non_ascii_filenames">Non-ASCII फाइल नामहरूलाई अनुमति नदिनुहोस्</string>
     <string name="pref_download_concurrent_sources">समवर्ती स्रोत डाउनलोडहरू</string>
     <string name="pref_download_concurrent_pages">समवर्ती पृष्ठ डाउनलोडहरू</string>

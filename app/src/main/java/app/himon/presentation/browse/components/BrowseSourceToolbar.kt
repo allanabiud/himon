@@ -24,7 +24,7 @@ fun BrowseSourceToolbar(
     hasActiveFilters: Boolean,
     onFilterClick: () -> Unit,
     navigateUp: () -> Unit,
-    onWebViewClick: () -> Unit,
+    onOpenInBrowser: () -> Unit,
     onHelpClick: () -> Unit,
     onSettingsClick: () -> Unit,
     onSearch: (String) -> Unit,
@@ -65,8 +65,8 @@ fun BrowseSourceToolbar(
                     } else if (hasHomeUrl) {
                         add(
                             AppBar.OverflowAction(
-                                title = stringResource(MR.strings.action_open_in_web_view),
-                                onClick = onWebViewClick,
+                                title = stringResource(MR.strings.action_open_in_browser),
+                                onClick = onOpenInBrowser,
                             ),
                         )
                     }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.result.LocalResultEventBus
@@ -21,7 +22,6 @@ import app.himon.core.common.Constants
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.MigrationListRoute
 import app.himon.core.navigation.SeriesRoute
-import app.himon.core.navigation.WebViewRoute
 import app.himon.domain.series.model.Series
 import app.himon.feature.migration.dialog.MigrateSeriesDialog
 import app.himon.feature.migration.list.MatchOverrideEvent
@@ -40,6 +40,7 @@ import app.himon.presentation.core.util.collectAsState
 import app.himon.ui.browse.source.browse.BrowseSourceViewModel
 import app.himon.ui.browse.source.browse.SourceSettingsDialog
 import app.himon.ui.home.TabEvent
+import app.himon.util.system.openInBrowser
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 @Composable
 fun MigrateSourceSearchScreen(
@@ -47,6 +48,7 @@ fun MigrateSourceSearchScreen(
     sourceId: Long,
     query: String?,
 ) {
+    val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
@@ -116,9 +118,7 @@ fun MigrateSourceSearchScreen(
             displayMode = viewModel.displayMode,
             snackbarHostState = snackbarHostState,
             contentPadding = paddingValues,
-            onWebViewClick = {
-                source.homeUrl?.let { navigator.push(WebViewRoute(url = it, initialTitle = source.name)) }
-            },
+            onOpenInBrowser = { source.homeUrl?.let(context::openInBrowser) },
             onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
             onLocalSourceHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) },
             onSeriesClick = openMigrateDialog,

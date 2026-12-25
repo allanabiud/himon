@@ -25,6 +25,7 @@ import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.AlignHorizontalLeft
 import app.himon.icons.materialsymbols.rounded.Animation
 import app.himon.icons.materialsymbols.rounded.AspectRatio
+import app.himon.icons.materialsymbols.rounded.AutoStories
 import app.himon.icons.materialsymbols.rounded.Brightness6
 import app.himon.icons.materialsymbols.rounded.CenterFocusStrong
 import app.himon.icons.materialsymbols.rounded.Contrast
@@ -143,7 +144,6 @@ internal fun directionOptions(selected: ReadingMode, onSelect: (ReadingMode) -> 
 internal fun zoomedOptions(
     preferences: ReaderPreferences,
     isReversed: Boolean,
-    hasPaths: Boolean = true,
 ): Preference.PreferenceGroup {
     val tapThroughZoomed by preferences.tapThroughZoomed.collectAsState()
     val pathPreference = if (isReversed) preferences.zoomPathRightToLeft else preferences.zoomPath
@@ -163,7 +163,7 @@ internal fun zoomedOptions(
                     PictureChoice(path, stringResource(path.titleRes)) { drawPath(path, it) }
                 },
                 title = stringResource(MR.strings.pref_zoom_path),
-                visible = tapThroughZoomed && hasPaths,
+                visible = tapThroughZoomed,
                 onValueChanged = { pathPreference.set(it) },
             ),
             Preference.PreferenceItem.ListPreference(
@@ -274,14 +274,12 @@ internal fun scrollOptions(
     preferences: ReaderPreferences,
     stripMode: ReadingMode?,
     onSelectMode: (ReadingMode) -> Unit,
-    isWebGpu: Boolean = false,
 ): List<Preference> {
     val numberFormat = remember { NumberFormat.getPercentInstance() }
     val gapsTitle = stringResource(MR.strings.pref_strip_gaps)
     return listOf(
         Preference.PreferenceGroup(
             title = stringResource(MR.strings.webtoon_viewer),
-            visible = stripMode != null || !isWebGpu,
             preferenceItems = listOf(
                 Preference.PreferenceItem.CustomPreference(gapsTitle, visible = stripMode != null) {
                     val hasGaps = stripMode == ReadingMode.CONTINUOUS_VERTICAL
@@ -300,7 +298,6 @@ internal fun scrollOptions(
                     title = stringResource(MR.strings.pref_webtoon_side_padding),
                     valueText = { numberFormat.format(it / 100f) },
                     icon = MaterialSymbols.Rounded.WidthNormal,
-                    visible = !isWebGpu,
                 ),
                 Preference.PreferenceItem.ListPreference(
                     preference = preferences.readerHideThreshold,
@@ -312,13 +309,11 @@ internal fun scrollOptions(
                     ),
                     title = stringResource(MR.strings.pref_hide_threshold),
                     icon = MaterialSymbols.Rounded.Visibility,
-                    visible = !isWebGpu,
                 ),
             ),
         ),
         Preference.PreferenceGroup(
             title = stringResource(MR.strings.zoom_header),
-            visible = !isWebGpu,
             preferenceItems = listOf(
                 Preference.PreferenceItem.SwitchPreference(
                     preference = preferences.webtoonDoubleTapZoomEnabled,
@@ -355,6 +350,12 @@ internal fun pageSizeOptions(preferences: ReaderPreferences, rotation: Item?): P
                 title = stringResource(MR.strings.pref_landscape_zoom),
                 icon = MaterialSymbols.Rounded.ZoomIn,
                 visible = scaleType == ReaderPreferences.ScaleType.FIT_SCREEN.value,
+            ),
+            Preference.PreferenceItem.ListPreference(
+                preference = preferences.pagePairs,
+                entries = ReaderPreferences.PagePairs.entries.associateWith { stringResource(it.titleRes) },
+                title = stringResource(MR.strings.pref_dual_page_view),
+                icon = MaterialSymbols.Rounded.AutoStories,
             ),
             Preference.PreferenceItem.SwitchPreference(
                 preference = preferences.cropBorders,

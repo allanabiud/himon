@@ -241,7 +241,7 @@ class WebtoonPageHolder(
             frame.addView(it, FrameLayout.LayoutParams(MATCH_PARENT, (parentHeight * 0.8).toInt()))
             errorLayout = it
         }
-        errorLayout.bind(page = page, error = error, sourceId = viewer.activity.viewModel.series?.source)
+        errorLayout.bind(page = page, error = error)
     }
 
     /**

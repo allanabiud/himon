@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory
 import android.graphics.BitmapRegionDecoder
 import android.graphics.Color
 import android.graphics.Matrix
+import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -178,6 +179,59 @@ object ImageUtil {
         val output = Buffer()
         result.compress(Bitmap.CompressFormat.JPEG, 100, output.outputStream())
         return output
+    }
+
+    /**
+     * Whether the image is a readable single page that doesn't move, which leaves space for another one next to it.
+     */
+    fun canBePaired(imageSource: BufferedSource): Boolean = try {
+        ImageDecoder.open(imageSource.peek().inputStream()).use { it.width <= it.height } &&
+            !isAnimatedAndSupported(imageSource)
+    } catch (e: Exception) {
+        logcat(LogPriority.ERROR) { "canBePaired: ${e.message}" }
+        false
+    }
+
+    /**
+     * One image with [left] and [right] next to each other, as high as the higher one.
+     */
+    fun joinSideBySide(left: BufferedSource, right: BufferedSource): BufferedSource {
+        val sizes = listOf(left, right).map { source ->
+            ImageDecoder.open(source.peek().inputStream()).use { it.width to it.height }
+        }
+        val sampleSize = generateSequence(1) { it * 2 }
+            .first { sample -> sizes.all { (_, height) -> height / sample <= MAX_JOINED_HEIGHT } }
+        val height = sizes.maxOf { (_, height) -> height / sampleSize }
+        val widths = sizes.map { (pageWidth, pageHeight) -> (pageWidth.toLong() * height / pageHeight).toInt() }
+
+        val joined = createBitmap(widths.sum(), height)
+        joined.applyCanvas {
+            val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+            var x = 0
+            listOf(left, right).zip(widths).forEach { (source, width) ->
+                val page = decode(source, sampleSize)
+                drawBitmap(page, null, Rect(x, 0, x + width, height), paint)
+                page.recycle()
+                x += width
+            }
+        }
+
+        val output = Buffer()
+        joined.compress(Bitmap.CompressFormat.JPEG, 95, output.outputStream())
+        joined.recycle()
+        return output
+    }
+
+    private fun decode(source: BufferedSource, sampleSize: Int): Bitmap {
+        val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+        BitmapFactory.decodeStream(source.peek().inputStream(), null, options)?.let { return it }
+        // Formats Android can't read
+        return ImageDecoder.open(source.peek().inputStream()).use { it.decode(null, sampleSize) }.use { frame ->
+            createBitmap(frame.width, frame.height).also {
+                frame.image.rewind()
+                it.copyPixelsFromBuffer(frame.image)
+            }
+        }
     }
 
     enum class Side {
@@ -440,3 +494,5 @@ object ImageUtil {
         return options
     }
 }
+
+private const val MAX_JOINED_HEIGHT = 4096

@@ -3,7 +3,6 @@ package app.himon.di
 import app.himon.core.common.util.system.logcat
 import app.himon.core.metro.AppCoroutineScope
 import app.himon.core.metro.IsDebugBuild
-import app.himon.telemetry.TelemetryConfig
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Provides
@@ -34,7 +33,6 @@ object AppBindings {
                 thread.uncaughtExceptionHandler?.uncaughtException(thread, throwable)
             } else {
                 logcat(LogPriority.ERROR, throwable) { "Uncaught exception in the app scope" }
-                TelemetryConfig.recordException(throwable)
             }
         }
         return CoroutineScope(SupervisorJob() + Dispatchers.IO + handler)

@@ -149,8 +149,6 @@
     <string name="used_cache">ใช้ไปแล้ว: %1$s</string>
     <string name="cache_deleted">ล้างแคชแล้ว %1$d แฟ้มถูกลบ</string>
     <string name="cache_delete_error">เกิดข้อผิดพลาดขณะกำลังล้าง</string>
-    <string name="pref_clear_cookies">ล้างคุกกี้</string>
-    <string name="cookies_cleared">ล้างคุกกี้แล้ว</string>
     <string name="pref_clear_database">ล้างฐานข้อมูล</string>
     <string name="pref_clear_database_summary">ลบประวัติรายการที่ไม่ได้บันทึกไว้ในคลัง</string>
     <string name="clear_database_completed">ลบรายการแล้ว</string>
@@ -181,7 +179,6 @@
     <string name="confirm_delete_issues">แน่ใจหรือไม่ว่าต้องการลบตอนที่เลือก?</string>
     <string name="completed">จบแล้ว</string>
     <string name="pref_read_with_long_tap">แสดงการกระทำเมื่อแตะค้าง</string>
-    <string name="action_open_in_web_view">เปิดใน WebView</string>
     <string name="pref_skip_read_issues">ข้ามตอนที่ทำเครื่องหมายว่าอ่านแล้ว</string>
     <string name="pref_color_filter_mode">โหมดผสมตัวกรองสี</string>
     <string name="filter_mode_overlay">ซ้อนทับ</string>
@@ -287,7 +284,6 @@
     <string name="pref_category_theme">ธีม</string>
     <string name="pref_category_library">คลัง</string>
     <string name="action_webview_refresh">โหลดซ้ำ</string>
-    <string name="action_webview_forward">ไปข้างหน้า</string>
     <string name="action_webview_back">กลับ</string>
     <string name="action_show_errors">แตะเพื่อดูรายละเอียด</string>
     <string name="action_move_to_bottom">ย้ายไปด้านล่าง</string>
@@ -395,9 +391,6 @@
     <string name="channel_complete">เสร็จสมบูรณ์</string>
     <string name="channel_progress">ความคืบหน้า</string>
     <string name="issue_settings_updated">อัปเดตการตั้งค่าตอนเริ่มต้นแล้ว</string>
-    <string name="information_webview_outdated">โปรดอัปเดตแอพ WebView เพื่อความเข้ากันได้ที่ดีขึ้น</string>
-    <string name="information_webview_required">แอปจำเป็นต้องใช้ WebView เพื่อให้ทำงานได้</string>
-    <string name="information_cloudflare_bypass_failure">ไม่สามารถเลี่ยงผ่าน Cloudflare ได้</string>
     <string name="information_empty_category_dialog">คุณยังไม่มีหมวดหมู่</string>
     <string name="confirm_lock_change">ยืนยันการเปลี่ยนแปลง</string>
     <string name="relative_time_today">วันนี้</string>
@@ -418,8 +411,6 @@
     <string name="ext_update_all">อัปเดตทั้งหมด</string>
     <string name="ext_installer_pref">ตัวติดตั้ง</string>
     <string name="ext_installer_legacy">แบบเก่า</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku ไม่ทำงาน</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">ติดตั้งและเริ่ม Shizuku เพื่อใช้ Shizuku เป็นตัวติดตั้งส่วนขยาย</string>
     <string name="issue_not_found">ไม่พบตอน</string>
     <string name="cover_saved">บันทึกปกแล้ว</string>
     <string name="error_saving_cover">ผิดพลาดในการบันทึกปก</string>
@@ -481,8 +472,6 @@
     <string name="update_check_open">เปิดใน GithHub</string>
     <string name="empty_backup_error">ไม่มีรายการคลังถูกสำรองข้อมูลไว้</string>
     <string name="action_close">ปิด</string>
-    <string name="pref_clear_webview_data">ล้างข้อมูล WebView</string>
-    <string name="webview_data_deleted">ล้างข้อมูล WebView แล้ว</string>
     <string name="source_filter_empty_screen">ไม่พบแหล่งที่มาที่ติดตั้งแล้ว</string>
     <string name="source_empty_screen">ไม่พบแหล่งที่มาใด ๆ</string>
     <string name="action_sort_unread_count">จำนวนตอนที่ยังไม่ได้อ่าน</string>
@@ -503,8 +492,6 @@
     <string name="delete_category_confirmation">ต้องการจะลบหมวดหมู่ \"%s\" ไหม?</string>
     <string name="delete_category">ลบหมวดหมู่</string>
     <string name="internal_error">InternalError: ตรวจสอบบันทึกการแครชสำหรับข้อมูลเพิ่มเติม</string>
-    <string name="pref_user_agent_string">ตัวแทนผู้ใช้เริ่มต้น</string>
-    <string name="pref_reset_user_agent_string">รีเซ็ตตัวแทนผู้ใช้</string>
     <string name="action_remove_everything">นำทุกอย่างออก</string>
     <string name="appwidget_updates_description">แสดงรายการในคลังที่อัปเดตล่าสุดของคุณ</string>
     <string name="appwidget_unavailable_locked">วิดเจ็ตไม่พร้อมใช้งานขณะการล็อกแอปเปิดไว้</string>
@@ -533,7 +520,6 @@
     <string name="unknown_title">ไม่ทราบชื่อเรื่อง</string>
     <string name="crash_screen_restart_application">เริ่มแอปพลิเคชันใหม่</string>
     <string name="updates_last_update_info_just_now">เมื่อสักครู่</string>
-    <string name="error_user_agent_string_invalid">สตริงตัวแทนผู้ใช้ไม่ถูกต้อง</string>
     <string name="action_open_random_series">สุ่มเปิดรายการ</string>
     <string name="information_no_entries_found">ไม่พบรายการใด ๆ ในหมวดหมู่นี้</string>
     <string name="download_notifier_cache_renewal">กำลังตรวจสอบการดาวน์โหลด</string>
@@ -576,11 +562,9 @@
     <string name="syncing_library">กำลังซิงค์คลัง</string>
     <string name="delete_downloaded">ลบการดาวน์โหลด</string>
     <string name="download_cache_invalidated">ดัชนีการดาวน์โหลดไม่ถูกต้อง</string>
-    <string name="information_cloudflare_help">แตะที่นี่เพื่อขอความช่วยเหลือเกี่ยวกับ Cloudflare</string>
     <string name="create_backup_file_error">ไม่สามารถสร้างไฟล์สำรองข้อมูล</string>
     <string name="unlock_app_title">ปลดล็อก %s</string>
     <string name="exception_offline">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="exception_http">HTTP %d, ดูเว็บไซต์ใน WebView</string>
     <string name="exception_unknown_host">ไม่สามารถเข้าถึง %s ได้</string>
     <string name="action_move_to_bottom_all_for_series">ย้ายเรื่องไปด้านล่าง</string>
     <string name="pref_relative_format">ประทับเวลาแบบสัมพันธ์กัน</string>
@@ -596,9 +580,6 @@
     <string name="pref_storage_usage">การใช้พื้นที่เก็บข้อมูล</string>
     <string name="label_data_storage">ข้อมูลและการจัดเก็บข้อมูล</string>
     <string name="action_create">สร้าง</string>
-    <string name="no_scanlators_found">ไม่พบผู้แปล</string>
-    <string name="scanlator">ผู้แปล</string>
-    <string name="exclude_scanlators">ผู้แปลที่เว้นไว้</string>
     <string name="pref_storage_location">ตำแหน่งที่จัดเก็บ</string>
     <string name="pref_storage_location_info">ใช้สำหรับการสำรองข้อมูลอัตโนมัติ การดาวน์โหลดตอน และแหล่งที่มาในเครื่อง</string>
     <string name="action_menu_overflow_description">ตัวเลือกเพิ่มเติม</string>
@@ -631,13 +612,7 @@
     <string name="onboarding_storage_help_info">กำลังอัปเดตจากเวอร์ชันเก่าและไม่แน่ใจว่าจะเลือกอะไรใช่ไหม? โปรดดูคู่มือการจัดเก็บข้อมูลสำหรับข้อมูลเพิ่มเติม</string>
     <string name="theme_nord">นอร์ด</string>
     <string name="action_sort_random">สุ่ม</string>
-    <string name="onboarding_permission_analytics">อนุญาตให้เก็บข้อมูลไปวิเคราะห์</string>
     <string name="pref_security">ความปลอดภัย</string>
-    <string name="pref_firebase">การวิเคราะห์และบันทึกข้อผิดพลาด</string>
-    <string name="onboarding_permission_crashlytics_description">ส่งบันทึกข้อผิดพลาดแบบไม่เปิดเผยตัวตนให้กับนักพัฒนา</string>
-    <string name="onboarding_permission_crashlytics">ส่งบันทึกข้อผิดพลาด</string>
-    <string name="onboarding_permission_analytics_description">ส่งข้อมูลการใช้งานที่ไม่ระบุตัวตนเพื่อปรับปรุงคุณสมบัติของแอป</string>
-    <string name="firebase_summary">การส่งบันทึกข้อผิดพลาดและการวิเคราะห์จะช่วยให้เราระบุและแก้ไขปัญหา ปรับปรุงประสิทธิภาพ และทำให้การอัปเดตในอนาคตมีความเกี่ยวข้องกับความต้องการของคุณมากขึ้น</string>
     <string name="action_add_anyway">เพิ่มอยู่ดี</string>
     <string name="invalid_backup_file_unknown">ไฟล์สำรองข้อมูลเสียหาย</string>
     <string name="non_library_settings">รายการที่อ่านทั้งหมด</string>

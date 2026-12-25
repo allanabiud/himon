@@ -37,11 +37,10 @@ fun ReaderTopBar(
     seriesTitle: String?,
     issueTitle: String?,
     navigateUp: () -> Unit,
-    onClickTitle: () -> Unit,
+    onClickTitle: (() -> Unit)?,
     bookmarked: Boolean,
-    onToggleBookmarked: () -> Unit,
+    onToggleBookmarked: (() -> Unit)?,
     onOpenPageActions: () -> Unit,
-    onOpenInWebView: (() -> Unit)?,
     onOpenInBrowser: (() -> Unit)?,
     onShare: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -67,7 +66,7 @@ fun ReaderTopBar(
                 modifier = Modifier
                     .weight(1f)
                     .clip(MaterialTheme.shapes.small)
-                    .clickable(onClick = onClickTitle)
+                    .then(if (onClickTitle != null) Modifier.clickable(onClick = onClickTitle) else Modifier)
                     .padding(horizontal = 8.dp),
             ) {
                 Text(
@@ -76,30 +75,33 @@ fun ReaderTopBar(
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.titleMedium,
                 )
-                Text(
-                    text = issueTitle.orEmpty(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                if (issueTitle != null) {
+                    Text(
+                        text = issueTitle,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
-            IconButton(onClick = onToggleBookmarked) {
-                Icon(
-                    imageVector = if (bookmarked) {
-                        MaterialSymbols.RoundedFilled.Bookmark
-                    } else {
-                        MaterialSymbols.Rounded.Bookmark
-                    },
-                    contentDescription = stringResource(
-                        if (bookmarked) MR.strings.action_remove_bookmark else MR.strings.action_bookmark,
-                    ),
-                )
+            if (onToggleBookmarked != null) {
+                IconButton(onClick = onToggleBookmarked) {
+                    Icon(
+                        imageVector = if (bookmarked) {
+                            MaterialSymbols.RoundedFilled.Bookmark
+                        } else {
+                            MaterialSymbols.Rounded.Bookmark
+                        },
+                        contentDescription = stringResource(
+                            if (bookmarked) MR.strings.action_remove_bookmark else MR.strings.action_bookmark,
+                        ),
+                    )
+                }
             }
             OverflowMenu(
                 actions = listOfNotNull(
                     stringResource(MR.strings.action_page_actions) to onOpenPageActions,
-                    onOpenInWebView?.let { stringResource(MR.strings.action_open_in_web_view) to it },
                     onOpenInBrowser?.let { stringResource(MR.strings.action_open_in_browser) to it },
                     onShare?.let { stringResource(MR.strings.action_share) to it },
                 ),

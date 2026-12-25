@@ -41,7 +41,6 @@
     <string name="action_start">Start</string>
     <string name="action_open_in_browser">Opne i nettlesar</string>
     <string name="action_show_series">Vis manga</string>
-    <string name="action_open_in_web_view">Opne i WebView</string>
     <string name="action_migrate">Migrer</string>
     <string name="action_display_mode">Visningsmodus</string>
     <string name="action_display">Vis</string>
@@ -83,7 +82,6 @@
     <string name="action_previous_issue">Førre kapittel</string>
     <string name="action_asc">Stigande</string>
     <string name="action_desc">Søkkande</string>
-    <string name="action_webview_forward">Fram</string>
     <string name="action_display_list">Liste</string>
     <string name="pref_app_theme">App tema</string>
     <string name="pref_date_format">Datoformat</string>
@@ -122,7 +120,6 @@
     <string name="extension_api_error">Kunne ikkje henta utvidingslista</string>
     <string name="ext_install_service_notif">Installerer utviding…</string>
     <string name="ext_installer_pref">Installatør</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku køyrar ikkje</string>
     <string name="pref_show_page_number">Vis sidetal</string>
     <string name="off">Av</string>
     <string name="pref_grayscale">Gråtonar</string>
@@ -201,7 +198,6 @@
     <string name="landscape">Liggjande</string>
     <string name="update_never">Av</string>
     <string name="update_6hour">Kvar sjette time</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Installer og start Shizuku for å bruka Shizuku som utvidingsinstallatør.</string>
     <string name="update_12hour">Kvar tolvte time</string>
     <string name="obsolete_extension_message">Denne utvidinga er ikkje lengre tilgjengeleg.</string>
     <string name="pref_category_delete_issues">Slett kapittel</string>

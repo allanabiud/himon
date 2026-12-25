@@ -129,8 +129,6 @@
     <string name="used_cache">%1$s digunakan</string>
     <string name="cache_deleted">Cache dihapuskan, %1$d fail dipadam</string>
     <string name="cache_delete_error">Ralat berlaku ketika menghapus</string>
-    <string name="pref_clear_cookies">Hapus kuki</string>
-    <string name="cookies_cleared">Kuki dihapuskan</string>
     <string name="pref_clear_database">Hapus pangkalan data</string>
     <string name="pref_clear_database_summary">Hapus sejarah entri yang tidak disimpan di dalam pustaka</string>
     <string name="clear_database_completed">Entri dihapuskan</string>
@@ -191,7 +189,6 @@
     <string name="label_migration">Pindah sumber</string>
     <string name="label_extensions">Sambungan</string>
     <string name="label_extension_info">Info sambungan</string>
-    <string name="action_open_in_web_view">Buka dalam WebView</string>
     <string name="ext_update">Kemas kini</string>
     <string name="ext_install">Pasang</string>
     <string name="ext_pending">Masih menunggu</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Tiada hasil dijumpai</string>
     <string name="migration_selection_prompt">Pilih sumber untuk ditukar</string>
     <string name="action_webview_back">Ke belakang</string>
-    <string name="action_webview_forward">Ke depan</string>
     <string name="action_webview_refresh">Segar semula</string>
     <string name="pref_category_library">Pustaka</string>
     <string name="ext_obsolete">Yatim</string>
@@ -257,8 +253,6 @@
     <string name="secure_screen">Skrin keselamatan</string>
     <string name="ext_updates_pending">Kemas kini baharu</string>
     <string name="pref_cutout_short">Tunjuk kandungan dalam kawasan bertakuk</string>
-    <string name="information_cloudflare_bypass_failure">Gagal untuk memintas Cloudflare</string>
-    <string name="information_webview_outdated">Sila kemas kini aplikasi WebView untuk keserasian yang lebih baik</string>
     <string name="channel_new_issues">Pengemaskinian bab</string>
     <string name="secure_screen_summary">Skrin keselamatan menyembunyikan kandungan aplikasi apabila menukar aplikasi dan menyekat tangkapan skrin</string>
     <string name="pref_category_display">Paparan</string>
@@ -282,7 +276,6 @@
     <string name="action_select_inverse">Pilih songsang</string>
     <string name="label_sources">Sumber</string>
     <string name="pref_webtoon_side_padding">Tambahan sisi</string>
-    <string name="information_webview_required">WebView diperlukan untuk aplikasi berfungsi</string>
     <string name="recent_series_time">Bab %1$s - %2$s</string>
     <string name="series_info_collapse">Tutup</string>
     <string name="series_info_expand">Buka</string>
@@ -443,8 +436,6 @@
     <string name="pref_remove_exclude_categories">Kategori dikecualikan</string>
     <string name="ext_app_info">Maklumat aplikasi</string>
     <string name="ext_installer_legacy">Legasi</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Pasang dan mulakan Shizuku untuk guna Shizuku sebagai pemasang sambungan.</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku tidak dijalankan</string>
     <string name="ext_installer_pref">Pemasang</string>
     <string name="ext_install_service_notif">Memasang sambungan…</string>
     <string name="action_sort_count">Jumlah entri</string>
@@ -480,8 +471,6 @@
     <string name="error_saving_picture">Ralat menyimpan gambar</string>
     <string name="empty_backup_error">Tiada entri pustaka untuk disandarkan</string>
     <string name="update_check_open">Buka di GitHub</string>
-    <string name="pref_clear_webview_data">Hapus data WebView</string>
-    <string name="webview_data_deleted">Data WebView dihapuskan</string>
     <string name="action_close">Tutup</string>
     <string name="source_filter_empty_screen">Tiada sumber dipasang ditemui</string>
     <string name="source_empty_screen">Tiada sumber ditemui</string>
@@ -503,8 +492,6 @@
     <string name="delete_category_confirmation">Adakah anda ingin padam kategori \"%s\"?</string>
     <string name="internal_error">RalatDalam: semak log kerosakan untuk maklumat lanjut</string>
     <string name="delete_category">Padam kategori</string>
-    <string name="pref_user_agent_string">Untaian agen pengguna lalai</string>
-    <string name="pref_reset_user_agent_string">Set semula untaian agen pengguna lalai</string>
     <string name="action_remove_everything">Buang semuanya</string>
     <string name="appwidget_unavailable_locked">Widget tidak tersedia apabila kekunci aplikasi digunakan</string>
     <string name="appwidget_updates_description">Lihat kemas kini terkini entri pustaka anda</string>
@@ -532,7 +519,6 @@
     <string name="pref_browse_summary">Sumber, sambungan, carian keseluruhan</string>
     <string name="unknown_title">Tajuk tidak diketahui</string>
     <string name="invalid_location">Lokasi tidak sah: %s</string>
-    <string name="error_user_agent_string_invalid">Untaian agen pengguna tidak sah</string>
     <string name="updates_last_update_info_just_now">Sebentar tadi</string>
     <string name="action_open_random_series">Buka entri rawak</string>
     <string name="information_no_entries_found">Tiada entri dijumpai di kategori ini</string>
@@ -579,8 +565,6 @@
     <string name="library_sync_complete">Pustaka selesai diselaraskan</string>
     <string name="exception_offline">Tiada sambungan Internet</string>
     <string name="download_cache_invalidated">Membuat semula indeks muat turun</string>
-    <string name="information_cloudflare_help">Ketik di sini untuk bantuan berkenaan Cloudflare</string>
-    <string name="exception_http">HTTP %d, semak laman web dalam WebView</string>
     <string name="unlock_app_title">Buka kunci %s</string>
     <string name="pref_library_update_smart_update">Kemaskini pintar</string>
     <string name="action_move_to_bottom_all_for_series">Gerak siri ke bawah</string>
@@ -605,7 +589,6 @@
     <string name="onboarding_permission_ignore_battery_opts">Penggunaan bateri latar belakang</string>
     <string name="action_create">Buat</string>
     <string name="pref_storage_usage">Penggunaan storan</string>
-    <string name="no_scanlators_found">Tiada scanlator dijumpai</string>
     <string name="onboarding_storage_help_info">Mengemaskini daripada versi lama dan tidak pasti pilihan yang patut diambil? Rujuk pada panduan storan untuk maklumat lanjut.</string>
     <string name="onboarding_permission_notifications">Kebenaran pemberitahuan</string>
     <string name="onboarding_guides_returning_user">Memasang semula %s?</string>
@@ -618,8 +601,6 @@
     <string name="onboarding_permission_notifications_description">Dapatkan pemberitahuan untuk kemas kini pustaka dan banyak lagi.</string>
     <string name="ext_permission_install_apps_warning">Kebenaran diperlukan untuk memasang sambungan. Ketik di sini untuk membenarkan.</string>
     <string name="ext_revoke_trust">Batalkan sambungan dipercayakan yang tidak diketahui</string>
-    <string name="scanlator">Scanlator</string>
-    <string name="exclude_scanlators">Kecualikan scanlator</string>
     <string name="action_bar_up_description">Navigasi ke atas</string>
     <string name="pref_storage_location_info">Digunakan untuk sandaran automatik, muat turun bab, dan sumber lokal.</string>
     <string name="pref_storage_location">Lokasi storan</string>
@@ -636,17 +617,11 @@
     <string name="action_display_unread_badge">Bab yang belum dibaca</string>
     <string name="action_notes">Nota</string>
     <string name="action_edit_notes">Ubah Catatan</string>
-    <string name="onboarding_permission_crashlytics">Hantar log ranap</string>
-    <string name="onboarding_permission_crashlytics_description">Hantar log ranap tanpa nama kepada pemaju.</string>
-    <string name="onboarding_permission_analytics">Benarkan analisis</string>
-    <string name="onboarding_permission_analytics_description">Hantar data penggunaan tanpa nama untuk meningkatkan ciri aplikasi.</string>
     <string name="theme_catppuccin">Catppuccin</string>
     <string name="action_add_anyway">Tambah sahaja</string>
     <string name="theme_monochrome">Monokrom</string>
     <string name="pref_display_images_description">Memaparkan imej dalam huraian manga</string>
     <string name="pref_security">Keselamatan</string>
-    <string name="pref_firebase">Analitik dan Log Ranap</string>
-    <string name="firebase_summary">Menghantar log ranap dan analisa akan membolehkan kami untuk mengenal pasti dan membetulkan isu, meningkatkan prestasi dan menjadikan kemas kini masa hadapan lebih berkait dengan keperluan anda</string>
     <string name="pref_behavior">kelakuan</string>
     <string name="pref_mark_duplicate_read_issue_read">Tandakan pendua bab dibaca sebagai dibaca</string>
     <string name="pref_mark_duplicate_read_issue_read_existing">Selepas membaca satu bab</string>
@@ -723,7 +698,6 @@
     <string name="pref_download_concurrent_sources">Muat turun sumber serentak</string>
     <string name="pref_download_concurrent_pages">Muat turun halaman serentak</string>
     <string name="pref_download_concurrent_pages_summary">Halaman dimuat turun serentak per sumber</string>
-    <string name="action_webview_close_tab">Tab Tutup</string>
     <string name="downloading_with_progress">Memuat turun... (%d%%)</string>
     <string name="extensionStores">Gudang sambungan</string>
     <string name="action.addExtensionStore">Tambah gudang sambungan</string>
@@ -738,7 +712,6 @@
     <string name="pref_vertical_navigator_height">Tinggi pengemudi menegak</string>
     <string name="theme_tokyonight">Tokyo Night</string>
     <string name="download_bookmarked">Ditanda</string>
-    <string name="action_filter_excluded_scanlators">Tapis scanlator dikecualikan</string>
     <string name="pref_filter_update_categories_details">Kemas kini dalam kategori yang dikecualikan tidak akan ditunjuk walaupun ia ada dalam kategori yang disertakan.</string>
     <string name="supportUsScreen.perks">Patron mendapat akses ke saluran eksklusif, dengan lebih faedah akan datang.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (diutamakan)</string>

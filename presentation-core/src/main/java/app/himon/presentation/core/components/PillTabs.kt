@@ -47,7 +47,7 @@ fun PillTabs(
             .fillMaxWidth()
             .selectableGroup(),
         state = state,
-        contentPadding = PaddingValues(horizontal = GroupedRows.SidePadding, vertical = 8.dp),
+        contentPadding = PaddingValues(start = GroupedRows.SidePadding, end = GroupedRows.SidePadding, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items(titles.size) { index ->

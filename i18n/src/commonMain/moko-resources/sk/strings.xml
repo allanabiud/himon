@@ -47,7 +47,6 @@
     <string name="action_remove">Odstrániť</string>
     <string name="action_resume">Pokračovať</string>
     <string name="action_open_in_browser">Otvoriť v browseri</string>
-    <string name="action_open_in_web_view">Otvoriť vo WebView</string>
     <string name="action_display_mode">Režim zobrazenia</string>
     <string name="action_display">Zobraziť</string>
     <string name="action_display_list">List</string>
@@ -158,12 +157,9 @@
     <string name="used_cache">Použité: %1$s</string>
     <string name="cache_deleted">Cache sa vyčistila. %1$d súborov bolo odstráneno</string>
     <string name="cache_delete_error">Počas vymazania sa vyskytla chyba</string>
-    <string name="pref_clear_cookies">Vymazať cookies</string>
-    <string name="cookies_cleared">Súbory cookie boli vymazané</string>
     <string name="pref_clear_database">Vymazať databázu</string>
     <string name="pref_clear_database_summary">Odstránenie histórie mangy, ktorá nie je uložená vo vašej knižnici</string>
     <string name="action_webview_back">Späť</string>
-    <string name="action_webview_forward">Vpred</string>
     <string name="action_webview_refresh">Obnoviť</string>
     <string name="pref_category_library">Knižnica</string>
     <string name="ext_obsolete">Zastaraný</string>
@@ -245,8 +241,6 @@
     <string name="action_newest">Najnovšie</string>
     <string name="action_oldest">Najstaršie</string>
     <string name="action_move_to_top">Presunúť navrch</string>
-    <string name="information_webview_outdated">Prosím aktualizujte si aplikáciu WebView pre lepšiu kompatibilitu</string>
-    <string name="information_cloudflare_bypass_failure">Nepodarilo sa obísť službu Cloudflare</string>
     <string name="paused">Pozastavené</string>
     <string name="unread">Neprečítané</string>
     <string name="hide_notification_content">Skryť obsah upozornení</string>
@@ -349,7 +343,6 @@
     <string name="error_sharing_cover">Chyba pri zdieľaní obalu</string>
     <string name="loader_not_implemented_error">Zdroj sa nenašiel</string>
     <string name="empty_screen">No, toto je trápne</string>
-    <string name="information_webview_required">WebView je potrebné pre Mihon</string>
     <string name="popular">Populárne</string>
     <string name="updates_last_update_info">Posledná aktualizácia knižnice: %s</string>
     <string name="appwidget_updates_description">Pozrite si svoju nedávno aktualizovanú mangu</string>
@@ -395,8 +388,6 @@
     <string name="pref_app_language">Jazyk aplikácie</string>
     <string name="ext_info_language">Jazyk</string>
     <string name="ext_installer_pref">Inštalátor</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku nebeží</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Nainštalujte a spustite Shizuku, aby ste mohli používať Shizuku ako inštalátor rozšírení.</string>
     <string name="pref_show_navigation_mode_summary">Krátko ukázať, keď je čítačka otvorená</string>
     <string name="pref_dual_page_invert">Prevrátiť rozdelenie na dve strany</string>
     <string name="nav_zone_right">Vpravo</string>
@@ -472,7 +463,6 @@
     <string name="l_nav">V tvare písmena L</string>
     <string name="backup_info">Dôrazne sa odporúča automatické zálohovanie. Kópie by ste si mali uchovávať aj na iných miestach.</string>
     <string name="pref_dump_crash_logs">Výpis logu o zlyhaní</string>
-    <string name="pref_reset_user_agent_string">Obnoviť predvolený reťazec User-Agent</string>
     <string name="action_global_search_query">Globálne vyhľadať \"%1$s\"</string>
     <string name="description_placeholder">Bez popisu</string>
     <string name="issue_settings">Nastavenia kapitoly</string>
@@ -498,8 +488,6 @@
     <string name="theme_lavender">Levanduľa</string>
     <string name="pref_download_new_categories_details">Mangy vo vylúčených kategóriách nebudú stiahnuté, aj keď sú tiež v zahrnutých kategóriách.</string>
     <string name="database_clean">Čistenie databázy</string>
-    <string name="pref_clear_webview_data">Vymazanie údajov WebView</string>
-    <string name="webview_data_deleted">Údaje WebView boli vymazané</string>
     <string name="series_info_expand">Viac</string>
     <string name="download_queue_size_warning">Upozornenie: Veľké hromadné sťahovanie môže viesť k spomaleniu zdrojov a/alebo blokovaniu %s. Klepnutím sa dozviete viac.</string>
     <string name="notification_size_warning">Veľké aktualizácie poškodzujú zdroje a môžu viesť k pomalším aktualizáciám a tiež k zvýšeniu spotreby batérie. Klepnutím sa dozviete viac.</string>
@@ -508,7 +496,6 @@
     <string name="action_move_to_top_all_for_series">Presunúť sériu na začiatok</string>
     <string name="are_you_sure">Ste si istí?</string>
     <string name="rotation_portrait">Na výšku</string>
-    <string name="pref_user_agent_string">Predvolený reťazec pre User-Agent</string>
     <string name="error_no_match">Nenašla sa žiadna zhoda</string>
     <string name="pref_incognito_mode">Režim inkognito</string>
     <string name="pref_incognito_mode_summary">Pozastaví históriu čítania</string>
@@ -540,7 +527,6 @@
     <string name="not_selected">Nevybrané</string>
     <string name="action_menu_overflow_description">Viac možností</string>
     <string name="delete_downloaded">Vymazať stiahnuté</string>
-    <string name="scanlator">Prekladateľ</string>
     <string name="label_data_storage">Dáta a úložisko</string>
     <string name="unlock_app_title">Odomknúť %s</string>
     <string name="onboarding_heading">Vitajte!</string>
@@ -550,7 +536,6 @@
     <string name="action_display_show_continue_reading_button">Pokračovať v čítaní tlačidlo</string>
     <string name="action_notes">Poznámky</string>
     <string name="action_edit_notes">Upraviť poznámky</string>
-    <string name="action_webview_close_tab">Zatvoriť kartu</string>
     <string name="action_not_now">Nie teraz</string>
     <string name="action_add_anyway">Ajtak pridať</string>
     <string name="pref_onboarding_guide">Príručka na úvod</string>
@@ -562,10 +547,6 @@
     <string name="onboarding_permission_notifications_description">Notifikácie o aktualizáciach v knižnici a podobne.</string>
     <string name="onboarding_permission_ignore_battery_opts">Využitie batérie v pozadí</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Vyhnite sa prerušeniam aktualizácie knižnice, sťahovania a obnovy záloh.</string>
-    <string name="onboarding_permission_crashlytics">Poslať záznamy v prípade zlyhania aplikácie</string>
-    <string name="onboarding_permission_crashlytics_description">Poslať anonymizované záznamy v prípade zlyhania aplikácie vývojárom.</string>
-    <string name="onboarding_permission_analytics">Povoliť analytické dáta</string>
-    <string name="onboarding_permission_analytics_description">Posielať anonymizované dáta o používaní aplikácie vývojárom pre zlepšenie zážitku.</string>
     <string name="onboarding_permission_action_grant">Povoliť</string>
     <string name="onboarding_guides_new_user">Prvý krát používate %s? Odporúčame prečítať si príručku pre začiatočníkov.</string>
     <string name="onboarding_guides_returning_user">Inštalujete %s znovu?</string>
@@ -582,8 +563,6 @@
     <string name="pref_relative_format">Relatívne časové značky</string>
     <string name="pref_relative_format_summary">\"%1$s\" namiesto \"%2$s\"</string>
     <string name="pref_display_images_description">Zobraziť obrázky v popisoch mangy</string>
-    <string name="pref_firebase">Analytické dáta a záznamy v prípade zlyhania</string>
-    <string name="firebase_summary">Posielaním záznamov v prípade zlyhania aplikácie a analytických údajov nám umožníte identifikovať a opraviť chyby, zlepšiť rýchlost aplikácie a urobiť aplikáciu viac relevantnejšiu pre vaše potreby</string>
     <string name="pref_library_update_smart_update">Inteligentné aktualizácie</string>
     <string name="pref_library_update_show_tab_badge">Zobraziť počet neprečítaných na ikone Aktualizácii</string>
     <string name="pref_behavior">Správanie</string>

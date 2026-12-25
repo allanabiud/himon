@@ -3,11 +3,13 @@ package app.himon.ui.reader
 import android.content.Context
 import android.net.Uri
 import androidx.compose.runtime.Immutable
+import androidx.core.net.toUri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import app.himon.core.common.storage.nameWithoutExtension
 import app.himon.core.common.util.system.logcat
 import app.himon.core.metro.AppCoroutineScope
 import app.himon.data.cache.CoverCache
@@ -41,6 +43,7 @@ import app.himon.domain.series.model.readingMode
 import app.himon.domain.source.interactor.GetIncognitoState
 import app.himon.domain.source.model.toSourceIssue
 import app.himon.domain.source.service.SourceManager
+import app.himon.local.LocalSource
 import app.himon.local.LocalSources
 import app.himon.local.isLocal
 import app.himon.source.Source
@@ -62,6 +65,7 @@ import app.himon.util.lang.byteSize
 import app.himon.util.storage.DiskUtil
 import app.himon.util.storage.cacheImageDir
 import app.himon.util.system.activeNetworkState
+import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -147,7 +151,15 @@ class ReaderViewModel(
     val seriesId = savedState.get<Long>("series") ?: -1L
     private val initialIssueId = savedState.get<Long>("issue") ?: -1L
 
-    val hasValidArgs = seriesId != -1L && initialIssueId != -1L
+    /**
+     * The comic file the reader was opened with from another app. Nothing is saved about it, so it has a series and
+     * issue that aren't in the database.
+     */
+    private val openedFile = savedState.get<String>("file")?.toUri()
+
+    val isOpenedFile = openedFile != null
+
+    val hasValidArgs = isOpenedFile || (seriesId != -1L && initialIssueId != -1L)
 
     private val eventChannel = Channel<Event>()
     val eventFlow = eventChannel.receiveAsFlow()
@@ -348,6 +360,10 @@ class ReaderViewModel(
     private suspend fun init() {
         withContext(Dispatchers.IO) {
             try {
+                if (openedFile != null) {
+                    openFile(openedFile)
+                    return@withContext
+                }
                 val series = getSeries.await(seriesId) ?: error("Requested series of id $seriesId not found")
                 val source = sourceManager.getOrStub(series.source)
                 incognitoMode = getIncognitoState.await(series.source)
@@ -377,6 +393,29 @@ class ReaderViewModel(
                 mutableState.update { it.copy(initError = e) }
             }
         }
+    }
+
+    private suspend fun openFile(uri: Uri) {
+        val file = UniFile.fromUri(context, uri) ?: error("Failed to open $uri")
+        val name = file.nameWithoutExtension ?: uri.lastPathSegment.orEmpty()
+        val series = Series.create().copy(source = LocalSource.ID, title = name, initialized = true)
+        incognitoMode = true
+        mutableState.update { it.copy(series = series) }
+
+        val loader = IssueLoader(
+            context,
+            downloadManager,
+            downloadProvider,
+            issueCache,
+            appScope,
+            ::canLoadAhead,
+            series,
+            sourceManager.getOrStub(series.source),
+            openedFile = file,
+        )
+        this.loader = loader
+        issueList = listOf(ReaderIssue(Issue.create().copy(name = name, url = uri.toString())))
+        loadIssue(loader, issueList.single())
     }
 
     /**
@@ -833,6 +872,12 @@ class ReaderViewModel(
      */
     fun setSeriesReadingMode(readingMode: ReadingMode) {
         val series = series ?: return
+        if (isOpenedFile) {
+            val flags = series.viewerFlags and ReadingMode.MASK.toLong().inv() or readingMode.flagValue.toLong()
+            mutableState.update { it.copy(series = series.copy(viewerFlags = flags)) }
+            eventChannel.trySend(Event.ReloadViewerIssues)
+            return
+        }
         // Only the latest pick matters, and letting an older one finish last would restore its choice
         readingModeJob?.cancel()
         readingModeJob = viewModelScope.launch(Dispatchers.IO) {
@@ -869,6 +914,12 @@ class ReaderViewModel(
      */
     fun setSeriesOrientationType(orientation: ReaderOrientation) {
         val series = series ?: return
+        if (isOpenedFile) {
+            val flags = series.viewerFlags and ReaderOrientation.MASK.toLong().inv() or orientation.flagValue.toLong()
+            mutableState.update { it.copy(series = series.copy(viewerFlags = flags)) }
+            eventChannel.trySend(Event.SetOrientation(getSeriesOrientation()))
+            return
+        }
         // Only the latest pick matters, and letting an older one finish last would restore its choice
         orientationJob?.cancel()
         orientationJob = viewModelScope.launch(Dispatchers.IO) {
@@ -897,7 +948,7 @@ class ReaderViewModel(
         val issue = page.issue.issue
         val filenameSuffix = " - ${page.number}"
         return DiskUtil.buildValidFilename(
-            "${series.title} - ${issue.name}",
+            listOf(series.title, issue.name).distinct().joinToString(" - "),
             DiskUtil.MAX_FILE_NAME_BYTES - filenameSuffix.byteSize(),
         ) + filenameSuffix
     }

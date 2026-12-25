@@ -81,7 +81,7 @@ private fun FilterSheet(preferences: UpdatesPreferences) {
     }
     SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
         SwitchItem(
-            label = stringResource(MR.strings.action_filter_excluded_scanlators),
+            label = stringResource(MR.strings.action_filter_excluded_release_groups),
             icon = MaterialSymbols.Rounded.Group,
             pref = preferences.filterExcludedScanlators,
         )

@@ -3,7 +3,6 @@ package app.himon.di
 import android.content.Context
 import app.himon.App
 import app.himon.core.metro.IsDebugBuild
-import app.himon.core.security.PrivacyPreferences
 import app.himon.core.security.SecurityPreferences
 import app.himon.data.backup.create.BackupCreateWorker
 import app.himon.data.backup.restore.BackupRestoreWorker
@@ -82,7 +81,6 @@ interface AppGraph : ViewModelGraph {
     val sourcePreferences: SourcePreferences
     val backupPreferences: BackupPreferences
     val storagePreferences: StoragePreferences
-    val privacyPreferences: PrivacyPreferences
     val securityPreferences: SecurityPreferences
     val downloadPreferences: DownloadPreferences
 

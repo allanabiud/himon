@@ -107,7 +107,6 @@
     <string name="ext_downloading">Letöltés</string>
     <string name="ext_installing">Telepítés</string>
     <string name="ext_installed">Telepítve</string>
-    <string name="action_open_in_web_view">Megnyitás WebView-ben</string>
     <string name="label_help">Segítség</string>
     <string name="label_downloaded_only">Csak letöltött</string>
     <string name="label_more">Több</string>
@@ -117,7 +116,6 @@
     <string name="theme_light">Világos</string>
     <string name="pref_category_library">Könyvtár</string>
     <string name="action_webview_refresh">Frissítés</string>
-    <string name="action_webview_forward">Előre</string>
     <string name="action_webview_back">Vissza</string>
     <string name="action_oldest">Legrégebbi</string>
     <string name="action_newest">Legújabb</string>
@@ -140,7 +138,6 @@
     <string name="download_notifier_text_only_wifi">Nincs Wi-Fi kapcsolat</string>
     <string name="download_notifier_unknown_error">Egy váratlan hiba miatt nem sikerült letölteni a fejezetet</string>
     <string name="download_notifier_title_error">Hiba</string>
-    <string name="information_webview_outdated">A jobb kompatibilitás érdekében kérlek, frissítsd a WebView alkalmazást</string>
     <string name="update_check_notification_update_available">Új verzió érhető el!</string>
     <string name="show_issue_number">Fejezetszám</string>
     <string name="scale_type_original_size">Eredeti méret</string>
@@ -207,7 +204,6 @@
     <string name="copy">Másolás</string>
     <string name="migrate">Áttelepítés</string>
     <string name="display_mode_issue">%1$s. fejezet</string>
-    <string name="information_webview_required">A Mihon működéséhez WebView szükséges</string>
     <string name="notification_issues_multiple">%1$s fejezet</string>
     <string name="notification_issues_single_and_more">%1$s. fejezet és további %2$d</string>
     <string name="share_page_info">%1$s:%2$s, %3$d. oldal</string>
@@ -220,7 +216,6 @@
     <string name="downloaded_issues">Letöltött fejezetek</string>
     <string name="updating_category">Kategóriák frissítése</string>
     <string name="unknown_error">Ismeretlen hiba</string>
-    <string name="cookies_cleared">Sütik törölve</string>
     <string name="requires_app_restart">A változtatások érvénybe lépéséhez újra kell indítania az applikációt</string>
     <string name="invalid_backup_file">Érvénytelen biztonsági mentési fájl:</string>
     <string name="edge_nav">Él</string>
@@ -343,9 +338,7 @@
     <string name="action_sort_count">Összes elem</string>
     <string name="ext_update_all">Az összes frissítése</string>
     <string name="action_display_language_badge">Nyelv</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Telepítsd és indítsd el a Shizukut, hogy kiegészítő telepítőként használd.</string>
     <string name="label_warning">Figyelmeztetés</string>
-    <string name="ext_installer_shizuku_stopped">A Shizuku nem fut</string>
     <string name="ext_installer_legacy">Régi</string>
     <string name="update_72hour">3 naponta</string>
     <string name="connected_to_wifi">Csak Wi-Fi-n keresztül</string>
@@ -383,12 +376,10 @@
     <string name="download_insufficient_space">Nem lehetett letölteni kevés tárhely miatt</string>
     <string name="creating_backup">Biztonsági mentés létrehozása</string>
     <string name="creating_backup_error">Biztonsági mentés sikertelen</string>
-    <string name="pref_clear_cookies">Sütik törlése</string>
     <string name="cache_deleted">Gyorsítótár törölve: %1$d fájl lett törölve</string>
     <string name="cache_delete_error">Hiba történt törlés közben</string>
     <string name="file_picker_error">Nem található fájl választó alkalmazás</string>
     <string name="information_empty_category_dialog">Nincsenek még kategóriáid.</string>
-    <string name="information_cloudflare_bypass_failure">Nem sikerült megkerülni a Cloudflare-t</string>
     <string name="pref_landscape_zoom">Automatikusan nagyítsa a széles képeket</string>
     <string name="restore_completed">Helyreállítás befejeződött</string>
     <string name="restore_duration">%1$02d perc, %2$02d mp.</string>
@@ -441,7 +432,6 @@
     <string name="update_check_eol">Ez az Android verzió már nem támogatott</string>
     <string name="save_issue_as_cbz">Mentés CBZ archívumkén</string>
     <string name="theme_lavender">Levendula</string>
-    <string name="pref_clear_webview_data">WebView adatok törlése</string>
     <string name="pref_dump_crash_logs_summary">Feljegyzi a hibát egy fájlba, hogy meg lehessen osztani a fejlesztővel</string>
     <string name="restoring_backup_canceled">Megszakított helyreállítás</string>
     <string name="series_download">Letöltés</string>
@@ -486,7 +476,6 @@
     <string name="restoring_backup_error">Nem sikerült a biztonsági mentés helyreállítása</string>
     <string name="clear_database_completed">Elemek törölve</string>
     <string name="pref_clear_issue_cache">Fejezet gyorsítótárának törlése</string>
-    <string name="webview_data_deleted">WebView adatok törölve</string>
     <string name="pref_reset_viewer_flags_summary">Helyreállítja az olvasó módot és orientációt minden elemnél</string>
     <string name="pref_reset_viewer_flags_error">Nem lehetett visszaállítani az olvasói beállításokat</string>
     <string name="pref_disable_battery_optimization">Akkumulátor optimalizálás kikapcsolása</string>
@@ -503,8 +492,6 @@
     <string name="library_errors_help">Könyvtárfrissítési hibák kijavításához sgítségért, tekintese meg %1$s</string>
     <string name="skipped_reason_completed">Átugorva, mivel a sorozat befejeződött</string>
     <string name="confirm_set_image_as_cover">Ez a kép legyen a fedlap?</string>
-    <string name="pref_user_agent_string">Alap hálózati kliens szöveg</string>
-    <string name="pref_reset_user_agent_string">Alap hálózati kliens szöveg visszaállítása</string>
     <string name="action_remove_everything">Minden Eltávolitása</string>
     <string name="appwidget_updates_description">Lásd nemrég frissített mangádat</string>
     <string name="appwidget_unavailable_locked">Widget nem elérhető amikor az alkalmazás zárolva van</string>
@@ -563,7 +550,6 @@
     <string name="pref_page_rotate_invert">Forgatott széles oldalak megfordítása</string>
     <string name="action_ok">Ok</string>
     <string name="pref_storage_location">Tárolási hely</string>
-    <string name="information_cloudflare_help">Érints ide, ha Cloudflare segítségre van szükséged</string>
     <string name="relative_time_span_never">Soha</string>
     <string name="skipped_reason_not_always_update">Átlépve, mert a sorozatot nem kell frissíteni</string>
     <string name="pref_flash_page_summ">E-ink képernyőkön csökkenti a visszamaradó képet</string>
@@ -575,10 +561,8 @@
     <string name="library_sync_complete">Könyvtár szinkronizálása elkészült</string>
     <string name="last_auto_backup_info">Utolsó automatikus biztonsági mentés: %s</string>
     <string name="selected">Kiválasztott</string>
-    <string name="no_scanlators_found">Nincsenek szkennelő-fordítók</string>
     <string name="not_selected">Nem kiválasztott</string>
     <string name="action_move_to_bottom_all_for_series">Sorozat alulra küldése</string>
-    <string name="scanlator">Szkennelő-fordító</string>
     <string name="pref_flash_page">Villantson fehéren lap változtatáskor</string>
     <string name="exception_offline">Nincs internet kapcsolat</string>
     <string name="pref_storage_usage">Tárolóhely felhasználás</string>
@@ -587,15 +571,12 @@
     <string name="action_bar_up_description">Felnavigálás</string>
     <string name="label_data_storage">Adatok és tárolás</string>
     <string name="file_null_uri_error">Nincs fájl kiválasztva</string>
-    <string name="error_user_agent_string_invalid">Érvénytelen felhasználói ágens (user agent) szöveg</string>
     <string name="source_settings">Forrás beállítások</string>
     <string name="app_settings">Applikáció beállítások</string>
     <string name="has_results">Vannak eredmények</string>
     <string name="pref_relative_format">Relatív időbélyegek</string>
-    <string name="exception_http">HTTP %d, nézd meg a honlapot WebViewban</string>
     <string name="pref_relative_format_summary">\"%1$s\", ahelyett hogy \"%2$s\"</string>
     <string name="exception_unknown_host">%s nem elérhető</string>
-    <string name="exclude_scanlators">Szkennelő-fordítók tiltása</string>
     <string name="pref_onboarding_guide">Bevezetési útmutató</string>
     <string name="onboarding_heading">Üdvözöljük!</string>
     <string name="onboarding_action_next">Következő</string>
@@ -632,13 +613,8 @@
     <string name="available_disk_space_info">Elérhető: %1$s / Összesen: %2$s</string>
     <string name="download_cache_invalidated">Letöltési index érvénytelenítve</string>
     <string name="action_add_anyway">Hozzáadás mindenképp</string>
-    <string name="onboarding_permission_crashlytics">Összeomlási jelentés küldése</string>
-    <string name="onboarding_permission_analytics">Analitika engedélyezése</string>
-    <string name="onboarding_permission_analytics_description">Anonimizált használati adatok küldése a funkciók fejlesztésének érdekében.</string>
     <string name="action_sort_random">Véletlenszerű</string>
     <string name="pref_security">Biztonság</string>
-    <string name="pref_firebase">Analitika és összeomlási jelentések</string>
-    <string name="onboarding_permission_crashlytics_description">Anonimizált összeomlási jelentés küldése a fejlesztőknek.</string>
     <string name="invalid_backup_file_json">JSON biztonsági mentés nem támogatott</string>
     <string name="non_library_settings">Minden olvasott elem</string>
     <string name="library_exported">Könyvtár exportálva</string>
@@ -646,7 +622,6 @@
     <string name="possible_duplicates_summary">Vannak hasonló nevű elemek a könyvtárában.\n\nVálasszon ki egy elemet az áttelepítéshez vagy a hozzáadáshoz.</string>
     <string name="possible_duplicates_title">Lehetséges duplikációk</string>
     <string name="pref_flash_style_white_black">Fehér és fekete</string>
-    <string name="firebase_summary">Az összeomlási naplók és elemzések elküldése lehetővé teszi számunkra, hogy azonosítsuk és javítsuk a problémákat, javítsuk a teljesítményt, és a jövőbeli frissítéseket még inkább az Ön igényeihez igazítsuk</string>
     <string name="invalid_backup_file_unknown">A biztonsági másolat fájl sérült</string>
     <string name="pref_flash_duration_summary">%1$s ms</string>
     <string name="label_auto">Automatikus</string>

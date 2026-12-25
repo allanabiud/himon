@@ -6,7 +6,6 @@ import app.himon.gradle.getLatestCommitTime
 import app.himon.gradle.tasks.ReplaceShortcutsPlaceholderTask
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.api.variant.BuildConfigField
-import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import java.io.FileInputStream
 import java.util.Properties
 
@@ -19,13 +18,6 @@ plugins {
     alias(libs.plugins.aboutLibraries)
     alias(libs.plugins.androidx.baselineProfile)
     alias(libs.plugins.kotlin.serialization)
-}
-
-if (Config.includeTelemetry) {
-    pluginManager.apply {
-        apply(libs.plugins.google.services.get().pluginId)
-        apply(libs.plugins.firebase.crashlytics.get().pluginId)
-    }
 }
 
 val keystorePropertiesFile = layout.settingsDirectory.file("keystore.properties").asFile
@@ -45,7 +37,6 @@ android {
         versionCode = 45
         versionName = "0.3.0"
 
-        buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -104,14 +95,6 @@ android {
 
             matchingFallbacks.addAll(commonMatchingFallbacks)
         }
-
-        if (Config.includeTelemetry) {
-            configureEach {
-                configure<CrashlyticsExtension> {
-                    mappingFileUploadEnabled = Config.uploadCrashlyticsMapping
-                }
-            }
-        }
     }
 
     sourceSets {
@@ -163,7 +146,6 @@ android {
     buildFeatures {
         viewBinding = true
         buildConfig = true
-        aidl = true
     }
 
     lint {
@@ -214,7 +196,6 @@ dependencies {
     implementation(projects.domain)
     implementation(projects.presentationCore)
     implementation(projects.presentationWidget)
-    implementation(projects.telemetry)
 
     // Compose
     implementation(libs.androidx.activity.compose)
@@ -286,7 +267,6 @@ dependencies {
     }
     implementation(libs.image.decoder)
 
-    implementation(libs.webgpuviewer)
     implementation(libs.litert)
 
     // UI libraries
@@ -299,7 +279,6 @@ dependencies {
     implementation(libs.aboutLibraries.compose)
     implementation(libs.composeMaterialMotion)
     implementation(libs.swipe)
-    implementation(libs.composeWebview)
     implementation(libs.composeGrid)
     implementation(libs.reorderable)
     implementation(libs.bundles.markdown)
@@ -307,9 +286,6 @@ dependencies {
 
     // Logging
     implementation(libs.logcat)
-
-    // Shizuku
-    implementation(libs.bundles.shizuku)
 
     // String similarity
     implementation(libs.stringSimilarity)

@@ -28,11 +28,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -99,12 +96,7 @@ class ExtensionManager(
             ExtensionInstallReceiver(InstallationListener(), scope).register(context)
 
             // Everything the load decision rests on can change while running, so decide again
-            merge(
-                trustExtension.changes(),
-                preferences.enabledContentWarnings.changes().distinctUntilChanged().drop(1).map {},
-                preferences.applyContentWarningsToInstalled.changes().distinctUntilChanged().drop(1).map {},
-            )
-                .collectLatest { loadExtensions() }
+            trustExtension.changes().collectLatest { loadExtensions() }
         }
 
         // Extensions are only reloaded when the set of signing keys changes, which misses a store being

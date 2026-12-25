@@ -5,7 +5,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -27,7 +26,6 @@ import app.himon.presentation.more.settings.screen.about.getFormattedBuildTime
 import app.himon.presentation.more.settings.screen.about.getVersionName
 import app.himon.presentation.util.rememberIs24HourSystem
 import app.himon.util.system.DeviceUtil
-import app.himon.util.system.WebViewUtil
 import app.himon.util.system.copyToClipboard
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
@@ -100,18 +98,8 @@ private fun getAppInfoGroup(): Preference.PreferenceGroup {
                 },
             ),
             getProfileVerifierPreference(),
-            Preference.PreferenceItem.TextPreference(
-                title = "WebView version",
-                subtitle = getWebViewVersion(),
-            ),
         ),
     )
-}
-
-@Composable
-@ReadOnlyComposable
-private fun getWebViewVersion(): String {
-    return WebViewUtil.getVersion(LocalContext.current)
 }
 
 @Composable

@@ -4,6 +4,7 @@ import android.content.Context
 import app.himon.core.archive.archiveReader
 import app.himon.core.archive.epubReader
 import app.himon.core.common.i18n.stringResource
+import app.himon.core.common.storage.extension
 import app.himon.core.common.util.system.logcat
 import app.himon.data.cache.IssueCache
 import app.himon.data.download.DownloadManager
@@ -16,6 +17,7 @@ import app.himon.local.LocalSource
 import app.himon.local.io.Format
 import app.himon.source.Source
 import app.himon.ui.reader.model.ReaderIssue
+import com.hippo.unifile.UniFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -32,6 +34,7 @@ class IssueLoader(
     private val canLoadAhead: () -> Boolean,
     private val series: Series,
     private val source: Source,
+    private val openedFile: UniFile? = null,
 ) {
 
     /**
@@ -82,6 +85,14 @@ class IssueLoader(
      * Returns the page loader to use for this [issue].
      */
     private suspend fun getPageLoader(issue: ReaderIssue): PageLoader {
+        if (openedFile != null) {
+            return if (openedFile.extension.equals("epub", ignoreCase = true) || openedFile.type == EPUB_TYPE) {
+                EpubPageLoader(openedFile.epubReader(context))
+            } else {
+                ArchivePageLoader(openedFile.archiveReader(context))
+            }
+        }
+
         val dbIssue = issue.issue
         val isDownloaded = downloadManager.isIssueDownloadedOnDisk(
             dbIssue.name,
@@ -111,3 +122,5 @@ class IssueLoader(
         }
     }
 }
+
+private const val EPUB_TYPE = "application/epub+zip"

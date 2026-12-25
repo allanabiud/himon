@@ -53,7 +53,6 @@
     <string name="app_not_available">Aplikacija nije dostupna</string>
     <string name="loading">Učitavanje …</string>
     <string name="action_webview_refresh">Osvježi</string>
-    <string name="action_webview_forward">Naprijed</string>
     <string name="action_webview_back">Natrag</string>
     <string name="issues">Poglavlja</string>
     <string name="categories">Kategorije</string>
@@ -93,7 +92,6 @@
     <string name="action_display_list">Popis</string>
     <string name="action_display">Prikaz</string>
     <string name="action_display_mode">Modus prikaza</string>
-    <string name="action_open_in_web_view">Otvori u WebView</string>
     <string name="action_open_in_browser">Otvori u pregledniku</string>
     <string name="action_resume">Nastavi</string>
     <string name="action_remove">Ukloni</string>
@@ -279,8 +277,6 @@
     <string name="clear_database_completed">Unosi su izbrisani</string>
     <string name="pref_clear_database_summary">Izbriši povijest za unose koji nisu spremljeni u biblioteci</string>
     <string name="pref_clear_database">Isprazni bazu podataka</string>
-    <string name="cookies_cleared">Kolačići su izbrisani</string>
-    <string name="pref_clear_cookies">Ukloni kolačiće</string>
     <string name="cache_delete_error">Došlo je do greške prilikom brisanja</string>
     <string name="cache_deleted">Predmemorija je izbrisana. Broj izbrisanih datoteka: %1$d</string>
     <string name="used_cache">Korišteno: %1$s</string>
@@ -292,8 +288,6 @@
     <string name="creating_backup_error">Sigurnosna kopija neuspjela</string>
     <string name="creating_backup">Stvaranje sigurnosne kopije</string>
     <string name="backup_in_progress">Spremanje sigurnosne kopije je već u tijeku</string>
-    <string name="information_cloudflare_bypass_failure">Neuspjelo zaobilaženje Cloudflare-a</string>
-    <string name="information_webview_required">Za funkcioniranje aplikacije je potreban WebView</string>
     <string name="channel_ext_updates">Aktualiziranja proširenja</string>
     <string name="channel_new_issues">Aktualiziranja poglavlja</string>
     <string name="channel_common">Opće</string>
@@ -303,7 +297,6 @@
     <string name="download_notifier_unknown_error">Poglavlje nije moguće preuzeti zbog neočekivane pogreške</string>
     <string name="download_notifier_title_error">Greška</string>
     <string name="download_notifier_downloader_title">Preuzimanja</string>
-    <string name="information_webview_outdated">Za bolju kompatibilnost, aktualiziraj WebView</string>
     <string name="pref_refresh_library_covers">Aktualiziraj naslovnice biblioteke</string>
     <string name="sort_by_upload_date">Po datumu prijenosa</string>
     <string name="label_data">Podaci</string>
@@ -435,8 +428,6 @@
     <string name="action_sort_count">Ukupan broj unosa</string>
     <string name="action_display_language_badge">Jezik</string>
     <string name="label_warning">Upozorenje</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku ne radi</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instaliraj i pokreni Shizuku za korištenje Shizukua kao instalacijskog programa za proširenja.</string>
     <string name="update_72hour">Svaka 3 dana</string>
     <string name="ext_update_all">Aktualiziraj sve</string>
     <string name="ext_install_service_notif">Instaliranje proširenja …</string>
@@ -478,8 +469,6 @@
     <string name="action_move_to_top_all_for_series">Premjesti seriju na vrh</string>
     <string name="disabled_nav">Deaktivirano</string>
     <string name="empty_backup_error">Nema unosa u biblioteci za spremanje u sigurnosnu kopiju</string>
-    <string name="webview_data_deleted">WebView podaci su izbrisani</string>
-    <string name="pref_clear_webview_data">Izbriši WebView podatke</string>
     <string name="download_ahead_info">Radi samo ako je trenutačno i sljedeće poglavlje već preuzeto.</string>
     <string name="action_sort_last_series_update">Zadnja provjera aktualiziranja</string>
     <string name="network_not_metered">Samo na mrežom bez ograničenja</string>
@@ -514,10 +503,7 @@
     <string name="pref_downloads_summary">Automatsko preuzimanje, preuzimanje unaprijed</string>
     <string name="pref_security_summary">Zaključavanje aplikacije, siguran zaslon</string>
     <string name="action_open_random_series">Otvori nasumični unos</string>
-    <string name="pref_reset_user_agent_string">Obnovi standardni izraz korisničkog agenta</string>
-    <string name="error_user_agent_string_invalid">Nevažeći niz korisničkog agenta</string>
     <string name="pref_invalidate_download_cache_summary">Prisili aplikaciju da ponovno provjeri preuzeta poglavlja</string>
-    <string name="pref_user_agent_string">Standardni niz korisničkog agenta</string>
     <string name="pref_invalidate_download_cache">Ponovo indeksiraj preuzimanja</string>
     <string name="pref_reset_viewer_flags">Obnovi postavke čitača serija</string>
     <string name="custom_cover">Prilagođena naslovnica</string>
@@ -575,12 +561,10 @@
     <string name="has_results">Ima rezultate</string>
     <string name="syncing_library">Sinkroniziranje biblioteke</string>
     <string name="library_sync_complete">Sinkroniziranje biblioteke završeno</string>
-    <string name="information_cloudflare_help">Dodirni ovdje za pomoć s Cloudflareom</string>
     <string name="download_cache_invalidated">Ponovno stvaranje indeksa preuzimanja</string>
     <string name="create_backup_file_error">Nije bilo moguće stvoriti datoteku sigurnosne kopije</string>
     <string name="unlock_app_title">Otključaj %s</string>
     <string name="exception_offline">Ne postoji veza s internetom</string>
-    <string name="exception_http">HTTP %d, provjeri web stranicu u WebView</string>
     <string name="exception_unknown_host">Nije bilo moguće povezati se s računalom %s</string>
     <string name="action_move_to_bottom_all_for_series">Premjesti seriju na kraj</string>
     <string name="pref_relative_format">Relativne vremenske oznake</string>
@@ -595,10 +579,7 @@
     <string name="last_auto_backup_info">Zadnja automatska sigurnosna kopija: %s</string>
     <string name="pref_flash_page">Zabljesni prilikom listanja</string>
     <string name="action_create">Stvori</string>
-    <string name="no_scanlators_found">Nije pronađen nijedan amaterski prevoditelj</string>
-    <string name="scanlator">Amaterski prevoditelj</string>
     <string name="pref_storage_usage">Korištenje spremišta</string>
-    <string name="exclude_scanlators">Isključi amaterske prevoditelje</string>
     <string name="pref_storage_location">Mjesto spremišta</string>
     <string name="pref_storage_location_info">Koristi se za automatske sigurnosne kopije, preuzimanje poglavlja i lokalni izvor.</string>
     <string name="action_menu_overflow_description">Više opcija</string>
@@ -645,12 +626,6 @@
     <string name="invalid_backup_file_unknown">Sigurnosna kopija je pokvarena</string>
     <string name="non_library_settings">Svi pročitani unosi</string>
     <string name="action_sort_random">Nasumce</string>
-    <string name="onboarding_permission_crashlytics">Pošalji zapis o prekidu aplikacije</string>
-    <string name="onboarding_permission_crashlytics_description">Šalji anonimne zapise o prekidu aplikacije programerima.</string>
-    <string name="onboarding_permission_analytics">Dozvoli analizu</string>
-    <string name="onboarding_permission_analytics_description">Šalji anonimne podatke o korištenju aplikacije u svrhu poboljšanja njenih funkcija.</string>
-    <string name="pref_firebase">Analiza i zapisi o prekidima aplikacije</string>
-    <string name="firebase_summary">Slanje zapisa o prekidima rada aplikacije i analitike omogućit će nam identificirati i riješiti probleme, poboljšati performancu i prilagoditi buduća aktualiziranja kako bi što bolje odgovarala tvojim potrebama</string>
     <string name="pref_security">Sigurnost</string>
     <string name="label_auto">Automatski</string>
     <string name="action_display_unread_badge">Nepročitana poglavlja</string>
@@ -723,8 +698,6 @@
     <string name="pref_download_concurrent_sources">Istovremena preuzimanja izvora</string>
     <string name="pref_download_concurrent_pages">Istovremena preuzimanja stranica</string>
     <string name="pref_download_concurrent_pages_summary">Istovremeno preuzete stranice po izvoru</string>
-    <string name="action_webview_close_tab">Zatvori karticu</string>
-    <string name="action_filter_excluded_scanlators">Filtriraj isključene amaterske prevoditelje</string>
     <string name="download_bookmarked">Zabilježeno</string>
     <string name="supportUsScreen.perks">Pokrovitelji dobivaju pristup ekskluzivnim kanalima, a uskoro slijede i dodatne pogodnosti.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreona (preferiran način)</string>

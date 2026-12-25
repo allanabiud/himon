@@ -109,8 +109,6 @@
     <string name="used_cache">Đã sử dụng: %1$s</string>
     <string name="cache_deleted">Bộ nhớ đệm đã được dọn dẹp, đã xoá %1$d tập tin</string>
     <string name="cache_delete_error">Lỗi xảy ra trong khi dọn dẹp</string>
-    <string name="pref_clear_cookies">Dọn dẹp thông tin lưu trữ (cookies)</string>
-    <string name="cookies_cleared">Thông tin lưu trữ (cookies) đã được xóa</string>
     <string name="pref_clear_database">Dọn dẹp cơ sở dữ liệu</string>
     <string name="pref_clear_database_summary">Xóa lịch sử đọc truyện và các chương không nằm trong thư viện</string>
     <string name="clear_database_completed">Các truyện đã bị xóa</string>
@@ -221,7 +219,6 @@
     <string name="information_empty_category">Không có danh mục. Nhấn vào dấu cộng để tạo một danh mục cho thư viện.</string>
     <string name="channel_common">Thường gặp</string>
     <string name="pref_read_with_long_tap">Hiện mục hành động khi nhấn giữ</string>
-    <string name="action_open_in_web_view">Mở bằng WebView</string>
     <string name="pref_skip_read_issues">Bỏ qua Chương đã đọc</string>
     <string name="pref_color_filter_mode">Chế độ hòa trộn bộ lọc màu</string>
     <string name="filter_mode_overlay">Phủ lên</string>
@@ -230,8 +227,6 @@
     <string name="no_results_found">Không tìm thấy kết quả nào</string>
     <string name="migration_selection_prompt">Chọn 1 nguồn để di chuyển từ đó</string>
     <string name="channel_ext_updates">Cập nhật tiện ích mở rộng</string>
-    <string name="information_webview_outdated">Vui lòng cập nhật ứng dụng WebView để tương thích tốt hơn</string>
-    <string name="information_cloudflare_bypass_failure">Bỏ qua Cloudflare thất bại</string>
     <string name="notification_issues_single">Chương %1$s</string>
     <string name="updating_library">Đang cập nhật thư viện</string>
     <string name="paused">Đã tạm ngưng</string>
@@ -261,7 +256,6 @@
     <string name="theme_light">Sáng</string>
     <string name="pref_category_library">Thư viện</string>
     <string name="action_webview_refresh">Làm mới</string>
-    <string name="action_webview_forward">Tiến lên</string>
     <string name="action_webview_back">Quay lại</string>
     <string name="action_move_to_bottom">Di chuyển xuống cuối</string>
     <string name="action_move_to_top">Di chuyển lên đầu</string>
@@ -321,7 +315,6 @@
     <string name="channel_errors">Lỗi</string>
     <string name="channel_complete">Hoàn thành</string>
     <string name="channel_progress">Quá trình</string>
-    <string name="information_webview_required">Cần có WebView để ứng dụng hoạt động</string>
     <string name="update_check_eol">Phiên bản Android này không còn được hỗ trợ</string>
     <string name="notification_issues_multiple">Chương %1$s</string>
     <string name="notification_issues_single_and_more">Chương %1$s và thêm %2$d</string>
@@ -441,11 +434,9 @@
     <string name="pref_inverted_colors">Đảo màu</string>
     <string name="relative_time_today">Hôm nay</string>
     <string name="ext_app_info">Thông tin ứng dụng</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Cài và chạy Shizuku để sử dụng Shizuku như một trình cài đặt tiện ích mở rộng.</string>
     <string name="action_sort_count">Tổng số truyện</string>
     <string name="label_warning">Cảnh báo</string>
     <string name="ext_installer_pref">Trình cài đặt</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku đang không chạy</string>
     <string name="ext_installer_legacy">Cũ</string>
     <string name="pref_verbose_logging">Ghi chép chi tiết</string>
     <string name="action_display_language_badge">Ngôn ngữ</string>
@@ -482,14 +473,11 @@
     <string name="source_empty_screen">Không tìm được nguồn nào</string>
     <string name="update_check_open">Mở trên GitHub</string>
     <string name="empty_backup_error">Không có truyện nào để sao lưu</string>
-    <string name="webview_data_deleted">Dữ liệu WebView đã được xóa</string>
-    <string name="pref_clear_webview_data">Xóa dữ liệu WebView</string>
     <string name="network_not_metered">Chỉ trên mạng lưới không hạn định</string>
     <string name="action_sort_last_series_update">Truyện cập nhật gần đây</string>
     <string name="action_sort_unread_count">Số lượng chưa đọc</string>
     <string name="pref_reset_viewer_flags_success">Tất cả cài đặt trình đọc đã được đặt lại</string>
     <string name="pref_reset_viewer_flags_error">Không thể đặt lại cài đặt trình đọc</string>
-    <string name="pref_user_agent_string">Chuỗi đại diện người dùng mặc định</string>
     <string name="delete_category">Xóa danh mục</string>
     <string name="internal_error">Lỗi nội bộ: Kiểm tra ghi chép sự cố để biết thêm thông tin</string>
     <string name="theme_lavender">Oải Hương</string>
@@ -500,7 +488,6 @@
     <string name="pref_reset_viewer_flags">Đặt lại cài đặt trình đọc của từng bộ truyện</string>
     <string name="empty_screen">Ờ thì, nó lạ lắm</string>
     <string name="not_installed">Chưa được cài</string>
-    <string name="pref_reset_user_agent_string">Đặt lại chuỗi đại diện người dùng mặc định</string>
     <string name="description_placeholder">Không có mô tả</string>
     <string name="delete_category_confirmation">Bạn có muốn xóa danh mục \"%s\"?</string>
     <string name="custom_cover">Tùy chỉnh ảnh bìa</string>
@@ -546,7 +533,6 @@
     <string name="label_titles_in_global_update">Tổng cập nhật</string>
     <string name="crash_screen_restart_application">Khởi động lại ứng dụng</string>
     <string name="pref_library_update_show_tab_badge">Hiển thị số chương chưa đọc trong phần Cập nhật</string>
-    <string name="error_user_agent_string_invalid">Chuỗi tác nhân người dùng không hợp lệ</string>
     <string name="unknown_title">Tiêu đề không xác định</string>
     <string name="crash_screen_title">Ôi trời!</string>
     <string name="information_no_series_category">Danh mục trống</string>
@@ -574,7 +560,6 @@
     <string name="syncing_library">Đồng bộ thư viện</string>
     <string name="library_sync_complete">Hoàn tất đồng bộ hóa thư viện</string>
     <string name="delete_downloaded">Xóa các chương đã tải xuống</string>
-    <string name="information_cloudflare_help">Nhấn vào đây để được trợ giúp về Cloudflare</string>
     <string name="unlock_app_title">Mở khoá %s</string>
     <string name="source_settings">Cài đặt nguồn</string>
     <string name="app_settings">Cài đặt ứng dụng</string>
@@ -594,10 +579,8 @@
     <string name="last_auto_backup_info">Lần sao lưu tự động cuối cùng: %s</string>
     <string name="onboarding_guides_returning_user">Đã sử dụng %s từ trước rồi sao?</string>
     <string name="selected">Đã chọn</string>
-    <string name="no_scanlators_found">Không tìm thấy nhóm dịch nào</string>
     <string name="not_selected">Chưa chọn</string>
     <string name="action_move_to_bottom_all_for_series">Di chuyển bộ truyện xuống cuối</string>
-    <string name="scanlator">Nhóm dịch</string>
     <string name="pref_flash_page">Làm mới màn hình khi đổi trang</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Tránh gián đoạn quá trình cập nhật thư viện, tải xuống và khôi phục bản sao lưu trong thời gian dài.</string>
     <string name="exception_offline">Mất kết nối mạng</string>
@@ -616,10 +599,8 @@
     <string name="has_results">Có kết quả</string>
     <string name="onboarding_permission_action_grant">Cho phép</string>
     <string name="pref_relative_format">Mốc thời gian liên quan</string>
-    <string name="exception_http">HTTP %d, kiểm tra trang web trong WebView</string>
     <string name="pref_relative_format_summary">\"%1$s\" thay vì là \"%2$s\"</string>
     <string name="exception_unknown_host">Không thể truy cập %s</string>
-    <string name="exclude_scanlators">Loại trừ nhóm dịch</string>
     <string name="available_disk_space_info">Hiện có: %1$s / Tổng cộng: %2$s</string>
     <string name="invalid_backup_file_error">Mã lỗi đầy đủ:</string>
     <string name="ext_permission_install_apps_warning">Cần phải cấp phép để cài đặt tiện ích mở rộng. Bấm đây để cấp.</string>
@@ -643,13 +624,7 @@
     <string name="invalid_backup_file_unknown">Tệp sao lưu bị hỏng</string>
     <string name="file_picker_uri_permission_unsupported">Không thể liên tục truy cập thư mục. Ứng dụng có thể hoạt động bất thường.</string>
     <string name="action_sort_random">Ngẫu nhiên</string>
-    <string name="onboarding_permission_crashlytics">Gửi ghi chép sự cố (crash log)</string>
-    <string name="onboarding_permission_analytics">Cho phép phân tích dữ liệu</string>
-    <string name="onboarding_permission_analytics_description">Gửi dữ liệu sử dụng ẩn danh để cải thiện các tính năng của ứng dụng.</string>
     <string name="pref_security">Bảo mật</string>
-    <string name="pref_firebase">Phân tích và Ghi chép sự cố</string>
-    <string name="firebase_summary">Gửi ghi chép sự cố và dữ liệu phân tích sẽ giúp chúng tôi xác định và khắc phục vấn đề, cải thiện hiệu suất và phát triển các bản cập nhật trong tương lai phù hợp hơn với nhu cầu của bạn</string>
-    <string name="onboarding_permission_crashlytics_description">Gửi ghi chép sự cố ẩn danh tới nhà phát triển.</string>
     <string name="non_library_settings">Tất cả truyện đã đọc</string>
     <string name="pref_incognito_mode_extension_summary">Tạm dừng lịch sử đọc của phần mở rộng</string>
     <string name="pref_behavior">Hành vi</string>
@@ -722,8 +697,6 @@
     <string name="pref_download_concurrent_sources">Tải xuống nguồn đồng thời</string>
     <string name="pref_download_concurrent_pages">Tải xuống trang đồng thời</string>
     <string name="pref_download_concurrent_pages_summary">Các trang được tải xuống đồng thời theo từng nguồn</string>
-    <string name="action_webview_close_tab">Đóng thẻ</string>
-    <string name="action_filter_excluded_scanlators">Lọc nhóm dịch bị loại trừ</string>
     <string name="download_bookmarked">Đã đánh dấu</string>
     <string name="supportUsScreen.perks">Người hỗ trợ có quyền truy cập vào các kênh độc quyền và nhận được nhiều đặc quyền hơn.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (ưu tiên)</string>

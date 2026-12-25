@@ -1,14 +1,10 @@
 package app.himon.network
 
 import android.content.Context
-import app.himon.core.metro.AppCoroutineScope
-import app.himon.network.interceptor.CloudflareInterceptor
 import app.himon.network.interceptor.UncaughtExceptionInterceptor
-import app.himon.network.interceptor.UserAgentInterceptor
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import kotlinx.coroutines.CoroutineScope
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -19,16 +15,13 @@ import kotlin.time.Duration.Companion.seconds
 @Inject
 @SingleIn(AppScope::class)
 class NetworkHelper(
-    @AppCoroutineScope private val scope: CoroutineScope,
     private val context: Context,
     private val preferences: NetworkPreferences,
 ) {
 
-    val cookieJar = AndroidCookieJar()
-
-    private fun clientBuilder(): OkHttpClient.Builder = run {
+    val client: OkHttpClient by lazy {
         val builder = OkHttpClient.Builder()
-            .cookieJar(cookieJar)
+            .cookieJar(SessionCookieJar())
             .connectTimeout(30.seconds)
             .readTimeout(30.seconds)
             .callTimeout(2.minutes)
@@ -39,7 +32,6 @@ class NetworkHelper(
                 ),
             )
             .addInterceptor(UncaughtExceptionInterceptor())
-            .addInterceptor(UserAgentInterceptor(::defaultUserAgentProvider))
 
         if (preferences.verboseLogging.get()) {
             val httpLoggingInterceptor = HttpLoggingInterceptor().apply {
@@ -67,15 +59,6 @@ class NetworkHelper(
             PREF_DOH_SHECAN -> builder.dohShecan()
             else -> builder
         }
-    }
-
-    val client: OkHttpClient by lazy {
-        clientBuilder()
-            .addInterceptor(
-                CloudflareInterceptor(context, cookieJar, scope, ::defaultUserAgentProvider),
-            )
             .build()
     }
-
-    fun defaultUserAgentProvider() = preferences.defaultUserAgent.get().trim()
 }

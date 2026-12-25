@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
-import android.webkit.WebView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -22,7 +21,6 @@ import app.himon.core.metro.AppCoroutineScope
 import app.himon.core.metro.GraphProvider
 import app.himon.core.migration.Migration
 import app.himon.core.migration.Migrator
-import app.himon.core.security.PrivacyPreferences
 import app.himon.crash.CrashActivity
 import app.himon.crash.GlobalExceptionHandler
 import app.himon.data.cache.CoverCache
@@ -50,10 +48,8 @@ import app.himon.i18n.MR
 import app.himon.network.NetworkHelper
 import app.himon.network.NetworkPreferences
 import app.himon.presentation.widget.WidgetManager
-import app.himon.telemetry.TelemetryConfig
 import app.himon.ui.base.delegate.SecureActivityDelegate
 import app.himon.util.system.DeviceUtil
-import app.himon.util.system.WebViewUtil
 import app.himon.util.system.animatorDurationScale
 import app.himon.util.system.cancelNotification
 import app.himon.util.system.isDebugBuildType
@@ -89,8 +85,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
     @Inject private lateinit var basePreferences: BasePreferences
 
-    @Inject private lateinit var privacyPreferences: PrivacyPreferences
-
     @Inject private lateinit var networkPreferences: NetworkPreferences
 
     @Inject private lateinit var uiPreferences: UiPreferences
@@ -121,13 +115,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     override fun onCreate() {
         super<Application>.onCreate()
 
-        // Must run before the graph is built, since injecting dependencies initializes WebView and the
-        // suffix can't be set once a provider exists in the process. Secondary processes die otherwise.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val process = getProcessName()
-            if (packageName != process) WebView.setDataDirectorySuffix(process)
-        }
-
         // The graph and the code after it read the default preferences straight away. Loading them takes a disk
         // read, so start it on another thread while the graph is built; the first read then waits less or not at all
         thread(name = "PreferencesPreload") { PreferenceManager.getDefaultSharedPreferences(this) }
@@ -135,8 +122,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
         thread(name = "MainDispatcherPreload") { Dispatchers.Main }
 
         graph.inject(this)
-
-        TelemetryConfig.init(applicationContext)
 
         GlobalExceptionHandler.initialize(applicationContext, CrashActivity::class.java)
 
@@ -176,16 +161,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                     cancelNotification(Notifications.ID_INCOGNITO_MODE)
                 }
             }
-            .launchIn(scope)
-
-        privacyPreferences.analytics
-            .changes()
-            .onEach(TelemetryConfig::setAnalyticsEnabled)
-            .launchIn(scope)
-
-        privacyPreferences.crashlytics
-            .changes()
-            .onEach(TelemetryConfig::setCrashlyticsEnabled)
             .launchIn(scope)
 
         setAppCompatDelegateThemeMode(uiPreferences.themeMode.get())
@@ -279,22 +254,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
 
     override fun onStop(owner: LifecycleOwner) {
         SecureActivityDelegate.onApplicationStopped(this)
-    }
-
-    override fun getPackageName(): String {
-        try {
-            // Override the value passed as X-Requested-With in WebView requests
-            val stackTrace = Thread.currentThread().stackTrace
-            val isChromiumCall = stackTrace.any { trace ->
-                trace.className.lowercase() in setOf("org.chromium.base.buildinfo", "org.chromium.base.apkinfo") &&
-                    trace.methodName.lowercase() in setOf("getall", "getpackagename", "<init>")
-            }
-
-            if (isChromiumCall) return WebViewUtil.spoofedPackageName(applicationContext)
-        } catch (_: Exception) {
-        }
-
-        return super.getPackageName()
     }
 
     private fun setupNotificationChannels() {

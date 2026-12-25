@@ -45,12 +45,8 @@ fun ScanlatorFilterDialog(
     val mutableExcludedScanlators = remember(excludedScanlators) { excludedScanlators.toMutableStateList() }
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        title = { Text(text = stringResource(MR.strings.exclude_scanlators)) },
-        text = textFunc@{
-            if (sortedAvailableScanlators.isEmpty()) {
-                Text(text = stringResource(MR.strings.no_scanlators_found))
-                return@textFunc
-            }
+        title = { Text(text = stringResource(MR.strings.exclude_release_groups)) },
+        text = {
             Box {
                 val state = rememberLazyListState()
                 LazyColumn(state = state) {
@@ -102,33 +98,27 @@ fun ScanlatorFilterDialog(
             usePlatformDefaultWidth = true,
         ),
         confirmButton = {
-            if (sortedAvailableScanlators.isEmpty()) {
+            FlowRow {
+                if (mutableExcludedScanlators.isEmpty()) {
+                    TextButton(onClick = { mutableExcludedScanlators.addAll(availableScanlators) }) {
+                        Text(text = stringResource(MR.strings.action_select_all))
+                    }
+                } else {
+                    TextButton(onClick = mutableExcludedScanlators::clear) {
+                        Text(text = stringResource(MR.strings.action_reset))
+                    }
+                }
+                Spacer(modifier = Modifier.weight(1f))
                 TextButton(onClick = onDismissRequest) {
                     Text(text = stringResource(MR.strings.action_cancel))
                 }
-            } else {
-                FlowRow {
-                    if (mutableExcludedScanlators.isEmpty()) {
-                        TextButton(onClick = { mutableExcludedScanlators.addAll(availableScanlators) }) {
-                            Text(text = stringResource(MR.strings.action_select_all))
-                        }
-                    } else {
-                        TextButton(onClick = mutableExcludedScanlators::clear) {
-                            Text(text = stringResource(MR.strings.action_reset))
-                        }
-                    }
-                    Spacer(modifier = Modifier.weight(1f))
-                    TextButton(onClick = onDismissRequest) {
-                        Text(text = stringResource(MR.strings.action_cancel))
-                    }
-                    TextButton(
-                        onClick = {
-                            onConfirm(mutableExcludedScanlators.toSet())
-                            onDismissRequest()
-                        },
-                    ) {
-                        Text(text = stringResource(MR.strings.action_ok))
-                    }
+                TextButton(
+                    onClick = {
+                        onConfirm(mutableExcludedScanlators.toSet())
+                        onDismissRequest()
+                    },
+                ) {
+                    Text(text = stringResource(MR.strings.action_ok))
                 }
             }
         },

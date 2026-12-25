@@ -99,9 +99,7 @@
     <string name="action_remove">O\'chirish</string>
     <string name="action_start">Boshlash</string>
     <string name="action_open_in_browser">Brauzerda ochish</string>
-    <string name="action_open_in_web_view">WebView\'da ochish</string>
     <string name="action_webview_back">Orqaga</string>
-    <string name="action_webview_forward">Oldinga</string>
     <string name="pref_browse_summary">Manbaalar, kengaytmalar, global qidiruv</string>
     <string name="pref_backup_summary">Qo\'lbola va avtomatik zaxira nusxalar</string>
     <string name="pref_date_format">Sana formati</string>
@@ -197,12 +195,10 @@
     <string name="ext_uninstall">O\'chirish</string>
     <string name="restrictions">Cheklovlar: %s</string>
     <string name="update_12hour">Har 12 soatda</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Shizukudan kengaytma o\'rnatishda foydalanish uchun, Shizukuni o\'rnating va ishga tushuring.</string>
     <string name="ext_trust">Ishonchli</string>
     <string name="update_weekly">Har hafta</string>
     <string name="update_72hour">HAr 3 kunda</string>
     <string name="charging">Quvvatlanayotganda</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku ishlamayapti</string>
     <string name="pref_skip_filtered_issues">Filtrlangan boblarni o\'tkazib yuborish</string>
     <string name="pref_skip_read_issues">O\'qilgan boblarni o\'tkazib yuborish</string>
     <string name="filter_mode_darken">Qoraytirish</string>

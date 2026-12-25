@@ -128,8 +128,6 @@ class RestoreRepositoryImpl(
             remoteStatus = series.status,
             remoteCover = series.thumbnailUrl,
             stateIssueLastUpdate = series.lastUpdate,
-            stateIssueNextUpdate = null,
-            stateIssueFetchInterval = 0L,
             stateInitialized = series.initialized,
             userReaderFlags = series.viewerFlags,
             userIssueFlags = series.issueFlags,

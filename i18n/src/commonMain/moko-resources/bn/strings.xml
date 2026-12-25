@@ -130,8 +130,6 @@
     <string name="used_cache">ব্যাবহৃত হয়েছে: %1$s</string>
     <string name="cache_deleted">ক্যাচি পরিষ্কার হয়েছে. %1$d ফাইল মুছে ফেলা হয়েছে</string>
     <string name="cache_delete_error">ক্যাচ পরিষ্কারের সময় একটি ত্রুটি দেখা দিয়েছে</string>
-    <string name="pref_clear_cookies">কুকিস পরিষ্কার করুন</string>
-    <string name="cookies_cleared">কুকিস পরিষ্কার হয়েছে</string>
     <string name="pref_clear_database">ডাটাবেজ পরিষ্কার করুন</string>
     <string name="pref_clear_database_summary">আপনার সংগ্রহশালাতে যেসব মাংগা সংরক্ষিত নেই সেগুলোর ইতিহাস মুছে ফেলুন</string>
     <string name="clear_database_completed">এন্ট্রিগুলো মুছে ফেলা হয়েছে</string>
@@ -221,7 +219,6 @@
     <string name="transition_pages_loading">পৃষ্ঠা লোড হচ্ছে …</string>
     <string name="transition_pages_error">পৃষ্ঠাগুলো লোড করতে ব্যর্থ হয়েছে: %1$s</string>
     <string name="pref_read_with_long_tap">দীর্ঘ ট্যাপে দেখান</string>
-    <string name="action_open_in_web_view">WebView তে খুলুন</string>
     <string name="pref_skip_read_issues">পঠিত অধ্যায়গুলো এড়িয়ে যান</string>
     <string name="pref_color_filter_mode">রঙ ফিল্টার মিশ্রন মোড</string>
     <string name="filter_mode_overlay">আস্তরণ</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">কোন ফলাফল পাওয়া যায়নি</string>
     <string name="migration_selection_prompt">মাইগ্রেট করার জন্য একটি সোর্স সিলেক্ট করুন</string>
     <string name="action_webview_back">পেছনে</string>
-    <string name="action_webview_forward">অগ্রবর্তী</string>
     <string name="action_webview_refresh">রিফ্রেশ</string>
     <string name="pref_category_library">লাইব্রেরি</string>
     <string name="ext_obsolete">অচল</string>
@@ -317,9 +313,6 @@
     <string name="channel_errors">ত্রুটিসমূহ</string>
     <string name="channel_complete">সম্পূর্ণ</string>
     <string name="channel_progress">অগ্রগতি</string>
-    <string name="information_webview_outdated">অনুগ্রহ করে উন্নততর সামঞ্জস্যতার জন্য ওয়েবভিউ অ্যাপটি হালনাগাদ করুন</string>
-    <string name="information_webview_required">টাচিয়ামির জন্য ওয়েবভিউ প্রয়োজন</string>
-    <string name="information_cloudflare_bypass_failure">ক্লাউডফ্লেয়ার বাইপাস করতে ব্যর্থ</string>
     <string name="notification_issues_multiple">অধ্যায়গুলি %1$s</string>
     <string name="notification_issues_single_and_more">অধ্যায় %1$s এবং %2$d আরও</string>
     <string name="notification_issues_single">অধ্যায় %1$s</string>
@@ -445,11 +438,9 @@
     <string name="getting_started_guide">শুরু হওয়ার গাইড</string>
     <string name="ext_installer_pref">ইন্সটলআর</string>
     <string name="ext_installer_legacy">লেগাছি</string>
-    <string name="ext_installer_shizuku_stopped">শিজুকু চলছে না</string>
     <string name="ext_install_service_notif">এক্সটেনশন ইন্সটল করা হচ্ছে…</string>
     <string name="pref_verbose_logging">ভার্বোস লগিং</string>
     <string name="pref_verbose_logging_summary">সিস্টেম লগে ভার্বোস লগ প্রিন্ট করুন (অ্যাপের কার্যক্ষমতা হ্রাস করে)</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">এক্সটেনশন ইনস্টলার হিসাবে Shizuku ব্যবহার করতে Shizuku ইনস্টল করুন এবং শুরু করুন।</string>
     <string name="pref_tablet_ui_mode">তাব্লেত উই</string>
     <string name="action_sort_count">মোট লেখা</string>
     <string name="label_warning">সতর্কতা</string>
@@ -481,8 +472,6 @@
     <string name="auto_download_while_reading">পড়ার সময় সয়ংক্রিয়ভাবে ডাউনলোড</string>
     <string name="pref_update_only_completely_read">অপঠিত অধ্যায়সহ</string>
     <string name="pref_update_only_started">যেগুলো শুরু করা হয়নি</string>
-    <string name="webview_data_deleted">ওয়েবভিউ ডাটা মুছা হয়েছে</string>
-    <string name="pref_clear_webview_data">ওয়েবভিইউ ডাটা মুছুন</string>
     <string name="multi_lang">বহু</string>
     <string name="pref_library_summary">বিভাগসমূহ, সার্বজনীন হালনাগাদ</string>
     <string name="pref_app_language">অ্যাপ ভাষা</string>
@@ -511,7 +500,6 @@
     <string name="action_menu_overflow_description">আর অপশন</string>
     <string name="selected">সিলেক্টেড</string>
     <string name="not_selected">নট সিলেক্টেড</string>
-    <string name="scanlator">স্ক্যানলেটর</string>
     <string name="action_bar_up_description">নেভিগেট আপ</string>
     <string name="label_data_storage">ডাটা অ্যান্ড স্টোরেজ</string>
     <string name="onboarding_storage_action_select">ফোল্ডার নির্বাচন করুন</string>
@@ -537,12 +525,7 @@
     <string name="action_display_unread_badge">অপঠিত অধ্যায়</string>
     <string name="action_notes">নোটস</string>
     <string name="action_edit_notes">নোট পরিবর্তন</string>
-    <string name="action_webview_close_tab">ট্যাব বন্ধ</string>
     <string name="onboarding_permission_ignore_battery_opts_description">দীর্ঘস্থায়ী লাইব্রেরি আপডেট, ডাউনলোড এবং ব্যাকআপ পুনরুদ্ধারে বিঘ্ন এড়িয়ে চলুন।</string>
-    <string name="onboarding_permission_crashlytics">ক্র্যাশ লগ পাঠান</string>
-    <string name="onboarding_permission_crashlytics_description">ডেভেলপারদের কাছে অজ্ঞাতনামা ক্র্যাশ লগ পাঠান।</string>
-    <string name="onboarding_permission_analytics">অ্যানালিটিক্স অনুমতি দিন</string>
-    <string name="onboarding_permission_analytics_description">অ্যাপের ফিচার উন্নত করতে অজ্ঞাতনামা ব্যবহার ডেটা পাঠান।</string>
     <string name="onboarding_permission_action_grant">অনুমতি দিন</string>
     <string name="onboarding_guides_new_user">%s‑এ নতুন? আমাদের শুরু হওয়ারগাইড পড়ে দেখুন।</string>
     <string name="onboarding_guides_returning_user">%s পুনরায় ইনস্টল করছেন?</string>
@@ -551,8 +534,6 @@
     <string name="pref_relative_format_summary">\"%1$s\" এর পরিবর্তে \"%2$s\"</string>
     <string name="pref_display_images_description">মাঙ্গা বিবরণে ছবি প্রদর্শন</string>
     <string name="pref_security">নিরাপত্তা</string>
-    <string name="pref_firebase">অ্যানালিটিক্স ও ক্র্যাশ লগস</string>
-    <string name="firebase_summary">ক্র্যাশ লগ ও অ্যানালিটিক্স পাঠালে আমরা সমস্যা খুঁজে বের করে ঠিক করতে পারব, কর্মক্ষমতা ভালো হবে, এবং ভবিষ্যৎ আপডেটগুলো আপনার কাজে লাগবে</string>
     <string name="network_not_metered">শুধু আনলিমিটেড নেটওয়ার্কে</string>
     <string name="pref_library_update_smart_update">স্মার্ট আপডেট</string>
     <string name="pref_library_update_show_tab_badge">আপডেট আইকনে অপঠিত সংখ্যা দেখান</string>
@@ -652,8 +633,6 @@
     <string name="library_exported">লাইব্রেরী এক্সপোর্ট করা হয়েছে</string>
     <string name="syncing_library">লাইব্রেরী সিন্ক করা হচ্ছে</string>
     <string name="library_sync_complete">লাইব্রেরি সিঙ্ক সম্পন্ন হয়েছে</string>
-    <string name="pref_user_agent_string">ডিফল্ট ইউজার এজেন্ট স্ট্রিং</string>
-    <string name="error_user_agent_string_invalid">অবৈধ ইউজার এজেন্ট স্ট্রিং</string>
     <string name="clear_database_history_warning">অধ্যায় পড়ার তথ্য ও লাইব্রেরির বাইরে থাকা এন্ট্রিগুলোর অগ্রগতি মুছে যাবে</string>
     <string name="clear_db_exclude_read">পড়া অধ্যায়গুলোর এন্ট্রিগুলি রাখুন</string>
     <string name="pref_reset_viewer_flags">প্রতি সিরিজের রিডার সেটিংস রিসেট</string>
@@ -668,8 +647,6 @@
     <string name="popular">জনপ্রিয়</string>
     <string name="has_results">ফলাফল আছে</string>
     <string name="custom_cover">নিজস্ব কভার</string>
-    <string name="exclude_scanlators">স্ক্যানলেটর বাদ</string>
-    <string name="no_scanlators_found">কোনো স্ক্যানলেটর পাওয়া যায়নি</string>
     <string name="updates_last_update_info">লাইব্রেরি সর্বশেষ আপডেট: %s</string>
     <string name="migrationListScreen.latestIssueLabel">সর্বশেষ: %1$s</string>
     <string name="migrationListScreen.unknownLatestIssue">অজানা</string>
@@ -680,7 +657,6 @@
     <string name="migrationListScreen.migrateDialog.copyLabel">কপি</string>
     <string name="migrationListScreen.migrateDialog.migrateLabel">মাইগ্রেট</string>
     <string name="migrationListScreen.migrateDialog.cancelLabel">ক্যানসেল</string>
-    <string name="pref_reset_user_agent_string">ডিফল্ট ইউজার এজেন্ট স্ট্রিং রিসেট</string>
     <string name="pref_invalidate_download_cache_summary">ডাউনলোড করা অধ্যায়গুলো জোরপূর্বক পুনরায় যাচাই হবে</string>
     <string name="download_cache_invalidated">ডাউনলোড ইনডেক্স পুনরায় তৈরী হচ্ছে</string>
     <string name="clear_database_text">আপনি ডাটাবেইজ থেকে এন্ট্রি রিমুভ করতে যাচ্ছেন</string>

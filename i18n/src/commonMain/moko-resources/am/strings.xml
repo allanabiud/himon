@@ -55,7 +55,6 @@
     <string name="app_not_available">መተግበሪያ አይገኝም</string>
     <string name="loading">በመጫን ላይ…</string>
     <string name="action_webview_refresh">አድስ</string>
-    <string name="action_webview_forward">ወደፊት</string>
     <string name="action_webview_back">ተመለስ</string>
     <string name="action_restore">እነበረበት መልስ</string>
     <string name="action_reset">ዳግም አስጀምር</string>
@@ -78,7 +77,6 @@
     <string name="action_display">ማሳያ</string>
     <string name="action_display_mode">የማሳያ ሁነታ</string>
     <string name="action_migrate">ፍልሰት</string>
-    <string name="action_open_in_web_view">በድር እይታ ውስጥ ክፈት</string>
     <string name="action_open_in_browser">በአሳሽ ውስጥ ክፈት</string>
     <string name="action_resume">የራስ መግለጫ</string>
     <string name="action_start">ይጀምሩ</string>
@@ -197,8 +195,6 @@
     <string name="pref_cutout_short">በመቁረጥ አካባቢ ውስጥ ይዘትን አሳይ</string>
     <string name="pref_fullscreen">ሙሉ ማያ</string>
     <string name="action_sort_alpha">በፊደል ደርድር</string>
-    <string name="information_webview_required">ለታቺዮሚ የድር እይታ ያስፈልጋል</string>
-    <string name="information_cloudflare_bypass_failure">ክላዉድ ፍሌር ን ማለፍ አልተሳካም</string>
     <string name="download_notifier_no_network">ምንም የአውታረ መረብ ግንኙነት አይገኝም</string>
     <string name="tapping_inverted_both">ሁለቱም</string>
     <string name="tapping_inverted_vertical">አቀባዊ</string>
@@ -232,8 +228,6 @@
     <string name="download_notifier_title_error">ስህተት</string>
     <string name="download_notifier_downloader_title">አውራጅ</string>
     <string name="issue_settings_updated">ነባሪ የምዕራፍ ቅንጅቶች ተዘምነዋል</string>
-    <string name="information_webview_outdated">ለተሻለ ተኳኋኝነት እባክዎ የድር እይታን መተግበሪያውን ያዘምኑ</string>
-    <string name="pref_clear_cookies">ኩኪዎችን ያጽዱ</string>
     <string name="label_network">አውታረ መረብ</string>
     <string name="restoring_backup_canceled">ተሰርዟል ወደነበረበት መመለስ</string>
     <string name="restoring_backup_error">ምትኬን ወደነበረበት መመለስ አልተሳካም</string>

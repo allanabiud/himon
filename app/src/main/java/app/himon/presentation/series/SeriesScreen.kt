@@ -101,8 +101,8 @@ fun SeriesScreen(
     onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
     downloadProgressProvider: (issueId: Long) -> Int,
     onAddToLibraryClicked: () -> Unit,
-    onWebViewClicked: (() -> Unit)?,
-    onWebViewLongClicked: (() -> Unit)?,
+    onOpenInBrowser: (() -> Unit)?,
+    onCopyLink: (() -> Unit)?,
 
     // For tags menu
     onTagSearch: (String) -> Unit,
@@ -159,8 +159,8 @@ fun SeriesScreen(
             onDownloadIssue = onDownloadIssue,
             downloadProgressProvider = downloadProgressProvider,
             onAddToLibraryClicked = onAddToLibraryClicked,
-            onWebViewClicked = onWebViewClicked,
-            onWebViewLongClicked = onWebViewLongClicked,
+            onOpenInBrowser = onOpenInBrowser,
+            onCopyLink = onCopyLink,
             onTagSearch = onTagSearch,
             onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterClicked = onFilterButtonClicked,
@@ -196,8 +196,8 @@ fun SeriesScreen(
             onDownloadIssue = onDownloadIssue,
             downloadProgressProvider = downloadProgressProvider,
             onAddToLibraryClicked = onAddToLibraryClicked,
-            onWebViewClicked = onWebViewClicked,
-            onWebViewLongClicked = onWebViewLongClicked,
+            onOpenInBrowser = onOpenInBrowser,
+            onCopyLink = onCopyLink,
             onTagSearch = onTagSearch,
             onCopyTagToClipboard = onCopyTagToClipboard,
             onFilterButtonClicked = onFilterButtonClicked,
@@ -236,8 +236,8 @@ private fun SeriesScreenSmallImpl(
     onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
     downloadProgressProvider: (issueId: Long) -> Int,
     onAddToLibraryClicked: () -> Unit,
-    onWebViewClicked: (() -> Unit)?,
-    onWebViewLongClicked: (() -> Unit)?,
+    onOpenInBrowser: (() -> Unit)?,
+    onCopyLink: (() -> Unit)?,
 
     // For tags menu
     onTagSearch: (String) -> Unit,
@@ -415,8 +415,8 @@ private fun SeriesScreenSmallImpl(
                         SeriesActionRow(
                             favorite = state.series.favorite,
                             onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
+                            onOpenInBrowser = onOpenInBrowser,
+                            onCopyLink = onCopyLink,
                             onEditCategory = onEditCategoryClicked,
                             onEditNotes = onEditNotesClicked,
                         )
@@ -485,8 +485,8 @@ fun SeriesScreenLargeImpl(
     onDownloadIssue: ((List<IssueList.Item>, IssueDownloadAction) -> Unit)?,
     downloadProgressProvider: (issueId: Long) -> Int,
     onAddToLibraryClicked: () -> Unit,
-    onWebViewClicked: (() -> Unit)?,
-    onWebViewLongClicked: (() -> Unit)?,
+    onOpenInBrowser: (() -> Unit)?,
+    onCopyLink: (() -> Unit)?,
 
     // For tags menu
     onTagSearch: (String) -> Unit,
@@ -645,8 +645,8 @@ fun SeriesScreenLargeImpl(
                         SeriesActionRow(
                             favorite = state.series.favorite,
                             onAddToLibraryClicked = onAddToLibraryClicked,
-                            onWebViewClicked = onWebViewClicked,
-                            onWebViewLongClicked = onWebViewLongClicked,
+                            onOpenInBrowser = onOpenInBrowser,
+                            onCopyLink = onCopyLink,
                             onEditCategory = onEditCategoryClicked,
                             onEditNotes = onEditNotesClicked,
                         )

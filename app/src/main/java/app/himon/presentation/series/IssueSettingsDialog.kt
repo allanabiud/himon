@@ -54,7 +54,7 @@ fun IssueSettingsDialog(
     onUnreadFilterChanged: (TriState) -> Unit,
     onBookmarkedFilterChanged: (TriState) -> Unit,
     scanlatorFilterActive: Boolean,
-    onScanlatorFilterClicked: (() -> Unit),
+    onScanlatorFilterClicked: (() -> Unit)?,
     onSortModeChanged: (Long) -> Unit,
     onDisplayModeChanged: (Long) -> Unit,
     onIssueDisplayModeChanged: (LibraryDisplayMode) -> Unit,
@@ -137,7 +137,7 @@ private fun FilterPage(
     bookmarkedFilter: TriState,
     onBookmarkedFilterChanged: (TriState) -> Unit,
     scanlatorFilterActive: Boolean,
-    onScanlatorFilterClicked: (() -> Unit),
+    onScanlatorFilterClicked: (() -> Unit)?,
 ) {
     SettingsGroup(title = stringResource(MR.strings.filter_issues_header)) {
         TriStateItem(
@@ -160,13 +160,15 @@ private fun FilterPage(
             onChange = onBookmarkedFilterChanged,
         )
     }
-    SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
-        SettingsRow(
-            label = stringResource(MR.strings.scanlator),
-            icon = MaterialSymbols.Rounded.Group,
-            isSelected = scanlatorFilterActive,
-            onClick = onScanlatorFilterClicked,
-        )
+    if (onScanlatorFilterClicked != null) {
+        SettingsGroup(modifier = Modifier.padding(top = GroupedRows.GroupGap)) {
+            SettingsRow(
+                label = stringResource(MR.strings.release_group),
+                icon = MaterialSymbols.Rounded.Group,
+                isSelected = scanlatorFilterActive,
+                onClick = onScanlatorFilterClicked,
+            )
+        }
     }
 }
 

@@ -86,7 +86,6 @@
     <string name="pref_show_page_number">Vis sidenummer</string>
     <string name="pref_keep_screen_on">Behold skjerm på</string>
     <string name="action_global_search">Globalt søk</string>
-    <string name="action_open_in_web_view">Åpne i WebView</string>
     <string name="landscape">Liggende</string>
     <string name="pref_library_update_interval">Automatiske oppdateringer</string>
     <string name="pref_library_update_restriction">Enhetsbegrensninger for automatiske oppdateringer</string>
@@ -147,8 +146,6 @@
     <string name="used_cache">Brukt: %1$s</string>
     <string name="cache_deleted">Hurtigbuffer tømt. %1$d filer slettet</string>
     <string name="cache_delete_error">Feil oppstod under opprensing</string>
-    <string name="pref_clear_cookies">Tøm informasjonskapsler</string>
-    <string name="cookies_cleared">Informasjonskapsler slettet</string>
     <string name="pref_clear_database">Tøm database</string>
     <string name="pref_clear_database_summary">Slett historikk for oppføringer som ikke er lagret i biblioteket ditt</string>
     <string name="clear_database_completed">Oppføringer slettet</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Resultatløst</string>
     <string name="migration_selection_prompt">Velg en kilde å flytte fra</string>
     <string name="action_webview_back">Tilbake</string>
-    <string name="action_webview_forward">Fram</string>
     <string name="action_webview_refresh">Gjenoppfrisk</string>
     <string name="pref_category_library">Bibliotek</string>
     <string name="ext_obsolete">Foreldet</string>
@@ -268,7 +264,6 @@
     <string name="action_menu">Meny</string>
     <string name="label_sources">Kilder</string>
     <string name="channel_ext_updates">Utvidelsesoppdateringer</string>
-    <string name="information_webview_required">Appen fungerer ikke uten WebView</string>
     <string name="series_info_collapse">Mindre</string>
     <string name="series_info_expand">Mer</string>
     <string name="pinned_sources">Festet</string>
@@ -279,7 +274,6 @@
     <string name="hide_notification_content">Skjul merknadsinnhold</string>
     <string name="secure_screen_summary">Sikker skjerm skjuler programinnhold ved bytting av programmer og blokker skjermavbildninger</string>
     <string name="label_downloaded_only">Kun nedlastet</string>
-    <string name="information_cloudflare_bypass_failure">Klarte ikke bypassere Cloudflare</string>
     <string name="updating_library">Oppdaterer bibliotek</string>
     <string name="page_list_empty_error">Fant ingen sider</string>
     <string name="sort_by_upload_date">Etter opplastingsdato</string>
@@ -334,7 +328,6 @@
     <string name="issue_settings">Kapittelinnstillinger</string>
     <string name="set_issue_settings_as_default">Sett som standard</string>
     <string name="no_issues_error">Fant ingen kapitler</string>
-    <string name="information_webview_outdated">Oppdater WebView-programmet for bedre kompatibilitet</string>
     <string name="issue_settings_updated">Oppdaterte standard kapittelinnstillinger</string>
     <string name="confirm_set_issue_settings">Er du sikker på at du vil lagre disse innstillingene som standard?</string>
     <string name="action_search_settings">Søkeinnstillinger</string>
@@ -441,8 +434,6 @@
     <string name="error_no_match">Ingen treff funnet</string>
     <string name="notification_incognito_text">Skru av inkognito-modus</string>
     <string name="theme_yotsuba">Yotsuba</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Installer og start Shizuku for å bruke det som utvidelsesinstallatør.</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku kjører ikke</string>
     <string name="ext_installer_legacy">Foreldet</string>
     <string name="ext_installer_pref">Installatør</string>
     <string name="ext_install_service_notif">Installerer utvidelse …</string>
@@ -481,8 +472,6 @@
     <string name="error_saving_picture">Feil ved lagring av bilde</string>
     <string name="update_check_open">Åpne på GitHub</string>
     <string name="action_close">Lukk</string>
-    <string name="pref_clear_webview_data">Slett WebView data</string>
-    <string name="webview_data_deleted">WebView data slettet</string>
     <string name="empty_screen">Vel, dette er pinlig</string>
     <string name="pref_browse_summary">Kilder, utvidelser, globalt søk</string>
     <string name="pref_backup_summary">Manuelle &amp; automatiske sikkerhetskopier</string>
@@ -496,14 +485,12 @@
     <string name="crash_screen_restart_application">Start applikasjonen på nytt</string>
     <string name="pref_security_summary">Applås, sikker skjerm</string>
     <string name="pref_advanced_summary">Dump krasjlogger, batterioptimaliseringer</string>
-    <string name="error_user_agent_string_invalid">Ugyldig streng for brukeragent</string>
     <string name="skipped_reason_not_always_update">Hoppet over fordi seriene ikke krever oppdateringer</string>
     <string name="pref_reset_viewer_flags">Tilbakestill leserinnstillinger per serie</string>
     <string name="theme_tidalwave">Tidevannsbølge</string>
     <string name="are_you_sure">Er du sikker?</string>
     <string name="remove_series">Du er i ferd med å fjerne \"%s\" fra biblioteket ditt</string>
     <string name="download_ahead">Last ned i forkant</string>
-    <string name="pref_reset_user_agent_string">Tilbakestill standard streng for brukeragent</string>
     <string name="action_sort_last_series_update">Siste oppdateringssjekk</string>
     <string name="pref_reset_viewer_flags_error">Kunne ikke tilbakestille leserinnstillingene</string>
     <string name="multi_lang">Multi</string>
@@ -523,7 +510,6 @@
     <string name="popular">Populært</string>
     <string name="appwidget_updates_description">Se de nylig oppdaterte biblotekoppføringene dine</string>
     <string name="appwidget_unavailable_locked">Moduler er ikke tilgjengelig når applås er aktivert</string>
-    <string name="pref_user_agent_string">Standard streng for brukeragent</string>
     <string name="pref_appearance_summary">Tema, dato- og klokkeslettformat</string>
     <string name="pref_library_summary">Kategorier, global oppdatering, kapittelsveip</string>
     <string name="pref_downloads_summary">Automatisk nedlasting, last ned i forkant</string>
@@ -575,13 +561,11 @@
     <string name="has_results">Har resultater</string>
     <string name="syncing_library">Synkroniserer biblioteket</string>
     <string name="library_sync_complete">Biblioteksynkronisering fullført</string>
-    <string name="information_cloudflare_help">Trykk her for å få hjelp med Cloudflare</string>
     <string name="download_cache_invalidated">Nedlastingsindeksen er ugyldiggjort</string>
     <string name="create_backup_file_error">Kunne ikke opprette en backup-fil</string>
     <string name="unlock_app_title">Lås opp %s</string>
     <string name="action_move_to_bottom_all_for_series">Flytt serien til bunnen</string>
     <string name="exception_offline">Ingen internettforbindelse</string>
-    <string name="exception_http">HTTP %d, sjekk nettsiden i WebView</string>
     <string name="exception_unknown_host">Kunne ikke nå %s</string>
     <string name="notification_updating_progress">Oppdaterer bibliotek… (%s)</string>
     <string name="source_settings">Kildeinnstillinger</string>
@@ -596,15 +580,12 @@
     <string name="action_menu_overflow_description">Flere valg</string>
     <string name="last_auto_backup_info">Siste automatisk sikkerhetskopi: %s</string>
     <string name="selected">Valgt</string>
-    <string name="no_scanlators_found">Ingen skanningsoversettere funnet</string>
     <string name="not_selected">Ikke valgt</string>
-    <string name="scanlator">Skanningsoversetter</string>
     <string name="pref_flash_page">Blink ved sidebytte</string>
     <string name="pref_storage_usage">Lagringsbruk</string>
     <string name="action_bar_up_description">Naviger opp</string>
     <string name="label_data_storage">Data og lagring</string>
     <string name="file_null_uri_error">Ingen fil valgt</string>
-    <string name="exclude_scanlators">Ekskluder skanningsoversettere</string>
     <string name="onboarding_storage_action_select">Velg en mappe</string>
     <string name="pref_onboarding_guide">Introduksjonsguide</string>
     <string name="onboarding_guides_new_user">Ny til %s? Vi anbefaler å sjekke ut startveiledningen.</string>

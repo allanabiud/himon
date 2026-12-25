@@ -7,7 +7,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.fragment.app.FragmentActivity
 import app.himon.core.common.i18n.stringResource
-import app.himon.core.security.PrivacyPreferences
 import app.himon.core.security.SecurityPreferences
 import app.himon.di.appGraph
 import app.himon.i18n.MR
@@ -17,7 +16,6 @@ import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.more.settings.Preference
 import app.himon.util.system.AuthenticatorUtil.authenticate
 import app.himon.util.system.AuthenticatorUtil.isAuthenticationSupported
-import app.himon.util.system.telemetryIncluded
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -31,12 +29,7 @@ data object SettingsSecurityScreen : SearchableSettings {
     override fun getPreferences(): List<Preference> {
         val context = LocalContext.current
         val securityPreferences = remember { context.appGraph.securityPreferences }
-        val privacyPreferences = remember { context.appGraph.privacyPreferences }
-        return buildList(2) {
-            add(getSecurityGroup(securityPreferences))
-            if (!telemetryIncluded) return@buildList
-            add(getFirebaseGroup(privacyPreferences))
-        }
+        return listOf(getSecurityGroup(securityPreferences))
     }
 
     @Composable
@@ -91,28 +84,6 @@ data object SettingsSecurityScreen : SearchableSettings {
                     title = stringResource(MR.strings.secure_screen),
                 ),
                 Preference.PreferenceItem.InfoPreference(stringResource(MR.strings.secure_screen_summary)),
-            ),
-        )
-    }
-
-    @Composable
-    private fun getFirebaseGroup(
-        privacyPreferences: PrivacyPreferences,
-    ): Preference.PreferenceGroup {
-        return Preference.PreferenceGroup(
-            title = stringResource(MR.strings.pref_firebase),
-            preferenceItems = listOf(
-                Preference.PreferenceItem.SwitchPreference(
-                    preference = privacyPreferences.crashlytics,
-                    title = stringResource(MR.strings.onboarding_permission_crashlytics),
-                    subtitle = stringResource(MR.strings.onboarding_permission_crashlytics_description),
-                ),
-                Preference.PreferenceItem.SwitchPreference(
-                    preference = privacyPreferences.analytics,
-                    title = stringResource(MR.strings.onboarding_permission_analytics),
-                    subtitle = stringResource(MR.strings.onboarding_permission_analytics_description),
-                ),
-                Preference.PreferenceItem.InfoPreference(stringResource(MR.strings.firebase_summary)),
             ),
         )
     }

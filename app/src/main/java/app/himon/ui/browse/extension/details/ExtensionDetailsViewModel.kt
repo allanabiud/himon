@@ -33,7 +33,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import logcat.LogPriority
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import kotlin.time.Duration.Companion.seconds
 
 @AssistedInject
@@ -89,23 +88,6 @@ class ExtensionDetailsViewModel(
                 logcat(LogPriority.ERROR, throwable)
                 emit(listOf())
             }
-    }
-
-    fun clearCookies() {
-        val extension = successState?.extension ?: return
-
-        val urls = extension.sources.mapNotNull { it.homeUrl }.distinct()
-
-        val cleared = urls.sumOf {
-            try {
-                network.cookieJar.remove(it.toHttpUrl())
-            } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e) { "Failed to clear cookies for $it" }
-                0
-            }
-        }
-
-        logcat { "Cleared $cleared cookies for: ${urls.joinToString()}" }
     }
 
     fun uninstallExtension() {

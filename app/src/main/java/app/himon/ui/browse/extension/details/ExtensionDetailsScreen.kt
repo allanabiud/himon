@@ -43,7 +43,6 @@ fun ExtensionDetailsScreen(pkgName: String) {
                 onClickSourcePreferences = { navigator.push(SourcePreferencesRoute(it)) },
                 onClickEnableAll = { viewModel.toggleSources(true) },
                 onClickDisableAll = { viewModel.toggleSources(false) },
-                onClickClearCookies = viewModel::clearCookies,
                 onClickUninstall = {
                     if (context.isPackageInstalled(state.extension.pkgName)) {
                         viewModel.uninstallExtension()

@@ -104,6 +104,7 @@ import app.himon.ui.reader.ReaderViewModel.SetAsCoverResult.Success
 import app.himon.ui.reader.model.ReaderIssue
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
+import app.himon.ui.reader.setting.ReaderMode
 import app.himon.ui.reader.setting.ReaderOrientation
 import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.ui.reader.setting.ReaderSettingsViewModel
@@ -112,7 +113,6 @@ import app.himon.ui.reader.viewer.LocalPageColorFilter
 import app.himon.ui.reader.viewer.Viewer
 import app.himon.ui.reader.viewer.ViewerNavigation.Action
 import app.himon.ui.reader.viewer.ViewerNavigation.NavigationRegion
-import app.himon.ui.webview.WebViewActivity
 import app.himon.util.system.openInBrowser
 import app.himon.util.system.readerBackgroundColor
 import app.himon.util.system.toShareIntent
@@ -147,6 +147,17 @@ class ReaderActivity : BaseActivity() {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             }
         }
+
+        /**
+         * To read the comic file at [uri] without saving anything about it. The caller must have access to it.
+         */
+        fun newFileIntent(context: Context, uri: Uri): Intent {
+            return Intent(context, ReaderActivity::class.java).apply {
+                data = uri
+                putExtra("file", uri.toString())
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        }
     }
 
     @Inject private lateinit var readerPreferences: ReaderPreferences
@@ -155,7 +166,7 @@ class ReaderActivity : BaseActivity() {
 
     val viewModel by viewModels<ReaderViewModel> { graph.viewModelFactory }
     val settingsViewModel by viewModels<ReaderSettingsViewModel> {
-        viewModelFactory { initializer { ReaderSettingsViewModel(viewModel, readerPreferences, preferences) } }
+        viewModelFactory { initializer { ReaderSettingsViewModel(viewModel, readerPreferences) } }
     }
     private var assistUrl: String? = null
 
@@ -304,7 +315,7 @@ class ReaderActivity : BaseActivity() {
                 is ReaderViewModel.Dialog.PageActions -> {
                     ReaderPageActionsDialog(
                         onDismissRequest = onDismissRequest,
-                        onSetAsCover = viewModel::setAsCover,
+                        onSetAsCover = viewModel::setAsCover.takeUnless { viewModel.isOpenedFile },
                         onShare = viewModel::shareImage,
                         onSave = viewModel::saveImage,
                     )
@@ -380,6 +391,15 @@ class ReaderActivity : BaseActivity() {
                 }
             }
             .launchIn(lifecycleScope)
+    }
+
+    /**
+     * Called when something else is opened while the reader is. It starts over, as it's made for what it was opened with.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        finish()
+        startActivity(intent)
     }
 
     /**
@@ -598,13 +618,12 @@ class ReaderActivity : BaseActivity() {
             topBar = {
                 ReaderTopBar(
                     seriesTitle = state.series?.title,
-                    issueTitle = state.currentIssue?.issue?.name,
+                    issueTitle = state.currentIssue?.issue?.name.takeUnless { viewModel.isOpenedFile },
                     navigateUp = ::finish,
-                    onClickTitle = ::openSeriesScreen,
+                    onClickTitle = ::openSeriesScreen.takeUnless { viewModel.isOpenedFile },
                     bookmarked = state.bookmarked,
-                    onToggleBookmarked = viewModel::toggleIssueBookmark,
+                    onToggleBookmarked = viewModel::toggleIssueBookmark.takeUnless { viewModel.isOpenedFile },
                     onOpenPageActions = ::openPageActions,
-                    onOpenInWebView = ::openIssueInWebView.takeIf { hasUrl },
                     onOpenInBrowser = ::openIssueInBrowser.takeIf { hasUrl },
                     onShare = ::shareIssue.takeIf { hasUrl },
                 )
@@ -653,7 +672,7 @@ class ReaderActivity : BaseActivity() {
             },
             bottomBar = { modifier ->
                 ReaderBottomBar(
-                    modes = settingsViewModel.readerModes,
+                    modes = ReaderMode.entries,
                     selectedMode = readerMode,
                     pagedReadingMode = pagedReadingMode,
                     onSelectMode = settingsViewModel::setReaderMode,
@@ -719,14 +738,6 @@ class ReaderActivity : BaseActivity() {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 },
             )
-        }
-    }
-
-    private fun openIssueInWebView() {
-        val series = viewModel.series ?: return
-        assistUrl?.let {
-            val intent = WebViewActivity.newIntent(this@ReaderActivity, it, series.title)
-            startActivity(intent)
         }
     }
 

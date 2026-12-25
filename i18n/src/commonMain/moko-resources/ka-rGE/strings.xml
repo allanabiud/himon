@@ -44,7 +44,6 @@
     <string name="action_remove">წაშლა</string>
     <string name="action_resume">გაგრძელება</string>
     <string name="action_open_in_browser">ბრაუზერში გახსნა</string>
-    <string name="action_open_in_web_view">WebView-ში გახსნა</string>
     <string name="action_display_mode">ჩვენების რეჟიმი</string>
     <string name="action_display">ჩვენება</string>
     <string name="action_display_list">სია</string>
@@ -63,7 +62,6 @@
     <string name="action_reset">გადატვირთვა</string>
     <string name="action_restore">აღდგენა</string>
     <string name="action_webview_back">უკან</string>
-    <string name="action_webview_forward">წინ</string>
     <string name="action_webview_refresh">განახლება</string>
     <string name="loading">იტვირთება…</string>
     <string name="app_not_available">აპლიკაცია არ არის ხელმისაწვდომი</string>
@@ -188,8 +186,6 @@
     <string name="used_cache">გამოყენებულია: %1$s</string>
     <string name="cache_deleted">ქეში გასუფთავებულია. წაიშალა %1$d ფაილი</string>
     <string name="cache_delete_error">შსევდომა დაფიქსირდა ქეშის გასუფთავებისას</string>
-    <string name="pref_clear_cookies">Cookie -ების გასუფთავება</string>
-    <string name="cookies_cleared">Cookie -ები გასუფთავებულია</string>
     <string name="pref_clear_database">მონაცემთა ბაზის გასუფთავება</string>
     <string name="pref_clear_database_summary">ისტორიიდან წაიშლება ჩანაწერები, რომლებიც თქვენს ბიბლიოთეკაში არაა შენახული</string>
     <string name="clear_database_completed">ჩანაწერები წაშლილია</string>
@@ -308,8 +304,6 @@
     <string name="confirm_set_image_as_cover">გამოვიყენოთ ეს სურათი ყდის ნახატად?</string>
     <string name="information_no_recent_series">ბოლო ხანებში არაფერი არ არის წაკითხული</string>
     <string name="information_empty_category">შენ არ გაქვს კატეგორიები, აირჩიე \"+\" ღილაკი რათა შექმნა ერთი, შენი ბიბლიოთეკის დასაორგანიზებლად.</string>
-    <string name="information_webview_required">WebView არის აუცილებელი Mihon-ს სამუშაოდ</string>
-    <string name="information_webview_outdated">გთხოვთ განაახლოთ WebView აპლიკაცია უკეთესი თავსებდობისთვის</string>
     <string name="download_notifier_downloader_title">გადმომწერი</string>
     <string name="download_notifier_title_error">შეცდომა</string>
     <string name="download_notifier_unknown_error">გაუთვალისწინებელი შეცდომის გამო თავის გადმოწერა ვერ მოხერხდა</string>
@@ -318,7 +312,6 @@
     <string name="secure_screen_summary">აპლიკაციებს შორის გადართვისას შემადგენლობის დამალვა და სკრინშოტების დაბლოკვა</string>
     <string name="untrusted_extension_message">ეს დამატება ხელმოწერილია უცნობი სერთიფიკატის მიერ და არ არის აქტივირებული. \n \nმავნე დამატებას შეუძლია წაიკითხოს შესვლის მონაცემები შენახული ამ აპლიკაციაში ან გაუშვას თავისი კოდი. \n \nამ სერტიფიკატის ნდობით თქვენ თქვენს თავზე იღებთ რისკებს და პასუხისმგებლობას.</string>
     <string name="filter_mode_overlay">გადაფარება</string>
-    <string name="information_cloudflare_bypass_failure">ვერ მოხერხდა CloudFlare-ს შემოვლა</string>
     <string name="tapping_inverted_both">ორივე</string>
     <string name="tapping_inverted_vertical">ვერტიკალური</string>
     <string name="tapping_inverted_horizontal">ჰორიზონტალური</string>

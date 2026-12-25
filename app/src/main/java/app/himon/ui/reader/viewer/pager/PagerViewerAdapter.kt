@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import app.himon.core.common.util.system.logcat
 import app.himon.ui.reader.model.InsertPage
 import app.himon.ui.reader.model.IssueTransition
+import app.himon.ui.reader.model.PagePair
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
 import app.himon.util.system.createReaderThemeContext
@@ -57,7 +58,8 @@ class PagerViewerAdapter(
      */
     override fun createView(container: ViewGroup, position: Int): View {
         return when (val item = items[position]) {
-            is ReaderPage -> PagerPageHolder(readerThemedContext, viewer, item)
+            is ReaderPage -> PagerPageHolder(readerThemedContext, viewer, item, listOf(item))
+            is PagePair -> PagerPageHolder(readerThemedContext, viewer, item, listOf(item.first, item.second))
             is IssueTransition -> PagerTransitionHolder(readerThemedContext, viewer, item)
             else -> throw NotImplementedError("Holder for ${item.javaClass} not implemented")
         }
@@ -82,6 +84,17 @@ class PagerViewerAdapter(
         if (pagerItems.onPageSplit(currentPage, newPage)) {
             notifyDataSetChanged()
         }
+    }
+
+    /**
+     * Shows [pages] without another one next to them, staying on what is being read.
+     */
+    fun showAlone(pages: Collection<ReaderPage>) {
+        val currentItem = items.getOrNull(viewer.pager.currentItem)
+        if (!pagerItems.showAlone(pages)) return
+        notifyDataSetChanged()
+        val position = currentItem?.let(pagerItems::positionOf) ?: return
+        if (position != -1) viewer.pager.setCurrentItem(position, false)
     }
 
     fun cleanupPageSplit() {

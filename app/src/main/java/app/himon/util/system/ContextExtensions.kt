@@ -25,8 +25,6 @@ import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.util.lang.truncateCenter
 import com.hippo.unifile.UniFile
 import logcat.LogPriority
-import rikka.shizuku.ShizukuProvider
-import rikka.sui.Sui
 import java.io.File
 
 /**
@@ -169,15 +167,6 @@ fun Context.isPackageInstalled(packageName: String): Boolean {
 }
 
 val Context.hasMiuiPackageInstaller get() = isPackageInstalled("com.miui.packageinstaller")
-
-val Context.isShizukuInstalled: Boolean
-    get() = Sui.isSui() ||
-        try {
-            packageManager.getPermissionInfo(ShizukuProvider.PERMISSION, 0)
-            true
-        } catch (e: PackageManager.NameNotFoundException) {
-            false
-        }
 
 fun Context.launchRequestPackageInstallsPermission() {
     Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {

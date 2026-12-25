@@ -28,7 +28,6 @@ import app.himon.core.navigation.MigrationConfigRoute
 import app.himon.core.navigation.Navigator
 import app.himon.core.navigation.SeriesNotesRoute
 import app.himon.core.navigation.SeriesRoute
-import app.himon.core.navigation.WebViewRoute
 import app.himon.data.source.isLocalOrStub
 import app.himon.data.source.isOnline
 import app.himon.domain.issue.model.Issue
@@ -55,6 +54,7 @@ import app.himon.ui.browse.source.browse.BrowseSearchEvent
 import app.himon.ui.home.TabEvent
 import app.himon.ui.reader.ReaderActivity
 import app.himon.util.system.copyToClipboard
+import app.himon.util.system.openInBrowser
 import app.himon.util.system.toShareIntent
 import app.himon.util.system.toast
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
@@ -116,10 +116,8 @@ fun SeriesScreen(
             }
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         },
-        onWebViewClicked = seriesUrl?.let {
-            { navigator.push(WebViewRoute(url = it, initialTitle = successState.series.title)) }
-        },
-        onWebViewLongClicked = seriesUrl?.let { { context.copyToClipboard(it, it) } },
+        onOpenInBrowser = seriesUrl?.let { { context.openInBrowser(it) } },
+        onCopyLink = seriesUrl?.let { { context.copyToClipboard(it, it) } },
         onTagSearch = { performGenreSearch(navigator, resultEventBus, it, viewModel.source!!) },
         onFilterButtonClicked = viewModel::showSettingsDialog,
         onRefresh = viewModel::fetchAllFromSource,
@@ -213,7 +211,8 @@ fun SeriesScreen(
             onSetAsDefault = viewModel::setCurrentSettingsAsDefault,
             onResetToDefault = viewModel::resetToDefaultSettings,
             scanlatorFilterActive = successState.scanlatorFilterActive,
-            onScanlatorFilterClicked = { showScanlatorsDialog = true },
+            onScanlatorFilterClicked = { showScanlatorsDialog = true }
+                .takeIf { successState.availableScanlators.isNotEmpty() },
         )
         SeriesViewModel.Dialog.Ratings -> IssueRatingsSheet(
             issues = remember(successState.processedIssues) { successState.processedIssues.map { it.issue } },

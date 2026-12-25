@@ -1,6 +1,5 @@
 package app.himon.extension.model
 
-import app.himon.domain.extension.model.ContentWarning
 import app.himon.domain.extension.model.ExtensionStore
 import app.himon.domain.source.model.StubSource
 import app.himon.source.Source
@@ -13,7 +12,6 @@ sealed interface Extension {
     val versionCode: Long
     val apiVersion: Int?
     val lang: String?
-    val contentWarning: ContentWarning
 
     /**
      * An extension whose apk is on the device, whether or not it ended up being loaded.
@@ -53,7 +51,6 @@ sealed interface Extension {
         override val versionCode: Long,
         override val apiVersion: Int,
         override val lang: String,
-        override val contentWarning: ContentWarning,
         val sources: List<Source>,
         val apkUrl: String,
         val iconUrl: String,
@@ -86,7 +83,6 @@ sealed interface Extension {
         override val versionCode: Long,
         override val apiVersion: Int,
         override val lang: String,
-        override val contentWarning: ContentWarning,
         override val isShared: Boolean,
         override val signatures: List<String>,
         val sources: List<Source>,
@@ -105,7 +101,6 @@ sealed interface Extension {
         override val versionName: String,
         override val versionCode: Long,
         override val isShared: Boolean,
-        override val contentWarning: ContentWarning,
         override val signatures: List<String>,
         override val apiVersion: Int? = null,
         override val lang: String? = null,
@@ -117,9 +112,6 @@ sealed interface Extension {
         sealed interface Reason {
             /** Signature isn't trusted yet. Resolvable by the user accepting it. */
             data class Untrusted(val signatureHash: String) : Reason
-
-            /** Its [contentWarning] isn't one the user chose to load. */
-            data object Filtered : Reason
 
             /** No signature to check against at all. */
             data object Unsigned : Reason

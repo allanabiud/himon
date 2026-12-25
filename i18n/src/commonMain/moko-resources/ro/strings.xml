@@ -148,8 +148,6 @@
     <string name="used_cache">Folosit: %1$s</string>
     <string name="cache_deleted">Depozit curățat. %1$d fișiere au fost șterse</string>
     <string name="cache_delete_error">A apărut o eroare în timpul ștergerii</string>
-    <string name="pref_clear_cookies">Curăță cookies</string>
-    <string name="cookies_cleared">Cookies curățate</string>
     <string name="pref_clear_database">Curățați baza de date</string>
     <string name="pref_clear_database_summary">Ștergeți istoricul pentru intrările care nu sunt salvate în bibliotecă</string>
     <string name="clear_database_completed">Înregistrări șterse</string>
@@ -220,7 +218,6 @@
     <string name="download_notifier_no_network">Nici o conexiune la internet valabilă</string>
     <string name="download_notifier_download_paused">Descărcare întreruptă</string>
     <string name="channel_common">General</string>
-    <string name="action_open_in_web_view">Deschide în WebView</string>
     <string name="pref_color_filter_mode">Mod filtru de culoare</string>
     <string name="filter_mode_overlay">Acoperire</string>
     <string name="filter_mode_multiply">Înmulțește</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Nici un rezultat găsit</string>
     <string name="migration_selection_prompt">Selectați o sursă din care să migrați</string>
     <string name="action_webview_back">Înapoi</string>
-    <string name="action_webview_forward">Înainte</string>
     <string name="action_webview_refresh">Actualizați</string>
     <string name="pref_category_library">Biblioteca</string>
     <string name="ext_obsolete">Învechit</string>
@@ -257,8 +253,6 @@
     <string name="secure_screen">Securizează ecran</string>
     <string name="ext_updates_pending">Actualizări în așteptare</string>
     <string name="pref_cutout_short">Afișare conținut în zona decupată</string>
-    <string name="information_cloudflare_bypass_failure">A eșuat evitarea Cloudflare</string>
-    <string name="information_webview_outdated">Actualizați aplicația WebView pentru o compatibilitate mai bună</string>
     <string name="channel_new_issues">Actualizări de capitole</string>
     <string name="secure_screen_summary">Ecranul securizat ascunde conținutul aplicațiilor la schimbarea aplicațiilor și blochează capturile de ecran</string>
     <string name="pref_category_display">Afișare</string>
@@ -287,7 +281,6 @@
     <string name="action_pin">Fixează</string>
     <string name="in_library">În bibliotecă</string>
     <string name="add_to_library">Adaugă în bibliotecă</string>
-    <string name="information_webview_required">WebView este necesar pentru Mihon</string>
     <string name="recent_series_time">Ch. %1$s - %2$s</string>
     <string name="series_info_collapse">Mai puțin</string>
     <string name="series_info_expand">Mai mult</string>
@@ -424,14 +417,12 @@
     <string name="empty_backup_error">Nu există intrări în bibliotecă pentru a face backupuri</string>
     <string name="delete_category">Ștergeți categoria</string>
     <string name="pref_inverted_colors">Inversate</string>
-    <string name="webview_data_deleted">Datele WebView au fost șterse</string>
     <string name="about_dont_kill_my_app">Unii producători au restricții suplimentare privind aplicațiile care opresc serviciile de fundal. Acest site web conține mai multe informații despre cum să le rezolvați.</string>
     <string name="database_clean">Nimic de curățat</string>
     <string name="network_not_metered">Numai în rețea necontorizată</string>
     <string name="date">Dată</string>
     <string name="pref_hide_threshold">Sensibilitatea pentru ascunderea meniului la defilare</string>
     <string name="action_show_series">Afișează intrarea</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instalați și porniți Shizuku pentru a utiliza Shizuku ca instalator de extensii.</string>
     <string name="clear_database_source_item_count">%1$d înregistrări în baza de datecare nu aparțin bibliotecii</string>
     <string name="delete_category_confirmation">Doriți să ștergeți categoria \"%s\"?</string>
     <string name="internal_error">InternalError: Verificați jurnalele de accident pentru informații suplimentare</string>
@@ -442,13 +433,11 @@
     <string name="relative_time_today">Azi</string>
     <string name="action_move_to_top_all_for_series">Mutați seria pe prima poziție</string>
     <string name="pref_update_only_started">Care nu au fost începute</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku nu rulează</string>
     <string name="pref_app_language">Limba aplicației</string>
     <string name="restrictions">Restricții: %s</string>
     <string name="pref_highest">Cel mai înalt</string>
     <string name="pref_high">Înalt</string>
     <string name="pref_low">Scăzut</string>
-    <string name="pref_clear_webview_data">Ștergeți datele WebView</string>
     <string name="pref_update_only_completely_read">Cu capitol(e) necitit(e)</string>
     <string name="pref_lowest">Cel mai scăzut</string>
     <string name="action_sort_unread_count">Număr de necitite</string>
@@ -518,8 +507,6 @@
     <string name="unknown_title">Titlu necunoscut</string>
     <string name="invalid_location">Locație invalidă: %s</string>
     <string name="pref_verbose_logging_summary">Tipărirea rapoartelor verbale către jurnalul de sistem (reduce performanța aplicației)</string>
-    <string name="error_user_agent_string_invalid">Șir de caractere invalid pentru agentul de utilizator</string>
-    <string name="pref_reset_user_agent_string">Restabilirea șirului implicit de agent al utilizatorului</string>
     <string name="updates_last_update_info_just_now">Chiar acum</string>
     <string name="pref_verbose_logging">Consemnare verbală</string>
     <string name="appwidget_unavailable_locked">Widgetul nu este disponibil atunci când este activată blocarea aplicației</string>
@@ -531,7 +518,6 @@
     <string name="pref_backup_summary">Copii de rezervă manuale și automate</string>
     <string name="pref_security_summary">Blocarea aplicației, securizarea ecranului</string>
     <string name="pref_advanced_summary">Golirea registrelor de eroare, optimizări ale bateriei</string>
-    <string name="pref_user_agent_string">Șirul implicit de agent al utilizatorului</string>
     <string name="crash_screen_title">Ups!</string>
     <string name="crash_screen_restart_application">Reporniți aplicația</string>
     <string name="action_display_show_continue_reading_button">Afișați butonul de continuare a cititului</string>
@@ -563,10 +549,8 @@
     <string name="information_required_plain">*necesar</string>
     <string name="unlock_app_title">Deblochează %s</string>
     <string name="delete_downloaded">Șterge descărcările</string>
-    <string name="scanlator">Scanlator</string>
     <string name="label_data_storage">Date și stocare</string>
     <string name="pref_storage_location">Locație de stocare</string>
-    <string name="information_cloudflare_help">Atinge aici pentru ajutor cu Cloudflare</string>
     <string name="action_create">Creați</string>
     <string name="relative_time_span_never">Niciodată</string>
     <string name="pref_flash_page_summ">Reduceți imaginile fantomă pe ecranele e-ink</string>
@@ -581,7 +565,6 @@
     <string name="last_auto_backup_info">Ultima copie de rezervă creata la: %s</string>
     <string name="pref_page_rotate_invert">Răsturnați orientarea paginilor late rotite</string>
     <string name="selected">Selectat</string>
-    <string name="no_scanlators_found">Nici un scanlator nu a fost găsit</string>
     <string name="not_selected">Nu a fost selectat</string>
     <string name="action_move_to_bottom_all_for_series">Mutați seria pe ultima poziție</string>
     <string name="pref_issue_swipe_end">Glisare către dreapta a unui capitol</string>
@@ -599,10 +582,8 @@
     <string name="pref_double_tap_zoom">Atingeți de două ori pentru a mări</string>
     <string name="pref_hide_in_library_items">Ascundeți înregistrările care se află deja în bibliotecă</string>
     <string name="pref_relative_format">Marcaje de timp relative</string>
-    <string name="exception_http">HTTP %d, verificați site-ul in modul WebView</string>
     <string name="pref_relative_format_summary">\"%1$s\" în loc de \"%2$s\"</string>
     <string name="exception_unknown_host">Nu a putut fi accesat %s</string>
-    <string name="exclude_scanlators">Exclude scanlator</string>
     <string name="pref_onboarding_guide">Ghid de îmbarcare</string>
     <string name="onboarding_heading">Bine ați venit!</string>
     <string name="onboarding_action_next">Următorul</string>
@@ -645,13 +626,7 @@
     <string name="invalid_backup_file_unknown">Copie de rezervă este coruptă</string>
     <string name="non_library_settings">Toate înregistrările citite</string>
     <string name="action_sort_random">Aleatoriu</string>
-    <string name="onboarding_permission_analytics_description">Trimiteți date de utilizare anonimizate pentru a îmbunătăți funcțiile aplicației.</string>
     <string name="pref_security">Securitate</string>
-    <string name="pref_firebase">Jurnale de analiză și de erori</string>
-    <string name="onboarding_permission_crashlytics_description">Trimiteți anonim jurnalele de blocare către dezvoltatorilor.</string>
-    <string name="onboarding_permission_analytics">Permiteți analizele</string>
-    <string name="onboarding_permission_crashlytics">Trimiteți jurnalele de eroare</string>
-    <string name="firebase_summary">Trimiterea jurnalelor de erori și a analizelor ne va permite să identificăm și să rezolvăm problemele, să îmbunătățim performanța și să facem actualizările viitoare mai relevante pentru nevoile dumneavoastră</string>
     <string name="label_auto">Automatic</string>
     <string name="pref_incognito_mode_extension_summary">Întrerupeți istoricul de lectură pentru extensie</string>
     <string name="action_display_unread_badge">Capitole necitite</string>
@@ -720,10 +695,8 @@
     <string name="migrationListScreen.matchWithoutIssueToast">Nu s-au găsit capitole, această intrare nu poate fi utilizată pentru migrare</string>
     <string name="pref_disallow_non_ascii_filenames">Nu permiteți nume de fișiere non-ASCII</string>
     <string name="pref_disallow_non_ascii_filenames_details">Asigurți compatibilitatea cu anumite medii de stocare care nu suportă Unicode. Când această opțiune este activată, va trebui să redenumiți manual directoarele sursă și cele de manga, înlocuind caracterele non-ASCII cu reprezentările lor hexadecimale UTF-8 cu litere mici. Fișierele capitolelor nu trebuie redenumite.</string>
-    <string name="action_webview_close_tab">Inchide tab-ul</string>
     <string name="pref_download_concurrent_pages_summary">Pagini descarcate simultan pe sursa</string>
     <string name="download_bookmarked">Adaugat la preferate</string>
-    <string name="action_filter_excluded_scanlators">Filtreaza scanatorii exclusi</string>
     <string name="supportUsScreen.perks">Abonatii au acces la canale exclusive, iar in viitor vor beneficia de si mai multe beneficii.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferabil)</string>
     <string name="supportUsScreen.currentlySupportedBy">Mihon este sustinut de %d+ contribuitori. Va multumim tuturor pentru sustinere. Haideti sa imbunatatim impreuna Mihon.</string>

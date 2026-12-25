@@ -102,7 +102,6 @@ private fun Series.toBackupSeries() =
         notes = this.notes,
         initialized = this.initialized,
         memo = this.memo.toByteArray(),
-        nextUpdate = this.nextUpdate.toEpochMillisOrZero(),
         creators = this.creators.map { BackupCreator(it.name, it.role.name) },
         publisher = this.publisher,
         startYear = this.startYear,

@@ -20,7 +20,7 @@ import app.himon.i18n.MR
 import app.himon.presentation.core.i18n.stringResource
 
 /**
- * A page that failed to load or decode: the message, Retry, and Open in WebView when [onOpenInWebView] is given.
+ * A page that failed to load or decode: the message and Retry.
  *
  * [onButtonPressChange] tells a viewer that reads every touch for its own taps when a button is held.
  */
@@ -28,7 +28,6 @@ import app.himon.presentation.core.i18n.stringResource
 fun ReaderError(
     message: String?,
     onRetry: () -> Unit,
-    onOpenInWebView: (() -> Unit)?,
     modifier: Modifier = Modifier,
     onButtonPressChange: ((pressed: Boolean) -> Unit)? = null,
 ) {
@@ -46,11 +45,6 @@ fun ReaderError(
         )
         Button(onClick = onRetry, modifier = buttonModifier) {
             Text(stringResource(MR.strings.action_retry))
-        }
-        if (onOpenInWebView != null) {
-            Button(onClick = onOpenInWebView, modifier = buttonModifier) {
-                Text(stringResource(MR.strings.action_open_in_web_view))
-            }
         }
     }
 }

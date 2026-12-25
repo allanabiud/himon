@@ -87,7 +87,6 @@
     <string name="action_next_issue">ភាគបន្ទាប់</string>
     <string name="action_open_in_browser">បើកនៅក្នុងកម្មវិធីរុករក</string>
     <string name="action_show_series">បង្ហាញត្លុក</string>
-    <string name="action_open_in_web_view">បើកនៅក្នុងWebView</string>
     <string name="action_migrate">ប្ដូរ</string>
     <string name="action_display_show_number_of_items">បង្ហាញចំនួនលេខនៃធាតុ</string>
     <string name="action_move_to_top">យកទៅខាងលើ</string>
@@ -139,7 +138,6 @@
     <string name="update_weekly">រាល់សប្ដាហ៍</string>
     <string name="pref_library_update_restriction">ធ្វើប្ចុប្បន្នភាពdevice restrictionsដោយស្វ័យប្រវត្ត</string>
     <string name="connected_to_wifi">នៅពេលបើកWi-Fiប៉ុណ្ណោះ</string>
-    <string name="action_webview_forward">ទៅមុខ</string>
     <string name="action_webview_refresh">រីហ្វ្រេស</string>
     <string name="pref_app_theme">ពណ៌កម្មវិធី</string>
     <string name="theme_yotsuba">យ៉ុតស្ស៊ូបា</string>
@@ -167,7 +165,6 @@
     <string name="all">ទាំងអស់</string>
     <string name="label_stats">ស្ថិតិ</string>
     <string name="label_downloaded">បានទាញយក</string>
-    <string name="information_cloudflare_bypass_failure">បរាជ័យក្នុងការឆ្លងកាត់Cloudflare</string>
     <string name="action_search_hint">ស្វែងរក…</string>
     <string name="notification_new_issues">មានភាគថ្មី</string>
     <string name="action_copy_to_clipboard">ចម្លងទៅក្ដារតម្បៀតខ្ទាស់</string>
@@ -180,7 +177,6 @@
     <string name="delete_category_confirmation">តើអ្នកចង់លុបថ្នាក់ក្រម %s ឬ?</string>
     <string name="selected">បានជ្រើសយក</string>
     <string name="not_selected">មិនបានជ្រើសយក</string>
-    <string name="scanlator">អ្នកបកប្រែ</string>
     <string name="action_bar_up_description">រុករកទៅលើ</string>
     <string name="label_data_storage">ទិន្នន័យ និងអង្គផ្ទុក</string>
     <string name="action_remove_everything">ដកអ្វីៗទាំងអស់ចេញ</string>

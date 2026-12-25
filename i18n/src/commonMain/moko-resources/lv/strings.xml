@@ -63,8 +63,6 @@
     <string name="download_notifier_unknown_error">Nevarēja lejupielādēt nodaļu neparedzētas kļūdas dēļ</string>
     <string name="download_notifier_title_error">Kļūda</string>
     <string name="download_notifier_downloader_title">Lejupielādētājs</string>
-    <string name="information_webview_outdated">Lai uzlabotu saderību, lūdzu, atjauniniet WebView lietotni</string>
-    <string name="information_webview_required">Lai aplikācija strādātu ir nepieciešams WebView</string>
     <string name="restoring_backup_error">Dublējuma atjaunošana neizdevās</string>
     <string name="restoring_backup">Dublējuma atjaunošana</string>
     <string name="restore_in_progress">Atjaunošana jau notiek</string>
@@ -90,7 +88,6 @@
     <string name="label_sources">Avoti</string>
     <string name="label_more">Vairāk</string>
     <string name="action_migrate">Migrēt</string>
-    <string name="action_open_in_web_view">Atvērt WebView</string>
     <string name="action_start">Sākt</string>
     <string name="action_view_issues">Skatīt nodaļas</string>
     <string name="action_disable_all">Atspējot visu</string>
@@ -131,7 +128,6 @@
     <string name="pref_category_theme">Motīvs</string>
     <string name="pref_category_library">Bibliotēka</string>
     <string name="action_webview_refresh">Atjaunot</string>
-    <string name="action_webview_forward">Uz priekšu</string>
     <string name="action_webview_back">Atpakaļ</string>
     <string name="action_move_to_bottom">Pārvietot uz leju</string>
     <string name="action_move_to_top">Pārvietot uz augšu</string>
@@ -176,7 +172,6 @@
     <string name="action_show_series">Rādīt ierakstu</string>
     <string name="ext_install_service_notif">Instalē paplašinājumu…</string>
     <string name="ext_installer_pref">Instalētājs</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku nedarbojas</string>
     <string name="theme_monet">Dinamisks</string>
     <string name="action_sort_count">Visi ieraksti</string>
     <string name="cancel_all_for_series">Atcelt visu šai sērijai</string>
@@ -198,7 +193,6 @@
     <string name="untrusted_extension">Neuzticams paplašinājums</string>
     <string name="untrusted_extension_message">Šis paplašinājums tika parakstīts ar neuzticamu sertifikātu, un tas netika aktivizēts. \n \nĻaunprātīgs paplašinājums var nolasīt visus saglabātos pieteikšanās akreditācijas datus vai izpildīt patvaļīgu kodu. \n \nUzticoties šim sertifikātam, jūs piekrītat šiem riskiem.</string>
     <string name="ext_installer_legacy">Mantots</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instalējiet un startējiet Shizuku, lai izmantotu Shizuku kā paplašinājuma instalētāju.</string>
     <string name="pref_fullscreen">Pilnekrāns</string>
     <string name="pref_show_navigation_mode">Rādīt skāriena zonu pārklājumu</string>
     <string name="pref_dual_page_invert_summary">Ja sadalīto plato lapu izvietojums neatbilst lasīšanas virzienam</string>
@@ -349,9 +343,7 @@
     <string name="used_cache">Izmantots: %1$s</string>
     <string name="database_clean">Nav ko tīrīt</string>
     <string name="pref_disable_battery_optimization">Atspējot akumulatora optimizāciju</string>
-    <string name="pref_clear_cookies">Notīrīt sīkfailus</string>
     <string name="pref_dns_over_https">Izvēlēties DNS pār HTTPS (DoH)</string>
-    <string name="cookies_cleared">Sīkfaili notīrīti</string>
     <string name="cache_delete_error">Tīrīšanas laikā radās kļūda</string>
     <string name="pref_clear_database">Notīrīt datu bāzi</string>
     <string name="pref_clear_database_summary">Dzēst vēsturi ierakstiem, kas nav saglabāti jūsu bibliotēkā</string>
@@ -363,8 +355,6 @@
     <string name="whats_new">Jaunumi</string>
     <string name="licenses">Atvērtā avota licences</string>
     <string name="check_for_updates">Pārbaudīt, vai nav atjauninājumu</string>
-    <string name="pref_clear_webview_data">Notīrīt WebView datus</string>
-    <string name="webview_data_deleted">WebView dati notīrīti</string>
     <string name="label_background_activity">Fona darbība</string>
     <string name="battery_optimization_setting_activity_not_found">Nevarēja atvērt ierīces iestatījumus</string>
     <string name="backup_created">Dublējums izveidots</string>
@@ -395,7 +385,6 @@
     <string name="updating_category">Atjaunina kategoriju</string>
     <string name="fifth_to_last">Piektā pirmspēdējā izlasītā nodaļa</string>
     <string name="action_global_search_hint">Globālā meklēšana…</string>
-    <string name="information_cloudflare_bypass_failure">Neizdevās apiet Cloudflare</string>
     <string name="issue_error">Kļūda</string>
     <string name="issue_paused">Pārtraukts</string>
     <string name="library_errors_help">Lai uzzinātu, kā novērst bibliotēkas atjaunināšanas kļūdas, skatiet %1$s</string>
@@ -500,7 +489,6 @@
     <string name="download_insufficient_space">Nevarēja lejupielādēt nodaļas, jo trūkst krātuves vietas</string>
     <string name="getting_started_guide">Darba sākšanas rokasgrāmata</string>
     <string name="information_empty_category_dialog">Jums vēl nav nevienas kategorijas.</string>
-    <string name="error_user_agent_string_invalid">Nederīga lietotāja agent virkne</string>
     <string name="pref_skip_dupe_issues">Izlaist vienādas nodaļas</string>
     <string name="delete_category">Dzēst kategoriju</string>
     <string name="pref_reader_summary">Lasīšanas režīmi, displejs, navigācija</string>
@@ -555,8 +543,6 @@
     <string name="action_search_hint">Meklē…</string>
     <string name="download_notifier_cache_renewal">Pārbauda lejupielādes</string>
     <string name="information_no_entries_found">Šajā kategorijā nav atrasts neviens ieraksts</string>
-    <string name="pref_user_agent_string">Noklusējuma lietotāja agent virkne</string>
-    <string name="pref_reset_user_agent_string">Atiestatīt noklusējuma lietotāja agent virkni</string>
     <string name="pref_invalidate_download_cache_summary">Piespiediet lietotni atkārtoti pārbaudīt lejupielādētās nodaļas</string>
     <string name="crash_screen_title">Ak nē!</string>
     <string name="crash_screen_restart_application">Restartējiet lietotni</string>
@@ -570,7 +556,6 @@
     <string name="download_cache_invalidated">Lejupielādes indeks ir nederīgs</string>
     <string name="pref_issue_swipe_end">Vilkt uz labās puses darbību</string>
     <string name="pref_debug_info">Atkļūdošanas informācija</string>
-    <string name="information_cloudflare_help">Pieskarieties šeit, lai iegūtu palīdzību ar Cloudflare</string>
     <string name="has_results">Ir rezultāti</string>
     <string name="pref_issue_swipe_start">Vilkt uz kreisās puses darbību</string>
     <string name="syncing_library">Sinhronizē bibliotēku</string>
@@ -579,7 +564,6 @@
     <string name="action_ok">OK</string>
     <string name="pref_double_tap_zoom">Dubult-pieskarieties, lai tuvinātu</string>
     <string name="unlock_app_title">Atbloķēt %s</string>
-    <string name="exception_http">HTTP %d, pārbaudiet vietni iekš WebView</string>
     <string name="exception_offline">Nav interneta savienojuma</string>
     <string name="exception_unknown_host">Nevarēja sasniegt %s</string>
     <string name="label_data_storage">Dati un uzglabāšana</string>
@@ -591,10 +575,8 @@
     <string name="action_menu_overflow_description">Vairāk iespēju</string>
     <string name="last_auto_backup_info">Pēdējā automātiskā dublēšana: %s</string>
     <string name="selected">Atlasīts</string>
-    <string name="no_scanlators_found">Nav atrasts neviens scanlators</string>
     <string name="not_selected">Nav atlasīts</string>
     <string name="action_move_to_bottom_all_for_series">Pārvietot sēriju uz apakšu</string>
-    <string name="scanlator">Skanlators</string>
     <string name="pref_flash_page">Zibsnīt baltu, kad maina lapu</string>
     <string name="pref_storage_usage">Krātuves izmantošana</string>
     <string name="notification_updating_progress">Bibliotēkas atjaunināšana... (%s)</string>
@@ -604,5 +586,4 @@
     <string name="app_settings">Lietotnes iestatījumi</string>
     <string name="pref_relative_format">Relatīviās laika stampas</string>
     <string name="pref_relative_format_summary">\"%1$s\", nevis \"%2$s\"</string>
-    <string name="exclude_scanlators">Izslēgt skanlatorus</string>
 </resources>

@@ -3,9 +3,7 @@ package app.himon.domain.source.service
 import app.himon.core.common.preference.Preference
 import app.himon.core.common.preference.PreferenceStore
 import app.himon.core.common.preference.getEnum
-import app.himon.core.common.preference.getEnumSet
 import app.himon.core.common.preference.getLongArray
-import app.himon.domain.extension.model.ContentWarning
 import app.himon.domain.library.model.LibraryDisplayMode
 import app.himon.domain.migration.models.MigrationFlag
 import app.himon.domain.source.interactor.SetMigrateSorting
@@ -45,16 +43,6 @@ class SourcePreferences(
     val defaultExtensionStoreAdded: Preference<Boolean> = preferenceStore.getBoolean(
         Preference.appStateKey("default_extension_store_added"),
         false,
-    )
-
-    val enabledContentWarnings: Preference<Set<ContentWarning>> = preferenceStore.getEnumSet(
-        "enabled_content_warnings",
-        setOf(ContentWarning.SAFE, ContentWarning.MIXED, ContentWarning.NSFW),
-    )
-
-    val applyContentWarningsToInstalled: Preference<Boolean> = preferenceStore.getBoolean(
-        "apply_content_warnings_to_installed",
-        true,
     )
 
     val migrationSortingMode: Preference<SetMigrateSorting.Mode> = preferenceStore.getEnum(

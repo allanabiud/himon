@@ -7,12 +7,6 @@ import kotlinx.serialization.Serializable
 data object HomeRoute : NavKey
 
 @Serializable
-data class WebViewRoute(
-    val url: String,
-    val initialTitle: String? = null,
-) : NavKey
-
-@Serializable
 data class SeriesNotesRoute(val seriesId: Long) : NavKey
 
 @Serializable

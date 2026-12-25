@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="off">அணை</string>
-    <string name="scanlator">ச்கேன்லேட்டர்</string>
     <string name="label_more">மேலும்</string>
     <string name="label_settings">அமைப்புகள்</string>
     <string name="label_download_queue">வரிசையைப் பதிவிறக்கவும்</string>
@@ -92,7 +91,6 @@
     <string name="pref_clear_history">வரலாற்றை அழிக்கவும்</string>
     <string name="appwidget_unavailable_locked">பயன்பாட்டு பூட்டு இயக்கப்பட்டால் விட்செட் கிடைக்கவில்லை</string>
     <string name="remove_series">உங்கள் நூலகத்திலிருந்து \"%s\" ஐ அகற்ற உள்ளீர்கள்</string>
-    <string name="exception_http">Http %d, வெப்வியூவில் வலைத்தளத்தைப் பாருங்கள்</string>
     <string name="exception_offline">இணைய இணைப்பு இல்லை</string>
     <string name="exception_unknown_host">%s ஐ அடைய முடியவில்லை</string>
     <string name="pref_create_folder_per_series_summary">உள்ளீடுகளின் தலைப்புக்கு ஏற்ப கோப்புறைகளை உருவாக்குகிறது</string>
@@ -134,7 +132,6 @@
     <string name="action_retry">மீண்டும் முயற்சிக்கவும்</string>
     <string name="action_remove">அகற்று</string>
     <string name="action_remove_everything">எல்லாவற்றையும் அகற்றவும்</string>
-    <string name="action_open_in_web_view">வெப்வியூவில் திறக்கவும்</string>
     <string name="action_display_show_tabs">வகை தாவல்களைக் காட்டு</string>
     <string name="action_display_show_continue_reading_button">படிப்பு பொத்தானைத் தொடரவும்</string>
     <string name="action_disable">முடக்கு</string>
@@ -164,7 +161,6 @@
     <string name="action_show_errors">விவரங்களைக் காண தட்டவும்</string>
     <string name="action_restore">மீட்டமை</string>
     <string name="action_webview_back">பின்</string>
-    <string name="action_webview_forward">முன்னோக்கி</string>
     <string name="action_webview_refresh">புதுப்பிப்பு</string>
     <string name="action_start_downloading_now">இப்போது பதிவிறக்கத் தொடங்குங்கள்</string>
     <string name="action_not_now">இப்போது இல்லை</string>
@@ -183,10 +179,6 @@
     <string name="onboarding_permission_notifications_description">நூலக புதுப்பிப்புகள் மற்றும் பலவற்றிற்கு அறிவிக்கப்படுங்கள்.</string>
     <string name="onboarding_permission_ignore_battery_opts">பின்னணி பேட்டரி பயன்பாடு</string>
     <string name="onboarding_permission_ignore_battery_opts_description">நீண்டகால நூலக புதுப்பிப்புகள், பதிவிறக்கம் மற்றும் காப்புப்பிரதி மீட்டமைப்புக்கு குறுக்கீடுகளைத் தவிர்க்கவும்.</string>
-    <string name="onboarding_permission_crashlytics">செயலிழப்பு பதிவுகளை அனுப்பவும்</string>
-    <string name="onboarding_permission_crashlytics_description">டெவலப்பர்களுக்கு அநாமதேய செயலிழப்பு பதிவுகளை அனுப்பவும்.</string>
-    <string name="onboarding_permission_analytics">பகுப்பாய்வுகளை அனுமதிக்கவும்</string>
-    <string name="onboarding_permission_analytics_description">பயன்பாட்டு அம்சங்களை மேம்படுத்த அநாமதேய பயன்பாட்டு தரவை அனுப்பவும்.</string>
     <string name="onboarding_storage_help_action">சேமிப்பக வழிகாட்டி</string>
     <string name="onboarding_permission_install_apps">பயன்பாடுகளின் அனுமதியை நிறுவவும்</string>
     <string name="onboarding_permission_install_apps_description">மூல நீட்டிப்புகளை நிறுவ.</string>
@@ -231,7 +223,6 @@
     <string name="pref_category_security">பாதுகாப்பு மற்றும் தனியுரிமை</string>
     <string name="secure_screen">பாதுகாப்பான திரை</string>
     <string name="secure_screen_summary">பயன்பாடுகளை மாற்றும்போது பயன்பாட்டு உள்ளடக்கத்தை பாதுகாப்பான திரை மறைக்கவும், திரை சாட்களைத் தடுக்கவும்</string>
-    <string name="firebase_summary">செயலிழப்பு பதிவுகள் மற்றும் பகுப்பாய்வுகளை அனுப்புவது சிக்கல்களைக் கண்டறிந்து சரிசெய்யவும், செயல்திறனை மேம்படுத்தவும், எதிர்கால புதுப்பிப்புகளை உங்கள் தேவைகளுக்கு மிகவும் பொருத்தமானதாக மாற்றவும் அனுமதிக்கும்</string>
     <string name="relative_time_today">இன்று</string>
     <string name="pref_category_display">காட்சி</string>
     <string name="pref_library_columns">ஒரு வரிசையில் உருப்படிகள்</string>
@@ -246,7 +237,6 @@
     <string name="update_72hour">ஒவ்வொரு 3 நாட்களுக்கும்</string>
     <string name="update_weekly">வாராந்திர</string>
     <string name="pref_security">பாதுகாப்பு</string>
-    <string name="pref_firebase">பகுப்பாய்வு மற்றும் செயலிழப்பு பதிவுகள்</string>
     <string name="lock_with_biometrics">திறத்தல் தேவை</string>
     <string name="lock_when_idle">சும்மா இருக்கும்போது பூட்டு</string>
     <string name="lock_always">எப்போதும்</string>
@@ -297,8 +287,6 @@
     <string name="ext_install_service_notif">நீட்டிப்பை நிறுவுதல்…</string>
     <string name="ext_installer_pref">நிறுவி</string>
     <string name="ext_installer_legacy">மரபு</string>
-    <string name="ext_installer_shizuku_stopped">சிசுகு ஓடவில்லை</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">சிசுகுவை நீட்டிப்பு நிறுவியாகப் பயன்படுத்த சிசுகுவை நிறுவி தொடங்கவும்.</string>
     <string name="ext_revoke_trust">நம்பகமான அறியப்படாத நீட்டிப்புகளைத் திரும்பப் பெறுங்கள்</string>
     <string name="untrusted_extension_message">தீங்கிழைக்கும் நீட்டிப்புகள் சேமிக்கப்பட்ட உள்நுழைவு நற்சான்றிதழ்களைப் படிக்கலாம் அல்லது தன்னிச்சையான குறியீட்டை இயக்கலாம்.\n\n இந்த நீட்டிப்பை நம்புவதன் மூலம், இந்த அபாயங்களை நீங்கள் ஏற்றுக்கொள்கிறீர்கள்.</string>
     <string name="pref_dual_page_invert">பிளவு பக்க வேலைவாய்ப்பு தலைகீழ்</string>
@@ -438,13 +426,8 @@
     <string name="empty_backup_error">காப்புப் பிரதி எடுக்க நூலக உள்ளீடுகள் இல்லை</string>
     <string name="create_backup_file_error">காப்புப்பிரதி கோப்பை உருவாக்க முடியவில்லை</string>
     <string name="restore_miui_warning">MIUI உகப்பாக்கம் முடக்கப்பட்டிருந்தால் காப்புப்பிரதி/மீட்டமை சரியாக செயல்படாது.</string>
-    <string name="pref_clear_cookies">குக்கீகளை அழிக்கவும்</string>
     <string name="pref_dns_over_https">Https (doh) க்கு மேல் dns</string>
-    <string name="pref_user_agent_string">இயல்புநிலை பயனர் முகவர் சரம்</string>
-    <string name="error_user_agent_string_invalid">தவறான பயனர் முகவர் சரம்</string>
-    <string name="pref_reset_user_agent_string">இயல்புநிலை பயனர் முகவர் சரத்தை மீட்டமைக்கவும்</string>
     <string name="requires_app_restart">நடைமுறைக்கு வர பயன்பாட்டு மறுதொடக்கம் தேவை</string>
-    <string name="cookies_cleared">குக்கீகள் அகற்றப்பட்டன</string>
     <string name="restore_in_progress">மீட்டமை ஏற்கனவே நடந்து வருகிறது</string>
     <string name="restoring_backup">காப்புப்பிரதியை மீட்டமைத்தல்</string>
     <string name="restoring_backup_error">காப்புப்பிரதியை மீட்டெடுப்பது தோல்வியடைந்தது</string>
@@ -465,8 +448,6 @@
     <string name="clear_database_source_item_count">தரவுத்தளத்தில் %1$d நூலகமற்ற உள்ளீடுகள்</string>
     <string name="clear_database_completed">உள்ளீடுகள் நீக்கப்பட்டன</string>
     <string name="database_clean">அழிக்க எதுவும் இல்லை</string>
-    <string name="pref_clear_webview_data">வெப்வியூ தரவை அழிக்கவும்</string>
-    <string name="webview_data_deleted">வெப்வியூ தரவு அழிக்கப்பட்டது</string>
     <string name="pref_refresh_library_covers">நூலக அட்டைகளைப் புதுப்பிக்கவும்</string>
     <string name="pref_reset_viewer_flags">ஒவ்வொரு தொடர் வாசகர் அமைப்புகளையும் மீட்டமைக்கவும்</string>
     <string name="pref_reset_viewer_flags_summary">அனைத்து தொடர்களின் வாசிப்பு முறை மற்றும் நோக்குநிலையை மீட்டமைக்கிறது</string>
@@ -543,8 +524,6 @@
     <string name="set_issue_settings_as_default">இயல்புநிலையாக அமைக்கவும்</string>
     <string name="no_issues_error">அத்தியாயங்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="are_you_sure">நீங்கள் உறுதியாக இருக்கிறீர்களா?</string>
-    <string name="exclude_scanlators">ச்கேன்லேட்டர்களை விலக்கு</string>
-    <string name="no_scanlators_found">ச்கேன்லேட்டர்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="completed">முடிந்தது</string>
     <string name="paused">இடைநிறுத்தப்பட்டது</string>
     <string name="unread">படிக்காதது</string>
@@ -631,11 +610,7 @@
     <string name="getting_started_guide">தொடங்குதல் வழிகாட்டி</string>
     <string name="information_empty_category">உங்களிடம் வகைகள் இல்லை. உங்கள் நூலகத்தை ஒழுங்கமைக்க ஒன்றை உருவாக்க பிளச் பொத்தானைத் தட்டவும்.</string>
     <string name="information_empty_category_dialog">உங்களிடம் இதுவரை எந்த வகைகளும் இல்லை.</string>
-    <string name="information_cloudflare_bypass_failure">கிளவுட்ஃப்ளேரைத் தவிர்ப்பதில் தோல்வி</string>
-    <string name="information_cloudflare_help">கிளவுட்ஃப்ளேர் உதவிக்கு இங்கே தட்டவும்</string>
     <string name="information_required_plain">*தேவை</string>
-    <string name="information_webview_required">பயன்பாடு செயல்பட வெப்வியூ தேவை</string>
-    <string name="information_webview_outdated">சிறந்த இணக்கத்தன்மைக்கு வெப்வியூ பயன்பாட்டைப் புதுப்பிக்கவும்</string>
     <string name="issue_settings_updated">புதுப்பிக்கப்பட்ட இயல்புநிலை அத்தியாய அமைப்புகள்</string>
     <string name="download_notifier_downloader_title">பதிவிறக்குபவர்</string>
     <string name="download_notifier_title_error">பிழை</string>
@@ -717,7 +692,6 @@
     <string name="author">நூலாசிரியர்</string>
     <string name="storage_failed_to_create_directory">கோப்பகத்தை உருவாக்குவதில் தோல்வி: %s</string>
     <string name="storage_failed_to_create_download_directory">பதிவிறக்க கோப்பகத்தை உருவாக்குவதில் தோல்வி</string>
-    <string name="action_webview_close_tab">தாவலை மூடு</string>
     <string name="pref_display_images_description">மங்கா விளக்கங்களில் படங்களை வழங்கவும்</string>
     <string name="pref_disallow_non_ascii_filenames">ASCII அல்லாத கோப்பு பெயர்களை அனுமதிக்க வேண்டாம்</string>
     <string name="pref_disallow_non_ascii_filenames_details">யூனிகோடை ஆதரிக்காத சில சேமிப்பக மீடியாவுடன் இணக்கத்தன்மையை உறுதி செய்கிறது. இது இயக்கப்பட்டால், ASCII அல்லாத எழுத்துக்களை அவற்றின் சிறிய UTF-8 எக்சாடெசிமல் பிரதிநிதித்துவங்களுடன் மாற்றுவதன் மூலம், நீங்கள் மூல மற்றும் மங்கா கோப்புறைகளை கைமுறையாக மறுபெயரிட வேண்டும். அத்தியாய கோப்புகளை மறுபெயரிட தேவையில்லை.</string>
@@ -725,5 +699,4 @@
     <string name="pref_download_concurrent_pages">ஒரே நேரத்தில் பக்க பதிவிறக்கங்கள்</string>
     <string name="pref_download_concurrent_pages_summary">ஒவ்வொரு மூலத்திற்கும் ஒரே நேரத்தில் பதிவிறக்கம் செய்யப்பட்ட பக்கங்கள்</string>
     <string name="download_bookmarked">புத்தகக்குறி செய்யப்பட்டது</string>
-    <string name="action_filter_excluded_scanlators">நீக்கப்பட்ட ச்கேலேட்டர்களை வடிகட்டி</string>
 </resources>

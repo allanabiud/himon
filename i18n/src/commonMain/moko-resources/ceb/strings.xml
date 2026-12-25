@@ -82,7 +82,6 @@
     <string name="action_move_category">Ibutang ang mga kategorya</string>
     <string name="action_pause">Paghunong</string>
     <string name="action_open_in_browser">Ablihi sa browser</string>
-    <string name="action_open_in_web_view">Ablihi sa WebView</string>
     <string name="action_display_mode">Display mode</string>
     <string name="action_display_list">Listahan</string>
     <string name="action_pin">Pin</string>
@@ -149,7 +148,6 @@
     <string name="theme_light">Off</string>
     <string name="pref_category_about">Mahitungod sa</string>
     <string name="lock_never">Dili gayud</string>
-    <string name="action_webview_forward">Sa unahan</string>
     <string name="action_start_downloading_now">Sugdi ang pag-download karon</string>
     <string name="theme_system">Sunda ang sistema</string>
     <string name="theme_strawberrydaiquiri">Strawberry Daiquiri</string>
@@ -180,8 +178,6 @@
     <string name="ext_install_service_notif">Nag-instalar og extension…</string>
     <string name="ext_installer_pref">Installer</string>
     <string name="ext_installer_legacy">Kabilin</string>
-    <string name="ext_installer_shizuku_stopped">Si Shizuku wala modagan</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">I-install ug sugdi ang Shizuku aron gamiton ang Shizuku isip extension installer.</string>
     <string name="pref_fullscreen">Fullscreen</string>
     <string name="pref_dual_page_invert">Balita ang duha ka panid nga pagbahin sa pagbutang</string>
     <string name="pref_dual_page_invert_summary">Kung ang pagbutang sa doble nga panid sa panid dili motakdo sa direksyon sa pagbasa</string>
@@ -312,7 +308,6 @@
     <string name="restoring_backup_canceled">Gikansela ang pagpasig-uli</string>
     <string name="backup_info">Ang mga awtomatikong pag-backup girekomendar kaayo. Kinahanglan nimong tipigan ang mga kopya sa ubang mga dapit usab.</string>
     <string name="label_network">Network</string>
-    <string name="pref_clear_cookies">Tin-aw nga cookies</string>
     <string name="pref_dns_over_https">DNS sa HTTPS (DoH)</string>
     <string name="requires_app_restart">Nagkinahanglan nga i-restart ang app aron ma-epekto</string>
     <string name="backup_in_progress">Ang pag-backup nagpadayon na</string>
@@ -321,7 +316,6 @@
     <string name="restore_completed">Nakompleto ang pag-uli</string>
     <string name="creating_backup">Paghimo og backup</string>
     <string name="restoring_backup">Pag-uli sa backup</string>
-    <string name="cookies_cleared">Gilimpyohan ang mga cookies</string>
     <string name="label_data">Data</string>
     <string name="pref_clear_issue_cache">Hawani ang cache sa kapitulo</string>
     <string name="creating_backup_error">Napakyas ang pag-backup</string>
@@ -347,13 +341,9 @@
     <string name="pref_landscape_zoom">I-zoom ang hulagway sa talan-awon</string>
     <string name="battery_optimization_disabled">Ang pag-optimize sa baterya gi-disable na</string>
     <string name="battery_optimization_setting_activity_not_found">Dili maablihan ang mga setting sa device</string>
-    <string name="pref_user_agent_string">Default nga user agent string</string>
-    <string name="pref_reset_user_agent_string">I-reset ang default user agent string</string>
     <string name="cache_deleted">Gitangtang ang cache. %1$d nga mga file ang natangtang</string>
     <string name="cache_delete_error">Nahitabo ang sayup samtang nanglimpyo</string>
     <string name="clear_database_completed">Gitangtang ang mga entry</string>
-    <string name="pref_clear_webview_data">Tin-aw ang datos sa WebView</string>
-    <string name="webview_data_deleted">Ang datos sa WebView gitangtang</string>
     <string name="pref_reset_viewer_flags">I-reset ang mga setting sa matag-serye nga magbabasa</string>
     <string name="pref_reset_viewer_flags_summary">I-reset ang mode sa pagbasa ug oryentasyon sa tanan nga serye</string>
     <string name="pref_reset_viewer_flags_success">Ang tanan nga mga setting sa magbabasa gi-reset</string>
@@ -380,7 +370,6 @@
     <string name="label_local">Lokal</string>
     <string name="pref_appearance_summary">Tema, format sa petsa ug panahon</string>
     <string name="action_not_now">Dili karon</string>
-    <string name="information_webview_required">Gikinahanlan ang WebView alang sa Mihon</string>
     <string name="information_required_plain">*gikinahanlan</string>
     <string name="selected">Napili</string>
 </resources>

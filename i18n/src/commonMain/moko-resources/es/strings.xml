@@ -85,8 +85,6 @@
     <string name="used_cache">Usado: %1$s</string>
     <string name="cache_deleted">Se vació la caché. Se han borrado %1$d archivos</string>
     <string name="cache_delete_error">Se produjo un error al limpiar</string>
-    <string name="pref_clear_cookies">Borrar cookies</string>
-    <string name="cookies_cleared">Cookies borradas</string>
     <string name="pref_clear_database">Borrar la base de datos</string>
     <string name="pref_clear_database_summary">Borra del historial los títulos que hayas leído pero no formen parte de tu biblioteca</string>
     <string name="clear_database_completed">Elementos borrados</string>
@@ -222,7 +220,6 @@
     <string name="migration_dialog_what_to_include">Elige qué datos incluir</string>
     <string name="pref_double_tap_anim_speed">Velocidad de animación de doble toque</string>
     <string name="pref_read_with_long_tap">Menú de pulsación prolongada</string>
-    <string name="action_open_in_web_view">Abrir en WebView</string>
     <string name="pref_skip_read_issues">Saltar capítulos leídos</string>
     <string name="pref_color_filter_mode">Mezcla de colores</string>
     <string name="filter_mode_overlay">Superponer</string>
@@ -234,7 +231,6 @@
     <string name="no_results_found">No se han encontrado resultados</string>
     <string name="migration_selection_prompt">Selecciona una fuente a migrar</string>
     <string name="action_webview_back">Atrás</string>
-    <string name="action_webview_forward">Adelante</string>
     <string name="action_webview_refresh">Actualizar</string>
     <string name="pref_category_library">Biblioteca</string>
     <string name="ext_obsolete">Obsoleto</string>
@@ -258,8 +254,6 @@
     <string name="secure_screen">Pantalla segura</string>
     <string name="ext_updates_pending">Actualizaciones pendientes</string>
     <string name="pref_cutout_short">Mostrar contenido en el área recortada</string>
-    <string name="information_cloudflare_bypass_failure">Fallo al evitar Cloudflare</string>
-    <string name="information_webview_outdated">Actualiza la aplicación WebView para mejorar la compatibilidad</string>
     <string name="channel_new_issues">Nuevos capítulos</string>
     <string name="secure_screen_summary">Activando «pantalla segura» ocultas la vista previa del contenido de la ventana al cambiar de aplicación y se bloquean las capturas de pantalla</string>
     <string name="pref_category_display">Visualización</string>
@@ -288,7 +282,6 @@
     <string name="action_pin">Anclar</string>
     <string name="in_library">En biblioteca</string>
     <string name="add_to_library">Añadir a la biblioteca</string>
-    <string name="information_webview_required">Primero instala WebView para poder ver contenido de la aplicación</string>
     <string name="series_info_collapse">Menos</string>
     <string name="series_info_expand">Más</string>
     <string name="licenses">Licencias de código abierto</string>
@@ -443,10 +436,8 @@
     <string name="pref_remove_exclude_categories">Categorías excluidas</string>
     <string name="action_sort_count">Por número total de elementos</string>
     <string name="ext_installer_pref">Instalador</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku no está activo</string>
     <string name="ext_installer_legacy">Clásico</string>
     <string name="ext_install_service_notif">Instalando extensión…</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instala e inicia Shizuku para utilizarlo como instalador de extensiones.</string>
     <string name="ext_app_info">Información de la aplicación</string>
     <string name="pref_verbose_logging">Registro detallado</string>
     <string name="pref_verbose_logging_summary">Mostrar registros detallados en el registro del sistema (reduce el rendimiento de la aplicación)</string>
@@ -480,8 +471,6 @@
     <string name="error_saving_picture">No se ha podido guardar la imagen</string>
     <string name="empty_backup_error">No hay ningún elemento en la biblioteca que respaldar</string>
     <string name="update_check_open">Abrir en GitHub</string>
-    <string name="webview_data_deleted">Se han limpiado los datos del WebView</string>
-    <string name="pref_clear_webview_data">Limpiar datos del WebView</string>
     <string name="action_close">Cerrar</string>
     <string name="source_filter_empty_screen">Todavía no se ha instalado ninguna fuente</string>
     <string name="source_empty_screen">No se ha encontrado ninguna fuente</string>
@@ -503,8 +492,6 @@
     <string name="delete_category">Borrar categoría</string>
     <string name="delete_category_confirmation">¿Quieres borrar la categoría «%s»?</string>
     <string name="internal_error">InternalError: Mira el registro de depuración para más información</string>
-    <string name="pref_user_agent_string">Identificarse como otro navegador web («user agent»)</string>
-    <string name="pref_reset_user_agent_string">Volver a la identificación de navegador («user agent») original</string>
     <string name="action_remove_everything">Quitar todo</string>
     <string name="appwidget_updates_description">Aquí aparecerá el contenido más reciente de tu biblioteca</string>
     <string name="appwidget_unavailable_locked">El widget no está disponible cuando el bloqueo de aplicación está activo</string>
@@ -533,7 +520,6 @@
     <string name="unknown_title">Título desconocido</string>
     <string name="invalid_location">Ubicación incorrecta: %s</string>
     <string name="updates_last_update_info_just_now">Ahora mismo</string>
-    <string name="error_user_agent_string_invalid">La cadena con el agente de usuario («user agent») no parece ser correcta</string>
     <string name="download_notifier_cache_renewal">Reindexando descargas</string>
     <string name="action_open_random_series">Abrir un elemento al azar</string>
     <string name="information_no_entries_found">Parece que esta categoría está vacía</string>
@@ -575,11 +561,9 @@
     <string name="has_results">Con resultados</string>
     <string name="library_sync_complete">La biblioteca se ha sincronizado correctamente</string>
     <string name="syncing_library">Sincronizando la biblioteca</string>
-    <string name="information_cloudflare_help">Toca aquí para solucionar problemas de acceso con Cloudflare</string>
     <string name="download_cache_invalidated">Reconstruyendo el índice de descargas</string>
     <string name="create_backup_file_error">No se ha podido crear un archivo de respaldo</string>
     <string name="exception_unknown_host">«%s» no parece estar disponible</string>
-    <string name="exception_http">HTTP %d, prueba abriendo la página web en WebView</string>
     <string name="exception_offline">Sin conexión a Internet</string>
     <string name="unlock_app_title">Desbloquear %s</string>
     <string name="action_move_to_bottom_all_for_series">Mover al último puesto</string>
@@ -596,9 +580,6 @@
     <string name="label_data_storage">Datos y almacenamiento</string>
     <string name="pref_storage_usage">Almacenamiento utilizado</string>
     <string name="action_create">Crear</string>
-    <string name="no_scanlators_found">No se ha encontrado ningún equipo de traducción</string>
-    <string name="scanlator">Equipo de traducción</string>
-    <string name="exclude_scanlators">Excluir equipo de traducción</string>
     <string name="selected">Seleccionado</string>
     <string name="not_selected">Sin seleccionar</string>
     <string name="action_menu_overflow_description">Más opciones</string>
@@ -644,13 +625,7 @@
     <string name="invalid_backup_file_unknown">El archivo de la copia de seguridad está dañado</string>
     <string name="pref_download_new_unread_issues_only">Omitir la descarga de capítulos duplicados y ya leídos</string>
     <string name="action_sort_random">Al azar</string>
-    <string name="onboarding_permission_crashlytics">Enviar registros de errores</string>
-    <string name="onboarding_permission_crashlytics_description">Envía registros anónimos de errores a los desarrolladores.</string>
     <string name="pref_security">Seguridad</string>
-    <string name="firebase_summary">El envío de registros de errores y estadísticas de uso nos permitirá identificar y solucionar problemas, mejorar el rendimiento y hacer que las versiones futuras se adapten mejor a tus necesidades</string>
-    <string name="onboarding_permission_analytics">Enviar estadísticas de uso</string>
-    <string name="onboarding_permission_analytics_description">Comparte estadísticas de uso con las que mejorar la aplicación.</string>
-    <string name="pref_firebase">Informar de errores y compartir datos</string>
     <string name="non_library_settings">Todas las obras leídas</string>
     <string name="pref_incognito_mode_extension_summary">Pausa el historial de lectura para las obras que dependan de esta extensión</string>
     <string name="label_auto">Automático</string>
@@ -723,8 +698,6 @@
     <string name="pref_download_concurrent_sources">Descarga simultánea desde fuentes</string>
     <string name="pref_download_concurrent_pages">Descarga simultánea de páginas</string>
     <string name="pref_download_concurrent_pages_summary">Cantidad de páginas a descargar simultáneamente desde cada fuente remota</string>
-    <string name="action_webview_close_tab">Cerrar pestaña</string>
-    <string name="action_filter_excluded_scanlators">Ocultar equipos de traducción excluidos</string>
     <string name="download_bookmarked">Favoritos</string>
     <string name="supportUsScreen.perks">Las personas que contribuyan obtendrán acceso a canales exclusivos, y en el futuro tendréis muchas más ventajas.</string>
     <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferido)</string>

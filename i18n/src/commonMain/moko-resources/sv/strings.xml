@@ -148,8 +148,6 @@
     <string name="used_cache">Används: %1$s</string>
     <string name="cache_deleted">Cache rensad, %1$d filer togs bort</string>
     <string name="cache_delete_error">Fel inträffade vid rensning</string>
-    <string name="pref_clear_cookies">Radera cookies</string>
-    <string name="cookies_cleared">Cookies rensade</string>
     <string name="pref_clear_database">Rensa databas</string>
     <string name="pref_clear_database_summary">Ta bort historik för artiklar som inte finns i ditt bibliotek</string>
     <string name="clear_database_completed">Artiklar raderade</string>
@@ -220,7 +218,6 @@
     <string name="download_notifier_no_network">Ingen nätverksanslutning tillgänglig</string>
     <string name="download_notifier_download_paused">Nedladdningar pausade</string>
     <string name="channel_common">Vanlig</string>
-    <string name="action_open_in_web_view">Öppna i WebView</string>
     <string name="pref_skip_read_issues">Hoppa över lästa kapitel</string>
     <string name="pref_read_with_long_tap">Visa åtgärder vid lång tryckning</string>
     <string name="pref_color_filter_mode">Färgfilterblandningsläge</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Inga resultat funna</string>
     <string name="migration_selection_prompt">Välj en källa att migrera ifrån</string>
     <string name="action_webview_back">Bakåt</string>
-    <string name="action_webview_forward">Framåt</string>
     <string name="action_webview_refresh">Uppdatera</string>
     <string name="pref_category_library">Bibliotek</string>
     <string name="ext_obsolete">Obsolet</string>
@@ -257,8 +253,6 @@
     <string name="secure_screen">Säker skärm</string>
     <string name="ext_updates_pending">Uppdateringar väntar</string>
     <string name="pref_cutout_short">Visa innehåll i utskärningsområdet</string>
-    <string name="information_cloudflare_bypass_failure">Det gick inte att kringgå Cloudflare</string>
-    <string name="information_webview_outdated">Uppdatera WebView-appen för bättre kompatibilitet</string>
     <string name="channel_new_issues">Kapiteluppdateringar</string>
     <string name="secure_screen_summary">Säker skärm döljer appinnehållet när du byter app och blockerar skärmdumpar</string>
     <string name="pref_category_display">Skärmvisning</string>
@@ -289,7 +283,6 @@
     <string name="action_select_inverse">Välj omvänd</string>
     <string name="series_info_collapse">Mindre</string>
     <string name="series_info_expand">Mer</string>
-    <string name="information_webview_required">WebView krävs för att appen ska fungera</string>
     <string name="recent_series_time">Kapitel %1$s - %2$s</string>
     <string name="local_source_help_guide">Lokal källa guide</string>
     <string name="check_for_updates">Sök efter uppdateringar</string>
@@ -442,12 +435,10 @@
     <string name="pref_tablet_ui_mode">Tablettgränssnitt</string>
     <string name="pref_remove_exclude_categories">Uteslutna kategorier</string>
     <string name="ext_app_info">Appinformation</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku körs inte</string>
     <string name="ext_installer_legacy">Äldre</string>
     <string name="ext_installer_pref">Installatör</string>
     <string name="ext_install_service_notif">Installerar tillägg…</string>
     <string name="action_sort_count">Totalt antal artiklar</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Installera och starta Shizuku för att använda Shizuku som tilläggsinstallationsprogram.</string>
     <string name="pref_verbose_logging_summary">Skriv ut utförliga loggar till systemloggen (minskar appprestanda)</string>
     <string name="backup_info">Du bör även spara kopior av säkerhetskopior på andra platser. Säkerhetskopior kan innehålla känsliga uppgifter, t.ex. lagrade lösenord; var försiktig om du delar dem.</string>
     <string name="pref_verbose_logging">Omfattande loggning</string>
@@ -480,8 +471,6 @@
     <string name="error_saving_picture">Fel vid lagring av bild</string>
     <string name="empty_backup_error">Inga biblioteksartiklar att säkerhetskopiera</string>
     <string name="update_check_open">Öppna på GitHub</string>
-    <string name="pref_clear_webview_data">Rensa data från WebView</string>
-    <string name="webview_data_deleted">WebView-data rensas</string>
     <string name="action_close">Stäng</string>
     <string name="source_filter_empty_screen">Ingen installerad källa hittades</string>
     <string name="action_sort_last_series_update">Senaste uppdateringskontroll</string>
@@ -503,8 +492,6 @@
     <string name="delete_category_confirmation">Vill du radera kategorin \"%s\"?</string>
     <string name="internal_error">Interntfel: Kontrollera kraschloggar för ytterligare information</string>
     <string name="delete_category">Ta bort kategori</string>
-    <string name="pref_user_agent_string">Standardsträng för användaragent</string>
-    <string name="pref_reset_user_agent_string">Återställ standardsträngen för användaragent</string>
     <string name="action_remove_everything">Ta bort allt</string>
     <string name="appwidget_updates_description">Se dina nyligen uppdaterade biblioteksartiklar</string>
     <string name="appwidget_unavailable_locked">Widget är inte tillgänglig när applåset är aktiverat</string>
@@ -520,7 +507,6 @@
     <string name="auto_download_while_reading">Automatisk nedladdning under läsning</string>
     <string name="pref_library_summary">Kategorier, global uppdatering, kapitel svepning</string>
     <string name="pref_reader_summary">Läsläge, skärmvisning, navigering</string>
-    <string name="error_user_agent_string_invalid">Ogiltig sträng för användaragent</string>
     <string name="unknown_title">Okänd titel</string>
     <string name="updates_last_update_info_just_now">Just nu</string>
     <string name="action_search_hint">Sök…</string>
@@ -575,11 +561,9 @@
     <string name="pref_issue_swipe_end">Högersvep på kapitel</string>
     <string name="pref_issue_swipe_start">Vänstersvep på kapitel</string>
     <string name="label_read_duration">Lästid</string>
-    <string name="information_cloudflare_help">Klicka här för hjälp med Cloudflare</string>
     <string name="action_ok">OK</string>
     <string name="create_backup_file_error">Kunde inte skapa en backup-fil</string>
     <string name="exception_offline">Ingen internet anslutning</string>
-    <string name="exception_http">HTTP %d, kolla på webbsida i WebView</string>
     <string name="exception_unknown_host">Kunde inte nå %s</string>
     <string name="unlock_app_title">Lås upp %s</string>
     <string name="action_move_to_bottom_all_for_series">Flytta serien till botten</string>
@@ -592,13 +576,10 @@
     <string name="relative_time_span_never">Aldrig</string>
     <string name="pref_flash_page_summ">Minimerar spöktext på e-papperskärmar</string>
     <string name="last_auto_backup_info">Senaste automatiska säkerhetskopieringen: %s</string>
-    <string name="no_scanlators_found">Inga scanlatorer hittades</string>
-    <string name="scanlator">Översättare</string>
     <string name="pref_flash_page">Blinka vid sidändring</string>
     <string name="pref_storage_usage">Lagringsanvändning</string>
     <string name="label_data_storage">Data och lagring</string>
     <string name="file_null_uri_error">Ingen fil vald</string>
-    <string name="exclude_scanlators">Uteslut scanöversättare</string>
     <string name="pref_storage_location">Lagringsplats</string>
     <string name="pref_storage_location_info">Används för automatisk säkerhetskopiering, kapitelnedladdningar och lokal källa.</string>
     <string name="action_menu_overflow_description">Fler alternativ</string>
@@ -643,15 +624,9 @@
     <string name="invalid_backup_file_unknown">Säkerhetskopierings fil är korrupt</string>
     <string name="invalid_backup_file_json">JSON säkerhetskopering stöds inte</string>
     <string name="action_sort_random">Slumpmässigt</string>
-    <string name="onboarding_permission_crashlytics">Skicka kraschloggar</string>
-    <string name="onboarding_permission_crashlytics_description">Skicka anonymiserade kraschloggar till utvecklarna.</string>
-    <string name="onboarding_permission_analytics_description">Skicka anonymiserade användningsdata för att förbättra appens funktioner.</string>
     <string name="pref_security">Säkerhet</string>
-    <string name="onboarding_permission_analytics">Tillåt insamling av användningsdata</string>
-    <string name="pref_firebase">Användningsdata och kraschloggar</string>
     <string name="non_library_settings">Alla färdiglästa artiklar</string>
     <string name="pref_incognito_mode_extension_summary">Pausa tilläggets läshistorik</string>
-    <string name="firebase_summary">Att skicka kraschloggar och användningsdata tillåter oss att identifiera och korrigera fel, förbättra prestanda samt göra framtida uppdateringar mer relevanta till dina behov</string>
     <string name="theme_monochrome">Monokrom</string>
     <string name="export">Exportera</string>
     <string name="library_exported">Bibliotek Exporterat</string>
@@ -672,7 +647,6 @@
     <string name="action_display_unread_badge">Olästa kapitel</string>
     <string name="action_notes">Anteckningar</string>
     <string name="action_edit_notes">Redigera anteckningar</string>
-    <string name="action_webview_close_tab">Stäng flik</string>
     <string name="theme_catppuccin">Catppuccin</string>
     <string name="pref_display_images_description">Rendera bilder i mangabeskrivningar</string>
     <string name="pref_behavior">Beteende</string>
@@ -694,7 +668,6 @@
     <string name="possible_duplicates_title">Möjliga dubbletter</string>
     <string name="possible_duplicates_summary">Du har artiklar i ditt bibliotek med ett liknande namn.\n\nVälj en artikel att sammanslå med, eller lägg till ändå.</string>
     <string name="download_bookmarked">Bokmärkt</string>
-    <string name="action_filter_excluded_scanlators">Filtrera uteslutna scanöversättare</string>
     <string name="notes_placeholder">Gillade delen där…</string>
     <string name="migrationConfigScreen.selectedHeader">Vald</string>
     <string name="migrationConfigScreen.availableHeader">Tillgänglig</string>

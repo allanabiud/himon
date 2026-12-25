@@ -63,7 +63,6 @@
     <string name="action_start">دەست پێکردن</string>
     <string name="action_resume">بەردەوام بوون</string>
     <string name="action_open_in_browser">کردنەوە لە وێبگەڕدا</string>
-    <string name="action_open_in_web_view">WebView کردنەوە لە</string>
     <string name="action_migrate">گواستنەوە</string>
     <string name="action_display_mode">باری پیشاندان</string>
     <string name="action_unpin">لابردنی جێگیری</string>
@@ -78,7 +77,6 @@
     <string name="action_reset">دووبارە سازکردنەوە</string>
     <string name="action_restore">گەڕاندنەوە</string>
     <string name="action_webview_back">گەڕانەوە</string>
-    <string name="action_webview_forward">بەرەو پێشەوە</string>
     <string name="action_webview_refresh">فرێشکردنەوە</string>
     <string name="action_start_downloading_now">ئێستا دەست بکە بە داونلۆد کردن</string>
     <string name="action_show_errors">وردەکاری هەموو ئیرۆرەکان ببینە</string>

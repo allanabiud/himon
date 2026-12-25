@@ -16,7 +16,7 @@
     <string name="issues">Issues</string>
     <string name="delete_downloaded">Delete downloaded</string>
     <string name="history">History</string>
-    <string name="scanlator">Scanlator</string>
+    <string name="release_group">Release group</string>
 
     <!-- Screen titles -->
     <string name="label_more">More</string>
@@ -119,9 +119,7 @@
     <string name="action_open_in_browser">Open in browser</string>
     <string name="action_show_series">Show series</string>
     <string name="action_copy_to_clipboard">Copy to clipboard</string>
-    <!-- Do not translate "WebView" -->
-    <string name="action_open_in_web_view">Open in WebView</string>
-    <string name="action_web_view" translatable="false">WebView</string>
+    <string name="browser">Browser</string>
     <string name="action_migrate">Migrate</string>
     <string name="action_display_mode">Display mode</string>
     <string name="action_display">Display</string>
@@ -170,9 +168,7 @@
     <string name="action_show_errors">Tap to see details</string>
     <string name="action_restore">Restore</string>
     <string name="action_webview_back">Back</string>
-    <string name="action_webview_forward">Forward</string>
     <string name="action_webview_refresh">Refresh</string>
-    <string name="action_webview_close_tab">Close tab</string>
     <string name="action_start_downloading_now">Start downloading now</string>
     <string name="action_not_now">Not now</string>
     <string name="action_add_anyway">Add anyway</string>
@@ -206,10 +202,6 @@
     <string name="onboarding_permission_notifications_description">Get notified for library updates and more.</string>
     <string name="onboarding_permission_ignore_battery_opts">Background usage</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Avoid interruptions to long-running library updates, downloads, and backup restores.</string>
-    <string name="onboarding_permission_crashlytics">Send crash logs</string>
-    <string name="onboarding_permission_crashlytics_description">Send anonymized crash logs to the developers.</string>
-    <string name="onboarding_permission_analytics">Allow analytics</string>
-    <string name="onboarding_permission_analytics_description">Send anonymized usage data to improve app features.</string>
     <string name="onboarding_permission_action_grant">Grant</string>
     <string name="onboarding_guides_heading">Ready to read</string>
     <string name="onboarding_guides_description">Here are two ways to begin.</string>
@@ -273,7 +265,6 @@
 
     <string name="pref_category_security">Security and privacy</string>
     <string name="pref_security">Security</string>
-    <string name="pref_firebase">Analytics and Crash logs</string>
 
     <string name="lock_with_biometrics">Require unlock</string>
     <string name="lock_when_idle">Lock when idle</string>
@@ -282,13 +273,7 @@
     <string name="hide_notification_content">Hide notification content</string>
     <string name="secure_screen">Secure screen</string>
     <string name="secure_screen_summary">Secure screen hides app contents when switching apps and block screenshots</string>
-    <string name="firebase_summary">Sending crash logs and analytics will allow us to identify and fix issues, improve performance, and make future updates more relevant to your needs</string>
 
-    <string name="pref_category_extensions">Extensions</string>
-    <string name="pref_allowed_content_warnings">Allowed content warnings</string>
-    <string name="pref_apply_content_warnings_to_installed">Also apply to installed extensions</string>
-    <string name="pref_apply_content_warnings_to_installed_summary">When off, extensions you already installed keep loading and updating regardless of their warning</string>
-    <string name="content_warnings_info">Installed extensions that aren\'t loaded stay listed without their sources; ones you haven\'t installed are hidden. This does not prevent unofficial or potentially incorrectly flagged extensions from surfacing 18+ content within the app.</string>
 
     <string name="relative_time_today">Today</string>
 
@@ -360,12 +345,10 @@
     <string name="ext_installed">Installed</string>
     <string name="ext_trust">Trust</string>
     <string name="ext_untrusted">Untrusted</string>
-    <string name="ext_filtered">Filtered</string>
     <string name="ext_not_loaded">Not loaded</string>
     <string name="ext_not_loaded_dialog">Couldn\'t load</string>
     <string name="ext_not_loaded_details">Why it isn\'t loaded</string>
     <string name="ext_copy_stacktrace">Copy stack trace</string>
-    <string name="ext_filtered_message">This extension\'s content warning isn\'t one you chose to load, so its sources aren\'t available.</string>
     <string name="ext_unsigned_message">This extension isn\'t signed, so there\'s no signature to check it against.</string>
     <string name="ext_unsupported_message">This extension was built for a version of the extension library this app version can\'t load. Updating the app or the extension may help.</string>
     <string name="ext_malformed_message">This extension is missing information the app needs to load it.</string>
@@ -379,21 +362,12 @@
     <string name="extension_api_error">Failed to fetch available extensions</string>
     <string name="ext_info_version">Version</string>
     <string name="ext_info_language">Language</string>
-    <string name="ext_info_warning">Warning</string>
-    <string name="ext_content_warning_safe">Safe</string>
-    <string name="ext_content_warning_mixed">Mixed</string>
-    <string name="ext_content_warning_nsfw">18+</string>
-    <string name="ext_content_warning_mixed_description">Sources from this extension might contain both safe and 18+ content.</string>
-    <string name="ext_content_warning_nsfw_description">Sources from this extension are primarily focused on 18+ content.</string>
     <string name="ext_permission_install_apps_warning">Permissions are needed to install extensions. Tap here to grant.</string>
     <string name="ext_install_service_notif">Installing extension…</string>
     <string name="ext_installer_pref">Installer</string>
     <string name="ext_installer_legacy">Legacy</string>
     <string name="ext_installer_packageinstaller" translatable="false">PackageInstaller</string>
-    <string name="ext_installer_shizuku" translatable="false">Shizuku</string>
     <string name="ext_installer_private" translatable="false">Private</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku is not running</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Install and start Shizuku to use Shizuku as extension installer.</string>
     <string name="ext_revoke_trust">Revoke trusted unknown extensions</string>
     <string name="downloading_with_progress">Downloading… (%d%%)</string>
 
@@ -468,7 +442,6 @@
     <string name="tap_zones_strip_header">Tap zones in long strips</string>
     <string name="buttons_and_bars_header">Buttons and bars</string>
     <string name="pref_read_by_default_as">Read by default as</string>
-    <string name="renderer_header">Renderer</string>
     <string name="pref_guided_care">When unsure of the panels</string>
     <string name="guided_care_careful">Careful</string>
     <string name="guided_care_balanced">Balanced</string>
@@ -499,11 +472,7 @@
     <string name="pref_vertical_navigator_height">Vertical navigator height</string>
     <string name="pref_show_reading_mode">Show reading mode</string>
     <string name="pref_show_reading_mode_summary">Briefly show current mode when reader is opened</string>
-    <string name="pref_high_quality_renderer">Use high quality renderer</string>
     <string name="pref_crop_borders">Crop borders</string>
-    <string name="pref_crop_instead_of_zoom">Crop instead of zoom</string>
-    <string name="pref_fast_rendering_only">Disable tiles</string>
-    <string name="pref_hold_until_final">Show all tiles together</string>
     <string name="pref_grayscale">Grayscale</string>
     <string name="pref_inverted_colors">Inverted</string>
     <string name="pref_custom_color_filter">Custom color filter</string>
@@ -584,43 +553,10 @@
     <string name="pref_lowest">Lowest</string>
     <string name="pref_webtoon_disable_zoom_out">Disable zoom out</string>
     <string name="webgpu_viewer">WebGPU</string>
-    <string name="pref_transition_animation">Transition animation</string>
-    <string name="pref_transition_animation_dual">Transition animation (dual)</string>
-    <string name="transition_animation_basic">Basic</string>
-    <string name="transition_animation_flip_left">Page flip (left)</string>
-    <string name="transition_animation_flip_right">Page flip (right)</string>
-    <string name="transition_animation_stack_left">Stack (left)</string>
-    <string name="transition_animation_stack_right">Stack (right)</string>
-    <string name="transition_animation_stack_up">Stack (up)</string>
-    <string name="transition_animation_stack_down">Stack (down)</string>
-    <string name="transition_animation_sphere">Sphere</string>
-    <string name="transition_animation_cube_inside">Cube (Inside)</string>
-    <string name="transition_animation_cube_outside">Cube (Outside)</string>
-    <string name="transition_animation_fade">Fade</string>
-    <string name="transition_animation_fade_white">Fade to white</string>
-    <string name="transition_animation_none">None</string>
-    <string name="transition_animation_flip">Page flip</string>
-    <string name="pref_cutout_mode">Display cutout mode</string>
-    <string name="pref_cutout_mode_dual">Display cutout mode (dual)</string>
-    <string name="cutout_mode_ignore">Ignore</string>
-    <string name="cutout_mode_avoid">Avoid</string>
-    <string name="cutout_mode_shift">Shift</string>
-    <string name="pref_dual_page_view">Dual page view</string>
+    <string name="pref_dual_page_view">Two pages side by side</string>
     <string name="dual_page_view_never">Never</string>
     <string name="dual_page_view_always">Always</string>
-    <string name="dual_page_view_wide">When wide</string>
-    <string name="pref_continuous_minwidth">Min width</string>
-    <string name="pref_continuous_gap">Gap</string>
-    <string name="pref_image_filters">Image filters</string>
-    <string name="pref_tile_filters">Tile filters</string>
-    <string name="pref_upscaler">Upscaler</string>
-    <string name="pref_downscaler">Downscaler</string>
-    <string name="pref_disable_double_tap_gestures">Disable double tap gestures</string>
-    <string name="action_add_shader">Add shader</string>
-    <string name="image_filter_invalid">Couldn\'t add shader</string>
-    <string name="shader_parameters">Parameters</string>
-    <string name="shader_param_range">%1$s to %2$s, default %3$s</string>
-    <string name="shader_param_default">Default %1$s</string>
+    <string name="dual_page_view_wide">In landscape</string>
 
       <!-- Downloads section -->
     <string name="pref_category_delete_issues">Delete issues</string>
@@ -712,13 +648,8 @@
 
       <!-- Advanced section -->
     <string name="label_network">Networking</string>
-    <string name="pref_clear_cookies">Clear cookies</string>
     <string name="pref_dns_over_https">DNS over HTTPS (DoH)</string>
-    <string name="pref_user_agent_string">Default user agent string</string>
-    <string name="error_user_agent_string_invalid">Invalid user agent string</string>
-    <string name="pref_reset_user_agent_string">Reset default user agent string</string>
     <string name="requires_app_restart">Requires app restart to take effect</string>
-    <string name="cookies_cleared">Cookies cleared</string>
     <string name="pref_invalidate_download_cache">Reindex downloads</string>
     <string name="pref_invalidate_download_cache_summary">Force app to recheck downloaded issues</string>
     <string name="download_cache_invalidated">Recreating download index</string>
@@ -730,8 +661,6 @@
     <string name="clear_db_exclude_read">Keep series with read issues</string>
     <string name="clear_database_completed">Series deleted</string>
     <string name="database_clean">Nothing to clear</string>
-    <string name="pref_clear_webview_data">Clear WebView data</string>
-    <string name="webview_data_deleted">WebView data cleared</string>
     <string name="pref_refresh_library_covers">Refresh library covers</string>
     <string name="pref_reset_viewer_flags">Reset per-series reader settings</string>
     <string name="pref_reset_viewer_flags_summary">Resets reading mode and orientation of all series</string>
@@ -890,8 +819,7 @@
     <string name="set_issue_settings_as_default">Set as default</string>
     <string name="no_issues_error">No issues found</string>
     <string name="are_you_sure">Are you sure?</string>
-    <string name="exclude_scanlators">Exclude scanlators</string>
-    <string name="no_scanlators_found">No scanlators found</string>
+    <string name="exclude_release_groups">Hide release groups</string>
 
     <!-- Tracking Screen -->
     <string name="read">Read</string>
@@ -941,7 +869,7 @@
     <string name="updates_last_update_info">Library last updated: %s</string>
     <string name="updates_last_update_info_just_now">Just now</string>
     <string name="relative_time_span_never">Never</string>
-    <string name="action_filter_excluded_scanlators">Filter excluded scanlators</string>
+    <string name="action_filter_excluded_release_groups">Leave out hidden release groups</string>
     <string name="pref_filter_update_categories_details">Updates in excluded categories will not be shown even if they are also in any included categories.</string>
 
     <!-- Upcoming -->
@@ -1035,15 +963,7 @@
     <string name="getting_started_guide">Getting started guide</string>
     <string name="information_empty_category">You have no categories. Tap the plus button to create one for organizing your library.</string>
     <string name="information_empty_category_dialog">You don\'t have any categories yet.</string>
-    <string name="information_cloudflare_bypass_failure">Failed to bypass Cloudflare</string>
-    <string name="information_cloudflare_help">Tap here for help with Cloudflare</string>
     <string name="information_required_plain">*required</string>
-    <!-- Do not translate "WebView" -->
-    <string name="information_webview_required">WebView is required for the app to function</string>
-    <!-- Do not translate "WebView" -->
-    <string name="information_webview_outdated">Please update the WebView app for better compatibility</string>
-    <!-- Do not translate "WebView" -->
-    <string name="information_webview_crashed">WebView stopped working and the page was closed</string>
     <string name="issue_settings_updated">Updated default issue settings</string>
 
     <!-- Download Notification -->
@@ -1073,8 +993,8 @@
     <string name="remove_series">You are about to remove \"%s\" from your library</string>
 
     <!-- Common exceptions -->
-    <!-- Do not translate "WebView" -->
-    <string name="exception_http">HTTP %d, check website in WebView</string>
+    <string name="file_no_access">The other app didn\'t give Himon access to this file</string>
+    <string name="exception_http_code">HTTP error %d</string>
     <string name="exception_offline">No Internet connection</string>
     <string name="exception_unknown_host">Couldn\'t reach %s</string>
 

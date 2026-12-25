@@ -189,8 +189,8 @@ fun SeriesInfoBox(
 fun SeriesActionRow(
     favorite: Boolean,
     onAddToLibraryClicked: () -> Unit,
-    onWebViewClicked: (() -> Unit)?,
-    onWebViewLongClicked: (() -> Unit)?,
+    onOpenInBrowser: (() -> Unit)?,
+    onCopyLink: (() -> Unit)?,
     onEditCategory: (() -> Unit)?,
     onEditNotes: () -> Unit,
     modifier: Modifier = Modifier,
@@ -219,13 +219,13 @@ fun SeriesActionRow(
             color = MaterialTheme.colorScheme.onSurface,
             onClick = onEditNotes,
         )
-        if (onWebViewClicked != null) {
+        if (onOpenInBrowser != null) {
             SeriesActionButton(
-                title = stringResource(MR.strings.action_web_view),
+                title = stringResource(MR.strings.browser),
                 icon = MaterialSymbols.Rounded.Public,
                 color = MaterialTheme.colorScheme.onSurface,
-                onClick = onWebViewClicked,
-                onLongClick = onWebViewLongClicked,
+                onClick = onOpenInBrowser,
+                onLongClick = onCopyLink,
             )
         }
     }

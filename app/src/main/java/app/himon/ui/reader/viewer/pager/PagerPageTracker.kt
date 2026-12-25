@@ -4,6 +4,7 @@ import app.himon.core.common.util.system.logcat
 import app.himon.ui.reader.ReaderActivity
 import app.himon.ui.reader.model.InsertPage
 import app.himon.ui.reader.model.IssueTransition
+import app.himon.ui.reader.model.PagePair
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
 
@@ -20,7 +21,7 @@ class PagerPageTracker(
 ) {
 
     /**
-     * Currently active item. It can be an issue page or an issue transition.
+     * Currently active item. It can be an issue page, the last one of a [PagePair], or an issue transition.
      */
     var currentPage: Any? = null
         private set
@@ -64,7 +65,7 @@ class PagerPageTracker(
      * Called when a new page (either a [ReaderPage] or [IssueTransition]) is marked as active
      */
     fun onPageChange(position: Int) {
-        val page = items.items.getOrNull(position)
+        val page = items.items.getOrNull(position).let { if (it is PagePair) it.second else it }
         if (page != null && currentPage != page) {
             val allowPreload = checkAllowPreload(page as? ReaderPage)
             val forward = when {

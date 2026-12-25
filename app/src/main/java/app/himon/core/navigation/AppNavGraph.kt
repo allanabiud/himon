@@ -43,17 +43,10 @@ import app.himon.ui.series.SeriesScreen
 import app.himon.ui.series.notes.SeriesNotesScreen
 import app.himon.ui.stats.StatsScreen
 import app.himon.ui.updates.UpdatesScreen
-import app.himon.ui.webview.WebViewScreen
 
 fun EntryProviderScope<NavKey>.appEntries() {
     entry<HomeRoute> {
         HomeScreen()
-    }
-    entry<WebViewRoute> { route ->
-        val navigator = LocalNavigator.current
-        LocalAssistContentManager.current.Provide(route) {
-            WebViewScreen(route, onNavigateUp = navigator::pop)
-        }
     }
 
     entry<SeriesNotesRoute> { route ->

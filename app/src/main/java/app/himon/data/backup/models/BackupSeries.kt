@@ -50,7 +50,7 @@ class BackupSeries(
     @ProtoNumber(110) var notes: String = "",
     @ProtoNumber(111) var initialized: Boolean = false,
     @ProtoNumber(112) var memo: ByteArray = JsonObjectEmptyBytes,
-    @ProtoNumber(113) var nextUpdate: Long = 0,
+    // @ProtoNumber(113) var nextUpdate: Long, when a new issue was expected
     // Himon values start here
     @ProtoNumber(500) var creators: List<BackupCreator> = emptyList(),
     @ProtoNumber(501) var publisher: String? = null,
@@ -93,7 +93,6 @@ class BackupSeries(
             notes = this@BackupSeries.notes,
             initialized = this@BackupSeries.initialized,
             memo = this@BackupSeries.memo.toJsonObject(),
-            nextUpdate = this@BackupSeries.nextUpdate.toInstantOrNull(),
         )
     }
 }

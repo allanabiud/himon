@@ -1,13 +1,10 @@
 package app.himon.data.extension.model
 
 import android.annotation.SuppressLint
-import app.himon.data.extension.model.NetworkExtensionStore.ContentWarning
 import app.himon.data.extension.model.NetworkExtensionStore.ExtensionList
 import app.himon.domain.extension.model.ExtensionStore
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.protobuf.ProtoNumber
-import app.himon.domain.extension.model.ContentWarning as DomainContentWarning
 import app.himon.extension.model.Extension as DomainExtension
 
 @SuppressLint("UnsafeOptInUsageError")
@@ -37,7 +34,7 @@ data class NetworkExtensionStore(
         @ProtoNumber(4) val apiVersion: Int,
         @ProtoNumber(5) val versionCode: Long,
         @ProtoNumber(6) val versionName: String,
-        @ProtoNumber(7) val contentWarning: ContentWarning,
+        // @ProtoNumber(7) val contentWarning, no longer used
         @ProtoNumber(8) val sources: List<Source>,
     )
 
@@ -54,28 +51,9 @@ data class NetworkExtensionStore(
         @ProtoNumber(3) val language: String,
         @ProtoNumber(4) val homeUrl: String = "",
         @ProtoNumber(5) val mirrorUrls: List<String> = emptyList(),
-        // @ProtoNumber(6) val contentWarning: ContentWarning = ContentWarning.SAFE,
+        // @ProtoNumber(6) val contentWarning, no longer used
         @ProtoNumber(7) val message: String? = null,
     )
-
-    @Suppress("Unused")
-    enum class ContentWarning {
-        @ProtoNumber(0)
-        @JsonNames("CONTENT_WARNING_UNSPECIFIED")
-        UNSPECIFIED,
-
-        @ProtoNumber(1)
-        @JsonNames("CONTENT_WARNING_SAFE")
-        SAFE,
-
-        @ProtoNumber(2)
-        @JsonNames("CONTENT_WARNING_MIXED")
-        MIXED,
-
-        @ProtoNumber(3)
-        @JsonNames("CONTENT_WARNING_NSFW")
-        NSFW,
-    }
 
     fun toExtensionStore(indexUrl: String): ExtensionStore {
         return ExtensionStore(
@@ -104,12 +82,6 @@ fun ExtensionList.toAvailableExtensions(store: ExtensionStore): List<DomainExten
             versionCode = extension.versionCode,
             versionName = extension.versionName,
             lang = if (lang.size == 1) lang.first() else "all",
-            contentWarning = when (extension.contentWarning) {
-                ContentWarning.SAFE -> DomainContentWarning.SAFE
-                ContentWarning.MIXED -> DomainContentWarning.MIXED
-                ContentWarning.NSFW -> DomainContentWarning.NSFW
-                else -> DomainContentWarning.SAFE
-            },
             sources = extension.sources.map { source ->
                 DomainExtension.Available.Source(
                     id = source.id,

@@ -48,10 +48,7 @@
     <string name="restoring_backup_canceled">Berreskuratzea bertan behera utzi da</string>
     <string name="restore_miui_warning">Baliteke babeskopiak/berreskuratzeak behar bezala ez funtzionatzea MIUI optimizazioa desgaituta badago.</string>
     <string name="requires_app_restart">Aplikazioa berrabiarazi behar da indarrean jartzeko</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instalatu eta abiarazi Shizuku luzapen instalatzaile gisa erabiltzeko.</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku ez dago martxan</string>
     <string name="restore_completed">Berreskuratu egin da</string>
-    <string name="cookies_cleared">Cookieak garbitu dira</string>
     <string name="untrusted_extension">Fidagarria ez den luzapena</string>
     <string name="obsolete_extension_message">Luzapen hau jada ez dago eskuragarri.</string>
     <string name="disabled">Desgaitua</string>
@@ -104,7 +101,6 @@
     <string name="restore_in_progress">Berreskuratzea abian da</string>
     <string name="restoring_backup_error">Ezin izan da babeskopia berreskuratu</string>
     <string name="backup_info">Babeskopia automatikoak oso gomendagarriak dira. Kopiak beste leku batzuetan ere gorde beharko zenituzke.</string>
-    <string name="pref_clear_cookies">Garbitu cookieak</string>
     <string name="label_data">Datuak</string>
     <string name="pref_clear_issue_cache">Garbitu kapituluen cachea</string>
     <string name="pref_auto_clear_issue_cache">Garbitu kapituluen cachea aplikazioa ixtean</string>
@@ -156,7 +152,6 @@
     <string name="issue_settings">Kapituluaren ezarpenak</string>
     <string name="dialog_with_checkbox_reset">Berrezarri manga honen kapitulu guztiak</string>
     <string name="update_check_no_new_updates">Ez dago eguneraketarik</string>
-    <string name="information_cloudflare_bypass_failure">Ezin izan da Cloudflare saihestu</string>
     <string name="issue_settings_updated">Kapituluaren ezarpen lehenetsiak eguneratu dira</string>
     <string name="download_notifier_downloader_title">Deskargatzailea</string>
     <string name="download_notifier_unknown_error">Ezin izan da kapitulua deskargatu ustekabeko errore baten ondorioz</string>
@@ -249,14 +244,12 @@
     <string name="show_title">Iturriaren izenburua</string>
     <string name="sort_by_source">Iturriaren arabera</string>
     <string name="confirm_set_issue_settings">Ziur ezarpen hauek lehenetsi gisa gorde nahi dituzula?</string>
-    <string name="information_webview_outdated">Mesedez, eguneratu WebView aplikazioa bateragarritasun hobea izateko</string>
     <string name="channel_complete">Bukatua</string>
     <string name="error_category_exists">Izen hori daukan kategoria bat badago dagoeneko!</string>
     <string name="migration_selection_prompt">Hautatu migratzeko iturri bat</string>
     <string name="notification_first_add_to_library">Mesedez, gehitu manga zure liburutegian hau egin aurretik</string>
     <string name="transition_pages_loading">Orriak kargatzen…</string>
     <string name="channel_common">Arrunta</string>
-    <string name="information_webview_required">WebView beharrezkoa da Mihon-rentzat</string>
     <string name="download_notifier_text_only_wifi">Ez dago Wi-Fi konexiorik erabilgarri</string>
     <string name="label_default">Lehenetsia</string>
     <string name="action_display_mode">Bistaratze-modua</string>
@@ -321,7 +314,6 @@
     <string name="action_start">Hasi</string>
     <string name="action_resume">Jarraitu</string>
     <string name="action_open_in_browser">Nabigatzailean ireki</string>
-    <string name="action_open_in_web_view">Ireki WebView-n</string>
     <string name="action_migrate">Migratu</string>
     <string name="action_disable">Desgaitu</string>
     <string name="action_pin">Ainguratu</string>
@@ -401,7 +393,6 @@
     <string name="action_reset">Erreseteatu</string>
     <string name="action_restore">Berrezarri</string>
     <string name="action_webview_back">Atzera</string>
-    <string name="action_webview_forward">Aurrera</string>
     <string name="action_webview_refresh">Freskatu</string>
     <string name="action_start_downloading_now">Hasi deskargatzen orain</string>
     <string name="app_not_available">Aplikazioa ez dago erabilgarri</string>

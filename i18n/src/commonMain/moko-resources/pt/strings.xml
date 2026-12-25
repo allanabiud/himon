@@ -92,8 +92,6 @@
     <string name="used_cache">Usado: %1$s</string>
     <string name="cache_deleted">Cache limpa. %1$d ficheiros foram eliminados</string>
     <string name="cache_delete_error">Ocorreu um erro ao limpar a cache</string>
-    <string name="pref_clear_cookies">Limpar cookies</string>
-    <string name="cookies_cleared">Cookies limpos</string>
     <string name="pref_clear_database">Limpar base de dados</string>
     <string name="pref_clear_database_summary">Exclui o histórico de itens que não estão salvos nasua biblioteca</string>
     <string name="clear_database_completed">Eliminar entradas</string>
@@ -189,7 +187,6 @@
     <string name="ext_trust">Confiar</string>
     <string name="ext_untrusted">Não confiável</string>
     <string name="pref_read_with_long_tap">Mostrar com toque longo</string>
-    <string name="action_open_in_web_view">Abrir em WebView</string>
     <string name="pref_skip_read_issues">Ignorar capítulos marcados como lido</string>
     <string name="local_source">Fonte local</string>
     <string name="other_source">Outras</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Nenhum resultado encontrado</string>
     <string name="migration_selection_prompt">Selecione uma fonte da qual migrar</string>
     <string name="action_webview_back">Voltar</string>
-    <string name="action_webview_forward">Avançar</string>
     <string name="action_webview_refresh">Recarregar</string>
     <string name="pref_category_library">Biblioteca</string>
     <string name="ext_obsolete">Obsoleto</string>
@@ -257,8 +253,6 @@
     <string name="secure_screen">Ecrã seguro</string>
     <string name="ext_updates_pending">Atualizações pendentes</string>
     <string name="pref_cutout_short">Mostrar conteúdo na área de corte</string>
-    <string name="information_cloudflare_bypass_failure">Falha ao contornar o Cloudflare</string>
-    <string name="information_webview_outdated">Por favor, atualize a app de WebView para melhor compatibilidade</string>
     <string name="channel_new_issues">Atualizações de capítulos</string>
     <string name="secure_screen_summary">Ecrã seguro esconde os conteúdos da app durante a troca de apps e impedir capturas de ecrã</string>
     <string name="pref_category_display">Visualização</string>
@@ -291,7 +285,6 @@
     <string name="creating_backup_error">Cópia de segurança falhou</string>
     <string name="backup_in_progress">Cópia de segurança já em progresso</string>
     <string name="label_downloaded_only">Apenas transferidos</string>
-    <string name="information_webview_required">WebView é necessária para Mihon</string>
     <string name="recent_series_time">Cap. %1$s - %2$s</string>
     <string name="series_info_collapse">Menos</string>
     <string name="series_info_expand">Mais</string>
@@ -439,7 +432,6 @@
     <string name="update_72hour">A cada 3 dias</string>
     <string name="ext_update_all">Atualizar tudo</string>
     <string name="ext_app_info">Informações da app</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instale e inicie o Shizuku para utilizá-lo como o instalador de extensões.</string>
     <string name="pref_verbose_logging_summary">Imprimir registos detalhados no registo de eventos do sistema (reduz o desempenho da app)</string>
     <string name="save_issue_as_cbz">Guardar como ficheiro CBZ</string>
     <string name="clear_database_source_item_count">%1$d itens que não estão na biblioteca no banco de dados</string>
@@ -463,7 +455,6 @@
     <string name="ext_install_service_notif">Instalando a extensão…</string>
     <string name="ext_installer_pref">Instalador</string>
     <string name="ext_installer_legacy">Legado</string>
-    <string name="ext_installer_shizuku_stopped">O Shizuku não está em execução</string>
     <string name="pref_highest">Mais alta</string>
     <string name="on_hiatus">Em hiato</string>
     <string name="publishing_finished">Publicação concluída</string>
@@ -477,8 +468,6 @@
     <string name="skipped_reason_not_caught_up">Ignorado porque existem capítulos não lidos</string>
     <string name="empty_backup_error">Sem entradas na biblioteca para fazer cópia de segurança</string>
     <string name="pref_update_only_started">Que não começaram a ser lidos</string>
-    <string name="pref_clear_webview_data">Limpar dados do WebView</string>
-    <string name="webview_data_deleted">Dados do WebView limpos</string>
     <string name="rotation_reverse_portrait">Vertical invertido</string>
     <string name="source_filter_empty_screen">Nenhuma fonte instalada encontrada</string>
     <string name="pref_landscape_zoom">Ampliar imagem horizontal</string>
@@ -511,8 +500,6 @@
     <string name="appwidget_unavailable_locked">Widget não disponível quando o bloqueio de aplicações está ativo</string>
     <string name="network_not_metered">Apenas em redes com tráfego ilimitado</string>
     <string name="download_ahead">Transferência em antecedência</string>
-    <string name="pref_reset_user_agent_string">Redefinir cadeia de agente de utilizador predefinido</string>
-    <string name="pref_user_agent_string">Cadeia de agente de utilizador padrão</string>
     <string name="not_installed">Não instalado</string>
     <string name="custom_cover">Capa personalizada</string>
     <string name="action_remove_everything">Remover tudo</string>
@@ -541,7 +528,6 @@
     <string name="hour_short">%dh</string>
     <string name="pref_library_update_show_tab_badge">Mostrar a contagem no ícone de Atualizações</string>
     <string name="pref_skip_dupe_issues">Pular capítulos duplicados</string>
-    <string name="error_user_agent_string_invalid">Valor de user agent inválido</string>
     <string name="not_applicable">N/A</string>
     <string name="label_titles_in_global_update">Na atualização global</string>
     <string name="label_total_issues">Total</string>
@@ -582,7 +568,6 @@
     <string name="download_cache_invalidated">A recriar índice de descargas</string>
     <string name="exception_unknown_host">Não foi possível resolver %s</string>
     <string name="file_null_uri_error">Nenhum ficheiro selecionado</string>
-    <string name="information_cloudflare_help">Toque aqui para obter ajuda com o Cloudflare</string>
     <string name="action_add_anyway">Adicionar de qualquer maneira</string>
     <string name="onboarding_permission_notifications_description">Seja notificado para atualizações da biblioteca e mais.</string>
     <string name="onboarding_guides_returning_user">A reinstalar o %s?</string>
@@ -595,7 +580,6 @@
     <string name="app_settings">Configurações da app</string>
     <string name="syncing_library">A sincronizar a biblioteca</string>
     <string name="notification_updating_progress">A atualizar a biblioteca… (%s)</string>
-    <string name="exception_http">HTTP %d, verifique o site na WebView</string>
     <string name="action_ok">OK</string>
     <string name="onboarding_heading">Bem-vindo(a)!</string>
     <string name="onboarding_storage_action_select">Selecionar uma pasta</string>
@@ -620,8 +604,6 @@
     <string name="onboarding_description">Vamos definir algumas coisas primeiro. Sempre pode fazer alterações nas configurações depois também.</string>
     <string name="onboarding_action_next">Próximo</string>
     <string name="onboarding_action_finish">Começar</string>
-    <string name="exclude_scanlators">Apagar scanlators</string>
-    <string name="no_scanlators_found">Nenhum scanlator encontrado</string>
     <string name="action_move_to_bottom_all_for_series">Mover série para o fim</string>
     <string name="pref_onboarding_guide">Guia de introdução</string>
     <string name="pref_library_update_smart_update">Atualização inteligente</string>
@@ -637,13 +619,7 @@
     <string name="invalid_backup_file_json">Cópia de segurança JSON não suportada</string>
     <string name="invalid_backup_file_unknown">Ficheiro de Cópia de Segurança corrompido</string>
     <string name="action_sort_random">Aleatório</string>
-    <string name="onboarding_permission_analytics_description">Enviar dados de utilização anónimos para melhorar funções da aplicação.</string>
-    <string name="firebase_summary">Se enviar os registos de crache e as analíticas irá permitir-nos identificar e resolver problemas, melhorar o desempenho, e realizar futuras atualizações que sejam mais relevantes para as suas necessidades</string>
-    <string name="pref_firebase">Estatíscas e Logs de Crash</string>
     <string name="file_picker_uri_permission_unsupported">Erro ao adquirir o acesso persistente à pasta. A aplicação pode comportar-se inesperadamente.</string>
-    <string name="onboarding_permission_crashlytics">Enviar logs de crash</string>
-    <string name="onboarding_permission_crashlytics_description">Enviar logs de crash anónimos para os desenvolvedores.</string>
-    <string name="onboarding_permission_analytics">Permitir estatísticas</string>
     <string name="pref_security">Segurança</string>
     <string name="pref_flash_duration_summary">%1$s ms</string>
     <string name="pref_flash_style_white_black">Branco e Preto</string>
@@ -654,9 +630,7 @@
     <string name="action_edit_notes">Editar notas</string>
     <string name="artist">Artista</string>
     <string name="author">Autor</string>
-    <string name="scanlator">Equipa de tradução</string>
     <string name="action_display_unread_badge">Capítulos não lidos</string>
-    <string name="action_webview_close_tab">Fechar guia</string>
     <string name="theme_catppuccin">Catppuccin</string>
     <string name="theme_monochrome">Monocromático</string>
     <string name="pref_display_images_description">Renderizar imagens em descrições de mangá</string>
@@ -686,7 +660,6 @@
     <string name="possible_duplicates_title">Possíveis duplicatas</string>
     <string name="possible_duplicates_summary">Tem entradas na sua biblioteca com nomes semelhantes.\n\nSelecione uma entrada para migrar ou adicionar mesmo assim.</string>
     <string name="download_bookmarked">Favoritos</string>
-    <string name="action_filter_excluded_scanlators">Filtrar scanlators excluídos</string>
     <string name="notes_placeholder">Gostou da parte onde…</string>
     <string name="migrationConfigScreen.selectedHeader">Selecionado</string>
     <string name="migrationConfigScreen.availableHeader">Disponível</string>

@@ -7,7 +7,6 @@
     <string name="label_local">স্থানীয়</string>
     <string name="label_downloaded">ডাউনলোড কৰা</string>
     <string name="unlock_app_title">%s আনলক কৰক</string>
-    <string name="action_webview_forward">সামনলৈ</string>
     <string name="action_webview_refresh">ৰিফ্ৰেচ কৰক</string>
     <string name="onboarding_action_next">পৰৱৰ্তী</string>
     <string name="pref_category_appearance">ৰূপ</string>
@@ -51,7 +50,6 @@
     <string name="information_no_downloads">কোনো ডাউনলোড নাই</string>
     <string name="channel_errors">ত্ৰুটিসমূহ</string>
     <string name="channel_new_issues">অধ্যায় আপডেট</string>
-    <string name="exception_http">HTTP %d, WebView ত ৱেবছাইট পৰীক্ষা কৰক</string>
     <string name="selected">নিৰ্বাচিত</string>
     <string name="not_selected">নিৰ্বাচিত নহয়</string>
     <string name="action_menu_overflow_description">অধিক বিকল্প</string>
@@ -62,7 +60,6 @@
     <string name="issues">অধ্যায়সমূহ</string>
     <string name="delete_downloaded">ডাউনলোড কৰা মচক</string>
     <string name="history">ইতিহাস</string>
-    <string name="scanlator">স্কেনলেটৰ</string>
     <string name="label_more">অধিক</string>
     <string name="label_settings">ছেটিংছ</string>
     <string name="label_download_queue">ডাউনলোড ক্ৰম</string>
@@ -131,7 +128,6 @@
     <string name="action_resume">পুনৰ আৰম্ভ কৰক</string>
     <string name="action_open_in_browser">ব্ৰাউজাৰত খোলক</string>
     <string name="action_show_series">প্ৰৱিষ্টি দেখুৱাওক</string>
-    <string name="action_open_in_web_view">WebViewত খোলক</string>
     <string name="action_migrate">স্থানান্তৰ কৰক</string>
     <string name="action_display_mode">প্ৰদৰ্শন মোড</string>
     <string name="action_display">প্ৰদৰ্শন</string>
@@ -273,9 +269,7 @@
     <string name="ext_info_language">ভাষা</string>
     <string name="ext_permission_install_apps_warning">এক্সটেনশ্বন ইন্সটল কৰিবলৈ অনুমতিৰ প্ৰয়োজন। অনুমতি দিবলৈ ইয়াত টাপ কৰক।</string>
     <string name="ext_install_service_notif">এক্সটেনশ্বন ইন্সটল কৰি আছে…</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku চলি থকা নাই</string>
     <string name="ext_revoke_trust">বিশ্বাসিত অজ্ঞাত এক্সটেনশ্বনৰ বিশ্বাস বাতিল কৰক</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Shizuku ব্যৱহাৰ কৰিবলৈ Shizuku ইন্সটল আৰু আৰম্ভ কৰক এক্সটেনশ্বন ইন্সটলাৰ হিচাপে।</string>
     <string name="pref_fullscreen">পূৰ্ণ পৰ্দা</string>
     <string name="pref_show_navigation_mode">টেপ জোন ওভাৰলে দেখুৱাওক</string>
     <string name="pref_dual_page_invert">বিভক্ত পৃষ্ঠা স্থান বিপৰীত কৰক</string>
@@ -425,13 +419,8 @@
     <string name="syncing_library">পুথিভঁৰাল সমন্বয় কৰি আছে</string>
     <string name="library_sync_complete">পুথিভঁৰাল সমন্বয় সম্পূৰ্ণ</string>
     <string name="label_network">নেটৱৰ্কিং</string>
-    <string name="pref_clear_cookies">কুকী খালী কৰক</string>
     <string name="pref_dns_over_https">DNS ওভাৰ HTTPS (DoH)</string>
-    <string name="pref_user_agent_string">ডিফল্ট ইউজাৰ এজেণ্ট ষ্ট্ৰিং</string>
-    <string name="error_user_agent_string_invalid">অবৈধ ইউজাৰ এজেণ্ট ষ্ট্ৰিং</string>
-    <string name="pref_reset_user_agent_string">ডিফল্ট ইউজাৰ এজেণ্ট ষ্ট্ৰিং ৰিছেট কৰক</string>
     <string name="requires_app_restart">প্ৰভাৱী হ\'বলৈ এপ পুনৰ আৰম্ভ কৰাৰ প্ৰয়োজন</string>
-    <string name="cookies_cleared">কুকী খালী কৰা হৈছে</string>
     <string name="pref_invalidate_download_cache">ডাউনলোড পুনৰ সূচীভুক্ত কৰক</string>
     <string name="download_cache_invalidated">ডাউনলোড সূচী পুনৰ সৃষ্টি কৰি আছে</string>
     <string name="pref_invalidate_download_cache_summary">ডাউনলোড কৰা অধ্যায় পুনৰ পৰীক্ষা কৰিবলৈ এপক বাধ্য কৰক</string>
@@ -440,8 +429,6 @@
     <string name="clear_database_source_item_count">ডাটাবেছত %1$d টা অ-পুথিভঁৰাল প্ৰৱিষ্টি</string>
     <string name="clear_database_completed">প্ৰৱিষ্টি মচা হৈছে</string>
     <string name="database_clean">খালী কৰিবলগীয়া একো নাই</string>
-    <string name="pref_clear_webview_data">WebView তথ্য খালী কৰক</string>
-    <string name="webview_data_deleted">WebView তথ্য খালী কৰা হৈছে</string>
     <string name="pref_refresh_library_covers">পুথিভঁৰাল কভাৰ ৰিফ্ৰেচ কৰক</string>
     <string name="pref_reset_viewer_flags">প্ৰতি-শৃংখলা পাঠক ছেটিং ৰিছেট কৰক</string>
     <string name="pref_reset_viewer_flags_summary">সকলো শৃংখলাৰ পঢ়াৰ মোড আৰু অভিমুখ ৰিছেট কৰে</string>
@@ -529,8 +516,6 @@
     <string name="no_issues_error">কোনো অধ্যায় পোৱা নগ\'ল</string>
     <string name="unread">অপঠিত</string>
     <string name="are_you_sure">আপুনি নিশ্চিত নেকি?</string>
-    <string name="exclude_scanlators">স্কেনলেটৰ বাদ দিয়ক</string>
-    <string name="no_scanlators_found">কোনো স্কেনলেটৰ পোৱা নগ\'ল</string>
     <string name="completed">সম্পূৰ্ণ</string>
     <string name="paused">বিৰাম দিয়া</string>
     <string name="title">শিৰোনাম</string>
@@ -618,11 +603,7 @@
     <string name="getting_started_guide">আৰম্ভণি গাইড</string>
     <string name="information_empty_category">আপোনাৰ কোনো শ্ৰেণী নাই। আপোনাৰ পুথিভঁৰাল সংগঠিত কৰিবলৈ এটা সৃষ্টি কৰিবলৈ প্লাছ বুটামত টাপ কৰক।</string>
     <string name="information_empty_category_dialog">আপোনাৰ এতিয়াও কোনো শ্ৰেণী নাই।</string>
-    <string name="information_cloudflare_bypass_failure">Cloudflare বাইপাছ কৰিবলৈ বিফল</string>
-    <string name="information_cloudflare_help">Cloudflare ৰ সৈতে সহায়ৰ বাবে ইয়াত টাপ কৰক</string>
     <string name="information_required_plain">*আৱশ্যকীয়</string>
-    <string name="information_webview_required">এপটোৱে কাম কৰিবলৈ WebView আৱশ্যকীয়</string>
-    <string name="information_webview_outdated">উন্নত সুসংগততাৰ বাবে অনুগ্ৰহ কৰি WebView এপ আপডেট কৰক</string>
     <string name="issue_settings_updated">ডিফল্ট অধ্যায় ছেটিং আপডেট কৰা হৈছে</string>
     <string name="download_notifier_downloader_title">ডাউনলোডাৰ</string>
     <string name="download_notifier_title_error">ত্ৰুটি</string>
@@ -645,13 +626,7 @@
     <string name="tapping_inverted_vertical">উলম্ব</string>
     <string name="non_library_settings">সকলো পঢ়া প্ৰৱিষ্টি</string>
     <string name="action_sort_random">এলোমেলো</string>
-    <string name="onboarding_permission_analytics_description">এপ বৈশিষ্ট্য উন্নত কৰিবলৈ নাম-বিহীন ব্যৱহাৰ তথ্য পঠিয়াওক।</string>
     <string name="pref_security">নিৰাপত্তা</string>
-    <string name="pref_firebase">এনালাইটিক্স আৰু ক্ৰেশ লগ</string>
-    <string name="onboarding_permission_analytics">এনালিটিক্স অনুমতি দিয়ক</string>
-    <string name="firebase_summary">ক্ৰেশ লগ আৰু এনালাইটিক্স পঠিয়ালে আমাক সমস্যা চিনাক্ত আৰু সমাধান কৰাত, কাৰ্য্যক্ষমতা উন্নত কৰাত, আৰু ভৱিষ্যতৰ আপডেট আপোনাৰ প্ৰয়োজনৰ সৈতে অধিক প্ৰাসংগিক কৰাত সহায় কৰে</string>
-    <string name="onboarding_permission_crashlytics_description">বিকাশকৰ্তালৈ নাম-বিহীন ক্ৰেশ লগ পঠিয়াওক।</string>
-    <string name="onboarding_permission_crashlytics">ক্ৰেশ লগ পঠিয়াওক</string>
     <string name="pref_incognito_mode_extension_summary">এক্সটেনশ্বনৰ বাবে পঢ়াৰ ইতিহাস বিৰাম দিয়ে</string>
     <string name="label_auto">স্বয়ংক্ৰিয়</string>
     <string name="theme_monochrome">মোন\'ক্ৰম</string>
@@ -661,7 +636,6 @@
     <string name="action_display_unread_badge">অপঠিত অধ্যায়</string>
     <string name="action_notes">টোকা</string>
     <string name="action_edit_notes">টোকা সম্পাদনা কৰক</string>
-    <string name="action_webview_close_tab">টেব বন্ধ কৰক</string>
     <string name="theme_catppuccin">কেটপুকিন</string>
     <string name="pref_display_images_description">মাংগা বিৱৰণীত ছবি ৰেণ্ডাৰ কৰক</string>
     <string name="pref_behavior">ব্যৱহাৰ</string>
@@ -686,7 +660,6 @@
     <string name="possible_duplicates_title">সম্ভাৱ্য ডুপ্লিকেট</string>
     <string name="possible_duplicates_summary">আপোনাৰ পুথিভঁৰালত একে নামৰ প্ৰৱিষ্টি আছে।\n\nস্থানান্তৰ কৰিবলৈ বা তথাপিও যোগ কৰিবলৈ এটা প্ৰৱিষ্টি বাছনি কৰক।</string>
     <string name="download_bookmarked">বুকমাৰ্ক কৰা</string>
-    <string name="action_filter_excluded_scanlators">বাদ দিয়া স্কেনলেটৰ ফিল্টাৰ কৰক</string>
     <string name="notes_placeholder">য\'ত অংশটো উপভোগ কৰিলোঁ…</string>
     <string name="migrationConfigScreen.selectedHeader">নিৰ্বাচিত</string>
     <string name="migrationConfigScreen.availableHeader">উপলব্ধ</string>

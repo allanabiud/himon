@@ -6,7 +6,6 @@ import app.himon.core.common.preference.PreferenceStore
 import app.himon.core.common.preference.getEnum
 import app.himon.domain.base.BasePreferences.ExtensionInstaller
 import app.himon.util.system.hasMiuiPackageInstaller
-import app.himon.util.system.isShizukuInstalled
 import kotlinx.coroutines.CoroutineScope
 
 class ExtensionInstallerPreference(
@@ -33,14 +32,8 @@ class ExtensionInstallerPreference(
     }
 
     private fun check(value: ExtensionInstaller): ExtensionInstaller {
-        when (value) {
-            ExtensionInstaller.PACKAGEINSTALLER -> {
-                if (context.hasMiuiPackageInstaller) return ExtensionInstaller.LEGACY
-            }
-            ExtensionInstaller.SHIZUKU -> {
-                if (!context.isShizukuInstalled) return defaultValue()
-            }
-            else -> {}
+        if (value == ExtensionInstaller.PACKAGEINSTALLER && context.hasMiuiPackageInstaller) {
+            return ExtensionInstaller.LEGACY
         }
         return value
     }

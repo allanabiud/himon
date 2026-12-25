@@ -10,7 +10,6 @@ import app.himon.core.common.util.system.logcat
 import app.himon.data.dalvik.DelegateLastClassLoaderCompat
 import app.himon.di.appGraph
 import app.himon.domain.extension.interactor.TrustExtension
-import app.himon.domain.extension.model.ContentWarning
 import app.himon.domain.extension.model.ExtensionStore
 import app.himon.extension.model.Extension
 import app.himon.source.ExtensionApi
@@ -48,7 +47,6 @@ internal object ExtensionLoader {
     private const val LABEL_PREFIX = "Himon: "
     private const val METADATA_CLASS = "app.himon.extension.class"
     private const val METADATA_API_VERSION = "app.himon.extension.apiVersion"
-    private const val METADATA_CONTENT_WARNING = "app.himon.extension.contentWarning"
 
     @Suppress("DEPRECATION")
     private val PACKAGE_FLAGS = PackageManager.GET_CONFIGURATIONS or
@@ -115,8 +113,6 @@ internal object ExtensionLoader {
         val trustExtension = context.appGraph.trustExtension
         val sourcePreferences = context.appGraph.sourcePreferences
         val stores = context.appGraph.extensionStoreRepository.getAllAsFlow().first()
-        val enabledContentWarnings = sourcePreferences.enabledContentWarnings.get()
-        val applyContentWarningsToInstalled = sourcePreferences.applyContentWarningsToInstalled.get()
 
         val pkgManager = context.packageManager
 
@@ -173,8 +169,6 @@ internal object ExtensionLoader {
                             extensionInfo = it,
                             trustExtension = trustExtension,
                             stores = stores,
-                            enabledContentWarnings = enabledContentWarnings,
-                            applyContentWarningsToInstalled = applyContentWarningsToInstalled,
                             alreadyLoaded = alreadyLoaded[it.packageInfo.packageName],
                         )
                     }
@@ -200,8 +194,6 @@ internal object ExtensionLoader {
             extensionInfo = extensionPackage,
             trustExtension = context.appGraph.trustExtension,
             stores = context.appGraph.extensionStoreRepository.getAll(),
-            enabledContentWarnings = sourcePreferences.enabledContentWarnings.get(),
-            applyContentWarningsToInstalled = sourcePreferences.applyContentWarningsToInstalled.get(),
         )
     }
 
@@ -251,8 +243,6 @@ internal object ExtensionLoader {
         extensionInfo: ExtensionInfo,
         trustExtension: TrustExtension,
         stores: List<ExtensionStore>,
-        enabledContentWarnings: Set<ContentWarning>,
-        applyContentWarningsToInstalled: Boolean,
         alreadyLoaded: Extension.Loaded? = null,
     ): Extension.Installed {
         return try {
@@ -261,8 +251,6 @@ internal object ExtensionLoader {
                 extensionInfo = extensionInfo,
                 trustExtension = trustExtension,
                 stores = stores,
-                enabledContentWarnings = enabledContentWarnings,
-                applyContentWarningsToInstalled = applyContentWarningsToInstalled,
                 alreadyLoaded = alreadyLoaded,
             )
         } catch (e: Throwable) {
@@ -275,7 +263,6 @@ internal object ExtensionLoader {
                 versionName = pkgInfo.versionName.orEmpty(),
                 versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo),
                 isShared = extensionInfo.isShared,
-                contentWarning = ContentWarning.SAFE,
                 signatures = signatures,
                 store = stores.firstOrNull { it.signingKey in signatures },
                 reason = Extension.NotLoaded.Reason.Failed(e.rootMessage, e.stackTraceToString()),
@@ -294,8 +281,6 @@ internal object ExtensionLoader {
         extensionInfo: ExtensionInfo,
         trustExtension: TrustExtension,
         stores: List<ExtensionStore>,
-        enabledContentWarnings: Set<ContentWarning>,
-        applyContentWarningsToInstalled: Boolean,
         alreadyLoaded: Extension.Loaded? = null,
     ): Extension.Installed {
         val pkgManager = context.packageManager
@@ -310,11 +295,6 @@ internal object ExtensionLoader {
         val versionCode = PackageInfoCompat.getLongVersionCode(pkgInfo)
         val signatures = getSignatures(pkgInfo).orEmpty()
         val store = stores.firstOrNull { it.signingKey in signatures }
-        val contentWarning = when (metaData?.getInt(METADATA_CONTENT_WARNING)) {
-            1 -> ContentWarning.MIXED
-            2 -> ContentWarning.NSFW
-            else -> ContentWarning.SAFE
-        }
 
         fun notLoaded(
             reason: Extension.NotLoaded.Reason,
@@ -325,7 +305,6 @@ internal object ExtensionLoader {
             versionName = versionName.orEmpty(),
             versionCode = versionCode,
             isShared = extensionInfo.isShared,
-            contentWarning = contentWarning,
             signatures = signatures,
             store = store,
             apiVersion = apiVersion,
@@ -360,11 +339,6 @@ internal object ExtensionLoader {
         } else if (!trustExtension.isTrusted(pkgInfo, signatures, stores)) {
             logcat(LogPriority.WARN) { "Extension $pkgName isn't trusted" }
             return notLoaded(Extension.NotLoaded.Reason.Untrusted(signatures.last()), apiVersion)
-        }
-
-        if (applyContentWarningsToInstalled && contentWarning !in enabledContentWarnings) {
-            logcat(LogPriority.WARN) { "Extension $pkgName with $contentWarning not allowed" }
-            return notLoaded(Extension.NotLoaded.Reason.Filtered, apiVersion)
         }
 
         // Everything above is cheap to check again, everything below isn't. Nothing about this apk
@@ -414,7 +388,6 @@ internal object ExtensionLoader {
             versionCode = versionCode,
             apiVersion = apiVersion,
             lang = lang,
-            contentWarning = contentWarning,
             sources = sources,
             isShared = extensionInfo.isShared,
             signatures = signatures,

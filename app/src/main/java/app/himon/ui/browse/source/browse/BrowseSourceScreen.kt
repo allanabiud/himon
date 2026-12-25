@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
@@ -34,7 +35,6 @@ import app.himon.core.navigation.LocalAssistUrl
 import app.himon.core.navigation.LocalNavigator
 import app.himon.core.navigation.SeriesRoute
 import app.himon.core.navigation.SourcePreferencesRoute
-import app.himon.core.navigation.WebViewRoute
 import app.himon.domain.series.model.Series
 import app.himon.domain.source.model.StubSource
 import app.himon.feature.migration.dialog.MigrateSeriesDialog
@@ -51,6 +51,7 @@ import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.core.util.collectAsLazyPagingItems
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.series.DuplicateSeriesDialog
+import app.himon.util.system.openInBrowser
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
@@ -89,14 +90,15 @@ fun BrowseSourceScreen(
         return
     }
 
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     val uriHandler = LocalUriHandler.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     val onHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) }
-    val onWebViewClick: () -> Unit = {
-        source.homeUrl?.let { navigator.push(WebViewRoute(url = it, initialTitle = source.name)) }
+    val onOpenInBrowser: () -> Unit = {
+        source.homeUrl?.let(context::openInBrowser)
     }
 
     LaunchedEffect(source) {
@@ -123,7 +125,7 @@ fun BrowseSourceScreen(
                     hasActiveFilters = state.search?.isFiltered == true,
                     onFilterClick = viewModel::openFilterSheet,
                     navigateUp = navigateUp,
-                    onWebViewClick = onWebViewClick,
+                    onOpenInBrowser = onOpenInBrowser,
                     onHelpClick = onHelpClick,
                     onSettingsClick = { navigator.push(SourcePreferencesRoute(sourceId)) },
                     onSearch = viewModel::search,
@@ -150,7 +152,7 @@ fun BrowseSourceScreen(
                 displayMode = viewModel.displayMode,
                 snackbarHostState = snackbarHostState,
                 contentPadding = paddingValues,
-                onWebViewClick = onWebViewClick,
+                onOpenInBrowser = onOpenInBrowser,
                 onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
                 onLocalSourceHelpClick = onHelpClick,
                 onSeriesClick = { navigator.push(SeriesRoute(it.id, true)) },

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,17 +22,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
@@ -48,7 +41,6 @@ import app.himon.icons.materialsymbols.rounded.Eyeglasses2
 import app.himon.icons.materialsymbols.rounded.Settings
 import app.himon.presentation.browse.components.ExtensionIcon
 import app.himon.presentation.browse.components.ExtensionPill
-import app.himon.presentation.browse.components.label
 import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.AppBarActions
 import app.himon.presentation.components.WarningBanner
@@ -63,7 +55,6 @@ import app.himon.presentation.core.i18n.stringResource
 import app.himon.ui.browse.extension.details.ExtensionDetailsViewModel
 import app.himon.util.system.LocaleHelper
 import app.himon.util.system.copyToClipboard
-import dev.icerock.moko.resources.StringResource
 
 @Composable
 fun ExtensionDetailsScreen(
@@ -72,7 +63,6 @@ fun ExtensionDetailsScreen(
     onClickSourcePreferences: (sourceId: Long) -> Unit,
     onClickEnableAll: () -> Unit,
     onClickDisableAll: () -> Unit,
-    onClickClearCookies: () -> Unit,
     onClickUninstall: () -> Unit,
     onClickSource: (sourceId: Long) -> Unit,
     onClickIncognito: (Boolean) -> Unit,
@@ -94,10 +84,6 @@ fun ExtensionDetailsScreen(
                             AppBar.OverflowAction(
                                 title = stringResource(MR.strings.action_disable_all),
                                 onClick = onClickDisableAll,
-                            ),
-                            AppBar.OverflowAction(
-                                title = stringResource(MR.strings.pref_clear_cookies),
-                                onClick = onClickClearCookies,
                             ),
                         ),
                     )
@@ -137,8 +123,6 @@ private fun ExtensionDetails(
     onClickIncognito: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
-    var showContentWarning by remember { mutableStateOf(false) }
-    val contentWarning = extension.contentWarning.label
 
     ScrollbarLazyColumn(
         contentPadding = contentPadding,
@@ -162,9 +146,6 @@ private fun ExtensionDetails(
                     Unit
                 }.takeIf { extension.isShared },
                 onClickStore = onClickStore,
-                onClickContentWarning = {
-                    showContentWarning = true
-                },
                 onExtIncognitoChange = onClickIncognito,
             )
         }
@@ -183,15 +164,6 @@ private fun ExtensionDetails(
             )
         }
     }
-    if (showContentWarning && contentWarning != null) {
-        ContentWarningDialog(
-            label = contentWarning.title,
-            description = contentWarning.description,
-            onClickConfirm = {
-                showContentWarning = false
-            },
-        )
-    }
 }
 
 @Composable
@@ -199,13 +171,11 @@ private fun DetailsHeader(
     extension: Extension.Installed,
     extIncognitoMode: Boolean,
     onClickStore: (() -> Unit)?,
-    onClickContentWarning: () -> Unit,
     onClickUninstall: () -> Unit,
     onClickAppInfo: (() -> Unit)?,
     onExtIncognitoChange: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
-    val contentWarning = extension.contentWarning.label
 
     Column {
         Column(
@@ -222,7 +192,6 @@ private fun DetailsHeader(
                             """
                             Extension name: ${extension.name} (lang: ${extension.lang}; package: ${extension.pkgName})
                             Extension version: ${extension.versionName} (API: ${extension.apiVersion}; version code: ${extension.versionCode})
-                            Content warning: ${extension.contentWarning}
                             """.trimIndent(),
                         )
 
@@ -312,18 +281,6 @@ private fun DetailsHeader(
                 primaryText = LocaleHelper.getSourceDisplayName(extension.lang, context),
                 secondaryText = stringResource(MR.strings.ext_info_language),
             )
-
-            if (contentWarning != null) {
-                InfoDivider()
-
-                InfoText(
-                    modifier = Modifier.weight(1f),
-                    primaryText = stringResource(contentWarning.title),
-                    primaryTextColor = contentWarning.color,
-                    secondaryText = stringResource(MR.strings.ext_info_warning),
-                    onClick = onClickContentWarning,
-                )
-            }
         }
 
         Row(
@@ -366,17 +323,9 @@ private fun InfoText(
     primaryText: String,
     secondaryText: String,
     modifier: Modifier = Modifier,
-    primaryTextColor: Color = Color.Unspecified,
-    onClick: (() -> Unit)? = null,
 ) {
-    val clickableModifier = if (onClick != null) {
-        Modifier.clickable(interactionSource = null, indication = null, onClick = onClick)
-    } else {
-        Modifier
-    }
-
     Column(
-        modifier = modifier.then(clickableModifier),
+        modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -384,13 +333,12 @@ private fun InfoText(
             text = primaryText,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleSmall,
-            color = primaryTextColor,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
 
         Text(
-            text = secondaryText + if (onClick != null) " ⓘ" else "",
+            text = secondaryText,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
@@ -445,30 +393,5 @@ private fun SourceSwitchPreference(
             }
         },
         onClick = { onClickSource(source.source.id) },
-    )
-}
-
-@Composable
-private fun ContentWarningDialog(
-    label: StringResource,
-    description: StringResource,
-    onClickConfirm: () -> Unit,
-) {
-    AlertDialog(
-        title = {
-            Text(
-                text = stringResource(label),
-                style = MaterialTheme.typography.titleMedium,
-            )
-        },
-        text = {
-            Text(text = stringResource(description))
-        },
-        confirmButton = {
-            TextButton(onClick = onClickConfirm) {
-                Text(text = stringResource(MR.strings.action_ok))
-            }
-        },
-        onDismissRequest = onClickConfirm,
     )
 }

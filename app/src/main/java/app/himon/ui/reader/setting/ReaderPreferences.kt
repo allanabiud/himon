@@ -9,8 +9,6 @@ import app.himon.core.common.preference.getEnum
 import app.himon.i18n.MR
 import app.himon.ui.reader.viewer.GuidedCare
 import app.himon.ui.reader.viewer.ZoomPath
-import app.himon.ui.reader.viewer.webgpu.WebGpuShader
-import app.himon.ui.reader.viewer.webgpu.WebGpuShaders
 import dev.icerock.moko.resources.StringResource
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -108,6 +106,8 @@ class ReaderPreferences(
 
     val showFilmstrip: Preference<Boolean> = preferenceStore.getBoolean("reader_filmstrip", false)
 
+    val pagePairs: Preference<PagePairs> = preferenceStore.getEnum("page_pairs", PagePairs.NEVER)
+
     val landscapeZoom: Preference<Boolean> = preferenceStore.getBoolean("landscape_zoom", true)
 
     val cropBordersWebtoon: Preference<Boolean> = preferenceStore.getBoolean("crop_borders_webtoon", false)
@@ -184,11 +184,6 @@ class ReaderPreferences(
         false,
     )
 
-    val dualPageView: Preference<DualPageView> = preferenceStore.getEnum(
-        "pref_dual_page_view",
-        DualPageView.NEVER,
-    )
-
     // endregion
 
     // region Color filter
@@ -248,64 +243,11 @@ class ReaderPreferences(
 
     // endregion
 
-    // region WebGpu
-
-    val transitionAnimation: Preference<TransitionAnimation> =
-        preferenceStore.getEnum("webgpu_transition_animation", TransitionAnimation.BASIC)
-
-    val transitionAnimationDual: Preference<TransitionAnimation> =
-        preferenceStore.getEnum("webgpu_dual_transition_animation", TransitionAnimation.BASIC)
-
-    val cutoutMode: Preference<CutoutMode> = preferenceStore.getEnum("webgpu_cutout_mode", CutoutMode.AVOID)
-
-    val cutoutModeDual: Preference<CutoutMode> = preferenceStore.getEnum("webgpu_dual_cutout_mode", CutoutMode.IGNORE)
-
-    val continuousMinWidth: Preference<Int> = preferenceStore.getInt("webgpu_continuous_minwidth", 100)
-
-    val continuousGap: Preference<Int> = preferenceStore.getInt("webgpu_continuous_gap", 10)
-
-    val fastRenderingOnly: Preference<Boolean> = preferenceStore.getBoolean("webgpu_fast_rendering_only", false)
-
-    val holdUntilFinal: Preference<Boolean> = preferenceStore.getBoolean("webgpu_hold_until_final", false)
-
-    val cropInsteadOfZoom: Preference<Boolean> = preferenceStore.getBoolean("webgpu_crop_instead_of_zoom", false)
-
-    val disableDoubleTapGestures: Preference<Boolean> =
-        preferenceStore.getBoolean("webgpu_disable_double_tap_gestures", false)
-
-    /** In run order. */
-    val imageFilters: Preference<List<WebGpuShader>> = preferenceStore.getObjectFromString(
-        "webgpu_image_filters",
-        emptyList(),
-        WebGpuShaders::serialize,
-        WebGpuShaders::deserialize,
-    )
-
-    /** In run order. */
-    val tileFilters: Preference<List<WebGpuShader>> = preferenceStore.getObjectFromString(
-        "webgpu_tile_filters",
-        emptyList(),
-        WebGpuShaders::serialize,
-        WebGpuShaders::deserialize,
-    )
-
-    /** At most one; none for the default. */
-    val upscaler: Preference<List<WebGpuShader>> = preferenceStore.getObjectFromString(
-        "webgpu_upscaler",
-        emptyList(),
-        WebGpuShaders::serialize,
-        WebGpuShaders::deserialize,
-    )
-
-    /** At most one; none for the default. */
-    val downscaler: Preference<List<WebGpuShader>> = preferenceStore.getObjectFromString(
-        "webgpu_downscaler",
-        emptyList(),
-        WebGpuShaders::serialize,
-        WebGpuShaders::deserialize,
-    )
-
-    // endregion
+    enum class PagePairs(val titleRes: StringResource) {
+        NEVER(MR.strings.dual_page_view_never),
+        LANDSCAPE(MR.strings.dual_page_view_wide),
+        ALWAYS(MR.strings.dual_page_view_always),
+    }
 
     enum class PageSliderPosition(val titleRes: StringResource) {
         BOTTOM(MR.strings.page_slider_bottom),
@@ -411,43 +353,6 @@ class ReaderPreferences(
         HIGH(13),
         LOW(31),
         LOWEST(47),
-    }
-
-    enum class TransitionAnimation(val titleRes: StringResource) {
-        BASIC(MR.strings.transition_animation_basic),
-        FLIP(MR.strings.transition_animation_flip),
-        FLIP_LEFT(MR.strings.transition_animation_flip_left),
-        FLIP_RIGHT(
-            MR.strings.transition_animation_flip_right,
-        ),
-        STACK_LEFT(MR.strings.transition_animation_stack_left),
-        STACK_RIGHT(MR.strings.transition_animation_stack_right),
-        STACK_UP(
-            MR.strings.transition_animation_stack_up,
-        ),
-        STACK_DOWN(MR.strings.transition_animation_stack_down),
-        SPHERE(MR.strings.transition_animation_sphere),
-        CUBE_INSIDE(
-            MR.strings.transition_animation_cube_inside,
-        ),
-        CUBE_OUTSIDE(MR.strings.transition_animation_cube_outside),
-        FADE(MR.strings.transition_animation_fade),
-        FADE_WHITE(
-            MR.strings.transition_animation_fade_white,
-        ),
-        NONE(MR.strings.transition_animation_none),
-    }
-
-    enum class CutoutMode(val titleRes: StringResource) {
-        IGNORE(MR.strings.cutout_mode_ignore),
-        AVOID(MR.strings.cutout_mode_avoid),
-        SHIFT(MR.strings.cutout_mode_shift),
-    }
-
-    enum class DualPageView(val titleRes: StringResource) {
-        NEVER(MR.strings.dual_page_view_never),
-        ALWAYS(MR.strings.dual_page_view_always),
-        WIDE(MR.strings.dual_page_view_wide),
     }
 
     companion object {

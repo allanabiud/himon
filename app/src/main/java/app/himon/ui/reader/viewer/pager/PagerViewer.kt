@@ -1,6 +1,7 @@
 package app.himon.ui.reader.viewer.pager
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.ColorFilter
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams
@@ -26,9 +27,11 @@ import app.himon.di.appGraph
 import app.himon.ui.reader.ReaderActivity
 import app.himon.ui.reader.model.InsertPage
 import app.himon.ui.reader.model.IssueTransition
+import app.himon.ui.reader.model.PagePair
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
 import app.himon.ui.reader.setting.GeneralSettings
+import app.himon.ui.reader.setting.ReaderPreferences
 import app.himon.ui.reader.viewer.LocalPageColorFilter
 import app.himon.ui.reader.viewer.PagedSettings
 import app.himon.ui.reader.viewer.ReaderPageImageView.ZoomStartPosition
@@ -69,7 +72,22 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      * Settings only the pager viewers use, like splitting double pages.
      */
     val simplePaged: SimplePagedSettings
-        get() = settingsViewModel.simplePaged.value
+        get() = settingsViewModel.simplePaged.value.let {
+            // Wide pages already have the space of two
+            if (showsPagePairs) it.copy(dualPageSplit = false, dualPageRotateToFit = false) else it
+        }
+
+    /**
+     * Whether pages are shown two by two. Guided reading goes through one page at a time.
+     */
+    private val showsPagePairs: Boolean
+        get() = !settingsViewModel.guided.value.isEnabled &&
+            when (settingsViewModel.simplePaged.value.pagePairs) {
+                ReaderPreferences.PagePairs.NEVER -> false
+                ReaderPreferences.PagePairs.LANDSCAPE ->
+                    activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                ReaderPreferences.PagePairs.ALWAYS -> true
+            }
 
     /**
      * Settings shared by every viewer, like allow taps or page transitions.
@@ -117,7 +135,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      * Called when [holder] shows its page or a part of it somewhere else on the screen.
      */
     fun onShownAreaChanged(holder: PagerPageHolder) {
-        if (holder.page === currentPage) shownPart = holder.shownArea() ?: FullArea
+        if (currentPage in holder.pages) shownPart = holder.shownArea() ?: FullArea
     }
 
     private val pagerListener = object : ViewPager.SimpleOnPageChangeListener() {
@@ -134,6 +152,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     }
 
     init {
+        pagerItems.isPaired = showsPagePairs
         pager.isVisible = false // Don't layout the pager yet
         pager.layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
         pager.isFocusable = false
@@ -160,11 +179,15 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
                 if (toEnd == isReversed) moveBackward() else moveForward()
             }
         }
-        pager.longTapListener = f@{
+        pager.longTapListener = f@{ event ->
             if (activity.viewModel.state.value.menuVisible || general.longTapEnabled) {
-                val item = adapter.items.getOrNull(pager.currentItem)
-                if (item is ReaderPage) {
-                    activity.onPageLongTap(item)
+                val page = when (val item = adapter.items.getOrNull(pager.currentItem)) {
+                    is ReaderPage -> item
+                    is PagePair -> if ((event.x < pager.width / 2) != isReversed) item.first else item.second
+                    else -> null
+                }
+                if (page != null) {
+                    activity.onPageLongTap(page)
                     return@f true
                 }
             }
@@ -183,6 +206,9 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             if (old?.dualPageSplit != new.dualPageSplit && !new.dualPageSplit) {
                 cleanupPageSplit()
             }
+        }
+        settingsViewModel.guided.collectChanges(scope) { _, _ ->
+            if (pagerItems.isPaired != showsPagePairs) refreshAdapter()
         }
         settingsViewModel.paged.collectChanges(scope) { old, new ->
             if (old != null && old.page != new.page) {
@@ -227,7 +253,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     /**
      * Returns the PagerPageHolder for the provided page
      */
-    fun getPageHolder(page: ReaderPage): PagerPageHolder? = pageHolders.firstOrNull { it.item == page }
+    fun getPageHolder(page: ReaderPage): PagerPageHolder? = pageHolders.firstOrNull { page in it.pages }
 
     /**
      * Tells this viewer to set the given [issues] as active. If the pager is currently idle,
@@ -265,7 +291,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      * Tells this viewer to move to the given [page].
      */
     override fun moveToPage(page: ReaderPage) {
-        val position = adapter.items.indexOf(page)
+        val position = pagerItems.positionOf(page)
         if (position != -1) {
             val currentPosition = pager.currentItem
             pager.setCurrentItem(position, true)
@@ -330,10 +356,11 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
      * changed.
      */
     private fun refreshAdapter() {
-        val currentItem = pager.currentItem
+        val currentItem = adapter.items.getOrNull(pager.currentItem)
+        pagerItems.isPaired = showsPagePairs
         adapter.refresh()
         pager.adapter = adapter
-        pager.setCurrentItem(currentItem, false)
+        currentItem?.let { pager.setCurrentItem(pagerItems.positionOf(it), false) }
         guidedReading.onPagesRemade()
     }
 
@@ -342,6 +369,14 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             // Need to insert on UI thread else images will go blank
             adapter.onPageSplit(currentPage, newPage)
         }
+    }
+
+    /**
+     * Called when [pages], part of a pair, turn out to need the screen for themselves.
+     */
+    fun onPagesAlone(pages: Collection<ReaderPage>) {
+        // Not while the pager lays out the holder that found it
+        pager.post { adapter.showAlone(pages) }
     }
 
     private fun cleanupPageSplit() {

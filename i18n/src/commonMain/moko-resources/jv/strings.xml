@@ -46,7 +46,6 @@
     <string name="action_newest">Paling anyar</string>
     <string name="action_disable">Pateni</string>
     <string name="action_display_list">Dhaptar</string>
-    <string name="action_open_in_web_view">Bukak ing WebView</string>
     <string name="action_open_in_browser">Bukak ing browser</string>
     <string name="action_retry">Jajal maneh</string>
     <string name="action_next_issue">Bab sabanjure</string>
@@ -120,7 +119,6 @@
     <string name="loading">Ngemot…</string>
     <string name="action_start_downloading_now">Wiwiti ngunduh saiki</string>
     <string name="action_webview_refresh">Segerke</string>
-    <string name="action_webview_forward">Maju</string>
     <string name="action_restore">Pulihke</string>
     <string name="action_show_errors">Klik gae Inpo luwih lanjut</string>
     <string name="action_reset">Balekke</string>
@@ -203,8 +201,6 @@
     <string name="extension_api_error">Gagal kanggo entuk dhaptar ekstensi</string>
     <string name="ext_install_service_notif">Masang ekstensi…</string>
     <string name="ext_installer_pref">Pemasang</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku ora lumaku</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Pasang lan wiwit Shizuku kanggo migunakake Shizuku dadi pemasang ekstensi.</string>
     <string name="tapping_inverted_none">Ora</string>
     <string name="tapping_inverted_both">Kaping duane</string>
     <string name="pref_reader_theme">Werna latar</string>
@@ -278,7 +274,6 @@
     <string name="action_menu_overflow_description">Pilihan liane</string>
     <string name="label_data_storage">Data lan penyimpanan</string>
     <string name="action_bar_up_description">navigasi mendhuwur</string>
-    <string name="scanlator">Diluru</string>
     <string name="label_auto">Otomatis</string>
     <string name="unlock_app_title">Bikak kunci %s</string>
     <string name="action_sort_random">mawut</string>

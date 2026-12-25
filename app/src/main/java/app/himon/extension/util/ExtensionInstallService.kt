@@ -12,7 +12,6 @@ import app.himon.data.notification.Notifications
 import app.himon.domain.base.BasePreferences
 import app.himon.extension.installer.Installer
 import app.himon.extension.installer.PackageInstallerInstaller
-import app.himon.extension.installer.ShizukuInstaller
 import app.himon.extension.util.ExtensionInstaller.Companion.EXTRA_DOWNLOAD_ID
 import app.himon.i18n.MR
 import app.himon.util.system.getSerializableExtraCompat
@@ -47,7 +46,6 @@ class ExtensionInstallService : Service() {
         if (installer == null) {
             installer = when (installerUsed) {
                 BasePreferences.ExtensionInstaller.PACKAGEINSTALLER -> PackageInstallerInstaller(this)
-                BasePreferences.ExtensionInstaller.SHIZUKU -> ShizukuInstaller(this)
                 else -> {
                     logcat(LogPriority.ERROR) { "Not implemented for installer $installerUsed" }
                     stopSelf()

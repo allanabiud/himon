@@ -66,7 +66,6 @@
     <string name="action_previous_issue">Forrige kapitel</string>
     <string name="action_open_in_browser">Åben i browser</string>
     <string name="action_show_series">Vis manga</string>
-    <string name="action_open_in_web_view">Åben i WebView</string>
     <string name="action_start">Start</string>
     <string name="action_resume">Fortsæt</string>
     <string name="action_migrate">Migrere</string>
@@ -109,7 +108,6 @@
     <string name="pref_category_downloads">Downloads</string>
     <string name="action_close">Luk</string>
     <string name="pref_category_reader">Læser</string>
-    <string name="action_webview_forward">Frem</string>
     <string name="pref_category_library">Bibliotek</string>
     <string name="pref_category_advanced">Avanceret</string>
     <string name="pref_category_about">Om</string>
@@ -208,7 +206,6 @@
     <string name="off">Fra</string>
     <string name="pref_backup_summary">Manuel og automatisk sikkerhedskopiering, lagerplads</string>
     <string name="action_move_to_bottom_all_for_series">Flyt serie til bunden</string>
-    <string name="scanlator">Scanlator</string>
     <string name="ext_update">Opdater</string>
     <string name="tapping_inverted_both">Begge</string>
     <string name="tapping_inverted_horizontal">Vandret</string>
@@ -273,7 +270,6 @@
     <string name="spen_previous_page">Forrige side</string>
     <string name="third_to_last">Tredjesidst læste kapitel</string>
     <string name="invalid_location">Ugyldig placering: %s</string>
-    <string name="exception_http">HTTP %d, tjek websiden i WebView</string>
     <string name="second_to_last">Næstsidst læste kapitel</string>
     <string name="creating_backup">Opretter sikkerhedskopi</string>
     <string name="exception_unknown_host">Kunne ikke nå %s</string>

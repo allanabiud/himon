@@ -3,7 +3,6 @@ package app.himon.ui.reader.setting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.himon.core.common.preference.Preference
-import app.himon.domain.base.BasePreferences
 import app.himon.domain.series.model.readingMode
 import app.himon.ui.reader.ReaderViewModel
 import app.himon.ui.reader.viewer.GuidedSettings
@@ -12,9 +11,6 @@ import app.himon.ui.reader.viewer.NavigationSettings
 import app.himon.ui.reader.viewer.PagedSettings
 import app.himon.ui.reader.viewer.ViewerNavigation
 import app.himon.ui.reader.viewer.pager.SimplePagedSettings
-import app.himon.ui.reader.viewer.webgpu.WebGpuLongStripSettings
-import app.himon.ui.reader.viewer.webgpu.WebGpuPagedSettings
-import app.himon.ui.reader.viewer.webgpu.WebGpuSettings
 import app.himon.ui.reader.viewer.webtoon.SimpleLongStripSettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -39,7 +35,6 @@ import kotlin.time.Duration.Companion.seconds
 class ReaderSettingsViewModel(
     private val readerViewModel: ReaderViewModel,
     val preferences: ReaderPreferences,
-    private val basePreferences: BasePreferences,
 ) : ViewModel() {
 
     val seriesFlow = readerViewModel.state
@@ -59,27 +54,15 @@ class ReaderSettingsViewModel(
             ReadingMode.fromPreference(readerViewModel.getSeriesReadingMode()),
         )
 
-    /**
-     * Whether the viewers are the WebGPU ones.
-     */
-    val isWebGpu = basePreferences.highQualityRenderer
-
-    /**
-     * The modes that can be read in, as the WebGPU viewers can't go through panels.
-     */
-    val readerModes: List<ReaderMode>
-        get() = if (isWebGpu.get()) ReaderMode.entries - ReaderMode.PANELS else ReaderMode.entries
-
     val readerMode = combine(
         readingMode,
         preferences.guidedReading.changes(),
-        isWebGpu.changes(),
         ::toReaderMode,
     )
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
-            toReaderMode(readingMode.value, preferences.guidedReading.get(), isWebGpu.get()),
+            toReaderMode(readingMode.value, preferences.guidedReading.get()),
         )
 
     /**
@@ -91,9 +74,9 @@ class ReaderSettingsViewModel(
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ReadingMode.LEFT_TO_RIGHT)
 
-    private fun toReaderMode(readingMode: ReadingMode, guidedReading: Boolean, isWebGpu: Boolean) = when {
+    private fun toReaderMode(readingMode: ReadingMode, guidedReading: Boolean) = when {
         readingMode.type is ReadingMode.ViewerType.Webtoon -> ReaderMode.SCROLL
-        guidedReading && !isWebGpu -> ReaderMode.PANELS
+        guidedReading -> ReaderMode.PANELS
         else -> ReaderMode.PAGES
     }
 
@@ -216,12 +199,14 @@ class ReaderSettingsViewModel(
      * Settings only the pager viewers use.
      */
     val simplePaged = settings(
+        preferences.pagePairs,
         preferences.dualPageSplitPaged,
         preferences.dualPageInvertPaged,
         preferences.dualPageRotateToFit,
         preferences.dualPageRotateToFitInvert,
     ) {
         SimplePagedSettings(
+            pagePairs = pagePairs.get(),
             dualPageSplit = dualPageSplitPaged.get(),
             dualPageInvert = dualPageInvertPaged.get(),
             dualPageRotateToFit = dualPageRotateToFit.get(),
@@ -258,77 +243,7 @@ class ReaderSettingsViewModel(
         )
     }
 
-    /**
-     * Settings only the paged WebGPU viewers use.
-     */
-    val webgpuPaged = settings(
-        preferences.dualPageView,
-        preferences.transitionAnimation,
-        preferences.transitionAnimationDual,
-        preferences.cutoutMode,
-        preferences.cutoutModeDual,
-        preferences.disableDoubleTapGestures,
-        preferences.imageFilters,
-        preferences.tileFilters,
-        preferences.upscaler,
-        preferences.downscaler,
-        preferences.fastRenderingOnly,
-        preferences.holdUntilFinal,
-        preferences.cropInsteadOfZoom,
-    ) {
-        WebGpuPagedSettings(
-            page = WebGpuPagedSettings.Page(
-                dualPageView = dualPageView.get(),
-                transitionAnimation = transitionAnimation.get(),
-                transitionAnimationDual = transitionAnimationDual.get(),
-                cutoutMode = cutoutMode.get(),
-                cutoutModeDual = cutoutModeDual.get(),
-                cropInsteadOfZoom = cropInsteadOfZoom.get(),
-            ),
-            common = WebGpuSettings(
-                doubleTapGesturesDisabled = disableDoubleTapGestures.get(),
-                fastRenderingOnly = fastRenderingOnly.get(),
-                holdUntilFinal = holdUntilFinal.get(),
-                imageFilters = imageFilters.get(),
-                tileFilters = tileFilters.get(),
-                upscaler = upscaler.get().firstOrNull(),
-                downscaler = downscaler.get().firstOrNull(),
-            ),
-        )
-    }
-
-    /**
-     * Settings only the long strip WebGPU viewer uses.
-     */
-    val webgpuLongStrip = settings(
-        preferences.continuousMinWidth,
-        preferences.continuousGap,
-        preferences.disableDoubleTapGestures,
-        preferences.imageFilters,
-        preferences.tileFilters,
-        preferences.upscaler,
-        preferences.downscaler,
-        preferences.fastRenderingOnly,
-        preferences.holdUntilFinal,
-    ) {
-        WebGpuLongStripSettings(
-            page = WebGpuLongStripSettings.Page(
-                continuousMinWidth = continuousMinWidth.get(),
-                continuousGap = continuousGap.get(),
-            ),
-            common = WebGpuSettings(
-                doubleTapGesturesDisabled = disableDoubleTapGestures.get(),
-                fastRenderingOnly = fastRenderingOnly.get(),
-                holdUntilFinal = holdUntilFinal.get(),
-                imageFilters = imageFilters.get(),
-                tileFilters = tileFilters.get(),
-                upscaler = upscaler.get().firstOrNull(),
-                downscaler = downscaler.get().firstOrNull(),
-            ),
-        )
-    }
-
-    private val viewerMode = MutableStateFlow<ViewerMode?>(null)
+    private val viewerMode = MutableStateFlow<ReadingMode?>(null)
 
     /**
      * Tap zones of the open viewer. Null until a viewer is made.
@@ -338,14 +253,12 @@ class ReaderSettingsViewModel(
         .flatMapLatest { viewerMode ->
             if (viewerMode == null) return@flatMapLatest flowOf(null)
 
-            val usesWebtoonZones = viewerMode.readingMode.type == ReadingMode.ViewerType.Webtoon &&
-                !viewerMode.isWebGpu
-            val settings = if (usesWebtoonZones) {
+            val settings = if (viewerMode.type == ReadingMode.ViewerType.Webtoon) {
                 simpleLongStrip.map { it.navigation }
             } else {
                 paged.map { it.navigation }
             }
-            settings.distinctUntilChanged().map { it.navigator(viewerMode.readingMode) }
+            settings.distinctUntilChanged().map { it.navigator(viewerMode) }
         }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -353,7 +266,7 @@ class ReaderSettingsViewModel(
      * Called when a viewer is made for [readingMode].
      */
     fun setViewerReadingMode(readingMode: ReadingMode) {
-        viewerMode.value = ViewerMode(readingMode, isWebGpu.get())
+        viewerMode.value = readingMode
     }
 
     fun setReaderMode(mode: ReaderMode) {
@@ -400,9 +313,4 @@ class ReaderSettingsViewModel(
             .map { preferences.read() }
             .stateIn(viewModelScope, SharingStarted.Eagerly, preferences.read())
     }
-
-    private data class ViewerMode(
-        val readingMode: ReadingMode,
-        val isWebGpu: Boolean,
-    )
 }

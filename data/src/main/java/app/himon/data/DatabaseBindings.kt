@@ -75,7 +75,6 @@ object DatabaseBindings {
                 remote_memoAdapter = MemoColumnAdapter,
                 user_favorite_atAdapter = InstantColumnAdapter,
                 state_issue_last_updateAdapter = InstantColumnAdapter,
-                state_issue_next_updateAdapter = InstantColumnAdapter,
                 state_cover_last_modifiedAdapter = InstantColumnAdapter,
                 remote_creatorsAdapter = CreatorsColumnAdapter,
                 remote_charactersAdapter = StringListColumnAdapter,

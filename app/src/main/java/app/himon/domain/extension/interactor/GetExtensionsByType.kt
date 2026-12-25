@@ -15,8 +15,6 @@ class GetExtensionsByType(
 ) {
 
     fun subscribe(): Flow<Extensions> {
-        val enabledContentWarnings = preferences.enabledContentWarnings.get()
-
         return combine(
             preferences.enabledLanguages.changes(),
             extensionManager.loadedExtensionsFlow,
@@ -33,8 +31,7 @@ class GetExtensionsByType(
             val installedSignatures = (_loaded + _notLoaded).groupBy({ it.pkgName }, { it.signatures })
             val available = _available
                 .filter { extension ->
-                    installedSignatures[extension.pkgName].orEmpty().none { extension.store.signingKey in it } &&
-                        extension.contentWarning in enabledContentWarnings
+                    installedSignatures[extension.pkgName].orEmpty().none { extension.store.signingKey in it }
                 }
                 .flatMap { ext ->
                     ext.sources.filter { it.lang in enabledLanguages }

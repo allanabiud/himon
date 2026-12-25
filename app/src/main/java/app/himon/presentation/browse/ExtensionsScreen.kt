@@ -55,7 +55,6 @@ import app.himon.icons.materialsymbols.rounded.VerifiedUser
 import app.himon.presentation.browse.components.BaseBrowseItem
 import app.himon.presentation.browse.components.ExtensionIcon
 import app.himon.presentation.browse.components.ExtensionPill
-import app.himon.presentation.browse.components.label
 import app.himon.presentation.components.WarningBanner
 import app.himon.presentation.core.components.FastScrollLazyColumn
 import app.himon.presentation.core.components.GroupTitle
@@ -85,7 +84,7 @@ fun ExtensionScreen(
     searchQuery: String?,
     onLongClickItem: (Extension) -> Unit,
     onClickItemCancel: (Extension) -> Unit,
-    onOpenWebView: (Extension.Available) -> Unit,
+    onOpenInBrowser: (Extension.Available) -> Unit,
     onInstallExtension: (Extension.Available) -> Unit,
     onUninstallExtension: (Extension.Installed) -> Unit,
     onUpdateExtension: (Extension.Installed) -> Unit,
@@ -127,7 +126,7 @@ fun ExtensionScreen(
                     contentPadding = contentPadding,
                     onLongClickItem = onLongClickItem,
                     onClickItemCancel = onClickItemCancel,
-                    onOpenWebView = onOpenWebView,
+                    onOpenInBrowser = onOpenInBrowser,
                     onInstallExtension = onInstallExtension,
                     onUninstallExtension = onUninstallExtension,
                     onUpdateExtension = onUpdateExtension,
@@ -146,7 +145,7 @@ private fun ExtensionContent(
     contentPadding: PaddingValues,
     onLongClickItem: (Extension) -> Unit,
     onClickItemCancel: (Extension) -> Unit,
-    onOpenWebView: (Extension.Available) -> Unit,
+    onOpenInBrowser: (Extension.Available) -> Unit,
     onInstallExtension: (Extension.Available) -> Unit,
     onUninstallExtension: (Extension.Installed) -> Unit,
     onUpdateExtension: (Extension.Installed) -> Unit,
@@ -237,7 +236,7 @@ private fun ExtensionContent(
                     onLongClickItem = onLongClickItem,
                     onClickItemSecondaryAction = {
                         when (it) {
-                            is Extension.Available -> onOpenWebView(it)
+                            is Extension.Available -> onOpenInBrowser(it)
                             is Extension.Loaded -> onOpenExtension(it)
                             is Extension.NotLoaded -> {
                                 notLoadedState = it
@@ -446,7 +445,6 @@ private fun ExtensionItemMetadata(
                     MR.strings.ext_obsolete to MaterialTheme.colorScheme.error
                 else -> null
             },
-            extension.contentWarning.label?.let { it.title to it.color },
             (extension as? Extension.Loaded)
                 ?.takeIf { !it.isShared }
                 ?.let { MR.strings.ext_installer_private to MaterialTheme.colorScheme.onSurfaceVariant },
@@ -483,7 +481,7 @@ private fun ExtensionItemActions(
 
         val secondaryAction = when (extension) {
             is Extension.Available -> {
-                (MaterialSymbols.Rounded.Public to MR.strings.action_open_in_web_view)
+                (MaterialSymbols.Rounded.Public to MR.strings.action_open_in_browser)
                     .takeIf { extension.sources.isNotEmpty() }
             }
             is Extension.Loaded -> MaterialSymbols.Rounded.Settings to MR.strings.action_settings
@@ -550,7 +548,6 @@ private fun ExtensionHeader(
 private val Extension.NotLoaded.Reason.labelRes: StringResource?
     get() = when (this) {
         is Extension.NotLoaded.Reason.Untrusted -> MR.strings.ext_untrusted
-        Extension.NotLoaded.Reason.Filtered -> MR.strings.ext_filtered
         // The section header already says these aren't loaded; the dialog says why
         Extension.NotLoaded.Reason.Unsigned,
         Extension.NotLoaded.Reason.UnsupportedApiVersion,
@@ -562,7 +559,6 @@ private val Extension.NotLoaded.Reason.labelRes: StringResource?
 private val Extension.NotLoaded.Reason.descriptionRes: StringResource
     get() = when (this) {
         is Extension.NotLoaded.Reason.Untrusted -> MR.strings.untrusted_extension_message
-        Extension.NotLoaded.Reason.Filtered -> MR.strings.ext_filtered_message
         Extension.NotLoaded.Reason.Unsigned -> MR.strings.ext_unsigned_message
         Extension.NotLoaded.Reason.UnsupportedApiVersion -> MR.strings.ext_unsupported_message
         Extension.NotLoaded.Reason.Malformed -> MR.strings.ext_malformed_message

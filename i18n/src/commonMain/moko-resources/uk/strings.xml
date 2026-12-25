@@ -148,8 +148,6 @@
     <string name="used_cache">Використано: %1$s</string>
     <string name="cache_deleted">Кеш очищено, %1$d файлів видалено</string>
     <string name="cache_delete_error">Виникла помилка при видаленні кешу</string>
-    <string name="pref_clear_cookies">Очистити куки</string>
-    <string name="cookies_cleared">Куки очищено</string>
     <string name="pref_clear_database">Очистити базу даних</string>
     <string name="pref_clear_database_summary">Видалити історію для записів, котрі не знаходяться в вашій бібліотеці</string>
     <string name="clear_database_completed">Дані видалено</string>
@@ -221,7 +219,6 @@
     <string name="download_notifier_download_paused">Завантаження призупинено</string>
     <string name="channel_common">Звичайний</string>
     <string name="pref_read_with_long_tap">Показувати дії при довгому натисканні</string>
-    <string name="action_open_in_web_view">Відкрити у WebView</string>
     <string name="pref_skip_read_issues">Пропускати розділи, відмічені як прочитані</string>
     <string name="pref_color_filter_mode">Режим накладання кольорового фільтру</string>
     <string name="filter_mode_overlay">Оверлей</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Нічого не знайдено</string>
     <string name="migration_selection_prompt">Виберіть джерело, з якого потрібно мігрувати</string>
     <string name="action_webview_back">Назад</string>
-    <string name="action_webview_forward">Вперед</string>
     <string name="action_webview_refresh">Оновити</string>
     <string name="pref_category_library">Бібліотека</string>
     <string name="ext_obsolete">Застарілий</string>
@@ -257,8 +253,6 @@
     <string name="secure_screen">Захистити екран додатку</string>
     <string name="ext_updates_pending">Очікуються оновлення</string>
     <string name="pref_cutout_short">Відображати вміст обітнутої області</string>
-    <string name="information_cloudflare_bypass_failure">Не вдалось обійти Cloudflare</string>
-    <string name="information_webview_outdated">Будь ласка, оновіть WebView для кращої сумісності</string>
     <string name="channel_new_issues">Оновлення розділів</string>
     <string name="secure_screen_summary">Ховати вміст застосунку при перемиканні застосунків та блокувати скріншоти</string>
     <string name="pref_category_display">Відображення</string>
@@ -289,7 +283,6 @@
     <string name="add_to_library">Додати до бібліотеки</string>
     <string name="series_info_collapse">Менше</string>
     <string name="series_info_expand">Більше</string>
-    <string name="information_webview_required">WebView необхідний для роботи застосунку</string>
     <string name="licenses">Ліцензії з відкритим кодом</string>
     <string name="label_downloaded_only">Тільки завантажені</string>
     <string name="gray_background">Сірий</string>
@@ -441,13 +434,11 @@
     <string name="getting_started_guide">Посібник з початку роботи</string>
     <string name="pref_tablet_ui_mode">Планшетний інтерфейс</string>
     <string name="ext_installer_pref">Встановлювач</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku не запущений</string>
     <string name="pref_remove_exclude_categories">Виключені категорії</string>
     <string name="action_sort_count">Всього записів</string>
     <string name="ext_install_service_notif">Встановлюю розширення…</string>
     <string name="ext_app_info">Про застосунок</string>
     <string name="ext_installer_legacy">Спадок</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Встановіть і запустіть Shizuku, щоб використовувати Shizuku як інсталятор розширення.</string>
     <string name="pref_verbose_logging">Докладне журналювання</string>
     <string name="pref_verbose_logging_summary">Записувати докладні журнали до системного журналу (знижує продуктивність застосунку)</string>
     <string name="notification_size_warning">Попередження: великі оновлення можуть призвести до сповільнення джерел або збільшити використання батареї. Тицьніть задля подробиць.</string>
@@ -476,8 +467,6 @@
     <string name="skipped_reason_not_caught_up">Пропущено через те, що є непрочитані розділи</string>
     <string name="skipped_reason_not_started">Пропущено, оскільки серія не почата</string>
     <string name="empty_backup_error">Немає елементів у бібліотеці для резервування</string>
-    <string name="webview_data_deleted">Дані WebView очищені</string>
-    <string name="pref_clear_webview_data">Очистити дані WebView</string>
     <string name="action_sort_last_series_update">Остання перевірка оновлень</string>
     <string name="action_sort_unread_count">Кількість непрочитаного</string>
     <string name="pref_reset_viewer_flags_summary">Скидує режим читання та орієнтацію всіх серій</string>
@@ -505,9 +494,7 @@
     <string name="delete_category">Видалити категорію</string>
     <string name="appwidget_updates_description">Переглянути нещодавно оновлені записи бібліотеки</string>
     <string name="appwidget_unavailable_locked">Віджет не доступний при ввімкненому блокуванні застосунку</string>
-    <string name="pref_user_agent_string">Типовий user agent</string>
     <string name="action_remove_everything">Видалити все</string>
-    <string name="pref_reset_user_agent_string">Скинути типовий user agent</string>
     <string name="multi_lang">Багатомовне</string>
     <string name="updates_last_update_info">Останнє оновлення бібліотеки: %s</string>
     <string name="download_ahead">Завантажувати наперед</string>
@@ -533,7 +520,6 @@
     <string name="invalid_location">Неприпустиме місцезнаходження %s</string>
     <string name="unknown_title">Невідомий тайтл</string>
     <string name="updates_last_update_info_just_now">Щойно</string>
-    <string name="error_user_agent_string_invalid">Невірне значення user agent</string>
     <string name="action_open_random_series">Відкрити випадковий запис</string>
     <string name="information_no_entries_found">В цій категорії немає записів</string>
     <string name="download_notifier_cache_renewal">Перевірка завантажень</string>
@@ -576,29 +562,24 @@
     <string name="library_sync_complete">Синхронізацію бібліотеки завершено</string>
     <string name="syncing_library">Синхронізація бібліотеки</string>
     <string name="download_cache_invalidated">Індекс завантажень недійсний</string>
-    <string name="information_cloudflare_help">Натисніть тут, щоб отримати допомогу з Cloudflare</string>
     <string name="create_backup_file_error">Не вдалося створити файл резервної копії</string>
     <string name="unlock_app_title">Розблокувати %s</string>
     <string name="action_move_to_bottom_all_for_series">Перемістити серію вниз</string>
     <string name="exception_offline">Немає Інтернет-з\'єднання</string>
-    <string name="exception_http">Http %d, перевірте вебсайт у WebView</string>
     <string name="exception_unknown_host">Не вдалося досягти %s</string>
     <string name="pref_relative_format">Відносні позначки часу</string>
     <string name="pref_relative_format_summary">\"%1$s\" замість \"%2$s\"</string>
     <string name="source_settings">Налаштування джерела</string>
     <string name="app_settings">Налаштування застосунку</string>
-    <string name="scanlator">Сканлейтор</string>
     <string name="label_data_storage">Дані та сховище</string>
     <string name="action_create">Створити</string>
     <string name="relative_time_span_never">Ніколи</string>
     <string name="pref_flash_page_summ">Зменшує гостинг на e-ink екранах</string>
     <string name="last_auto_backup_info">Востаннє автоматично зарезервовано: %s</string>
-    <string name="no_scanlators_found">Перекладачів не знайдено</string>
     <string name="pref_flash_page">Блимати екраном при зміні сторінки</string>
     <string name="pref_storage_usage">Використання сховища</string>
     <string name="notification_updating_progress">Оновлення бібліотеки... (%s)</string>
     <string name="file_null_uri_error">Файл не вибрано</string>
-    <string name="exclude_scanlators">Виключити перекладачів</string>
     <string name="onboarding_permission_install_apps_description">Щоб встановити джерело розширеннь.</string>
     <string name="onboarding_guides_returning_user">Перевстановлюєте %s?</string>
     <string name="onboarding_permission_install_apps">Встановити дозволи додатка</string>
@@ -633,14 +614,8 @@
     <string name="action_add_anyway">Додати у будь-якому разі</string>
     <string name="pref_webtoon_disable_zoom_out">Вимкнути зменшення масштабу</string>
     <string name="action_sort_random">Випадково</string>
-    <string name="onboarding_permission_crashlytics_description">Надіслати анонімний звіт про помилку.</string>
-    <string name="onboarding_permission_crashlytics">Надіслати звіт про помилку</string>
-    <string name="onboarding_permission_analytics">Дозволити аналітику</string>
     <string name="pref_flash_duration_summary">%1$s мс</string>
-    <string name="pref_firebase">Аналітика та Звіти про помилки</string>
-    <string name="onboarding_permission_analytics_description">Надсилати анонімну інформацію про використання для покращення застосунку.</string>
     <string name="pref_security">Безпека</string>
-    <string name="firebase_summary">Надсилання звітів про помилки та аналітику дозволить нам ідентифікувати та виправити недоліки, покращити працездатність та зробити майбутні оновлення більш актуальними для ваших потреб</string>
     <string name="pref_download_new_unread_issues_only">Пропустити завантаження копій прочитаних розділів</string>
     <string name="label_auto">Автоматичний</string>
     <string name="theme_monochrome">Монохромний режим</string>
@@ -671,7 +646,6 @@
     <string name="library_list">Список бібліотеки</string>
     <string name="possible_duplicates_summary">У вашій бібліотеці є записи зі схожою назвою.\n\nВиберіть запис для перенесення або просто додайте.</string>
     <string name="clear_db_exclude_read">Зберегти записи з прочитаними розділами</string>
-    <string name="action_webview_close_tab">Закрити вкладку</string>
     <string name="theme_catppuccin">Catppuccin</string>
     <string name="pref_display_images_description">Рендерити зображення в описах манґи</string>
 </resources>

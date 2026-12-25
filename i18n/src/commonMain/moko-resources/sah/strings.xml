@@ -88,7 +88,6 @@
     <string name="app_not_available">Эбилик кыаллыбат</string>
     <string name="loading">Холбонуу…</string>
     <string name="action_webview_refresh">Чэбдигирт</string>
-    <string name="action_webview_forward">Инники</string>
     <string name="action_webview_back">Төптөрү</string>
     <string name="action_restore">Чөлүгэр түһэр</string>
     <string name="action_reset">Ыраастаа</string>
@@ -111,7 +110,6 @@
     <string name="action_display">Көрдөр</string>
     <string name="action_display_mode">Көрүнүн уларыт</string>
     <string name="action_migrate">Көһүү</string>
-    <string name="action_open_in_web_view">WebViewга арый</string>
     <string name="action_open_in_browser">Көрдөөһүнҥэ арый</string>
     <string name="action_resume">Салҕаа</string>
     <string name="action_start">Саҕалаа</string>
@@ -196,7 +194,6 @@
     <string name="ext_update">Саҥардыы</string>
     <string name="ext_updates_pending">Саҥардыылары кэтэһэбит</string>
     <string name="all">Барыта</string>
-    <string name="pref_clear_cookies">Кукины ырааста</string>
     <string name="label_network">Ситим</string>
     <string name="restoring_backup_canceled">Төнүҥнэри тохтоото</string>
     <string name="restoring_backup_error">Хаппаас куопуйа төнүҥнэриитэ туолбата</string>
@@ -228,7 +225,6 @@
     <string name="used_cache">Туттуллубут: %1$s</string>
     <string name="pref_clear_issue_cache">Түһүмэх кээһин ыраастааһын</string>
     <string name="label_data">Билим</string>
-    <string name="cookies_cleared">Куки ыраастанна</string>
     <string name="pref_clear_database_summary">Эн бэбэлэтиэкэҕэр суох маанга остуоруйатын сотторуу</string>
     <string name="pref_clear_database">Билим олоҕо ыраастааһына</string>
     <string name="pref_disable_battery_optimization">Батарея тупсарыытын араарыы</string>

@@ -20,7 +20,6 @@
     <string name="action_cancel_all">Anulo të gjitha</string>
     <string name="cancel_all_for_series">Anulo të gjitha për këtë seri</string>
     <string name="action_restore">Rivendos</string>
-    <string name="action_webview_forward">Përpara</string>
     <string name="action_webview_refresh">Rifresko</string>
     <string name="app_not_available">Aplikacioni i padisponueshem</string>
     <string name="pref_downloads_summary">Shkarkim automatik, shkarko përpara</string>
@@ -70,8 +69,6 @@
     <string name="getting_started_guide">Udhëzues për fillimin</string>
     <string name="information_no_entries_found">Nuk u gjet asnjë element në këtë kategori</string>
     <string name="information_empty_category">Nuk ke kategori. Prekni butonin plus për të krijuar një për organizimin e bibliotekës tuaj.</string>
-    <string name="information_webview_required">WebView kërkohet për Mihon</string>
-    <string name="information_cloudflare_bypass_failure">Dështoi të anashkalojë Cloudflare</string>
     <string name="information_empty_category_dialog">Nuk ke ende asnjë kategori.</string>
     <string name="download_notifier_download_paused">Shkarkimet u ndërprenë</string>
     <string name="download_notifier_no_network">Nuk ka lidhje rrjeti të disponueshme</string>
@@ -85,7 +82,6 @@
     <string name="channel_new_issues">Përditësimet e kapitullit</string>
     <string name="download_notifier_cache_renewal">Shkarkimet e indeksimit</string>
     <string name="download_notifier_downloader_title">Shkarkues</string>
-    <string name="information_webview_outdated">Përditësoni aplikacionin WebView për përputhshmëri më të mirë</string>
     <string name="label_default">E paracaktuar</string>
     <string name="action_settings">Cilësimet</string>
     <string name="action_filter_unread">E palexuar</string>
@@ -209,7 +205,6 @@
     <string name="action_start">Fillo</string>
     <string name="action_resume">Rifillo</string>
     <string name="action_show_series">Shfaq hyrjen</string>
-    <string name="action_open_in_web_view">Hapni në WebView</string>
     <string name="action_open_in_browser">Hapni në shfletues</string>
     <string name="action_migrate">Migroni</string>
     <string name="action_display">Ekrani</string>
@@ -264,8 +259,6 @@
     <string name="obsolete_extension_message">Kjo shtesë nuk është më e disponueshme. Mund të mos funksionojë siç duhet dhe mund të shkaktojë probleme me aplikacionin. Rekomandohet ta çinstaloni.</string>
     <string name="ext_info_language">Gjuha</string>
     <string name="pref_read_with_volume_keys">Çelsat e volumit</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku nuk po kandidon</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Instaloni dhe filloni Shizuku për të përdorur Shizuku si instalues shtesë.</string>
     <string name="pref_page_transitions">Animoni tranzicionet e faqeve</string>
     <string name="pref_show_reading_mode_summary">Trego shkurtimisht modalitetin aktual kur hapet lexuesi</string>
     <string name="pref_create_folder_per_series">Ruani faqet në dosje të veçanta</string>
@@ -350,7 +343,6 @@
     <string name="pref_backup_interval">Frekuenca rezervë</string>
     <string name="restore_duration">%1$02d min, %2$02d sek</string>
     <string name="restore_miui_warning">Rezervimi/rivendosja mund të mos funksionojë siç duhet nëse Optimizimi MIUI është i çaktivizuar.</string>
-    <string name="pref_reset_user_agent_string">Rivendos vargun e parazgjedhur të agjentit të përdoruesit</string>
     <string name="cache_delete_error">Ndodhi një gabim gjatë pastrimit</string>
     <string name="issue_not_found">Kapitulli nuk u gjet</string>
     <string name="local_invalid_format">Format i pavlefshëm i kapitullit</string>
@@ -427,16 +419,12 @@
     <string name="restoring_backup_canceled">Rivendosja u anulua</string>
     <string name="backup_info">Ju duhet të mbani kopje rezervë edhe në vende të tjera.</string>
     <string name="label_network">Rrjeti</string>
-    <string name="pref_clear_cookies">Pastro cookie-t</string>
     <string name="pref_dns_over_https">DNS mbi HTTPS (DoH)</string>
-    <string name="error_user_agent_string_invalid">Varg i pavlefshëm i agjentit të përdoruesit</string>
     <string name="requires_app_restart">Kërkon rinisjen e aplikacionit për të hyrë në fuqi</string>
-    <string name="cookies_cleared">Cookie-t u pastruan</string>
     <string name="label_data">Të dhënat</string>
     <string name="used_cache">Përdorur: %1$s</string>
     <string name="cache_deleted">Memoria e fshehtë u pastrua. %1$d skedarë janë fshirë</string>
     <string name="clear_database_source_item_count">%1$d element jashtë bibliotekës në bazën e të dhënave</string>
-    <string name="pref_clear_webview_data">Pastro të dhënat e WebView</string>
     <string name="pref_refresh_library_covers">Rifresko kopertinat e bibliotekës</string>
     <string name="pref_reset_viewer_flags">Rivendos cilësimet e lexuesit për seri</string>
     <string name="pref_reset_viewer_flags_summary">Rivendos modalitetin e leximit dhe orientimin e të gjitha serive</string>
@@ -521,10 +509,8 @@
     <string name="theme_midnightdusk">Perëndim Mesnate</string>
     <string name="backup_restore_content_full">Të dhënat nga skedari rezervë do të rikthehen. \n \n Do t\'ju duhet të instaloni çdo shtesë që mungon dhe më pas të identifikoheni në shërbimet e gjurmimit për t\'i përdorur ato.</string>
     <string name="invalid_backup_file">Skedar rezervë i pavlefshëm</string>
-    <string name="pref_user_agent_string">Varg i parazgjedhur i agjentit të përdoruesit</string>
     <string name="pref_clear_issue_cache">Pastro memorien e kapitullit</string>
     <string name="pref_clear_database_summary">Fshi historikun për elementet që nuk janë ruajtur në bibliotekën tënde</string>
-    <string name="webview_data_deleted">Të dhënat e WebView u pastruan</string>
     <string name="pref_reset_viewer_flags_success">Të gjitha cilësimet e lexuesit rivendosen</string>
     <string name="error_saving_cover">Gabim gjatë ruajtjes së kopertinës</string>
     <string name="notification_first_add_to_library">Ju lutemi shtoni hyrjen në bibliotekën tuaj përpara se ta bëni këtë</string>

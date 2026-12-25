@@ -12,7 +12,6 @@ import app.himon.core.navigation.ExtensionDetailsRoute
 import app.himon.core.navigation.ExtensionFilterRoute
 import app.himon.core.navigation.ExtensionStoresRoute
 import app.himon.core.navigation.LocalNavigator
-import app.himon.core.navigation.WebViewRoute
 import app.himon.extension.model.Extension
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
@@ -23,6 +22,7 @@ import app.himon.presentation.components.AppBar
 import app.himon.presentation.components.TabContent
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.util.system.isPackageInstalled
+import app.himon.util.system.openInBrowser
 
 @Composable
 fun extensionsTab(
@@ -74,15 +74,8 @@ fun extensionsTab(
                 },
                 onClickItemCancel = extensionsViewModel::cancelInstallUpdateExtension,
                 onClickUpdateAll = extensionsViewModel::updateAllExtensions,
-                onOpenWebView = { extension ->
-                    extension.sources.getOrNull(0)?.let {
-                        navigator.push(
-                            WebViewRoute(
-                                url = it.baseUrl,
-                                initialTitle = it.name,
-                            ),
-                        )
-                    }
+                onOpenInBrowser = { extension ->
+                    extension.sources.firstOrNull()?.baseUrl?.takeIf { it.isNotBlank() }?.let(context::openInBrowser)
                 },
                 onInstallExtension = extensionsViewModel::installExtension,
                 onOpenExtension = { navigator.push(ExtensionDetailsRoute(it.pkgName)) },

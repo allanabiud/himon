@@ -13,7 +13,7 @@ context(context: Context)
 val Throwable.formattedMessage: String
     get() {
         when (this) {
-            is HttpException -> return context.stringResource(MR.strings.exception_http, code)
+            is HttpException -> return context.stringResource(MR.strings.exception_http_code, code)
             is UnknownHostException -> {
                 return if (!context.isOnline()) {
                     context.stringResource(MR.strings.exception_offline)

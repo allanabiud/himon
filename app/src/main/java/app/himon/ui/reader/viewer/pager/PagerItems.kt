@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.himon.ui.reader.model.InsertPage
 import app.himon.ui.reader.model.IssueTransition
+import app.himon.ui.reader.model.PagePair
 import app.himon.ui.reader.model.ReaderIssue
 import app.himon.ui.reader.model.ReaderPage
 import app.himon.ui.reader.model.ViewerIssues
@@ -12,7 +13,7 @@ import app.himon.ui.reader.viewer.viewerItems
 
 /**
  * Items of a pager, where [ViewerIssues] updates are posted, inverted when the pager [isReversed] reads right to
- * left. Wide pages split in two get an [InsertPage] for their second half.
+ * left. Wide pages split in two get an [InsertPage] for their second half, unless pages are shown in [PagePair]s.
  */
 class PagerItems(private val isReversed: Boolean) {
 
@@ -21,6 +22,35 @@ class PagerItems(private val isReversed: Boolean) {
      */
     var items: List<Any> by mutableStateOf(emptyList())
         private set
+
+    /**
+     * [items] before pages were paired.
+     */
+    private var singleItems: List<Any> = emptyList()
+        set(value) {
+            field = value
+            items = when {
+                !isPaired -> value
+                isReversed -> pairPages(value.asReversed(), pagesAlone::contains).asReversed()
+                else -> pairPages(value, pagesAlone::contains)
+            }
+        }
+
+    /**
+     * Pages that turned out to need the screen for themselves.
+     */
+    private val pagesAlone = mutableSetOf<ReaderPage>()
+
+    /**
+     * Whether pages are shown two by two.
+     */
+    var isPaired = false
+        set(value) {
+            if (field == value) return
+            field = value
+            if (value) preprocessed = emptyList()
+            singleItems = if (value) singleItems.filterNot { it is InsertPage } else singleItems
+        }
 
     /**
      * Holds preprocessed items so they don't get removed when changing issue
@@ -67,12 +97,12 @@ class PagerItems(private val isReversed: Boolean) {
 
         val adjacentIssueIds = setOfNotNull(issues.prevIssue?.issue?.id, issues.nextIssue?.issue?.id)
         preprocessed = preprocessed.filter { it.issue.issue.id in adjacentIssueIds }
-        items = newItems
+        singleItems = newItems
 
         // The pager only follows the pages it has laid out, so before its first layout it would stay at the same
         // position while pages are added in front, e.g. the next issue's in right to left, and land in another
         // issue
-        val position = items.indexOf(currentItem).takeIf { it != -1 && it != currentPosition }
+        val position = currentItem?.let(::positionOf).takeIf { it != -1 && it != currentPosition }
         return Update(position, insertPageLastPage)
     }
 
@@ -105,12 +135,35 @@ class PagerItems(private val isReversed: Boolean) {
             return false
         }
 
-        items = items.toMutableList().apply { add(placeAtIndex, newPage) }
+        singleItems = singleItems.toMutableList().apply { add(placeAtIndex, newPage) }
         return true
     }
 
     fun cleanupPageSplit() {
-        items = items.filterNot { it is InsertPage }
+        singleItems = singleItems.filterNot { it is InsertPage }
+    }
+
+    /**
+     * Shows [pages] without another one next to them, and returns whether that is new.
+     */
+    fun showAlone(pages: Collection<ReaderPage>): Boolean {
+        if (!pagesAlone.addAll(pages)) return false
+        singleItems = singleItems
+        return true
+    }
+
+    /**
+     * The position of [item], or of its page if that was paired differently meanwhile. -1 if there is none.
+     */
+    fun positionOf(item: Any): Int {
+        val position = items.indexOf(item)
+        if (position != -1) return position
+        val page = when (item) {
+            is PagePair -> item.first
+            is InsertPage -> item.parent
+            else -> item
+        }
+        return items.indexOfFirst { it == page || (it is PagePair && (it.first == page || it.second == page)) }
     }
 
     /**

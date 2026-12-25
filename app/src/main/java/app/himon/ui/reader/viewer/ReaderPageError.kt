@@ -12,28 +12,20 @@ import androidx.compose.ui.platform.LocalContext
 import app.himon.presentation.reader.ReaderError
 import app.himon.presentation.util.formattedMessage
 import app.himon.ui.reader.model.ReaderPage
-import app.himon.ui.webview.WebViewActivity
 
 /**
- * [ReaderError] for a [page] that failed with [error]: Retry asks its loader again, and an image from the web can
- * be opened in a WebView with the cookies of the source [sourceId].
+ * [ReaderError] for a [page] that failed with [error], where Retry asks its loader again.
  */
 @Composable
 fun ReaderPageError(
     page: ReaderPage,
     error: Throwable?,
-    sourceId: Long?,
     modifier: Modifier = Modifier,
     onButtonPressChange: ((pressed: Boolean) -> Unit)? = null,
 ) {
-    val context = LocalContext.current
-    val imageUrl = page.imageUrl?.takeIf { it.startsWith("http", ignoreCase = true) }
     ReaderError(
-        message = with(context) { error?.formattedMessage },
+        message = with(LocalContext.current) { error?.formattedMessage },
         onRetry = { page.issue.pageLoader?.retryPage(page) },
-        onOpenInWebView = imageUrl?.let {
-            { context.startActivity(WebViewActivity.newIntent(context, it)) }
-        },
         modifier = modifier,
         onButtonPressChange = onButtonPressChange,
     )
@@ -49,10 +41,9 @@ class ReaderPageErrorView(context: Context) : AbstractComposeView(context) {
     fun bind(
         page: ReaderPage,
         error: Throwable?,
-        sourceId: Long?,
         onButtonPressChange: ((pressed: Boolean) -> Unit)? = null,
     ) {
-        data = Data(page, error, sourceId, onButtonPressChange)
+        data = Data(page, error, onButtonPressChange)
     }
 
     @Composable
@@ -62,7 +53,6 @@ class ReaderPageErrorView(context: Context) : AbstractComposeView(context) {
             ReaderPageError(
                 page = data.page,
                 error = data.error,
-                sourceId = data.sourceId,
                 modifier = Modifier.fillMaxSize(),
                 onButtonPressChange = data.onButtonPressChange,
             )
@@ -72,7 +62,6 @@ class ReaderPageErrorView(context: Context) : AbstractComposeView(context) {
     private data class Data(
         val page: ReaderPage,
         val error: Throwable?,
-        val sourceId: Long?,
         val onButtonPressChange: ((pressed: Boolean) -> Unit)?,
     )
 }

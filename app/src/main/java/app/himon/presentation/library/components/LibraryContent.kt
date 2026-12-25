@@ -15,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
 import app.himon.core.preference.PreferenceMutableState
 import app.himon.domain.category.model.Category
 import app.himon.domain.library.model.LibraryDisplayMode
@@ -59,7 +60,9 @@ fun LibraryContent(
         val scope = rememberCoroutineScope()
         var isRefreshing by remember(pagerState.currentPage) { mutableStateOf(false) }
 
-        if (showPageTabs && categories.isNotEmpty() && (categories.size > 1 || !categories.first().isSystemCategory)) {
+        val hasTabs = showPageTabs && categories.isNotEmpty() &&
+            (categories.size > 1 || !categories.first().isSystemCategory)
+        if (hasTabs) {
             LaunchedEffect(categories) {
                 if (categories.size <= pagerState.currentPage) {
                     pagerState.scrollToPage(categories.size - 1)
@@ -95,7 +98,12 @@ fun LibraryContent(
                 contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
                 hasActiveFilters = hasActiveFilters,
                 selection = selection,
-                getContinueReading = getContinueReading,
+                getContinueReading = { category ->
+                    getContinueReading(category)?.let { section ->
+                        // As far below the tabs as the series are without it
+                        { modifier -> section(if (hasTabs) modifier.padding(top = 8.dp) else modifier) }
+                    }
+                },
                 searchQuery = searchQuery,
                 onGlobalSearchClicked = onGlobalSearchClicked,
                 getCategoryForPage = { page -> categories[page] },

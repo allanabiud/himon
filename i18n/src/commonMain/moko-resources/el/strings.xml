@@ -148,8 +148,6 @@
     <string name="used_cache">Χρησιμοποιήθηκε: %1$s</string>
     <string name="cache_deleted">Η προσωρινή μνήμη διαγράφηκε, %1$d αρχεία διαγράφηκαν</string>
     <string name="cache_delete_error">Παρουσιάστηκε σφάλμα κατά την εκκαθάριση</string>
-    <string name="pref_clear_cookies">Διαγραφή cookies</string>
-    <string name="cookies_cleared">Τα cookies διαγράφηκαν</string>
     <string name="pref_clear_database">Καθαρισμός βάσης δεδομένων</string>
     <string name="pref_clear_database_summary">Διαγραφή ιστορικού για καταχωρήσεις που δεν έχουν αποθηκευτεί στη βιβλιοθήκη σας</string>
     <string name="clear_database_completed">Οι καταχωρίσεις διαγράφηκαν</string>
@@ -221,7 +219,6 @@
     <string name="download_notifier_download_paused">Λήψεις σε παύση</string>
     <string name="channel_common">Κοινό</string>
     <string name="pref_read_with_long_tap">Εμφάνιση ενεργειών με παρατεταμένο πάτημα</string>
-    <string name="action_open_in_web_view">Άνοιγμα στο WebView</string>
     <string name="pref_skip_read_issues">Προσπέραση διαβασμένων κεφαλαίων</string>
     <string name="filter_mode_overlay">Επικάλυψη</string>
     <string name="filter_mode_multiply">Πολλαπλασιασμός</string>
@@ -233,7 +230,6 @@
     <string name="no_results_found">Δεν βρέθηκαν αποτελέσματα</string>
     <string name="migration_selection_prompt">Επιλέξτε μια πηγή από την οποία θα μεταφερθείτε</string>
     <string name="action_webview_back">Πίσω</string>
-    <string name="action_webview_forward">Μπροστά</string>
     <string name="action_webview_refresh">Ανανέωση</string>
     <string name="pref_category_library">Βιβλιοθήκη</string>
     <string name="ext_obsolete">Ορφανό</string>
@@ -244,8 +240,6 @@
     <string name="action_select_inverse">Επιλογή αντίστροφου</string>
     <string name="channel_ext_updates">Ενημερώσεις επεκτάσεων</string>
     <string name="channel_new_issues">Ενημερώσεις κεφαλαίων</string>
-    <string name="information_webview_outdated">Παρακαλώ ενημερώστε την εφαρμογή WebView για καλύτερη συμβατότητα</string>
-    <string name="information_webview_required">Το WebView απαιτείται για τη λειτουργία της εφαρμογής</string>
     <string name="notification_issues_single_and_more">Κεφάλαιο %1$s και %2$d ακόμη</string>
     <string name="notification_issues_multiple">Κεφάλαια %1$s</string>
     <string name="notification_issues_single">Κεφάλαιο %1$s</string>
@@ -257,7 +251,6 @@
     <string name="in_library">Στη βιβλιοθήκη</string>
     <string name="add_to_library">Προσθήκη στη βιβλιοθήκη</string>
     <string name="local_source_help_guide">Οδηγός τοπικής πηγής</string>
-    <string name="information_cloudflare_bypass_failure">Αποτυχία παράκαμψης του Cloudflare</string>
     <string name="check_for_updates">Έλεγχος για ενημερώσεις</string>
     <string name="licenses">Άδειες ανοιχτού κώδικα</string>
     <string name="battery_optimization_disabled">Η βελτιστοποίηση μπαταρίας είναι ήδη απενεργοποιημένη</string>
@@ -444,8 +437,6 @@
     <string name="ext_app_info">Πληροφορίες εφαρμογής</string>
     <string name="ext_installer_pref">Εγκαταστάτης</string>
     <string name="ext_install_service_notif">Εγκατάσταση επέκτασης…</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Εγκαταστήστε και ξεκινήστε το Shizuku για να χρησιμοποιήσετε το Shizuku ως πρόγραμμα εγκατάστασης επεκτάσεων.</string>
-    <string name="ext_installer_shizuku_stopped">Το Shizuku δεν τρέχει</string>
     <string name="ext_installer_legacy">Παλαιό</string>
     <string name="action_sort_count">Σύνολο καταχωρήσεων</string>
     <string name="pref_verbose_logging">Λεπτομερής καταγραφή</string>
@@ -480,8 +471,6 @@
     <string name="error_saving_picture">Σφάλμα κατά την αποθήκευση της εικόνας</string>
     <string name="empty_backup_error">Δεν υπάρχουν καταχωρήσεις βιβλιοθήκης για δημιουργία αντιγράφων ασφαλείας</string>
     <string name="update_check_open">Άνοιγμα στο GitHub</string>
-    <string name="webview_data_deleted">Τα δεδομένα WebView διαγράφηκαν</string>
-    <string name="pref_clear_webview_data">Διαγραφή δεδομένων WebView</string>
     <string name="action_close">Κλείσιμο</string>
     <string name="source_filter_empty_screen">Δε βρέθηκε εγκατεστημένη πηγή</string>
     <string name="action_sort_unread_count">Αριθμός μη αναγνωσμένων</string>
@@ -503,8 +492,6 @@
     <string name="delete_category">Διαγραφή κατηγορίας</string>
     <string name="delete_category_confirmation">Θέλετε να διαγράψετε την κατηγορία \"%s\";</string>
     <string name="internal_error">InternalError: Ελέγξτε τα αρχεία καταγραφής σφαλμάτων για περισσότερες πληροφορίες</string>
-    <string name="pref_user_agent_string">Προεπιλεγμένη συμβολοσειρά πράκτορα χρήστη</string>
-    <string name="pref_reset_user_agent_string">Επαναφορά προεπιλεγμένης συμβολοσειράς πράκτορα χρήστη</string>
     <string name="action_remove_everything">Καταργήστε τα πάντα</string>
     <string name="appwidget_updates_description">Δείτε τις πρόσφατα ενημερωμένες καταχωρήσεις της βιβλιοθήκης σας</string>
     <string name="appwidget_unavailable_locked">Το widget δεν είναι διαθέσιμο όταν είναι ενεργοποιημένο το κλείδωμα εφαρμογών</string>
@@ -532,7 +519,6 @@
     <string name="pref_advanced_summary">Αρχεία καταγραφής σφαλμάτων, βελτιστοποιήσεις μπαταρίας</string>
     <string name="unknown_title">Άγνωστος τίτλος</string>
     <string name="invalid_location">Μη έγκυρη τοποθεσία: %s</string>
-    <string name="error_user_agent_string_invalid">Μη έγκυρη συμβολοσειρά πράκτορα χρήστη</string>
     <string name="updates_last_update_info_just_now">Μόλις τώρα</string>
     <string name="download_notifier_cache_renewal">Έλεγχος λήψεων</string>
     <string name="action_open_random_series">Άνοιγμα τυχαίας καταχώρησης</string>
@@ -575,11 +561,9 @@
     <string name="has_results">Έχει αποτελέσματα</string>
     <string name="syncing_library">Συγχρονισμός βιβλιοθήκης</string>
     <string name="library_sync_complete">Ο συγχρονισμός βιβλιοθήκης ολοκληρώθηκε</string>
-    <string name="information_cloudflare_help">Πατήστε εδώ για βοήθεια με το Cloudflare</string>
     <string name="download_cache_invalidated">Αναδημιουργία ευρετηρίου λήψεων</string>
     <string name="create_backup_file_error">Δεν ήταν δυνατή η δημιουργία αντιγράφου ασφαλείας</string>
     <string name="exception_unknown_host">Δεν ήταν δυνατή η πρόσβαση στο %s</string>
-    <string name="exception_http">HTTP %d, ελέγξτε την ιστοσελίδα στο WebView</string>
     <string name="exception_offline">Δεν υπάρχει σύνδεση στο διαδίκτυο</string>
     <string name="unlock_app_title">Ξεκλείδωμα %s</string>
     <string name="action_move_to_bottom_all_for_series">Μετακίνηση σειράς προς τα κάτω</string>
@@ -596,9 +580,6 @@
     <string name="pref_storage_usage">Χρήση αποθηκευτικού χώρου</string>
     <string name="label_data_storage">Δεδομένα και χώρος αποθήκευσης</string>
     <string name="action_create">Δημιουργία</string>
-    <string name="no_scanlators_found">Δε βρέθηκαν scanlators</string>
-    <string name="scanlator">Scanlator</string>
-    <string name="exclude_scanlators">Εξαίρεση scanlator</string>
     <string name="action_menu_overflow_description">Περισσότερες επιλογές</string>
     <string name="selected">Επιλεγμένο</string>
     <string name="not_selected">Μη επιλεγμένο</string>
@@ -635,14 +616,8 @@
     <string name="file_picker_uri_permission_unsupported">Αποτυχία απόκτησης μόνιμης πρόσβασης φακέλου. Η εφαρμογή μπορεί να συμπεριφέρεται απροσδόκητα.</string>
     <string name="non_library_settings">Όλες οι καταχωρήσεις που έχουν διαβαστεί</string>
     <string name="action_sort_random">Τυχαίο</string>
-    <string name="onboarding_permission_analytics">Να επιτρέπονται τα αναλυτικά στοιχεία</string>
-    <string name="pref_firebase">Αναλύσεις και αρχεία καταγραφής ατυχημάτων</string>
-    <string name="onboarding_permission_crashlytics">Αποστολή αρχείων καταγραφής σφαλμάτων</string>
     <string name="pref_download_new_unread_issues_only">Παράλειψη λήψης διπλότυπων αναγνωσμένων κεφαλαίων</string>
-    <string name="firebase_summary">Η αποστολή αρχείων καταγραφής σφαλμάτων και αναλυτικών στοιχείων θα μας επιτρέψει να εντοπίσουμε και να διορθώσουμε προβλήματα, να βελτιώσουμε την απόδοση και να κάνουμε τις μελλοντικές ενημερώσεις πιο σχετικές με τις ανάγκες σας</string>
     <string name="pref_flash_page_interval">Φλας κάθε</string>
-    <string name="onboarding_permission_crashlytics_description">Αποστολή ανώνυμων αρχείων καταγραφής σφαλμάτων στους προγραμματιστές.</string>
-    <string name="onboarding_permission_analytics_description">Αποστολή ανώνυμων δεδομένων χρήσης για τη βελτίωση των λειτουργιών της εφαρμογής.</string>
     <string name="pref_security">Ασφάλεια</string>
     <string name="pref_flash_style_black">Μαύρο</string>
     <string name="pref_flash_style_white">Λευκό</string>
@@ -720,12 +695,10 @@
     <string name="pref_display_images_description">Αναπαράσταση εικόνων σε περιγραφές manga</string>
     <string name="pref_disallow_non_ascii_filenames">Απαγόρευση μη ASCII ονομάτων αρχείων</string>
     <string name="pref_disallow_non_ascii_filenames_details">Εξασφαλίζει συμβατότητα με ορισμένα μέσα αποθήκευσης που δεν υποστηρίζουν Unicode. Όταν αυτή η επιλογή είναι ενεργοποιημένη, θα πρέπει να μετονομάσετε χειροκίνητα τους φακέλους πηγής και manga, αντικαθιστώντας τους χαρακτήρες που δεν είναι ASCII με τις μικρές κεφαλαίες δεκαεξαδικές αναπαραστάσεις UTF-8. Τα αρχεία κεφαλαίων δε χρειάζεται να μετονομάζονται.</string>
-    <string name="action_webview_close_tab">Κλείσιμο καρτέλας</string>
     <string name="pref_download_concurrent_sources">Ταυτόχρονες λήψεις πηγών</string>
     <string name="pref_download_concurrent_pages">Ταυτόχρονες λήψεις σελίδων</string>
     <string name="pref_download_concurrent_pages_summary">Σελίδες που λήφθηκαν ταυτόχρονα ανά πηγή</string>
     <string name="download_bookmarked">Προστέθηκε στους σελιδοδείκτες</string>
-    <string name="action_filter_excluded_scanlators">Φιλτράρισμα εξαιρούμενων scanlator</string>
     <string name="extensionStores">Καταστήματα επεκτάσεων</string>
     <string name="action.addExtensionStore">Προσθήκη καταστήματος επεκτάσεων</string>
     <string name="extensionStoresScreen.emptyLabel">Δεν έχετε προσθέσει ακόμη κατάστημα επεκτάσεων</string>

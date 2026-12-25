@@ -14,13 +14,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -33,21 +31,17 @@ import androidx.core.net.toUri
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import app.himon.di.appGraph
 import app.himon.i18n.MR
 import app.himon.icons.materialsymbols.MaterialSymbols
 import app.himon.icons.materialsymbols.rounded.Check
 import app.himon.icons.materialsymbols.rounded.Download
-import app.himon.icons.materialsymbols.rounded.Info
 import app.himon.icons.materialsymbols.rounded.Notifications
 import app.himon.icons.materialsymbols.rounded.Sync
 import app.himon.icons.materialsymbols.rounded.VerifiedUser
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.util.rememberRequestPackageInstallsPermissionState
 import app.himon.util.system.launchRequestPackageInstallsPermission
-import app.himon.util.system.telemetryIncluded
 
 internal class PermissionStep : OnboardingStep {
 
@@ -69,7 +63,6 @@ internal class PermissionStep : OnboardingStep {
     @Composable
     override fun Content() {
         val context = LocalContext.current
-        val privacyPreferences = remember { context.appGraph.privacyPreferences }
         val lifecycleOwner = LocalLifecycleOwner.current
 
         val installGranted = rememberRequestPackageInstallsPermissionState()
@@ -133,30 +126,6 @@ internal class PermissionStep : OnboardingStep {
                     context.startActivity(intent)
                 },
             )
-        }
-
-        if (!telemetryIncluded) return
-
-        OnboardingRowGroup(modifier = Modifier.padding(top = MaterialTheme.padding.medium)) {
-            val crashlyticsPref = privacyPreferences.crashlytics
-            val crashlytics by crashlyticsPref.collectAsState()
-            OnboardingRow(
-                icon = MaterialSymbols.Rounded.Info,
-                title = stringResource(MR.strings.onboarding_permission_crashlytics),
-                subtitle = stringResource(MR.strings.onboarding_permission_crashlytics_description),
-            ) {
-                Switch(checked = crashlytics, onCheckedChange = crashlyticsPref::set)
-            }
-
-            val analyticsPref = privacyPreferences.analytics
-            val analytics by analyticsPref.collectAsState()
-            OnboardingRow(
-                icon = MaterialSymbols.Rounded.Info,
-                title = stringResource(MR.strings.onboarding_permission_analytics),
-                subtitle = stringResource(MR.strings.onboarding_permission_analytics_description),
-            ) {
-                Switch(checked = analytics, onCheckedChange = analyticsPref::set)
-            }
         }
     }
 

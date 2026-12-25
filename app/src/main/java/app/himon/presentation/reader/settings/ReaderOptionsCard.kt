@@ -2,12 +2,9 @@ package app.himon.presentation.reader.settings
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -30,7 +27,6 @@ import app.himon.ui.reader.setting.ReaderMode
 import app.himon.ui.reader.setting.ReaderOrientation
 import app.himon.ui.reader.setting.ReaderSettingsViewModel
 import app.himon.ui.reader.setting.ReadingMode
-import app.himon.ui.reader.viewer.webgpu.WebGpuPageOptions
 
 /**
  * The options that apply to how the issue is being read, which change the page beside them at once.
@@ -43,7 +39,6 @@ fun ReaderOptionsCard(
 ) {
     val mode by viewModel.readerMode.collectAsState()
     val pagedReadingMode by viewModel.pagedReadingMode.collectAsState()
-    val isWebGpu by viewModel.isWebGpu.collectAsState()
 
     Surface(
         modifier = modifier,
@@ -65,16 +60,7 @@ fun ReaderOptionsCard(
                     val tab = ReaderOptionsTab.entries[page]
                     // Each starts at its top
                     key(mode) {
-                        if (tab == ReaderOptionsTab.PAGE && isWebGpu) {
-                            WebGpuPageOptions(
-                                viewModel = viewModel,
-                                modifier = Modifier
-                                    .verticalScroll(rememberScrollState())
-                                    .padding(bottom = 16.dp),
-                            )
-                        } else {
-                            PreferenceScreen(items = options(viewModel, tab, mode, isWebGpu))
-                        }
+                        PreferenceScreen(items = options(viewModel, tab, mode))
                     }
                 }
             }
@@ -87,7 +73,6 @@ private fun options(
     viewModel: ReaderSettingsViewModel,
     tab: ReaderOptionsTab,
     mode: ReaderMode,
-    isWebGpu: Boolean,
 ): List<Preference> {
     val preferences = viewModel.preferences
     val readingMode by viewModel.readingMode.collectAsState()
@@ -99,11 +84,10 @@ private fun options(
                 zoomedOptions(
                     preferences = preferences,
                     isReversed = readingMode == ReadingMode.RIGHT_TO_LEFT,
-                    hasPaths = !isWebGpu,
                 ),
             )
             ReaderMode.PANELS -> panelsOptions(preferences) + directionOptions(readingMode, viewModel::setReadingMode)
-            ReaderMode.SCROLL -> scrollOptions(preferences, readingMode, viewModel::setReadingMode, isWebGpu)
+            ReaderMode.SCROLL -> scrollOptions(preferences, readingMode, viewModel::setReadingMode)
         }
         ReaderOptionsTab.PAGE -> {
             val rotation = seriesRotationOption(viewModel)
@@ -117,13 +101,12 @@ private fun options(
         }
         ReaderOptionsTab.SCREEN -> screenOptions(preferences)
         ReaderOptionsTab.CONTROLS -> {
-            val hasStripZones = isStrip && !isWebGpu
             listOf(
                 tapZoneOptions(
                     title = stringResource(MR.strings.tap_zones_header),
                     readingMode = readingMode,
-                    mode = with(preferences) { if (hasStripZones) navigationModeWebtoon else navigationModePager },
-                    inverted = with(preferences) { if (hasStripZones) webtoonNavInverted else pagerNavInverted },
+                    mode = with(preferences) { if (isStrip) navigationModeWebtoon else navigationModePager },
+                    inverted = with(preferences) { if (isStrip) webtoonNavInverted else pagerNavInverted },
                 ),
                 barOptions(
                     preferences = preferences,

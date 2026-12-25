@@ -117,7 +117,6 @@
     <string name="action_start">Бастау</string>
     <string name="action_open_in_browser">Браузерде ашу</string>
     <string name="action_show_series">Жазбаны көрсету</string>
-    <string name="action_open_in_web_view">WebView-де ашу</string>
     <string name="action_migrate">Көшу</string>
     <string name="action_display_mode">Бейнебет режимі</string>
     <string name="action_display_language_badge">Тіл</string>
@@ -146,7 +145,6 @@
     <string name="action_show_errors">Толық ақпарат алу үшін басыңыз</string>
     <string name="action_restore">Қалпына келтіру</string>
     <string name="action_webview_back">Артқа</string>
-    <string name="action_webview_forward">Алға</string>
     <string name="action_webview_refresh">Жаңарту</string>
     <string name="action_start_downloading_now">Жүктеуді қазір бастау</string>
     <string name="loading">Жүктелуде…</string>
@@ -175,7 +173,6 @@
     <string name="obsolete_extension_message">Бұл кеңейту енді қолжетімсіз. Ол дұрыс жұмыс істемеуі немесе қолданбада ақаулық тудыруы мүмкін. Оны жойып тастауға кеңес береміз.</string>
     <string name="ext_installer_pref">Орнатушы</string>
     <string name="ext_installer_legacy">Әдепкі қалпы</string>
-    <string name="ext_installer_shizuku_stopped">Shizuku қосылмаған</string>
     <string name="pref_dual_page_invert_summary">Қос бетті бөлу оқу бағытына сәйкес келмесе</string>
     <string name="pref_show_reading_mode">Оқу режимін көрсету</string>
     <string name="ext_downloading">Жүктелуде</string>
@@ -196,7 +193,6 @@
     <string name="ext_installed">Орнатылды</string>
     <string name="ext_trust">Сенім</string>
     <string name="ext_untrusted">Сенімсіз</string>
-    <string name="ext_installer_shizuku_unavailable_dialog">Shizuku-ны кеңейту орнатушысы ретінде пайдалану үшін Shizuku-ны орнатып іске қосыңыз.</string>
     <string name="pref_show_navigation_mode">Түрту аймақтарының қабаттасуын көрсету</string>
     <string name="pref_show_navigation_mode_summary">Оқыма ашылғаннан кейін қысқаша көрсету</string>
     <string name="pref_show_page_number">Бет нөмірін көрсету</string>
@@ -264,14 +260,12 @@
     <string name="pref_clear_issue_cache">Тарау кешің тазалау</string>
     <string name="disabled_nav">Өшірулі</string>
     <string name="label_network">Желі</string>
-    <string name="cookies_cleared">Куки тазартылды</string>
     <string name="double_tap_anim_speed_normal">Қалыпты</string>
     <string name="pref_rotation_type">Әдепкі айналу түрі</string>
     <string name="rotation_type">Айналу түрі</string>
     <string name="rotation_free">Жүйелі</string>
     <string name="rotation_portrait">Портрет</string>
     <string name="color_filter_a_value">А</string>
-    <string name="pref_clear_cookies">Куки тазарту</string>
     <string name="rotation_force_landscape">Құлыпталған көлденең</string>
     <string name="color_filter_g_value">Ж</string>
     <string name="color_filter_b_value">К</string>
@@ -329,7 +323,6 @@
     <string name="backup_created">Сақтық көшірме құрылды</string>
     <string name="invalid_backup_file">Сақтық көшірмесінің қате файлы</string>
     <string name="restore_completed">Қалпына келтіру дайын</string>
-    <string name="pref_user_agent_string">Әдепкі қалпы бойынша user agent</string>
     <string name="downloaded_issues">Жүктелген тараулар</string>
     <string name="pinned_sources">Бекітілген</string>
     <string name="clear_database_source_item_count">Кітапханадағы емес %1$d жазбалар дерекқорда</string>
@@ -350,8 +343,6 @@
     <string name="clear_database_completed">Жазбалар жойылды</string>
     <string name="database_clean">Тазалайтын түк жоқ</string>
     <string name="pref_refresh_library_covers">Туындылар мұқабасын жаңарту</string>
-    <string name="information_cloudflare_bypass_failure">Cloudflare айналып өтілмеді</string>
-    <string name="information_webview_outdated">Жақсырақ үйлесімділік үшін WebView-ді жаңартыңыз</string>
     <string name="latest">Соңғы</string>
     <string name="local_filter_order_by">Сұрыптау</string>
     <string name="version">Нұсқа</string>
@@ -399,14 +390,11 @@
     <string name="used_cache">Қолданылған: %1$s</string>
     <string name="cache_delete_error">Тазалауда қателік пайда болды</string>
     <string name="pref_clear_database_summary">Кітапханада жоқ жазбалардың тарихын жою</string>
-    <string name="pref_clear_webview_data">WebView дерегін тазалау</string>
-    <string name="webview_data_deleted">WebView дерегі тазаланды</string>
     <string name="about_dont_kill_my_app">Кейбір өндірушілерде аялық қызметтерді өшіретін қолданбаларға қосымша шектеулер бар. Бұл сайтта оны қалай түзетуге болатыны туралы толығырақ ақпарат бар.</string>
     <string name="pref_verbose_logging">Тіркеуді жан-жақты жүргізу</string>
     <string name="action_global_search_hint">Ауқымды іздеу…</string>
     <string name="action_global_search_query">\"%1$s\" ауқымды іздеу</string>
     <string name="browse">Іздеу</string>
-    <string name="pref_reset_user_agent_string">User agent-ті әдепкіге қайтару</string>
     <string name="cache_deleted">Кеш тазаланды. %1$d файл жойылды</string>
     <string name="check_for_updates">Жаңартуларға тексеру</string>
     <string name="source_filter_empty_screen">Орнатылған дереккөз табылмады</string>
@@ -415,7 +403,6 @@
     <string name="display_mode_issue">%1$s-Тарау</string>
     <string name="paused">Тоқтатылған</string>
     <string name="update_check_no_new_updates">Жаңалтулар жоқ</string>
-    <string name="information_webview_required">Mihon-ны қолдану үшін WebView керек</string>
     <string name="issue_settings_updated">Әдепкі тарау параметрлері жаңартылды</string>
     <string name="download_notifier_no_network">Желі байланысы жоқ</string>
     <string name="information_empty_category_dialog">Сіздің кітапханаңызда санаттар жоқ.</string>
@@ -533,7 +520,6 @@
     <string name="unknown_title">Атауы белгісіз</string>
     <string name="invalid_location">Жарамсыз орын: %s</string>
     <string name="updates_last_update_info_just_now">Жаңа ғана</string>
-    <string name="error_user_agent_string_invalid">User agent жолы жарамсыз</string>
     <string name="information_no_entries_found">Бұл санатта жазба жоқ</string>
     <string name="action_open_random_series">Кездейсоқ жазбаны ашу</string>
     <string name="download_notifier_cache_renewal">Жүктеулерді тексеру</string>
@@ -572,7 +558,6 @@
     <string name="not_selected">Таңдалмаған</string>
     <string name="action_bar_up_description">Жоғары өту</string>
     <string name="delete_downloaded">Жүктелгенді жою</string>
-    <string name="scanlator">Аударған</string>
     <string name="action_menu_overflow_description">Тағы баптау</string>
     <string name="unlock_app_title">%s шешу</string>
 </resources>

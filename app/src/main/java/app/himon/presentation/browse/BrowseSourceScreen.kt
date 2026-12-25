@@ -44,7 +44,7 @@ fun BrowseSourceContent(
     displayMode: LibraryDisplayMode,
     snackbarHostState: SnackbarHostState,
     contentPadding: PaddingValues,
-    onWebViewClick: () -> Unit,
+    onOpenInBrowser: () -> Unit,
     onHelpClick: () -> Unit,
     onLocalSourceHelpClick: () -> Unit,
     onSeriesClick: (Series) -> Unit,
@@ -101,9 +101,9 @@ fun BrowseSourceContent(
                         onClick = seriesList::refresh,
                     ),
                     EmptyScreenAction(
-                        stringRes = MR.strings.action_open_in_web_view,
+                        stringRes = MR.strings.action_open_in_browser,
                         icon = MaterialSymbols.Rounded.Public,
-                        onClick = onWebViewClick,
+                        onClick = onOpenInBrowser,
                     ),
                     EmptyScreenAction(
                         stringRes = MR.strings.label_help,

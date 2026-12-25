@@ -8,7 +8,6 @@ import app.himon.extension.ExtensionManager
 import app.himon.extension.model.Extension
 import app.himon.network.NetworkPreferences
 import app.himon.util.storage.getUriCompat
-import app.himon.util.system.WebViewUtil
 import app.himon.util.system.createFileInCacheDir
 import app.himon.util.system.toShareIntent
 import app.himon.util.system.toast
@@ -59,7 +58,6 @@ class CrashLogUtil(
             Device manufacturer: ${Build.MANUFACTURER}
             Device name: ${Build.DEVICE} (${Build.PRODUCT})
             Device model: ${Build.MODEL}
-            WebView: ${WebViewUtil.getVersion(context)}
             Current time: ${now.toLocalDateTime(tz)}${tz.offsetAt(now)}
         """.trimIndent()
     }
@@ -112,7 +110,6 @@ class CrashLogUtil(
 private val Extension.NotLoaded.Reason.description: String
     get() = when (this) {
         is Extension.NotLoaded.Reason.Untrusted -> "Untrusted"
-        Extension.NotLoaded.Reason.Filtered -> "Filtered by content warning"
         Extension.NotLoaded.Reason.Unsigned -> "Unsigned"
         Extension.NotLoaded.Reason.UnsupportedApiVersion -> "Unsupported API version"
         Extension.NotLoaded.Reason.Malformed -> "Malformed"
