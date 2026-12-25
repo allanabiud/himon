@@ -716,6 +716,10 @@
     <string name="home_all_series">All series</string>
     <string name="home_see_all">See all</string>
     <string name="folders">Folders</string>
+    <string name="scan_qr_code">Scan QR code</string>
+    <string name="scan_qr_code_yacreader_info">It's in the server settings of YACReaderLibrary</string>
+    <string name="scan_qr_code_not_address">This code isn't the address of a server</string>
+    <string name="scan_qr_code_no_camera">Himon can't scan without the camera. You can allow it in Android's settings.</string>
     <string name="action_check_connection">Check connection</string>
     <string name="connection_checking">Checking…</string>
     <string name="connection_works">Connected</string>

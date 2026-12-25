@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Scan the QR code of YACReaderLibrary to add a server
 - Long press an issue in Continue reading for the same actions as on the series page
 
 ### Changed
@@ -31,6 +32,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Enlarge the icon of the source on library covers
 
 ### Fixed
+- Fix the small text while typing in some fields, such as the address of a server
 - Fix the progress bar missing in Continue reading for some comics
 - Fix comics staying in Continue reading of YACReader after marking them as unread
 - Fix issues of series outside the library showing up in its Continue reading

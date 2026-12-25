@@ -252,6 +252,8 @@ dependencies {
 
     // Disk
     implementation(libs.unifile)
+    implementation(libs.zxing.core)
+    implementation(libs.zxing.androidEmbedded)
 
     // Preferences
     implementation(libs.androidx.preference)

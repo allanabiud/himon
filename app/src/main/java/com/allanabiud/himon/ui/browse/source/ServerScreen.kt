@@ -1,5 +1,9 @@
 package com.allanabiud.himon.ui.browse.source
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +39,7 @@ import com.allanabiud.himon.domain.source.model.ServerKind
 import com.allanabiud.himon.domain.source.model.normalizeAddress
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.icons.materialsymbols.MaterialSymbols
+import com.allanabiud.himon.icons.materialsymbols.rounded.QrCodeScanner
 import com.allanabiud.himon.icons.materialsymbols.rounded.Wifi
 import com.allanabiud.himon.icons.materialsymbols.roundedfilled.CheckCircle
 import com.allanabiud.himon.icons.materialsymbols.roundedfilled.Error
@@ -48,6 +53,7 @@ import com.allanabiud.himon.presentation.core.i18n.pluralStringResource
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.source.ServerContent
 import com.allanabiud.himon.source.SourceSymbol
+import com.allanabiud.himon.util.system.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -63,6 +69,7 @@ fun ServerScreen(kind: ServerKind, serverId: Long?) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val servers = remember { context.appGraph.servers }
+    val hasCamera = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
     val server = remember { serverId?.let(servers::get) }
 
     var address by rememberSaveable { mutableStateOf(server?.displayAddress.orEmpty()) }
@@ -75,6 +82,44 @@ fun ServerScreen(kind: ServerKind, serverId: Long?) {
     val isValid = normalizedAddress.toHttpUrlOrNull() != null
     val duplicate = remember(normalizedAddress) {
         servers.getAll().find { it.id != serverId && it.kind == kind && it.address == normalizedAddress }
+    }
+
+    fun checkConnection(address: String) {
+        checkJob?.cancel()
+        check = Check.Running
+        checkJob = scope.launch {
+            check = try {
+                Check.Works(withContext(Dispatchers.IO) { servers.checkConnection(kind, address) })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logcat(LogPriority.WARN, e)
+                Check.Failed
+            }
+        }
+    }
+
+    var isScanning by rememberSaveable { mutableStateOf(false) }
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (it) isScanning = true else context.toast(MR.strings.scan_qr_code_no_camera)
+    }
+    if (isScanning) {
+        QrScannerDialog(
+            title = stringResource(MR.strings.scan_qr_code),
+            hint = stringResource(MR.strings.scan_qr_code_yacreader_info),
+            error = stringResource(MR.strings.scan_qr_code_not_address),
+            onScan = { text ->
+                val scanned = normalizeAddress(text)
+                val isAddress = scanned.toHttpUrlOrNull() != null
+                if (isAddress) {
+                    isScanning = false
+                    address = text.trim()
+                    checkConnection(scanned)
+                }
+                isAddress
+            },
+            onDismissRequest = { isScanning = false },
+        )
     }
 
     val save: () -> Unit = {
@@ -121,24 +166,20 @@ fun ServerScreen(kind: ServerKind, serverId: Long?) {
                     isError = duplicate != null,
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
                 )
+                if (hasCamera) {
+                    SettingsRow(
+                        label = stringResource(MR.strings.scan_qr_code),
+                        hint = stringResource(MR.strings.scan_qr_code_yacreader_info),
+                        icon = MaterialSymbols.Rounded.QrCodeScanner,
+                        onClick = { cameraPermission.launch(Manifest.permission.CAMERA) },
+                    )
+                }
                 SettingsRow(
                     label = stringResource(MR.strings.action_check_connection),
                     icon = MaterialSymbols.Rounded.Wifi,
                     enabled = isValid && check != Check.Running,
                     onClick = {
-                        check = Check.Running
-                        checkJob = scope.launch {
-                            check = try {
-                                Check.Works(
-                                    withContext(Dispatchers.IO) { servers.checkConnection(kind, normalizedAddress) },
-                                )
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                logcat(LogPriority.WARN, e)
-                                Check.Failed
-                            }
-                        }
+                        checkConnection(normalizedAddress)
                     },
                 )
                 check?.let { CheckResult(it) }
@@ -230,6 +271,7 @@ private fun RowTextField(
             .fillMaxWidth()
             .background(GroupedRows.rowColor)
             .padding(bottom = if (hint != null) 8.dp else 0.dp),
+        textStyle = MaterialTheme.typography.bodyLarge,
         label = { Text(label) },
         placeholder = { Text(placeholder) },
         supportingText = hint?.let { { Text(it) } },

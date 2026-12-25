@@ -71,6 +71,8 @@ tapmoc = "0.5.0"
 unifile = "08f224c8f9"
 valkyrie = "0.5.2"
 xmlutil = "1.0.2"
+zxing-androidEmbedded = "4.3.0"
+zxing-core = "3.5.3"
 
 [libraries]
 aboutLibraries-compose = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
@@ -181,6 +183,8 @@ tapmoc-gradle = { module = "com.gradleup.tapmoc:tapmoc-gradle-plugin", version.r
 unifile = { module = "com.github.mihon:unifile", version.ref = "unifile" }
 xmlutil-core = { module = "io.github.pdvrieze.xmlutil:core-android", version.ref = "xmlutil" }
 xmlutil-serialization = { module = "io.github.pdvrieze.xmlutil:serialization", version.ref = "xmlutil" }
+zxing-androidEmbedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxing-androidEmbedded" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing-core" }
 
 [plugins]
 aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutLibraries" }
