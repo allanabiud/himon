@@ -1,23 +1,29 @@
 package com.allanabiud.himon.ui.reader.panel
 
+import kotlin.math.abs
+
 /**
  * Turns the boxes the models found on a page into its panels and text in reading order.
  */
 object PanelLayout {
 
     /**
-     * The page with the panels of [panelsOf] and the text in its [balloons] and other [lines].
+     * The page with the panels of [panelsOf] and the text in its [balloons] and other [lines]. A model found the
+     * [textBoxes], which are balloons and captions, but also small panels with a caption.
      */
     fun pageOf(
         judged: List<FoundPanel>,
         balloons: List<Panel>,
+        textBoxes: List<FoundPanel>,
         lines: List<TextLine>,
         artwork: PageArtwork,
         isRightToLeft: Boolean,
         ratio: Float,
         isSpread: Boolean,
     ): GuidedPage {
-        val distinctBalloons = balloons.map { it.insidePage() }
+        val (captioned, captions) = textBoxes.partition { it.area.isMostlyPicture(lines) }
+        val distinctBalloons = (balloons + captions.filter { it.score >= MIN_CAPTION_SCORE }.map { it.area })
+            .map { it.insidePage() }
             .fold(emptyList<Panel>()) { distinct, balloon ->
                 if (distinct.any { balloon.likeness(it) >= DUPLICATE_LIKENESS }) distinct else distinct + balloon
             }
@@ -26,7 +32,9 @@ object PanelLayout {
         // Sound effects often run across panels
         val readable = distinctBalloons +
             text.values.filter { it.rows > 0 && it.lineHeight <= lettering }.map { it.area }
-        val chosen = choose(judged)
+        // Not on covers and title pages
+        val hasPanels = choose(judged).count { it.area.area < PAGE_AREA } > 1
+        val chosen = choose(if (hasPanels) judged + captioned else judged)
         val panels = panelsOf(chosen.map { it.area }, readable, isRightToLeft, isSpread)
         val isTextShown = text.values.filter { it.rows > 0 }.all { block -> panels.any { block.area.isMostlyOn(it) } }
         return GuidedPage(
@@ -69,9 +77,10 @@ object PanelLayout {
         isRightToLeft: Boolean,
         isSpread: Boolean,
     ): List<Panel> {
-        val ordered = inReadingOrder(chosen, isRightToLeft, isSpread)
-        if (ordered.size < 2) return emptyList()
-        return joinAlike(widenToBalloons(ordered, balloons.map { it.insidePage() })).takeIf { it.size > 1 }.orEmpty()
+        if (chosen.size < 2) return emptyList()
+        val text = balloons.map { it.insidePage() }
+        val ordered = inReadingOrder(chosen, text, isRightToLeft, isSpread)
+        return joinAlike(widenToBalloons(ordered, text)).takeIf { it.size > 1 }.orEmpty()
     }
 
     /** Joins panels that follow each other at nearly the same place, which would only nudge the page. */
@@ -104,12 +113,21 @@ object PanelLayout {
             ?: panels.minBy { it.union(this).area - it.area }
     }
 
+    private fun Panel.isMostlyPicture(lines: List<TextLine>): Boolean =
+        area >= MIN_CAPTIONED_AREA &&
+            lines.sumOf { overlap(it.area).toDouble() } < MAX_CAPTION_SHARE * area
+
     private fun Panel.isMostlyOn(other: Panel): Boolean = overlap(other) >= TEXT_COVER * area
 
     private fun Panel.insidePage() =
         Panel(maxOf(0f, left), maxOf(0f, top), minOf(1f, right), minOf(1f, bottom))
 
-    private fun inReadingOrder(panels: List<Panel>, isRightToLeft: Boolean, isSpread: Boolean): List<Panel> {
+    private fun inReadingOrder(
+        panels: List<Panel>,
+        text: List<Panel>,
+        isRightToLeft: Boolean,
+        isSpread: Boolean,
+    ): List<Panel> {
         // Panels lying on a larger one are read right before or after it
         val insets = mutableMapOf<Panel, MutableList<Panel>>()
         panels.sortedByDescending { it.area }.forEach { panel ->
@@ -117,13 +135,45 @@ object PanelLayout {
             if (parent == null) insets[panel] = mutableListOf() else insets.getValue(parent) += panel
         }
 
-        return sort(insets.keys.toList(), isRightToLeft, isSpread).flatMap { panel ->
+        val groups = sort(insets.keys.toList(), isRightToLeft, isSpread).map { panel ->
             // Going to a picture filling the page midway would look like leaving the panels
-            val (before, after) = insets.getValue(panel).partition {
-                panel.area < PAGE_AREA && it.isAtStartOf(panel, isRightToLeft)
+            val ownInsets = insets.getValue(panel)
+            val ownText = text.filter { it.isMostlyOn(panel) && it.ownerAmong(panels) == panel }
+            // Its own captions tell when a picture is to be read, along with where most of it is still to be seen
+            val ownParts = ownText + panel.largestPartBeside(ownInsets)
+            val (before, after) = ownInsets.partition { inset ->
+                panel.area < PAGE_AREA &&
+                    if (ownText.isEmpty()) {
+                        inset.isAtStartOf(panel, isRightToLeft)
+                    } else {
+                        ownParts.all { inset.isBefore(it, isRightToLeft) }
+                    }
             }
-            sort(before, isRightToLeft) + panel + sort(after, isRightToLeft)
+            Triple(sort(before, isRightToLeft), panel, sort(after, isRightToLeft))
         }
+        return groups.foldRight(emptyList()) { (before, panel, after), next ->
+            // Panels in a row with an inset are read along with it, unless they are on the other page of a spread
+            val isRowShared = after.any { inset ->
+                next.any { inset.isInRowWith(it) && it.isBefore(after.last(), isRightToLeft) }
+            } && !(isSpread && splitSpread(after + next, WIDE_MIDDLE) != null)
+            before + panel + if (isRowShared) sort(after + next, isRightToLeft, isSpread) else after + next
+        }
+    }
+
+    private fun Panel.isInRowWith(other: Panel): Boolean =
+        minOf(bottom, other.bottom) - maxOf(top, other.top) >= MIN_BESIDE * minOf(height, other.height)
+
+    /** The largest part of this that none of the [insets] reach into, or all of it if they leave nothing. */
+    private fun Panel.largestPartBeside(insets: List<Panel>): Panel {
+        val columns = insets.flatMap { listOf(it.left, it.right) }.filter { it > left && it < right } + left + right
+        val rows = insets.flatMap { listOf(it.top, it.bottom) }.filter { it > top && it < bottom } + top + bottom
+        return columns.flatMap { start -> columns.filter { it > start }.map { start to it } }
+            .flatMap { (start, end) ->
+                rows.flatMap { from -> rows.filter { it > from }.map { Panel(start, from, end, it) } }
+            }
+            .filter { part -> insets.none { it.overlap(part) > 0f } }
+            .maxByOrNull { it.area }
+            ?: this
     }
 
     /**
@@ -148,6 +198,8 @@ object PanelLayout {
         val groups = pages?.inOrder(isRightToLeft)
             ?: rows?.toList()
             ?: split(panels, { it.left }, { it.right })?.inOrder(isRightToLeft)
+                // One above the first column is read before it
+                ?.takeIf { (first, second) -> second.none { above -> first.all { above.isBefore(it, isRightToLeft) } } }
             ?: panels.minWith(compareBy({ panel -> panels.count { it.isBefore(panel, isRightToLeft) } }, { it.top }))
                 .let { first -> listOf(listOf(first), panels - first) }
         return groups.flatMap { sort(it, isRightToLeft) }
@@ -157,8 +209,15 @@ object PanelLayout {
     private fun Panel.isBefore(other: Panel, isRightToLeft: Boolean): Boolean {
         val sharedWidth = (minOf(right, other.right) - maxOf(left, other.left)) / minOf(width, other.width)
         val sharedHeight = (minOf(bottom, other.bottom) - maxOf(top, other.top)) / minOf(height, other.height)
+        // Panels overlapping a lot both ways share about as much of either, so how far apart they are tells. Less is
+        // enough for one that both starts and ends higher, unlike the small panels beside a tall one.
+        val distanceX = abs(left + right - other.left - other.right) / minOf(width, other.width)
+        val distanceY = abs(top + bottom - other.top - other.bottom) / minOf(height, other.height)
+        val isStaggered = (top - other.top) * (bottom - other.bottom) > 0
+        val isAbove = sharedWidth >= sharedHeight || sharedHeight < MIN_BESIDE ||
+            (sharedWidth >= (if (isStaggered) MIN_STAGGERED else MIN_BESIDE) && distanceY >= distanceX)
         return when {
-            sharedWidth >= sharedHeight -> top + bottom < other.top + other.bottom
+            isAbove -> top + bottom < other.top + other.bottom
             isRightToLeft -> left + right > other.left + other.right
             else -> left + right < other.left + other.right
         }
@@ -197,11 +256,16 @@ object PanelLayout {
 
     private const val MIN_SCORE = 0.3f
     private const val MIN_SIDE = 0.03f
+    private const val MIN_CAPTION_SCORE = 0.5f
+    private const val MIN_CAPTIONED_AREA = 0.02f
+    private const val MAX_CAPTION_SHARE = 0.2f
     private const val SAME_LIKENESS = 0.5f
     private const val DUPLICATE_LIKENESS = 0.6f
     private const val DOUBTFUL_DOUBT = 0.4f
     private const val UNCLEAR_DOUBT = 0.5f
     private const val PAGE_AREA = 0.8f
+    private const val MIN_BESIDE = 0.5f
+    private const val MIN_STAGGERED = 0.3f
     private const val TEXT_COVER = 0.9f
     private const val SAME_SHARE = 0.9f
     private const val MIN_BALLOON_SHARE = 0.2f

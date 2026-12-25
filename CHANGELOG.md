@@ -15,6 +15,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Long press an issue in Continue reading for the same actions as on the series page
 
 ### Improved
+- Follow the order of panels better in guided reading where they overlap, and find small ones with a caption
 - Number the names of added local folders
 
 ### Fixed

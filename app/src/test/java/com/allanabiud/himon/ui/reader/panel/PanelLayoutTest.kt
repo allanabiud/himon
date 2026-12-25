@@ -218,6 +218,99 @@ class PanelLayoutTest {
         isBeforeStory(index = 12, pageCount = 400) shouldBe false
     }
 
+    @Test
+    fun `reads insets before a picture whose caption comes after them`() {
+        // My Adventures with Superman #1, page 7
+        val window = Panel(0.062f, 0.014f, 0.197f, 0.274f)
+        val boy = Panel(0.211f, 0.097f, 0.434f, 0.369f)
+        val snow = Panel(0.036f, 0.023f, 0.964f, 0.386f)
+        val static = Panel(0.801f, 0.263f, 0.955f, 0.523f)
+        val egg = Panel(0.005f, 0.393f, 0.999f, 0.792f)
+        val fist = Panel(0.103f, 0.697f, 0.245f, 0.959f)
+        val monster = Panel(0.034f, 0.798f, 0.969f, 0.976f)
+        val text = listOf(
+            Panel(0.1f, 0.047f, 0.184f, 0.081f),
+            Panel(0.249f, 0.108f, 0.408f, 0.144f),
+            Panel(0.762f, 0.099f, 0.946f, 0.162f),
+            Panel(0.821f, 0.268f, 0.946f, 0.341f),
+            Panel(0.112f, 0.5f, 0.236f, 0.561f),
+        )
+        val order = listOf(window, boy, snow, static, egg, fist, monster)
+
+        PanelLayout.panelsOf(order.reversed(), text, isRightToLeft = false, isSpread = false) shouldBe order
+    }
+
+    @Test
+    fun `reads an inset after a picture whose caption comes before it`() {
+        val picture = Panel(0f, 0f, 1f, 0.5f)
+        val inset = Panel(0.7f, 0.02f, 0.98f, 0.2f)
+        val below = Panel(0f, 0.52f, 1f, 1f)
+
+        panelsOf(inset, picture, below, balloons = listOf(Panel(0.4f, 0.04f, 0.6f, 0.08f))) shouldBe
+            listOf(picture, inset, below)
+    }
+
+    @Test
+    fun `reads tilted rows one after the other`() = expectOrder(
+        // My Adventures with Superman #1, page 21
+        Panel(0.042f, 0.023f, 0.965f, 0.381f),
+        Panel(0.037f, 0.366f, 0.368f, 0.603f),
+        Panel(0.309f, 0.372f, 0.7f, 0.649f),
+        Panel(0.627f, 0.385f, 0.964f, 0.698f),
+        Panel(0.036f, 0.57f, 0.65f, 0.977f),
+        Panel(0.542f, 0.66f, 0.964f, 0.977f),
+    )
+
+    @Test
+    fun `reads a strip before the picture below that reaches behind it`() = expectOrder(
+        // Batman (2023) #1, page 148
+        Panel(0f, 0f, 0.996f, 0.422f),
+        Panel(0.103f, 0.342f, 0.944f, 0.532f),
+        Panel(0.002f, 0.35f, 0.741f, 0.812f),
+        Panel(0.637f, 0.598f, 0.916f, 0.823f),
+        Panel(0.093f, 0.807f, 0.999f, 0.998f),
+    )
+
+    @Test
+    fun `reads a strip before the tall panel that starts beside it`() = expectOrder(
+        // Batman (2023) #1, page 92
+        Panel(0.002f, 0.001f, 0.861f, 0.39f),
+        Panel(0.731f, 0.05f, 0.954f, 0.337f),
+        Panel(0.307f, 0.335f, 0.952f, 0.481f),
+        Panel(0.001f, 0.395f, 0.508f, 0.999f),
+        Panel(0.517f, 0.476f, 0.944f, 0.962f),
+    )
+
+    @Test
+    fun `reads small panels on a picture along with those beside them`() = expectOrder(
+        Panel(0.001f, 0f, 0.997f, 0.663f),
+        Panel(0.052f, 0.199f, 0.18f, 0.533f),
+        Panel(0.261f, 0.305f, 0.399f, 0.64f),
+        Panel(0.626f, 0.425f, 0.732f, 0.763f),
+        Panel(0.756f, 0.378f, 0.901f, 0.714f),
+        Panel(0.001f, 0.672f, 1f, 0.938f),
+    )
+
+    @Test
+    fun `takes a text box with more picture than text for a panel`() {
+        val top = Panel(0f, 0f, 1f, 0.4f)
+        val bottom = Panel(0f, 0.42f, 1f, 1f)
+        val box = FoundPanel(Panel(0.8f, 0.25f, 0.95f, 0.55f), 0.35f)
+        fun panels(textHeight: Float) = PanelLayout.pageOf(
+            judged = listOf(FoundPanel(top, 0.9f), FoundPanel(bottom, 0.9f)),
+            balloons = emptyList(),
+            textBoxes = listOf(box),
+            lines = listOf(TextLine(Panel(0.81f, 0.26f, 0.94f, 0.26f + textHeight), 0.9f)),
+            artwork = PageArtwork(1, 1) { _, _ -> false },
+            isRightToLeft = false,
+            ratio = 0.65f,
+            isSpread = false,
+        ).panels
+
+        panels(textHeight = 0.04f) shouldBe listOf(top, box.area, bottom)
+        panels(textHeight = 0.2f).size shouldBe 2
+    }
+
     private fun expectOrder(vararg panels: Panel, isRightToLeft: Boolean = false, isSpread: Boolean = false) {
         PanelLayout.panelsOf(panels.reversed(), emptyList(), isRightToLeft, isSpread) shouldBe panels.toList()
     }

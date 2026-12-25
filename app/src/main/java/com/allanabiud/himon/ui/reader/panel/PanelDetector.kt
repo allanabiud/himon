@@ -60,7 +60,8 @@ class PanelDetector(private val context: Context) {
                 val ratio = page.width.toFloat() / page.height
                 PanelLayout.pageOf(
                     judged = PanelJudge.judge(found(boxes, scores, PANEL, MIN_SCORE), others.panels, ratio),
-                    balloons = others.balloons + found(boxes, scores, TEXT, MIN_TEXT_SCORE).map { it.area },
+                    balloons = others.balloons,
+                    textBoxes = found(boxes, scores, TEXT, MIN_TEXT_SCORE),
                     lines = lines,
                     artwork = others.artwork,
                     isRightToLeft = isRightToLeft,
@@ -126,7 +127,7 @@ class PanelDetector(private val context: Context) {
         const val PANEL = 1
         const val TEXT = 2
         const val MIN_SCORE = 0.05f
-        const val MIN_TEXT_SCORE = 0.5f
+        const val MIN_TEXT_SCORE = 0.3f
         const val SPREAD_RATIO = 1.2f
     }
 }
