@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.presentation.widget"
+    namespace = "com.allanabiud.himon.presentation.widget"
 }
 
 dependencies {

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.local"
+    namespace = "com.allanabiud.himon.local"
 }
 
 kotlin {

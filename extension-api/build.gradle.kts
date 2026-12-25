@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.source"
+    namespace = "com.allanabiud.himon.source"
 
     defaultConfig {
         consumerProguardFiles("consumer-proguard.pro")
@@ -30,7 +30,7 @@ dependencies {
 publishing {
     publications {
         register<MavenPublication>("release") {
-            groupId = "app.himon"
+            groupId = "com.allanabiud.himon"
             artifactId = "extension-api"
             // The same number as ExtensionApi.VERSION
             version = "2"

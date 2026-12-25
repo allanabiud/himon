@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.domain"
+    namespace = "com.allanabiud.himon.domain"
 }
 
 kotlin {

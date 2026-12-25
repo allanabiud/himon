@@ -8,12 +8,12 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.data"
+    namespace = "com.allanabiud.himon.data"
 
     sqldelight {
         databases {
             create("Database") {
-                packageName.set("app.himon.data")
+                packageName.set("com.allanabiud.himon.data")
                 dialect(libs.sqldelight.sqliteDialect338)
                 schemaOutputDirectory.set(project.file("./src/main/sqldelight"))
                 generateAsync.set(true)

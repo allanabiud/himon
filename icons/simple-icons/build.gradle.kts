@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.icons.simpleicons"
+    namespace = "com.allanabiud.himon.icons.simpleicons"
 }
 
 spotless {
@@ -20,7 +20,7 @@ spotless {
 }
 
 valkyrie {
-    packageName = "app.himon.icons.simpleicons"
+    packageName = "com.allanabiud.himon.icons.simpleicons"
     generateAtSync = true
 
     imageVector {

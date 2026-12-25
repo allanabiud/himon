@@ -1,10 +1,10 @@
-import app.himon.gradle.configurations.configureKotlin
-import app.himon.gradle.extensions.android
-import app.himon.gradle.extensions.configureTest
-import app.himon.gradle.extensions.coreLibraryDesugaring
-import app.himon.gradle.extensions.himonx
-import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.release
+import com.allanabiud.himon.gradle.configurations.configureKotlin
+import com.allanabiud.himon.gradle.extensions.android
+import com.allanabiud.himon.gradle.extensions.configureTest
+import com.allanabiud.himon.gradle.extensions.coreLibraryDesugaring
+import com.allanabiud.himon.gradle.extensions.himonx
+import com.allanabiud.himon.gradle.extensions.libs
+import com.allanabiud.himon.gradle.extensions.release
 import com.android.build.api.dsl.ApplicationDefaultConfig
 import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.CompileOptions

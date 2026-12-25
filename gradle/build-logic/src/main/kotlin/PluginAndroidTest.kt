@@ -1,7 +1,7 @@
-import app.himon.gradle.extensions.alias
-import app.himon.gradle.extensions.himonx
-import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.plugins
+import com.allanabiud.himon.gradle.extensions.alias
+import com.allanabiud.himon.gradle.extensions.himonx
+import com.allanabiud.himon.gradle.extensions.libs
+import com.allanabiud.himon.gradle.extensions.plugins
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 

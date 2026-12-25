@@ -1,0 +1,52 @@
+package com.allanabiud.himon.data.page
+
+import android.net.Uri
+import com.allanabiud.himon.network.ProgressListener
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * A page and how far along loading it is.
+ */
+open class Page(
+    val index: Int,
+    val imageUrl: String? = null,
+    var uri: Uri? = null,
+) : ProgressListener {
+
+    val number: Int
+        get() = index + 1
+
+    private val _statusFlow = MutableStateFlow<State>(State.Queue)
+
+    val statusFlow = _statusFlow.asStateFlow()
+    var status: State
+        get() = _statusFlow.value
+        set(value) {
+            _statusFlow.value = value
+        }
+
+    private val _progressFlow = MutableStateFlow(0)
+
+    val progressFlow = _progressFlow.asStateFlow()
+    var progress: Int
+        get() = _progressFlow.value
+        set(value) {
+            _progressFlow.value = value
+        }
+
+    override fun update(bytesRead: Long, contentLength: Long, done: Boolean) {
+        progress = if (contentLength > 0) {
+            (100 * bytesRead / contentLength).toInt()
+        } else {
+            -1
+        }
+    }
+
+    sealed interface State {
+        data object Queue : State
+        data object DownloadImage : State
+        data object Ready : State
+        data class Error(val error: Throwable) : State
+    }
+}

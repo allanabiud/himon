@@ -1,9 +1,9 @@
-import app.himon.gradle.Config
-import app.himon.gradle.getCurrentTime
-import app.himon.gradle.getLatestCommitCount
-import app.himon.gradle.getLatestCommitSha
-import app.himon.gradle.getLatestCommitTime
-import app.himon.gradle.tasks.ReplaceShortcutsPlaceholderTask
+import com.allanabiud.himon.gradle.Config
+import com.allanabiud.himon.gradle.getCurrentTime
+import com.allanabiud.himon.gradle.getLatestCommitCount
+import com.allanabiud.himon.gradle.getLatestCommitSha
+import com.allanabiud.himon.gradle.getLatestCommitTime
+import com.allanabiud.himon.gradle.tasks.ReplaceShortcutsPlaceholderTask
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.api.variant.BuildConfigField
 import java.io.FileInputStream
@@ -29,10 +29,10 @@ aboutLibraries {
 }
 
 android {
-    namespace = "app.himon"
+    namespace = "com.allanabiud.himon"
 
     defaultConfig {
-        applicationId = "app.himon"
+        applicationId = "com.allanabiud.himon"
 
         versionCode = 45
         versionName = "0.3.0"

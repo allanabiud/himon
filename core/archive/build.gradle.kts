@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.core.archive"
+    namespace = "com.allanabiud.himon.core.archive"
 }
 
 dependencies {

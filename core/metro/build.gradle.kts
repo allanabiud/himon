@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.core.metro"
+    namespace = "com.allanabiud.himon.core.metro"
 }
 
 dependencies {

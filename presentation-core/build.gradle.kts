@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.presentation.core"
+    namespace = "com.allanabiud.himon.presentation.core"
 }
 
 kotlin {

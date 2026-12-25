@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.baselineprofile"
+    namespace = "com.allanabiud.himon.baselineprofile"
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

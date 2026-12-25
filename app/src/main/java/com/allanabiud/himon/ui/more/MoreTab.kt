@@ -1,0 +1,99 @@
+package com.allanabiud.himon.ui.more
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation3.runtime.result.ResultEffect
+import com.allanabiud.himon.core.navigation.CategoryRoute
+import com.allanabiud.himon.core.navigation.DownloadQueueRoute
+import com.allanabiud.himon.core.navigation.LocalNavigator
+import com.allanabiud.himon.core.navigation.StatsRoute
+import com.allanabiud.himon.core.navigation.UpdatesRoute
+import com.allanabiud.himon.core.preference.asState
+import com.allanabiud.himon.data.download.DownloadManager
+import com.allanabiud.himon.domain.base.BasePreferences
+import com.allanabiud.himon.domain.library.service.LibraryPreferences
+import com.allanabiud.himon.presentation.core.util.isTabletUi
+import com.allanabiud.himon.presentation.more.MoreScreen
+import com.allanabiud.himon.presentation.more.settings.screen.openSettings
+import com.allanabiud.himon.ui.home.TopLevelRoute
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import dev.zacsweers.metrox.viewmodel.metroViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+
+@Composable
+fun MoreTab() {
+    val navigator = LocalNavigator.current
+    val isTabletUi = isTabletUi()
+    val viewModel = metroViewModel<MoreViewModel>()
+    val downloadQueueState by viewModel.downloadQueueState.collectAsState()
+    MoreScreen(
+        downloadQueueStateProvider = { downloadQueueState },
+        downloadedOnly = viewModel.downloadedOnly,
+        onDownloadedOnlyChange = { viewModel.downloadedOnly = it },
+        incognitoMode = viewModel.incognitoMode,
+        onIncognitoModeChange = { viewModel.incognitoMode = it },
+        newUpdatesCount = viewModel.newUpdatesCount,
+        onClickUpdates = { navigator.push(UpdatesRoute) },
+        onClickDownloadQueue = { navigator.push(DownloadQueueRoute) },
+        onClickCategories = { navigator.push(CategoryRoute) },
+        onClickStats = { navigator.push(StatsRoute) },
+        onClickSettings = { navigator.openSettings(twoPane = isTabletUi) },
+    )
+
+    ResultEffect<Unit>(resultKey = TopLevelRoute.More.reselectEventKey) {
+        navigator.openSettings(twoPane = isTabletUi)
+    }
+}
+
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class MoreViewModel(
+    private val downloadManager: DownloadManager,
+    preferences: BasePreferences,
+    libraryPreferences: LibraryPreferences,
+) : ViewModel() {
+
+    var downloadedOnly by preferences.downloadedOnly.asState(viewModelScope)
+    var incognitoMode by preferences.incognitoMode.asState(viewModelScope)
+    val newUpdatesCount by libraryPreferences.newUpdatesCount.asState(viewModelScope)
+
+    private var _downloadQueueState: MutableStateFlow<DownloadQueueState> = MutableStateFlow(DownloadQueueState.Stopped)
+    val downloadQueueState: StateFlow<DownloadQueueState> = _downloadQueueState.asStateFlow()
+
+    init {
+        // Handle running/paused status change and queue progress updating
+        viewModelScope.launch {
+            combine(
+                downloadManager.isDownloaderRunning,
+                downloadManager.queueState,
+            ) { isRunning, downloadQueue -> Pair(isRunning, downloadQueue.size) }
+                .collectLatest { (isDownloading, downloadQueueSize) ->
+                    val pendingDownloadExists = downloadQueueSize != 0
+                    _downloadQueueState.value = when {
+                        !pendingDownloadExists -> DownloadQueueState.Stopped
+                        !isDownloading -> DownloadQueueState.Paused(downloadQueueSize)
+                        else -> DownloadQueueState.Downloading(downloadQueueSize)
+                    }
+                }
+        }
+    }
+}
+
+sealed interface DownloadQueueState {
+    data object Stopped : DownloadQueueState
+    data class Paused(val pending: Int) : DownloadQueueState
+    data class Downloading(val pending: Int) : DownloadQueueState
+}

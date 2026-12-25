@@ -1,0 +1,315 @@
+package com.allanabiud.himon.ui.home
+
+import androidx.compose.animation.graphics.res.animatedVectorResource
+import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
+import androidx.compose.animation.graphics.vector.AnimatedImageVector
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Badge
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
+import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
+import androidx.compose.material3.surfaceColorAtElevation
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
+import androidx.navigation3.runtime.NavEntryDecorator
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.result.LocalResultEventBus
+import androidx.navigation3.runtime.result.ResultEffect
+import com.allanabiud.himon.R
+import com.allanabiud.himon.core.navigation.DownloadQueueRoute
+import com.allanabiud.himon.core.navigation.LocalNavigator
+import com.allanabiud.himon.core.navigation.Navigator
+import com.allanabiud.himon.core.navigation.NavigatorDisplay
+import com.allanabiud.himon.core.navigation.SeriesRoute
+import com.allanabiud.himon.core.navigation.rememberNavigator
+import com.allanabiud.himon.di.appGraph
+import com.allanabiud.himon.i18n.MR
+import com.allanabiud.himon.presentation.core.i18n.pluralStringResource
+import com.allanabiud.himon.presentation.core.i18n.stringResource
+import com.allanabiud.himon.presentation.core.util.isTabletUi
+import com.allanabiud.himon.presentation.util.rememberAnimatedVectorPainter
+import com.allanabiud.himon.ui.browse.BrowseShowExtensionsEvent
+import com.allanabiud.himon.ui.browse.BrowseTab
+import com.allanabiud.himon.ui.library.LibrarySearchEvent
+import com.allanabiud.himon.ui.library.LibraryTab
+import com.allanabiud.himon.ui.more.MoreTab
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.serialization.Serializable
+import soup.compose.material.motion.animation.materialFadeThroughIn
+import soup.compose.material.motion.animation.materialFadeThroughOut
+
+@Serializable
+sealed interface TopLevelRoute : NavKey {
+
+    val reselectEventKey: String
+        get() = "TabReselectEvent:$this"
+
+    @Composable
+    fun options(isSelected: Boolean): TabOptions
+
+    @Serializable
+    data object Library : TopLevelRoute {
+        @Composable
+        override fun options(isSelected: Boolean): TabOptions {
+            val image = AnimatedImageVector.animatedVectorResource(R.drawable.animated_library)
+            return TabOptions(
+                title = stringResource(MR.strings.label_library),
+                icon = rememberAnimatedVectorPainter(image, isSelected),
+            )
+        }
+    }
+
+    @Serializable
+    data object Browse : TopLevelRoute {
+        @Composable
+        override fun options(isSelected: Boolean): TabOptions {
+            val enter = AnimatedImageVector.animatedVectorResource(R.drawable.animated_browse_enter)
+            val exit = AnimatedImageVector.animatedVectorResource(R.drawable.animated_browse_exit)
+            return TabOptions(
+                title = stringResource(MR.strings.browse),
+                icon = rememberAnimatedVectorPainter(enter, exit, isSelected),
+            )
+        }
+    }
+
+    @Serializable
+    data object More : TopLevelRoute {
+        @Composable
+        override fun options(isSelected: Boolean): TabOptions {
+            val enter = AnimatedImageVector.animatedVectorResource(R.drawable.animated_more_enter)
+            val exit = AnimatedImageVector.animatedVectorResource(R.drawable.animated_more_exit)
+            return TabOptions(
+                title = stringResource(MR.strings.label_more),
+                icon = rememberAnimatedVectorPainter(enter, exit, isSelected),
+            )
+        }
+    }
+}
+
+@Composable
+fun HomeScreen() {
+    val tabNavigator = rememberNavigator(TopLevelRoute.Library)
+    val navigator = LocalNavigator.current
+    val resultEventBus = LocalResultEventBus.current
+    val tabletUi = isTabletUi()
+    val navigationSuiteType = if (tabletUi) {
+        NavigationSuiteType.NavigationRail
+    } else {
+        NavigationSuiteType.NavigationBar
+    }
+    val navigationSuiteState = rememberNavigationSuiteScaffoldState()
+    LaunchedEffect(navigationSuiteState, tabletUi) {
+        if (tabletUi) navigationSuiteState.show()
+    }
+
+    ResultEffect<ShowBottomNavEvent> {
+        if (tabletUi || it.visible) {
+            navigationSuiteState.show()
+        } else {
+            navigationSuiteState.hide()
+        }
+    }
+
+    NavigationSuiteScaffold(
+        navigationSuiteType = navigationSuiteType,
+        state = navigationSuiteState,
+        navigationSuiteColors = NavigationSuiteDefaults.colors(
+            navigationRailContainerColor = MaterialTheme.colorScheme
+                .surfaceColorAtElevation(3.dp),
+        ),
+        navigationItemVerticalArrangement = Arrangement.Center,
+        navigationItems = {
+            TABS.fastForEach { NavigationSuiteItem(it, tabNavigator, navigationSuiteType) }
+        },
+    ) {
+        val tabStateHolder = rememberSaveableStateHolder()
+        NavigatorDisplay(
+            navigator = tabNavigator,
+            entryDecorators = listOf(
+                remember(tabStateHolder) {
+                    NavEntryDecorator { entry ->
+                        tabStateHolder.SaveableStateProvider(entry.contentKey) { entry.Content() }
+                    }
+                },
+            ),
+            transitionSpec = { spec },
+            popTransitionSpec = { spec },
+            predictivePopTransitionSpec = { spec },
+            entryProvider = entryProvider {
+                entry<TopLevelRoute.Library> {
+                    LibraryTab()
+                }
+
+                entry<TopLevelRoute.Browse> {
+                    BrowseTab()
+                }
+
+                entry<TopLevelRoute.More> {
+                    MoreTab()
+                }
+            },
+        )
+    }
+
+    ResultEffect<TabEvent> {
+        val route = when (it) {
+            is TabEvent.Library -> {
+                if (it.query != null) resultEventBus.sendResult(LibrarySearchEvent(it.query))
+                TopLevelRoute.Library
+            }
+            is TabEvent.Browse -> {
+                if (it.toExtensions) resultEventBus.sendResult(BrowseShowExtensionsEvent)
+                TopLevelRoute.Browse
+            }
+            is TabEvent.More -> TopLevelRoute.More
+        }
+        tabNavigator.replaceAll(route)
+
+        if (it is TabEvent.Library && it.seriesIdToOpen != null) {
+            navigator.push(SeriesRoute(it.seriesIdToOpen))
+        }
+        if (it is TabEvent.More && it.toDownloads) {
+            navigator.push(DownloadQueueRoute)
+        }
+    }
+}
+
+@Composable
+private fun NavigationSuiteItem(
+    tab: TopLevelRoute,
+    tabNavigator: Navigator,
+    navigationSuiteType: NavigationSuiteType,
+) {
+    val resultEventBus = LocalResultEventBus.current
+    val selected = tabNavigator.current == tab
+    val options = tab.options(selected)
+
+    NavigationSuiteItem(
+        navigationSuiteType = navigationSuiteType,
+        selected = selected,
+        onClick = {
+            if (!selected) {
+                tabNavigator.replaceAll(tab)
+            } else {
+                resultEventBus.sendResult(
+                    resultKey = tab.reselectEventKey,
+                    result = Unit,
+                )
+            }
+        },
+        icon = {
+            Icon(
+                painter = options.icon,
+                contentDescription = options.title,
+            )
+        },
+        label = {
+            Text(
+                text = options.title,
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+        badge = tabBadge(tab),
+    )
+}
+
+@Composable
+private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
+    val context = LocalContext.current
+    val count by produceState(initialValue = 0, tab) {
+        val graph = context.appGraph
+        when (tab) {
+            is TopLevelRoute.More -> {
+                combine(
+                    graph.libraryPreferences.newShowUpdatesCount.changes(),
+                    graph.libraryPreferences.newUpdatesCount.changes(),
+                ) { show, count ->
+                    if (show) count else 0
+                }
+                    .collectLatest { value = it }
+            }
+
+            is TopLevelRoute.Browse -> {
+                graph.sourcePreferences.extensionUpdatesCount.changes()
+                    .collectLatest { value = it }
+            }
+
+            else -> value = 0
+        }
+    }
+    if (count <= 0) return null
+    return {
+        Badge {
+            val desc = when (tab) {
+                is TopLevelRoute.More -> pluralStringResource(
+                    MR.plurals.notification_issues_generic,
+                    count = count,
+                    count,
+                )
+
+                is TopLevelRoute.Browse -> pluralStringResource(
+                    MR.plurals.update_check_notification_ext_updates,
+                    count = count,
+                    count,
+                )
+
+                else -> null
+            }
+            Text(
+                text = count.toString(),
+                modifier = Modifier.semantics {
+                    if (desc != null) contentDescription = desc
+                },
+            )
+        }
+    }
+}
+
+sealed interface TabEvent {
+    data class Library(val seriesIdToOpen: Long? = null, val query: String? = null) : TabEvent
+    data class Browse(val toExtensions: Boolean = false) : TabEvent
+    data class More(val toDownloads: Boolean) : TabEvent
+}
+
+@Suppress("ConstPropertyName")
+private const val TabFadeDuration = 200
+
+data class ShowBottomNavEvent(val visible: Boolean)
+
+data class TabOptions(
+    val title: String,
+    val icon: Painter,
+)
+
+private val spec = materialFadeThroughIn(
+    initialScale = 1f,
+    durationMillis = TabFadeDuration,
+) togetherWith materialFadeThroughOut(durationMillis = TabFadeDuration)
+
+private val TABS: List<TopLevelRoute> = listOf(
+    TopLevelRoute.Library,
+    TopLevelRoute.Browse,
+    TopLevelRoute.More,
+)

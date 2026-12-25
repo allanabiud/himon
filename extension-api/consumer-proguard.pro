@@ -1,2 +1,2 @@
 # Extensions implement, extend and call these
--keep class app.himon.source.** { public protected *; }
+-keep class com.allanabiud.himon.source.** { public protected *; }

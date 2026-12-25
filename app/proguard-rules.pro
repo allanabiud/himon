@@ -34,11 +34,11 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
--keep,includedescriptorclasses class app.himon.**$$serializer { *; }
--keepclassmembers class app.himon.** {
+-keep,includedescriptorclasses class com.allanabiud.himon.**$$serializer { *; }
+-keepclassmembers class com.allanabiud.himon.** {
     *** Companion;
 }
--keepclasseswithmembers class app.himon.** {
+-keepclasseswithmembers class com.allanabiud.himon.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

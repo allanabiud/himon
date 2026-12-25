@@ -1,4 +1,4 @@
-import app.himon.gradle.tasks.GenerateVectorDrawablesTask
+import com.allanabiud.himon.gradle.tasks.GenerateVectorDrawablesTask
 
 plugins {
     alias(himonx.plugins.android.library)
@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.icons.materialsymbols"
+    namespace = "com.allanabiud.himon.icons.materialsymbols"
 }
 
 spotless {
@@ -22,7 +22,7 @@ spotless {
 }
 
 valkyrie {
-    packageName = "app.himon.icons.materialsymbols"
+    packageName = "com.allanabiud.himon.icons.materialsymbols"
     generateAtSync = true
 
     imageVector {

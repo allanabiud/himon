@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.icons.custommaterialsymbols"
+    namespace = "com.allanabiud.himon.icons.custommaterialsymbols"
 }
 
 spotless {
@@ -20,7 +20,7 @@ spotless {
 }
 
 valkyrie {
-    packageName = "app.himon.icons.custommaterialsymbols"
+    packageName = "com.allanabiud.himon.icons.custommaterialsymbols"
     generateAtSync = true
 
     imageVector {

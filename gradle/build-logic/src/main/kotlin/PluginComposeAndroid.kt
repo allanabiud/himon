@@ -1,10 +1,10 @@
-import app.himon.gradle.extensions.alias
-import app.himon.gradle.extensions.android
-import app.himon.gradle.extensions.api
-import app.himon.gradle.extensions.debugApi
-import app.himon.gradle.extensions.implementation
-import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.plugins
+import com.allanabiud.himon.gradle.extensions.alias
+import com.allanabiud.himon.gradle.extensions.android
+import com.allanabiud.himon.gradle.extensions.api
+import com.allanabiud.himon.gradle.extensions.debugApi
+import com.allanabiud.himon.gradle.extensions.implementation
+import com.allanabiud.himon.gradle.extensions.libs
+import com.allanabiud.himon.gradle.extensions.plugins
 import com.android.build.api.dsl.BuildFeatures
 import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Plugin

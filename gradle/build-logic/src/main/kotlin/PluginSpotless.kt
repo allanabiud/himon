@@ -1,6 +1,6 @@
-import app.himon.gradle.extensions.alias
-import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.plugins
+import com.allanabiud.himon.gradle.extensions.alias
+import com.allanabiud.himon.gradle.extensions.libs
+import com.allanabiud.himon.gradle.extensions.plugins
 import com.diffplug.gradle.spotless.SpotlessExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -24,7 +24,7 @@ class PluginSpotless : Plugin<Project> {
                 forbidRegex(
                     "materialSymbolsRImport",
                     "(?m)^import app\\.himon\\.icons\\.materialsymbols\\.R(?! as MaterialSymbolsR$)\\b.*$",
-                    "Import app.himon.icons.materialsymbols.R as MaterialSymbolsR",
+                    "Import com.allanabiud.himon.icons.materialsymbols.R as MaterialSymbolsR",
                 )
                 forbidRegex(
                     "materialSymbolsRQualified",
@@ -34,7 +34,7 @@ class PluginSpotless : Plugin<Project> {
                 forbidRegex(
                     "customMaterialSymbolsRImport",
                     "(?m)^import app\\.himon\\.icons\\.custommaterialsymbols\\.R(?! as CustomMaterialSymbolsR$)\\b.*$",
-                    "Import app.himon.icons.custommaterialsymbols.R as CustomMaterialSymbolsR",
+                    "Import com.allanabiud.himon.icons.custommaterialsymbols.R as CustomMaterialSymbolsR",
                 )
                 forbidRegex(
                     "customMaterialSymbolsRQualified",

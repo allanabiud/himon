@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.core.navigation"
+    namespace = "com.allanabiud.himon.core.navigation"
 }
 
 dependencies {

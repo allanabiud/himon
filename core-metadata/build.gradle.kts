@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "app.himon.core.metadata"
+    namespace = "com.allanabiud.himon.core.metadata"
 }
 
 dependencies {

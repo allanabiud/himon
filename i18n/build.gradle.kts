@@ -1,4 +1,4 @@
-import app.himon.gradle.tasks.GenerateLocalesConfigTask
+import com.allanabiud.himon.gradle.tasks.GenerateLocalesConfigTask
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "app.himon.i18n"
+        namespace = "com.allanabiud.himon.i18n"
 
         // TODO(antsy): Remove when https://youtrack.jetbrains.com/issue/KT-83319 is resolved
         withHostTest { }
@@ -44,5 +44,5 @@ androidComponents {
 }
 
 multiplatformResources {
-    resourcesPackage.set("app.himon.i18n")
+    resourcesPackage.set("com.allanabiud.himon.i18n")
 }
