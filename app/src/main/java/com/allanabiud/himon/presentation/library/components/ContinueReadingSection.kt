@@ -1,7 +1,8 @@
 package com.allanabiud.himon.presentation.library.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -34,16 +36,19 @@ import com.allanabiud.himon.domain.library.model.ContinueReadingStyle
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.presentation.core.components.GroupedRows
 import com.allanabiud.himon.presentation.core.i18n.stringResource
+import com.allanabiud.himon.presentation.core.util.selectedBackground
 import com.allanabiud.himon.presentation.series.components.IssueCover
 import com.allanabiud.himon.presentation.series.components.SeriesCover
 import com.allanabiud.himon.presentation.series.issueTitle
 
-/** The [issues] left partway in a row, to resume one of them. */
+/** The [issues] left partway in a row, to resume or select them. */
 @Composable
 internal fun ContinueReadingSection(
     issues: List<UnfinishedIssue>,
     style: ContinueReadingStyle,
+    selection: Set<Long>,
     onClickIssue: (Issue) -> Unit,
+    onLongClickIssue: (Issue) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -65,13 +70,15 @@ internal fun ContinueReadingSection(
             horizontalArrangement = Arrangement.spacedBy(CommonSeriesItemDefaults.GridHorizontalSpacer),
         ) {
             items(issues, key = { it.issue.id }) {
+                val isSelected = it.issue.id in selection
                 val onClick = { onClickIssue(it.issue) }
-                when {
-                    // A single cover would leave most of the row empty
-                    issues.size == 1 -> IssueCard(it, onClick, Modifier.fillParentMaxWidth())
-                    style == ContinueReadingStyle.COVERS -> IssueCoverItem(it, onClick)
+                val onLongClick = { onLongClickIssue(it.issue) }
+                if (style == ContinueReadingStyle.COVERS) {
+                    IssueCoverItem(it, isSelected, onClick, onLongClick)
+                } else {
                     // The next card peeks in to show that there are more
-                    else -> IssueCard(it, onClick, Modifier.width(CardWidth))
+                    val width = if (issues.size == 1) Modifier.fillParentMaxWidth() else Modifier.width(CardWidth)
+                    IssueCard(it, isSelected, onClick, onLongClick, width)
                 }
             }
         }
@@ -81,58 +88,64 @@ internal fun ContinueReadingSection(
 @Composable
 private fun IssueCoverItem(
     unfinished: UnfinishedIssue,
+    isSelected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
     val (series, issue) = unfinished
-    Column(
-        modifier = Modifier
-            .width(CoverWidth)
-            .clip(CommonSeriesItemDefaults.CoverShape)
-            .clickable(onClick = onClick),
+    GridItemSelectable(
+        isSelected = isSelected,
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = Modifier.width(CoverWidth),
     ) {
-        Box {
-            IssueCover(
-                series = series,
-                issue = issue,
-                modifier = Modifier.fillMaxWidth(),
-                shape = CommonSeriesItemDefaults.CoverShape,
-            )
-            CoverShade()
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(start = 10.dp, end = 8.dp, bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                ReadingProgress(
+        Column {
+            Box {
+                IssueCover(
+                    series = series,
                     issue = issue,
-                    modifier = Modifier.weight(1f),
-                    isShort = true,
-                    textColor = Color.White,
-                    trackColor = Color.White.copy(alpha = 0.3f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (isSelected) GRID_SELECTED_COVER_ALPHA else 1f),
+                    shape = CommonSeriesItemDefaults.CoverShape,
                 )
-                ContinueReadingButton(
-                    size = ContinueReadingButtonSizeSmall,
-                    iconSize = ContinueReadingButtonIconSizeSmall,
-                    onClick = onClick,
+                CoverShade()
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(start = 10.dp, end = 8.dp, bottom = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    ReadingProgress(
+                        issue = issue,
+                        modifier = Modifier.weight(1f),
+                        isShort = true,
+                        textColor = Color.White,
+                        trackColor = Color.White.copy(alpha = 0.3f),
+                    )
+                    ContinueReadingButton(
+                        size = ContinueReadingButtonSizeSmall,
+                        iconSize = ContinueReadingButtonIconSizeSmall,
+                        onClick = onClick,
+                    )
+                }
+            }
+            Column(modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) {
+                Text(
+                    text = series.title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = issueTitle(series, issue),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
-        }
-        Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp)) {
-            Text(
-                text = series.title,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Text(
-                text = issueTitle(series, issue),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.bodySmall,
-            )
         }
     }
 }
@@ -140,7 +153,9 @@ private fun IssueCoverItem(
 @Composable
 private fun IssueCard(
     unfinished: UnfinishedIssue,
+    isSelected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val (series, issue) = unfinished
@@ -148,7 +163,15 @@ private fun IssueCard(
         modifier = modifier
             .clip(CommonSeriesItemDefaults.CoverShape)
             .background(GroupedRows.rowColor)
-            .clickable(onClick = onClick),
+            .then(
+                if (isSelected) {
+                    Modifier.border(3.dp, MaterialTheme.colorScheme.primary, CommonSeriesItemDefaults.CoverShape)
+                } else {
+                    Modifier
+                },
+            )
+            .selectedBackground(isSelected)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
         IssueCover(
             series = series,

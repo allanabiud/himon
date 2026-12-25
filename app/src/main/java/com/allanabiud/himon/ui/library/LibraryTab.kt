@@ -2,6 +2,8 @@ package com.allanabiud.himon.ui.library
 
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.ReportDrawnWhen
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -10,12 +12,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.util.fastAll
+import androidx.compose.ui.util.fastAny
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
@@ -46,7 +50,9 @@ import com.allanabiud.himon.presentation.library.components.ContinueReadingSecti
 import com.allanabiud.himon.presentation.library.components.LibraryContent
 import com.allanabiud.himon.presentation.library.components.LibraryToolbar
 import com.allanabiud.himon.presentation.more.onboarding.GETTING_STARTED_URL
+import com.allanabiud.himon.presentation.series.components.DeleteIssuesDialog
 import com.allanabiud.himon.presentation.series.components.LibraryBottomActionMenu
+import com.allanabiud.himon.presentation.series.components.SeriesBottomActionMenu
 import com.allanabiud.himon.ui.home.ShowBottomNavEvent
 import com.allanabiud.himon.ui.home.TopLevelRoute
 import com.allanabiud.himon.ui.main.MainActivity
@@ -91,7 +97,7 @@ fun LibraryTab() {
             )
             LibraryToolbar(
                 hasActiveFilters = state.hasActiveFilters,
-                selectedCount = state.selection.size,
+                selectedCount = state.selectedCount,
                 title = title,
                 onClickUnselectAll = viewModel::clearSelection,
                 onClickSelectAll = viewModel::selectAll,
@@ -119,20 +125,23 @@ fun LibraryTab() {
             )
         },
         bottomBar = {
-            LibraryBottomActionMenu(
-                visible = state.selectionMode,
-                onChangeCategoryClicked = viewModel::openChangeCategoryDialog,
-                onMarkAsReadClicked = { viewModel.markReadSelection(true) },
-                onMarkAsUnreadClicked = { viewModel.markReadSelection(false) },
-                onDownloadClicked = viewModel::performDownloadAction
-                    .takeIf { state.selectedSeries.fastAll { !it.isLocal() } },
-                onDeleteClicked = viewModel::openDeleteSeriesDialog,
-                onMigrateClicked = {
-                    val selection = state.selection
-                    viewModel.clearSelection()
-                    navigator.push(MigrationConfigRoute(selection))
-                },
-            )
+            Box(contentAlignment = Alignment.BottomCenter) {
+                LibraryBottomActionMenu(
+                    visible = state.selection.isNotEmpty(),
+                    onChangeCategoryClicked = viewModel::openChangeCategoryDialog,
+                    onMarkAsReadClicked = { viewModel.markReadSelection(true) },
+                    onMarkAsUnreadClicked = { viewModel.markReadSelection(false) },
+                    onDownloadClicked = viewModel::performDownloadAction
+                        .takeIf { state.selectedSeries.fastAll { !it.isLocal() } },
+                    onDeleteClicked = viewModel::openDeleteSeriesDialog,
+                    onMigrateClicked = {
+                        val selection = state.selection
+                        viewModel.clearSelection()
+                        navigator.push(MigrationConfigRoute(selection))
+                    },
+                )
+                SelectedIssuesMenu(state.selectedIssues, viewModel)
+            }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { contentPadding ->
@@ -165,8 +174,19 @@ fun LibraryTab() {
                             ContinueReadingSection(
                                 issues = issues,
                                 style = state.continueReadingStyle,
+                                selection = state.selectedIssueIds,
                                 onClickIssue = { issue ->
-                                    context.startActivity(ReaderActivity.newIntent(context, issue.seriesId, issue.id))
+                                    if (state.selectedIssues.isNotEmpty()) {
+                                        viewModel.toggleIssueSelection(issue)
+                                    } else {
+                                        context.startActivity(
+                                            ReaderActivity.newIntent(context, issue.seriesId, issue.id),
+                                        )
+                                    }
+                                },
+                                onLongClickIssue = { issue ->
+                                    viewModel.toggleIssueSelection(issue)
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 },
                                 modifier = modifier,
                             )
@@ -243,6 +263,12 @@ fun LibraryTab() {
                 },
             )
         }
+        is LibraryViewModel.Dialog.DeleteIssues -> {
+            DeleteIssuesDialog(
+                onDismissRequest = onDismissRequest,
+                onConfirm = { viewModel.deleteIssues(dialog.issues) },
+            )
+        }
         null -> {}
     }
 
@@ -274,6 +300,26 @@ fun LibraryTab() {
     ResultEffect<Unit>(resultKey = TopLevelRoute.Library.reselectEventKey) {
         viewModel.showSettingsDialog()
     }
+}
+
+/** The actions of the series page for the issues to continue that are selected. */
+@Composable
+private fun SelectedIssuesMenu(selected: List<LibraryViewModel.SelectedIssue>, viewModel: LibraryViewModel) {
+    SeriesBottomActionMenu(
+        visible = selected.isNotEmpty(),
+        modifier = Modifier.fillMaxWidth(),
+        onBookmarkClicked = { viewModel.bookmarkSelectedIssues(true) }
+            .takeIf { selected.fastAny { !it.issue.bookmark } },
+        onRemoveBookmarkClicked = { viewModel.bookmarkSelectedIssues(false) }
+            .takeIf { selected.fastAll { it.issue.bookmark } },
+        onMarkAsReadClicked = { viewModel.markSelectedIssuesRead(true) },
+        onMarkAsUnreadClicked = { viewModel.markSelectedIssuesRead(false) },
+        onMarkPreviousAsReadClicked = selected.singleOrNull()?.let { { viewModel.markPreviousIssuesRead(it) } },
+        onDownloadClicked = viewModel::downloadSelectedIssues
+            .takeIf { selected.fastAny { !it.isDownloaded && !it.series.isLocal() } },
+        onDeleteClicked = viewModel::openDeleteIssuesDialog
+            .takeIf { selected.fastAny { it.isDownloaded } },
+    )
 }
 
 data class LibrarySearchEvent(val query: String)

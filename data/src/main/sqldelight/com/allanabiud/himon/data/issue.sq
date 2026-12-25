@@ -126,6 +126,7 @@ UPDATE issue
 SET user_read = coalesce(:userRead, user_read),
     user_bookmark = coalesce(:userBookmark, user_bookmark),
     user_last_page_read = coalesce(:userLastPageRead, user_last_page_read),
+    remote_page_count = coalesce(:remotePageCount, remote_page_count),
     remote_rating = coalesce(:remoteRating, remote_rating),
     state_date_fetch = coalesce(:stateDateFetch, state_date_fetch)
 WHERE id = :id;
@@ -146,7 +147,8 @@ SET remote_name = :remoteName,
     remote_printed_number = :remotePrintedNumber,
     remote_format = :remoteFormat,
     remote_release_date = :remoteReleaseDate,
-    remote_page_count = :remotePageCount,
+    -- Sources that don't know it keep the one the reader found
+    remote_page_count = coalesce(:remotePageCount, remote_page_count),
     remote_rating = :remoteRating,
     remote_cover = :remoteCover,
     remote_order = :remoteOrder,

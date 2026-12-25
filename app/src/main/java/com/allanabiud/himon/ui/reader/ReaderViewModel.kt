@@ -735,6 +735,8 @@ class ReaderViewModel(
                     IssueUpdate(issue.id) {
                         read = issue.read
                         lastPageRead = issue.lastPageRead
+                        // Not every source tells it, and the progress is shown out of it
+                        pageCount = readerIssue.pages?.size
                     },
                 )
                 // Just opening an issue would otherwise reset the progress its source has

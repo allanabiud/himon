@@ -11,8 +11,15 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Added
+- Long press an issue in Continue reading for the same actions as on the series page
+
 ### Improved
 - Number the names of added local folders
+
+### Fixed
+- Fix the progress bar missing in Continue reading for some comics
+- Fix a single issue in Continue reading never showing as a cover
 
 ## [v0.4.0] - Unreleased
 ### Added

@@ -110,6 +110,7 @@ class IssueRepositoryImpl(
                     userRead = issueUpdate.read,
                     userBookmark = issueUpdate.bookmark,
                     userLastPageRead = issueUpdate.lastPageRead,
+                    remotePageCount = issueUpdate.pageCount,
                     remoteRating = issueUpdate.rating,
                     stateDateFetch = issueUpdate.dateFetch,
                     id = issueUpdate.id,

@@ -30,7 +30,10 @@ import com.allanabiud.himon.domain.history.model.UnfinishedIssue
 import com.allanabiud.himon.domain.issue.interactor.GetBookmarkedIssuesBySeriesId
 import com.allanabiud.himon.domain.issue.interactor.GetIssuesBySeriesId
 import com.allanabiud.himon.domain.issue.interactor.SetReadStatus
+import com.allanabiud.himon.domain.issue.interactor.UpdateIssue
 import com.allanabiud.himon.domain.issue.model.Issue
+import com.allanabiud.himon.domain.issue.model.IssueUpdate
+import com.allanabiud.himon.domain.issue.service.getIssueSort
 import com.allanabiud.himon.domain.library.model.ContinueReadingStyle
 import com.allanabiud.himon.domain.library.model.LibraryDisplayMode
 import com.allanabiud.himon.domain.library.model.LibrarySeries
@@ -92,6 +95,7 @@ class LibraryViewModel(
     getUnfinishedIssues: GetUnfinishedIssues,
     private val getBookmarkedIssuesBySeriesId: GetBookmarkedIssuesBySeriesId,
     private val setReadStatus: SetReadStatus,
+    private val updateIssue: UpdateIssue,
     private val updateSeries: UpdateSeries,
     private val setSeriesCategories: SetSeriesCategories,
     private val preferences: BasePreferences,
@@ -107,6 +111,9 @@ class LibraryViewModel(
     private val searchQuery = MutableStateFlow<String?>(null)
 
     private val selection = MutableStateFlow(emptySet</* Series */ Long>())
+
+    /** Of the issues to continue. Only these or series are selected, as their actions differ. */
+    private val issueSelection = MutableStateFlow(emptySet</* Issue */ Long>())
 
     private val dialog = MutableStateFlow<Dialog?>(null)
 
@@ -177,17 +184,25 @@ class LibraryViewModel(
         .flatMapLatest { if (it) getUnfinishedIssues.subscribe() else flowOf(emptyList()) }
         .stateIn(viewModelScope + subscriberGate, SharingStarted.Eagerly, emptyList())
 
+    private val selectedIssues = combine(unfinishedIssues, issueSelection) { unfinished, selection ->
+        unfinished
+            .filter { it.issue.id in selection }
+            .map { (series, issue) -> SelectedIssue(series, issue, isDownloaded(series, issue)) }
+    }
+
     val state: StateFlow<State> = combine(
         library,
         unfinishedIssues,
+        selectedIssues,
         combine(searchQuery, selection, dialog, ::Triple),
         combine(activeCategoryIndex, displayPreferences, hasActiveFilters, ::Triple),
-    ) { library, unfinished, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters) ->
+    ) { library, unfinished, selectedIssues, (searchQuery, selection, dialog), (activeIndex, display, hasFilters) ->
         State(
             isLoading = library == null,
             searchQuery = searchQuery,
             selection = selection,
-            hasActiveFilters = hasActiveFilters,
+            selectedIssues = selectedIssues,
+            hasActiveFilters = hasFilters,
             showCategoryTabs = display.showCategoryTabs,
             showSeriesCount = display.showSeriesCount,
             showSeriesContinueButton = display.showSeriesContinueButton,
@@ -195,7 +210,7 @@ class LibraryViewModel(
             dialog = dialog,
             unfinishedIssues = unfinished,
             libraryData = library?.data ?: LibraryData(),
-            activeCategoryIndex = activeCategoryIndex,
+            activeCategoryIndex = activeIndex,
             groupedFavorites = library?.groupedFavorites.orEmpty(),
         )
     }
@@ -482,6 +497,66 @@ class LibraryViewModel(
         clearSelection()
     }
 
+    private fun isDownloaded(series: Series, issue: Issue): Boolean =
+        !series.isLocal() &&
+            downloadManager.isIssueDownloaded(issue.name, issue.scanlator, issue.url, series.title, series.source)
+
+    /** Selects or unselects one of the issues to continue. */
+    fun toggleIssueSelection(issue: Issue) {
+        clearSeriesSelection()
+        issueSelection.update { if (issue.id in it) it - issue.id else it + issue.id }
+    }
+
+    fun markSelectedIssuesRead(read: Boolean) {
+        val issues = state.value.selectedIssues.map { it.issue }
+        appScope.launch { setReadStatus.await(read, *issues.toTypedArray()) }
+        clearSelection()
+    }
+
+    /** Marks the issues of its series before [selected] as read. */
+    fun markPreviousIssuesRead(selected: SelectedIssue) {
+        appScope.launch {
+            val previous = getIssuesBySeriesId.await(selected.series.id, applyScanlatorFilter = true)
+                .sortedWith(getIssueSort(selected.series, sortDescending = false))
+                .takeWhile { it.id != selected.issue.id }
+            setReadStatus.await(read = true, *previous.toTypedArray())
+        }
+        clearSelection()
+    }
+
+    fun bookmarkSelectedIssues(bookmark: Boolean) {
+        val updates = state.value.selectedIssues
+            .filter { it.issue.bookmark != bookmark }
+            .map { IssueUpdate(it.issue.id) { this.bookmark = bookmark } }
+        appScope.launch { updateIssue.awaitAll(updates) }
+        clearSelection()
+    }
+
+    fun downloadSelectedIssues() {
+        val selected = state.value.selectedIssues.filterNot { it.series.isLocal() }
+        appScope.launch {
+            selected.groupBy({ it.series }, { it.issue }).forEach { (series, issues) ->
+                downloadManager.downloadIssues(series, issues.filterNotQueuedOrDownloaded(series))
+            }
+        }
+        clearSelection()
+    }
+
+    fun openDeleteIssuesDialog() {
+        dialog.update { Dialog.DeleteIssues(state.value.selectedIssues.filter { it.isDownloaded }) }
+    }
+
+    /** Deletes the downloads of [selected]. */
+    fun deleteIssues(selected: List<SelectedIssue>) {
+        appScope.launch {
+            selected.groupBy({ it.series }, { it.issue }).forEach { (series, issues) ->
+                val source = sourceManager.get(series.source) ?: return@forEach
+                downloadManager.deleteIssues(issues, series, source)
+            }
+        }
+        clearSelection()
+    }
+
     /**
      * Remove the selected series.
      *
@@ -565,11 +640,17 @@ class LibraryViewModel(
         }
 
     fun clearSelection() {
+        clearSeriesSelection()
+        issueSelection.update { setOf() }
+    }
+
+    private fun clearSeriesSelection() {
         lastSelection = null
         selection.update { setOf() }
     }
 
     fun toggleSelection(category: Category, series: LibrarySeries) {
+        issueSelection.update { setOf() }
         selection.update { selection ->
             val newSelection = selection.mutate { set ->
                 if (!set.remove(series.id)) set.add(series.id)
@@ -584,6 +665,7 @@ class LibraryViewModel(
      * same category as the given series
      */
     fun toggleRangeSelection(category: Category, series: LibrarySeries) {
+        issueSelection.update { setOf() }
         val state = state.value
         selection.update { selection ->
             val newSelection = selection.mutate { list ->
@@ -612,6 +694,10 @@ class LibraryViewModel(
     fun selectAll() {
         lastSelection = null
         val state = state.value
+        if (state.selectedIssues.isNotEmpty()) {
+            issueSelection.update { it + state.activeIssueIdsToContinue }
+            return
+        }
         selection.update { selection ->
             selection.mutate { list ->
                 state.getItemsForCategoryId(state.activeCategory?.id).map { it.id }.let(list::addAll)
@@ -622,6 +708,11 @@ class LibraryViewModel(
     fun invertSelection() {
         lastSelection = null
         val state = state.value
+        if (state.selectedIssues.isNotEmpty()) {
+            val ids = state.activeIssueIdsToContinue
+            issueSelection.update { (it - ids) + (ids - it) }
+            return
+        }
         selection.update { selection ->
             selection.mutate { list ->
                 val itemIds = state.getItemsForCategoryId(state.activeCategory?.id).fastMap { it.id }
@@ -684,7 +775,12 @@ class LibraryViewModel(
         ) : Dialog
 
         data class DeleteSeries(val series: List<Series>) : Dialog
+
+        data class DeleteIssues(val issues: List<SelectedIssue>) : Dialog
     }
+
+    @Immutable
+    data class SelectedIssue(val series: Series, val issue: Issue, val isDownloaded: Boolean)
 
     @Immutable
     private data class ItemPreferences(
@@ -716,6 +812,7 @@ class LibraryViewModel(
         val isLoading: Boolean = true,
         val searchQuery: String? = null,
         val selection: Set</* Series */ Long> = setOf(),
+        val selectedIssues: List<SelectedIssue> = emptyList(),
         val hasActiveFilters: Boolean = false,
         val showCategoryTabs: Boolean = false,
         val showSeriesCount: Boolean = false,
@@ -738,7 +835,15 @@ class LibraryViewModel(
 
         val isLibraryEmpty = libraryData.favorites.isEmpty()
 
-        val selectionMode = selection.isNotEmpty()
+        val selectedCount = selection.size + selectedIssues.size
+
+        val selectionMode = selectedCount > 0
+
+        val selectedIssueIds: Set<Long> = selectedIssues.mapTo(mutableSetOf()) { it.issue.id }
+
+        /** Those shown in the open category. */
+        val activeIssueIdsToContinue: Set<Long>
+            get() = activeCategory?.let(::getIssuesToContinue).orEmpty().mapTo(mutableSetOf()) { it.issue.id }
 
         val selectedSeries by lazy { selection.mapNotNull { libraryData.favoritesById[it]?.librarySeries?.series } }
 
