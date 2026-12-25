@@ -10,6 +10,10 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [Unreleased]
+### Improved
+- Number the names of added local folders
+
 ## [v0.4.0] - Unreleased
 ### Added
 - Add YACReader servers in Browse, as many as you want, each with its own name and icon

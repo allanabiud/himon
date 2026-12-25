@@ -232,7 +232,7 @@ data object SettingsDataScreen : SearchableSettings {
             title = stringResource(MR.strings.pref_local_folders),
             preferenceItems = paths.map { (folder, path) ->
                 Preference.PreferenceItem.TextPreference(
-                    title = folders[folder].orEmpty().ifBlank { stringResource(MR.strings.local_source) },
+                    title = folders[folder].orEmpty(),
                     subtitle = path,
                     icon = (icons[folder] ?: SourceSymbol.FOLDER).imageVector,
                     widget = {

@@ -40,7 +40,7 @@ import com.allanabiud.himon.presentation.components.labelRes
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.source.SourceSymbol
 
-/** Changes how the local source of a folder is shown, where an empty name brings back the usual one. */
+/** Changes how the local source of a folder is shown, where an empty name gives it a numbered one again. */
 @Composable
 fun EditSourceDialog(
     name: String,
@@ -48,11 +48,7 @@ fun EditSourceDialog(
     onEdit: (String, SourceSymbol) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
-    val defaultName = stringResource(MR.strings.local_source)
-    var value by remember {
-        val current = if (name == defaultName) "" else name
-        mutableStateOf(TextFieldValue(current, TextRange(0, current.length)))
-    }
+    var value by remember { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     var selectedIcon by remember { mutableStateOf(icon) }
     val confirm = {
         onEdit(value.text.trim(), selectedIcon)
@@ -72,7 +68,6 @@ fun EditSourceDialog(
                     onValueChange = { value = it },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(text = stringResource(MR.strings.name)) },
-                    placeholder = { Text(text = defaultName) },
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Sentences,
                         imeAction = ImeAction.Done,

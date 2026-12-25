@@ -21,7 +21,7 @@ class StoragePreferences(
         folderProvider.path(),
     )
 
-    /** The uris of the folders read as further local sources, with the names given to them, which may be empty. */
+    /** The uris of the folders read as further local sources, with their names. */
     val extraLocalFolders: Preference<Map<String, String>> = preferenceStore.getObjectFromString(
         key = Preference.appStateKey("extra_local_folders"),
         defaultValue = emptyMap(),
