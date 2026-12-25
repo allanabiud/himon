@@ -30,11 +30,24 @@ data class Panel(
         bottom = maxOf(bottom, other.bottom),
     )
 
+    /** How alike this and [other] are, from 0 for panels apart to 1 for the same one. */
+    fun likeness(other: Panel): Float {
+        val overlap = overlap(other)
+        return if (overlap > 0) overlap / (area + other.area - overlap) else 0f
+    }
+
     /** Whether nearly all of this panel lies on [other]. */
     fun isOn(other: Panel): Boolean = overlap(other) >= MIN_SHARE_INSIDE * area
 }
 
-/** What the model took for a panel, and how sure it is of it from 0 to 1. */
+internal fun panelAround(centerX: Float, centerY: Float, width: Float, height: Float) = Panel(
+    left = centerX - width / 2,
+    top = centerY - height / 2,
+    right = centerX + width / 2,
+    bottom = centerY + height / 2,
+)
+
+/** What was taken for a panel, and how sure it is from 0 to 1. */
 data class FoundPanel(val area: Panel, val score: Float)
 
 private const val MIN_SHARE_INSIDE = 0.8f

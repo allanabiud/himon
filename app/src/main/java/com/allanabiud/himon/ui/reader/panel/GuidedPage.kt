@@ -17,17 +17,17 @@ data class GuidedPage(
     /**
      * Whether this is likely a title, credits or contents page or a picture before the story, as the page at [index] of
      * an issue with [pageCount]. What looks like panels on those rarely is. Stories may open without speech balloons as
-     * well, but then mostly with many panels.
+     * well, but then mostly with several panels.
      */
     fun isBeforeStory(index: Int, pageCount: Int): Boolean =
-        index < minOf(MAX_PAGES_BEFORE_STORY, pageCount / 10) && !hasBalloons && panels.size < MANY_PANELS
+        index < minOf(MAX_PAGES_BEFORE_STORY, pageCount / 10) && !hasBalloons && panels.size < SEVERAL_PANELS
 
     companion object {
         /** A page to be shown whole, with nothing known about it. */
         val Unknown = GuidedPage(panels = emptyList(), text = emptyList(), ratio = 1f)
 
         private const val MAX_PAGES_BEFORE_STORY = 12
-        private const val MANY_PANELS = 5
+        private const val SEVERAL_PANELS = 3
     }
 }
 

@@ -8,22 +8,15 @@ import android.graphics.Rect
 import android.graphics.RectF
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
-import org.tensorflow.lite.Interpreter
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 
 /**
  * Finds the lines of text on pages with a model that runs on the device. It's not safe to use from several threads.
  */
-class TextDetector(private val context: Context) {
+class TextDetector(context: Context) : AutoCloseable {
 
-    private var interpreter: Interpreter? = null
-
-    private val input = ByteBuffer.allocateDirect(WIDTH * HEIGHT * 3 * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())
-    private val output = ByteBuffer.allocateDirect(WIDTH * HEIGHT * Float.SIZE_BYTES).order(ByteOrder.nativeOrder())
+    private val model = OnnxModel(context, "text_detector.onnx", WIDTH, HEIGHT)
     private val pixels = IntArray(WIDTH * HEIGHT)
     private val values = FloatArray(WIDTH * HEIGHT * 3)
-    private val scores = FloatArray(WIDTH * HEIGHT)
 
     /**
      * The lines of text on [page]. The pages of a spread are searched on their own, as its text would be too small.
@@ -35,19 +28,12 @@ class TextDetector(private val context: Context) {
             detect(page, Rect(middle, 0, page.width, page.height))
     }
 
-    fun close() {
-        interpreter?.close()
-        interpreter = null
-    }
+    override fun close() = model.close()
 
     private fun detect(page: Bitmap, part: Rect): List<TextLine> {
         val scale = minOf(WIDTH.toFloat() / part.width(), HEIGHT.toFloat() / part.height())
         fill(page, part, scale)
-        val interpreter = interpreter ?: context.loadModel(MODEL).also { interpreter = it }
-        output.rewind()
-        interpreter.run(input, output)
-        output.rewind()
-        output.asFloatBuffer().get(scores)
+        val scores = model.run(values).single()
         return TextLayout.linesOf(scores, WIDTH, HEIGHT).map { (area, score) ->
             val onPage = Panel(
                 left = (part.left + area.left * WIDTH / scale) / page.width,
@@ -70,17 +56,14 @@ class TextDetector(private val context: Context) {
         bitmap.recycle()
 
         pixels.forEachIndexed { index, color ->
-            values[index * 3] = (Color.blue(color) / 255f - 0.485f) / 0.229f
-            values[index * 3 + 1] = (Color.green(color) / 255f - 0.456f) / 0.224f
-            values[index * 3 + 2] = (Color.red(color) / 255f - 0.406f) / 0.225f
+            values[index] = (Color.blue(color) / 255f - 0.485f) / 0.229f
+            values[pixels.size + index] = (Color.green(color) / 255f - 0.456f) / 0.224f
+            values[pixels.size * 2 + index] = (Color.red(color) / 255f - 0.406f) / 0.225f
         }
-        input.rewind()
-        input.asFloatBuffer().put(values)
     }
 
     companion object {
         const val WIDTH = 640
         const val HEIGHT = 960
-        private const val MODEL = "text_detector.tflite"
     }
 }

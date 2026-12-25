@@ -23,6 +23,10 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Move to the GNU Affero General Public License v3.0
 - Change the app's package to `com.allanabiud.himon`, which installs as a new app: move over with a backup
 
+### Improved
+- Find panels in guided reading with a better model, also those set into others, slanted or without borders, and show
+  far fewer pages whole
+
 ### Removed
 - Remove extensions, and with them the extension stores, source languages and DNS over HTTPS
 

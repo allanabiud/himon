@@ -46,9 +46,12 @@ Please report problems with Himon [here](https://github.com/allanabiud/himon/iss
 Himon is built on the work of the [Mihon](https://github.com/mihonapp/mihon/graphs/contributors) and Tachiyomi
 contributors. It is not affiliated with or endorsed by the Mihon project.
 
-Guided reading finds panels with [comic-panel-bubble-detection-yolo13n](https://huggingface.co/Gunnm92/comic-panel-bubble-detection-yolo13n)
-by Gunnm92, based on [YOLOv13](https://github.com/iMoonLab/yolov13) (AGPL-3.0), and text with
-[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)'s PP-OCRv3 (Apache-2.0). Both were converted to LiteRT.
+Guided reading finds panels with two models: [Manga Panel Detector](https://huggingface.co/forkger/manga-panel-rfdetr)
+by forkger, trained on [Manga109-s](http://www.manga109.org/) and based on
+[RF-DETR](https://github.com/roboflow/rf-detr) (Apache-2.0), with its weights reduced to 8 bits, and
+[comic-panel-bubble-detection-yolo13n](https://huggingface.co/Gunnm92/comic-panel-bubble-detection-yolo13n) by Gunnm92,
+based on [YOLOv13](https://github.com/iMoonLab/yolov13) (AGPL-3.0). It finds text with
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)'s PP-OCRv3 (Apache-2.0).
 
 ### Disclaimer
 

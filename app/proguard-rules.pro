@@ -41,3 +41,6 @@
 
 # XmlUtil
 -keep public enum nl.adaptivity.xmlutil.EventType { *; }
+
+# ONNX Runtime's native code uses these by name
+-keep class ai.onnxruntime.** { *; }

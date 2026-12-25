@@ -1,17 +1,17 @@
 {
-  "uniqueId": "gunnm92:comic-panel-bubble-detection-yolo13n",
-  "name": "Comic panel detection model",
-  "description": "Finds the panels on pages for guided reading. Based on YOLOv13 by iMoonLab. Converted to LiteRT.",
-  "website": "https://huggingface.co/Gunnm92/comic-panel-bubble-detection-yolo13n",
+  "uniqueId": "forkger:manga-panel-rfdetr",
+  "name": "Manga Panel Detector",
+  "description": "Finds the panels on pages for guided reading. Copyright 2026 forkger. A fine-tune of RF-DETR by Roboflow, trained on the Manga109-s dataset. Weights reduced to 8 bits.",
+  "website": "https://huggingface.co/forkger/manga-panel-rfdetr",
   "developers": [
     {
-      "name": "Gunnm92"
+      "name": "forkger"
     },
     {
-      "name": "iMoonLab"
+      "name": "Roboflow"
     }
   ],
   "licenses": [
-    "AGPL-3.0-only"
+    "Apache-2.0"
   ]
 }

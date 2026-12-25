@@ -111,6 +111,11 @@ android {
         }
     }
 
+    androidResources {
+        // Read straight from the APK
+        noCompress += "onnx"
+    }
+
     packaging {
         jniLibs {
             keepDebugSymbols += listOf(
@@ -263,7 +268,7 @@ dependencies {
     }
     implementation(libs.image.decoder)
 
-    implementation(libs.litert)
+    implementation(libs.onnxruntime)
 
     // UI libraries
     implementation(libs.material)
