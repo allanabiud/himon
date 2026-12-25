@@ -94,6 +94,7 @@ fun SettingsRow(
     enabled: Boolean = true,
     isSelected: Boolean = false,
     isNested: Boolean = false,
+    below: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -141,6 +142,7 @@ fun SettingsRow(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+            below?.invoke()
         }
         trailing?.invoke()
     }
@@ -482,6 +484,7 @@ fun TextItem(label: String, value: String, onChange: (String) -> Unit) {
             .fillMaxWidth()
             .background(GroupedRows.rowColor)
             .padding(start = RowPadding, end = RowPadding, top = 4.dp, bottom = 12.dp),
+        textStyle = MaterialTheme.typography.bodyLarge,
         label = { Text(text = label) },
         value = value,
         onValueChange = onChange,

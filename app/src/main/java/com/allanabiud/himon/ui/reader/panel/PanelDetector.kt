@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Rect
 import androidx.core.graphics.scale
 import com.allanabiud.himon.core.common.util.system.logcat
+import com.allanabiud.himon.data.panel.PanelModels
 import com.davemorrissey.labs.subscaleview.decoder.Decoder
 import com.davemorrissey.labs.subscaleview.provider.InputProvider
 import kotlinx.coroutines.Dispatchers
@@ -14,18 +15,19 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.BufferedSource
+import java.io.File
 import kotlin.math.exp
 import kotlin.time.TimeSource
 
 /**
- * Finds the panels and text of pages with models that run on the device, one page at a time.
+ * Finds the panels and text of pages with the models in a folder, which run on the device, one page at a time.
  */
-class PanelDetector(private val context: Context) {
+class PanelDetector(private val context: Context, private val getFolder: () -> File) {
 
     private val mutex = Mutex()
-    private val model = OnnxModel(context, "panel_detector.onnx", SIZE, SIZE)
-    private val borderlessDetector = BorderlessDetector(context)
-    private val textDetector = TextDetector(context)
+    private val model = OnnxModel({ File(getFolder(), PanelModels.PANELS) }, SIZE, SIZE)
+    private val borderlessDetector = BorderlessDetector { File(getFolder(), PanelModels.BORDERLESS) }
+    private val textDetector = TextDetector { File(getFolder(), PanelModels.TEXT) }
     private val pixels = IntArray(SIZE * SIZE)
     private val values = FloatArray(SIZE * SIZE * 3)
 

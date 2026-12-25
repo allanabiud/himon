@@ -1,6 +1,5 @@
 package com.allanabiud.himon.ui.reader.panel
 
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
@@ -8,13 +7,14 @@ import android.graphics.Rect
 import android.graphics.RectF
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
+import java.io.File
 
 /**
  * Finds the lines of text on pages with a model that runs on the device. It's not safe to use from several threads.
  */
-class TextDetector(context: Context) : AutoCloseable {
+class TextDetector(getFile: () -> File) : AutoCloseable {
 
-    private val model = OnnxModel(context, "text_detector.onnx", WIDTH, HEIGHT)
+    private val model = OnnxModel(getFile, WIDTH, HEIGHT)
     private val pixels = IntArray(WIDTH * HEIGHT)
     private val values = FloatArray(WIDTH * HEIGHT * 3)
 

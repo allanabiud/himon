@@ -337,6 +337,17 @@
     <string name="pref_dual_page_invert_summary">If the placement of the split wide pages don\'t match reading direction</string>
     <string name="pref_page_rotate_invert">Flip orientation of rotated wide pages</string>
     <string name="pref_double_tap_zoom">Double tap to zoom</string>
+    <string name="guided_reading">Guided reading</string>
+    <string name="guided_models_download">Download guided reading model</string>
+    <string name="guided_models_info">Adds panel by panel reading to the reader. Available offline after download. (45 MB)</string>
+    <string name="guided_models_downloading">Downloading… %1$d%%</string>
+    <string name="guided_models_waiting">Waiting for a connection</string>
+    <string name="guided_models_failed">The download failed. Try again.</string>
+    <string name="guided_models_ready">Downloaded. Tap to remove it.</string>
+    <string name="guided_models_update">Update available, %1$s</string>
+    <string name="guided_models_needed">Guided reading is no longer part of the app itself, which makes it much smaller. Download it once to keep reading by panels: 45 MB.</string>
+    <string name="guided_models_remove">Remove guided reading?</string>
+    <string name="guided_models_remove_info">You can download it again at any time.</string>
     <string name="reader_mode_pages">Pages</string>
     <string name="reader_mode_panels">Panels</string>
     <string name="reader_mode_scroll">Scroll</string>

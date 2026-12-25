@@ -45,7 +45,9 @@ class GuidedReading(
     private val settings: GuidedSettings
         get() = settingsFlow.value
 
-    private val detector = PanelDetector(viewer.activity.applicationContext)
+    private val detector = PanelDetector(viewer.activity.applicationContext) {
+        checkNotNull(viewer.activity.panelModels.folder.value) { "The models aren't downloaded" }
+    }
     private val panels = WeakHashMap<ReaderPage, Deferred<GuidedPage>>()
     private var lookAheadJob: Job? = null
 

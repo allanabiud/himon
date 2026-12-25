@@ -27,6 +27,7 @@ sealed class Preference {
             override val icon: ImageVector? = null,
             override val visible: Boolean = true,
             val widget: @Composable (() -> Unit)? = null,
+            val below: @Composable (() -> Unit)? = null,
             val onClick: (() -> Unit)? = null,
         ) : PreferenceItem<String, Unit>() {
             override val onValueChanged: suspend (value: String) -> Unit = {}

@@ -3,7 +3,7 @@ package com.allanabiud.himon.ui.reader.panel
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
-import android.content.Context
+import java.io.File
 import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -11,12 +11,10 @@ import java.nio.FloatBuffer
 import java.nio.channels.FileChannel
 
 /**
- * A model in the app's assets that takes a picture of [width] and [height] and runs on the device. It's loaded when
- * it's first used.
+ * A model that takes a picture of [width] and [height] and runs on the device. Its file is loaded when it's first used.
  */
 internal class OnnxModel(
-    private val context: Context,
-    private val name: String,
+    private val getFile: () -> File,
     private val width: Int,
     private val height: Int,
 ) : AutoCloseable {
@@ -46,10 +44,8 @@ internal class OnnxModel(
     }
 
     private fun load(): OrtSession {
-        val model = context.assets.openFd(name).use { asset ->
-            FileInputStream(asset.fileDescriptor).use {
-                it.channel.map(FileChannel.MapMode.READ_ONLY, asset.startOffset, asset.declaredLength)
-            }
+        val model = FileInputStream(getFile()).use {
+            it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.channel.size())
         }
         return OrtSession.SessionOptions().use { options ->
             options.setIntraOpNumThreads(THREADS)

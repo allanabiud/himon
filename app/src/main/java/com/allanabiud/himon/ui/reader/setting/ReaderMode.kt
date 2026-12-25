@@ -22,4 +22,9 @@ enum class ReaderMode(val titleRes: StringResource) {
         PANELS -> MaterialSymbols.Rounded.ViewQuilt
         SCROLL -> ReadingMode.WEBTOON.icon
     }
+
+    companion object {
+        /** [PANELS] needs the models it finds panels with. */
+        fun available(hasModels: Boolean): List<ReaderMode> = entries.filter { hasModels || it != PANELS }
+    }
 }

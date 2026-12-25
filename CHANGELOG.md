@@ -14,6 +14,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Added
 - Long press an issue in Continue reading for the same actions as on the series page
 
+### Changed
+- Download guided reading separately, which makes the app about half the size
+
 ### Improved
 - Follow the order of panels better in guided reading where they overlap, and find small ones with a caption
 - Number the names of added local folders

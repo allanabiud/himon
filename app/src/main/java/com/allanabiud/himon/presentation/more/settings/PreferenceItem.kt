@@ -98,6 +98,7 @@ internal fun PreferenceItem(item: Preference.PreferenceItem<*, *>) {
                 hint = item.subtitle,
                 icon = item.icon,
                 trailing = item.widget,
+                below = item.below,
                 onClick = item.onClick,
             )
         }

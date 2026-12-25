@@ -61,12 +61,20 @@ fun ReaderBottomBar(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(modifier = Modifier.selectableGroup()) {
+            // All three are too wide to share the space with their titles.
+            val fillsSpace = modes.size < ReaderMode.entries.size
+            Row(
+                modifier = Modifier
+                    .then(if (fillsSpace) Modifier.weight(1f) else Modifier)
+                    .selectableGroup(),
+            ) {
                 modes.forEach {
                     ModeButton(
+                        modifier = if (fillsSpace) Modifier.weight(1f) else Modifier,
                         title = stringResource(it.titleRes),
                         icon = it.icon(pagedReadingMode),
                         isSelected = it == selectedMode,
+                        isTitleShown = fillsSpace || it == selectedMode,
                         onClick = { onSelectMode(it) },
                     )
                 }
@@ -74,7 +82,7 @@ fun ReaderBottomBar(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 VerticalDivider(
                     modifier = Modifier
-                        .padding(end = 4.dp)
+                        .padding(horizontal = 4.dp)
                         .height(28.dp),
                 )
                 BarToggle(
@@ -99,10 +107,12 @@ private fun ModeButton(
     title: String,
     icon: ImageVector,
     isSelected: Boolean,
+    isTitleShown: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = Modifier
+        modifier = modifier
             .clip(CircleShape)
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
             .semantics { contentDescription = title },
@@ -118,7 +128,7 @@ private fun ModeButton(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(24.dp))
-            AnimatedVisibility(visible = isSelected) {
+            AnimatedVisibility(visible = isTitleShown) {
                 Text(
                     text = title,
                     modifier = Modifier.padding(start = 8.dp),

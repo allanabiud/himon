@@ -46,7 +46,8 @@ Please report problems with Himon [here](https://github.com/allanabiud/himon/iss
 Himon is built on the work of the [Mihon](https://github.com/mihonapp/mihon/graphs/contributors) and Tachiyomi
 contributors. It is not affiliated with or endorsed by the Mihon project.
 
-Guided reading finds panels with two models: [Manga Panel Detector](https://huggingface.co/forkger/manga-panel-rfdetr)
+Guided reading downloads its models from [himon-models](https://github.com/allanabiud/himon-models). It finds panels
+with two of them: [Manga Panel Detector](https://huggingface.co/forkger/manga-panel-rfdetr)
 by forkger, trained on [Manga109-s](http://www.manga109.org/) and based on
 [RF-DETR](https://github.com/roboflow/rf-detr) (Apache-2.0), with its weights reduced to 8 bits, and
 [comic-panel-bubble-detection-yolo13n](https://huggingface.co/Gunnm92/comic-panel-bubble-detection-yolo13n) by Gunnm92,

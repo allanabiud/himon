@@ -39,6 +39,8 @@ import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.core.util.collectAsState
 import com.allanabiud.himon.presentation.more.settings.Preference
 import com.allanabiud.himon.presentation.more.settings.PreferenceScreen
+import com.allanabiud.himon.presentation.reader.guidedReadingDownloadGroup
+import com.allanabiud.himon.presentation.reader.hasPanelModels
 import com.allanabiud.himon.presentation.reader.settings.ReaderOptionsTab
 import com.allanabiud.himon.presentation.reader.settings.ReaderOptionsTabs
 import com.allanabiud.himon.presentation.reader.settings.barOptions
@@ -120,10 +122,11 @@ data object SettingsReaderScreen : SearchableSettings {
         return when (tab) {
             ReaderOptionsTab.READING -> buildList {
                 add(getDefaultModeGroup(preferences, readingMode, setReadingMode))
+                add(guidedReadingDownloadGroup(preferences))
                 if (!isStrip) add(directionOptions(readingMode, setReadingMode))
                 add(getIssuesGroup(preferences))
                 add(zoomedOptions(preferences, isReversed = pagedMode == ReadingMode.RIGHT_TO_LEFT))
-                addAll(panelsOptions(preferences))
+                if (hasPanelModels()) addAll(panelsOptions(preferences))
                 addAll(scrollOptions(preferences, readingMode.takeIf { isStrip }, setReadingMode))
             }
             ReaderOptionsTab.PAGE -> listOf(
@@ -173,16 +176,17 @@ data object SettingsReaderScreen : SearchableSettings {
         val hasPanels by preferences.guidedReading.collectAsState()
         val isStrip = readingMode.type is ReadingMode.ViewerType.Webtoon
         val title = stringResource(MR.strings.pref_read_by_default_as)
+        val modes = ReaderMode.available(hasModels = hasPanelModels())
         return Preference.PreferenceGroup(
             title = title,
             preferenceItems = listOf(
                 Preference.PreferenceItem.PicturePreference(
                     value = when {
                         isStrip -> ReaderMode.SCROLL
-                        hasPanels -> ReaderMode.PANELS
+                        hasPanels && ReaderMode.PANELS in modes -> ReaderMode.PANELS
                         else -> ReaderMode.PAGES
                     },
-                    choices = ReaderMode.entries.map { mode ->
+                    choices = modes.map { mode ->
                         PictureChoice(mode, stringResource(mode.titleRes)) { drawMode(mode, it) }
                     },
                     title = title,

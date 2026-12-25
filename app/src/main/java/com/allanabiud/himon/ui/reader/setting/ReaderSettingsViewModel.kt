@@ -3,6 +3,7 @@ package com.allanabiud.himon.ui.reader.setting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.allanabiud.himon.core.common.preference.Preference
+import com.allanabiud.himon.data.panel.PanelModels
 import com.allanabiud.himon.domain.series.model.readingMode
 import com.allanabiud.himon.ui.reader.ReaderViewModel
 import com.allanabiud.himon.ui.reader.viewer.GuidedSettings
@@ -14,11 +15,13 @@ import com.allanabiud.himon.ui.reader.viewer.pager.SimplePagedSettings
 import com.allanabiud.himon.ui.reader.viewer.webtoon.SimpleLongStripSettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -35,7 +38,26 @@ import kotlin.time.Duration.Companion.seconds
 class ReaderSettingsViewModel(
     private val readerViewModel: ReaderViewModel,
     val preferences: ReaderPreferences,
+    panelModels: PanelModels,
 ) : ViewModel() {
+
+    /** Reading by panels is only offered with its models. */
+    val readerModes = panelModels.folder
+        .map { ReaderMode.available(hasModels = it != null) }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            ReaderMode.available(hasModels = panelModels.folder.value != null),
+        )
+
+    private val hasGuidedReading = combine(preferences.guidedReading.changes(), panelModels.folder) { isOn, models ->
+        isOn && models != null
+    }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            preferences.guidedReading.get() && panelModels.folder.value != null,
+        )
 
     val seriesFlow = readerViewModel.state
         .map { it.series }
@@ -56,13 +78,13 @@ class ReaderSettingsViewModel(
 
     val readerMode = combine(
         readingMode,
-        preferences.guidedReading.changes(),
+        hasGuidedReading,
         ::toReaderMode,
     )
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
-            toReaderMode(readingMode.value, preferences.guidedReading.get()),
+            toReaderMode(readingMode.value, hasGuidedReading.value),
         )
 
     /**
@@ -155,7 +177,6 @@ class ReaderSettingsViewModel(
      * Settings of reading panel by panel, which the pager viewers can.
      */
     val guided = settings(
-        preferences.guidedReading,
         preferences.guidedCare,
         preferences.guidedSpace,
         preferences.guidedDim,
@@ -166,9 +187,10 @@ class ReaderSettingsViewModel(
         preferences.guidedPanelAfterText,
         preferences.guidedWholePageFirst,
         preferences.guidedWholePageAfter,
+        other = hasGuidedReading,
     ) {
         GuidedSettings(
-            isEnabled = guidedReading.get(),
+            isEnabled = hasGuidedReading.value,
             care = guidedCare.get(),
             spacePercent = guidedSpace.get(),
             dimPercent = guidedDim.get(),
@@ -307,8 +329,12 @@ class ReaderSettingsViewModel(
      * A value [read] from [sources], kept current as any of them changes. Started eagerly, so a viewer reading it
      * before collecting gets what the preferences hold now.
      */
-    private fun <T> settings(vararg sources: Preference<*>, read: ReaderPreferences.() -> T): StateFlow<T> {
-        return sources.map { it.changes() }
+    private fun <T> settings(
+        vararg sources: Preference<*>,
+        other: Flow<*> = emptyFlow<Any>(),
+        read: ReaderPreferences.() -> T,
+    ): StateFlow<T> {
+        return (sources.map { it.changes() } + other)
             .merge()
             .map { preferences.read() }
             .stateIn(viewModelScope, SharingStarted.Eagerly, preferences.read())

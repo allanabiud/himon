@@ -98,6 +98,7 @@ import com.allanabiud.himon.presentation.core.util.collectAsState
 import com.allanabiud.himon.presentation.core.util.isTabletUi
 import com.allanabiud.himon.presentation.more.AppMigratingScreen
 import com.allanabiud.himon.presentation.more.settings.screen.openSettings
+import com.allanabiud.himon.presentation.reader.OfferGuidedReadingDownload
 import com.allanabiud.himon.ui.base.activity.BaseActivity
 import com.allanabiud.himon.ui.home.TabEvent
 import com.allanabiud.himon.util.system.dpToPx
@@ -326,6 +327,8 @@ class MainActivity : BaseActivity() {
                 if (!isBenchmarkBuildType) {
                     if (isLaunch) CheckForUpdates()
                     ShowOnboarding()
+                    val hasOnboarded by preferences.shownOnboardingFlow.collectAsState()
+                    if (hasOnboarded) OfferGuidedReadingDownload()
                 }
             }
         }

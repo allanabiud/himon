@@ -1,21 +1,21 @@
 package com.allanabiud.himon.ui.reader.panel
 
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
+import java.io.File
 import kotlin.math.roundToInt
 
 /**
  * Finds panels and speech balloons with a second model, which knows more about panels without borders than that of
  * [PanelDetector]. It's not safe to use from several threads.
  */
-class BorderlessDetector(context: Context) : AutoCloseable {
+class BorderlessDetector(getFile: () -> File) : AutoCloseable {
 
-    private val model = OnnxModel(context, "borderless_detector.onnx", SIZE, SIZE)
+    private val model = OnnxModel(getFile, SIZE, SIZE)
     private val pixels = IntArray(SIZE * SIZE)
     private val values = FloatArray(SIZE * SIZE * 3)
 

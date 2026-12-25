@@ -14,6 +14,8 @@ import com.allanabiud.himon.data.download.DownloadWorker
 import com.allanabiud.himon.data.library.LibraryUpdateWorker
 import com.allanabiud.himon.data.library.MetadataUpdateWorker
 import com.allanabiud.himon.data.notification.NotificationReceiver
+import com.allanabiud.himon.data.panel.PanelModels
+import com.allanabiud.himon.data.panel.PanelModelsWorker
 import com.allanabiud.himon.data.source.Servers
 import com.allanabiud.himon.data.updater.AppUpdateChecker
 import com.allanabiud.himon.domain.backup.service.BackupPreferences
@@ -60,6 +62,7 @@ interface AppGraph : ViewModelGraph {
     fun inject(backupCreateWorker: BackupCreateWorker)
     fun inject(downloadWorker: DownloadWorker)
     fun inject(readingProgressWorker: ReadingProgressWorker)
+    fun inject(panelModelsWorker: PanelModelsWorker)
     fun inject(notificationReceiver: NotificationReceiver)
     fun inject(notificationReceiver: SecureActivityDelegateImpl)
 
@@ -90,6 +93,7 @@ interface AppGraph : ViewModelGraph {
     val issueCache: IssueCache
     val coverCache: CoverCache
     val downloadCache: DownloadCache
+    val panelModels: PanelModels
 
     val json: Json
     val protoBuf: ProtoBuf

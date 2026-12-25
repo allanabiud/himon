@@ -75,6 +75,7 @@ import com.allanabiud.himon.core.common.util.system.logcat
 import com.allanabiud.himon.core.metro.metroGraph
 import com.allanabiud.himon.data.notification.NotificationReceiver
 import com.allanabiud.himon.data.notification.Notifications
+import com.allanabiud.himon.data.panel.PanelModels
 import com.allanabiud.himon.data.source.isOnline
 import com.allanabiud.himon.di.AppGraph
 import com.allanabiud.himon.domain.base.BasePreferences
@@ -164,9 +165,11 @@ class ReaderActivity : BaseActivity() {
 
     @Inject private lateinit var preferences: BasePreferences
 
+    @Inject lateinit var panelModels: PanelModels
+
     val viewModel by viewModels<ReaderViewModel> { graph.viewModelFactory }
     val settingsViewModel by viewModels<ReaderSettingsViewModel> {
-        viewModelFactory { initializer { ReaderSettingsViewModel(viewModel, readerPreferences) } }
+        viewModelFactory { initializer { ReaderSettingsViewModel(viewModel, readerPreferences, panelModels) } }
     }
     private var assistUrl: String? = null
 
@@ -591,6 +594,7 @@ class ReaderActivity : BaseActivity() {
         val hasUrl = state.source?.isOnline() == true
         val readingMode by settingsViewModel.readingMode.collectAsState()
         val readerMode by settingsViewModel.readerMode.collectAsState()
+        val readerModes by settingsViewModel.readerModes.collectAsState()
         val pagedReadingMode by settingsViewModel.pagedReadingMode.collectAsState()
         val showFilmstrip by readerPreferences.showFilmstrip.collectAsState()
         val sliderPreference = remember(readingMode) { readerPreferences.pageSliderPosition(readingMode) }
@@ -672,7 +676,7 @@ class ReaderActivity : BaseActivity() {
             },
             bottomBar = { modifier ->
                 ReaderBottomBar(
-                    modes = ReaderMode.entries,
+                    modes = readerModes,
                     selectedMode = readerMode,
                     pagedReadingMode = pagedReadingMode,
                     onSelectMode = settingsViewModel::setReaderMode,
