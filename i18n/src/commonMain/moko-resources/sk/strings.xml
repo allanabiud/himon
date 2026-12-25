@@ -12,8 +12,6 @@
     <string name="label_recent_updates">Updaty</string>
     <string name="label_backup">Záloha a obnova</string>
     <string name="label_migration">Migrácia</string>
-    <string name="label_extensions">Rozšírenia</string>
-    <string name="label_extension_info">Info o rozšíreniach</string>
     <string name="label_help">Pomoc</string>
     <string name="action_settings">Nastavenia</string>
     <string name="action_filter">Filter</string>
@@ -79,17 +77,6 @@
     <string name="pref_update_only_non_completed">So stavom \"Dokončené\"</string>
     <string name="default_category">Predvolená kategória</string>
     <string name="default_category_summary">Vždy sa opýtať</string>
-    <string name="ext_update">aktualizovať</string>
-    <string name="ext_install">Nainštalovať</string>
-    <string name="ext_pending">Čakajúce</string>
-    <string name="ext_downloading">Sťahujem</string>
-    <string name="ext_installing">Inštalujem</string>
-    <string name="ext_installed">Nainštalovaný</string>
-    <string name="ext_trust">Dôverovať</string>
-    <string name="ext_untrusted">Odobrať dôveru</string>
-    <string name="ext_uninstall">Odinštalovať</string>
-    <string name="untrusted_extension">Nedôveryhodné rozšírenie</string>
-    <string name="untrusted_extension_message">Toto rozšírenie bolo podpísané nedôveryhodným certifikátom a nebolo aktivované. \n \nŠkodlivé rozšírenie môže čítať všetky prihlasovacie údaje uložené v Mihon alebo spúšťať ľubovoľný kód. \n \nDôverovaním tohto certifikátu akceptujete tieto riziká.</string>
     <string name="pref_fullscreen">Na celú obrazovku</string>
     <string name="pref_page_transitions">Animácia prechodov strán</string>
     <string name="pref_double_tap_anim_speed">Rýchlosť animácie pre dvojité ťuknutie</string>
@@ -162,8 +149,6 @@
     <string name="action_webview_back">Späť</string>
     <string name="action_webview_refresh">Obnoviť</string>
     <string name="pref_category_library">Knižnica</string>
-    <string name="ext_obsolete">Zastaraný</string>
-    <string name="obsolete_extension_message">Toto rozšírenie už nie je k dispozícii.</string>
     <string name="clear_database_completed">Záznamy boli odstránené</string>
     <string name="version">Verzia</string>
     <string name="unknown_error">Neznáma chyba</string>
@@ -178,7 +163,6 @@
     <string name="licensed">Licencovaný</string>
     <string name="delete_downloads_for_series">Odstrániť stiahnuté kapitoly?</string>
     <string name="copied_to_clipboard">Skopírované do schránky: \n%1$s</string>
-    <string name="source_not_installed">Zdroj nie je nainštalovaný: %1$s</string>
     <string name="display_mode_issue">Kapitola %1$s</string>
     <string name="issue_downloading_progress">Sťahovanie (%1$d/%2$d)</string>
     <string name="issue_error">Chyba</string>
@@ -244,8 +228,6 @@
     <string name="paused">Pozastavené</string>
     <string name="unread">Neprečítané</string>
     <string name="hide_notification_content">Skryť obsah upozornení</string>
-    <string name="action_disable_all">Zakázať všetko</string>
-    <string name="action_enable_all">Povoliť všetko</string>
     <string name="action_select_inverse">Vyberte inverzne</string>
     <string name="action_search_settings">Hľadať v nastaveniach</string>
     <string name="action_sort_date_added">Dátum pridaný</string>
@@ -269,7 +251,6 @@
     <string name="action_display_show_number_of_items">Zobraziť počet položiek</string>
     <string name="action_order_by_upload_date">Podľa dátumu nahratia</string>
     <string name="action_start">Začať</string>
-    <string name="action_display_language_badge">Jazyk</string>
     <string name="action_pin">Pripnúť</string>
     <string name="cancel_all_for_series">Zrušiť všetko pre túto sériu</string>
     <string name="action_order_by_issue_number">Podľa čísla kapitoly</string>
@@ -278,9 +259,7 @@
     <string name="action_asc">Vzostupne</string>
     <string name="action_desc">Zostupne</string>
     <string name="action_move_to_bottom">Presunúť na spodok</string>
-    <string name="action_disable">Zakázať</string>
     <string name="action_unpin">Odopnúť</string>
-    <string name="label_warning">Upozornenie</string>
     <string name="pref_category_theme">Téma</string>
     <string name="theme_light">Vyp.</string>
     <string name="theme_dark">Zap.</string>
@@ -336,7 +315,6 @@
     <string name="pref_category_delete_issues">Odstrániť kapitoly</string>
     <string name="save_issue_as_cbz">Uložiť ako archív CBZ</string>
     <string name="tracking_guide">Príručka k sledovačom</string>
-    <string name="label_network">Sieť</string>
     <string name="pref_auto_clear_issue_cache">Vymazanie vyrovnávacej pamäte kapitoly pri zatvorení aplikácie</string>
     <string name="whats_new">Čo je nové</string>
     <string name="licenses">Licencia Open Source</string>
@@ -350,7 +328,6 @@
     <string name="page_list_empty_error">Nenašli sa žiadne stránky</string>
     <string name="pref_always_show_issue_transition">Vždy zobraziť prechod medzi kapitolami</string>
     <string name="pref_low">Nízke</string>
-    <string name="backup_restore_content_full">Údaje zo záložného súboru sa obnovia. \n \nBudete musieť nainštalovať všetky chýbajúce rozšírenia a potom sa prihlásiť do sledovacích služieb, aby ste ich mohli používať.</string>
     <string name="pref_reset_viewer_flags_error">Nepodarilo sa obnoviť nastavenia čítačky</string>
     <string name="pref_tablet_ui_mode">Používateľské rozhranie tabletu</string>
     <string name="series_from_library">Manga z knižnice</string>
@@ -372,7 +349,6 @@
     <string name="off">Vyp.</string>
     <string name="download_insufficient_space">Nepodarilo sa stiahnuť kapitoly z dôvodu nedostatku úložného priestoru</string>
     <string name="action_sort_count">Celkový počet</string>
-    <string name="ext_installer_legacy">Pôvodný</string>
     <string name="automatic_background">Automatický</string>
     <string name="tapping_inverted_none">Žiadne</string>
     <string name="delete_category">Odstrániť kategóriu</string>
@@ -384,10 +360,7 @@
     <string name="nav_zone_left">Vľavo</string>
     <string name="rotation_reverse_portrait">Obrátený portrét</string>
     <string name="pref_remove_bookmarked_issues">Povoliť odstraňovanie kapitol so záložkami</string>
-    <string name="channel_ext_updates">Aktualizácie rozšírení</string>
     <string name="pref_app_language">Jazyk aplikácie</string>
-    <string name="ext_info_language">Jazyk</string>
-    <string name="ext_installer_pref">Inštalátor</string>
     <string name="pref_show_navigation_mode_summary">Krátko ukázať, keď je čítačka otvorená</string>
     <string name="pref_dual_page_invert">Prevrátiť rozdelenie na dve strany</string>
     <string name="nav_zone_right">Vpravo</string>
@@ -396,7 +369,6 @@
     <string name="pref_landscape_zoom">Priblížiť obrázok na šírku</string>
     <string name="pref_webtoon_side_padding">Bočné odsadenie</string>
     <string name="pref_category_auto_download">Automatické sťahovanie</string>
-    <string name="source_empty_screen">Nenašiel sa žiadny zdroj</string>
     <string name="channel_progress">Priebeh</string>
     <string name="pref_clear_history">Vymazať históriu</string>
     <string name="error_saving_cover">Chyba pri ukladaní obalu</string>
@@ -417,9 +389,6 @@
     <string name="backup_restore_missing_sources">Chýbajúce zdroje:</string>
     <string name="pref_verbose_logging_summary">Výpis podrobných logov do systémových logov (znižuje výkon aplikácie)</string>
     <string name="network_not_metered">Iba v nemeranej sieti</string>
-    <string name="ext_update_all">Aktualizovať všetko</string>
-    <string name="extension_api_error">Nepodarilo sa získať zoznam rozšírení</string>
-    <string name="ext_install_service_notif">Inštaluje sa rozšírenie…</string>
     <string name="pref_read_with_tapping_inverted">Invertovať oblasti dotyku</string>
     <string name="pref_create_folder_per_series">Uloženie stránok do samostatných priečinkov</string>
     <string name="gray_background">Šedivá</string>
@@ -430,13 +399,10 @@
     <string name="cover_saved">Obal uložený</string>
     <string name="delete_category_confirmation">Prajete si vymazať kategóriu %s?</string>
     <string name="tapping_inverted_vertical">Vertikálne</string>
-    <string name="pref_dns_over_https">DNS cez HTTPS (DoH)</string>
     <string name="invalid_backup_file">Neplatný záložný súbor</string>
     <string name="restore_duration">%1$02d min., %2$02d s</string>
     <string name="multi_lang">Viacjazyčné</string>
     <string name="no_issues_error">Nenašli sa žiadne kapitoly</string>
-    <string name="ext_app_info">Informácie o aplikácii</string>
-    <string name="ext_info_version">Verzia</string>
     <string name="pref_cutout_short">Zobraziť obsah v oblasti výrezu</string>
     <string name="tapping_inverted_horizontal">Horizontálne</string>
     <string name="disabled_nav">Zakázané</string>
@@ -444,12 +410,10 @@
     <string name="label_downloaded_only">Iba stiahnuté</string>
     <string name="remove_series">Chystáte sa odstrániť \"%s\" zo svojej knižnice</string>
     <string name="downloaded_only_summary">Filtruje všetku mangu vo vašej knižnici</string>
-    <string name="not_installed">Nenainštalované</string>
     <string name="share_page_info">%1$s: %2$s, strana %3$d</string>
     <string name="rotation_type">Typ rotácie</string>
     <string name="action_close">Zatvoriť</string>
     <string name="pref_library_update_categories_details">Záznamy vo vylúčených kategóriách nebudú aktualizované, aj keď sú tiež v zahrnutých kategóriách.</string>
-    <string name="ext_updates_pending">Čakajúce aktualizácie</string>
     <string name="spen_next_page">Ďalšia strana</string>
     <string name="update_check_open">Otvoriť na GitHub-e</string>
     <string name="getting_started_guide">Príručka pre začiatočníkov</string>
@@ -467,7 +431,6 @@
     <string name="description_placeholder">Bez popisu</string>
     <string name="issue_settings">Nastavenia kapitoly</string>
     <string name="also_set_issue_settings_for_library">Taktiež nastaviť pre všetky mangy v mojej knižnici</string>
-    <string name="source_filter_empty_screen">Nenašiel sa žiadny nainštalovaný zdroj</string>
     <string name="downloaded_issues">Stiahnuté kapitoly</string>
     <string name="migration_help_guide">Príručka k migrácií zdrojov</string>
     <string name="pref_reset_viewer_flags_success">Všetky nastavenia čítačky sa obnovia</string>
@@ -489,8 +452,6 @@
     <string name="pref_download_new_categories_details">Mangy vo vylúčených kategóriách nebudú stiahnuté, aj keď sú tiež v zahrnutých kategóriách.</string>
     <string name="database_clean">Čistenie databázy</string>
     <string name="series_info_expand">Viac</string>
-    <string name="download_queue_size_warning">Upozornenie: Veľké hromadné sťahovanie môže viesť k spomaleniu zdrojov a/alebo blokovaniu %s. Klepnutím sa dozviete viac.</string>
-    <string name="notification_size_warning">Veľké aktualizácie poškodzujú zdroje a môžu viesť k pomalším aktualizáciám a tiež k zvýšeniu spotreby batérie. Klepnutím sa dozviete viac.</string>
     <string name="creating_backup_error">Zálohovanie zlyhalo</string>
     <string name="custom_cover">Vlastný obal</string>
     <string name="action_move_to_top_all_for_series">Presunúť sériu na začiatok</string>
@@ -542,7 +503,6 @@
     <string name="onboarding_description">Poďme najprv nastaviť nejaké veci. Vždy ich môžete neskôr zmeniť.</string>
     <string name="onboarding_storage_help_info">Aktualizujete zo staršej verzie, a nie ste si istí, čo vybrať? Viac informácií nájdete v príručke úložiska.</string>
     <string name="onboarding_storage_help_action">Príručka úložiska</string>
-    <string name="onboarding_permission_install_apps_description">Na inštaláciu rozšírení zdrojov.</string>
     <string name="onboarding_permission_notifications">Povolenie posielania notifikácii</string>
     <string name="onboarding_permission_notifications_description">Notifikácie o aktualizáciach v knižnici a podobne.</string>
     <string name="onboarding_permission_ignore_battery_opts">Využitie batérie v pozadí</string>
@@ -555,7 +515,6 @@
     <string name="pref_library_summary">Kategórie, globálna aktualizácia, prechádzanie kapitolami</string>
     <string name="pref_reader_summary">Režim čítania, displej, navigácia</string>
     <string name="pref_downloads_summary">Automatické sťahovanie, sťahovanie dopredu</string>
-    <string name="pref_browse_summary">Zdroje, rozšírenia, globálne vyhľadávanie</string>
     <string name="pref_backup_summary">Manuálne &amp; automatické zálohy, miesto v úložisku</string>
     <string name="pref_security_summary">Zamknutie aplikácie, bezpečná obrazovka</string>
     <string name="pref_advanced_summary">Uložiť záznamy o zlyhaní aplikácie, optimalizácie batérie</string>
@@ -574,8 +533,6 @@
     <string name="pref_hide_missing_issue_indicators">Schovať chýbajúce indikátory kapitol</string>
     <string name="pref_disallow_non_ascii_filenames">Zakázať názvy súborov, ktoré nie sú v kódovaní ASCII</string>
     <string name="pref_disallow_non_ascii_filenames_details">Zaručí kompatibilitu s niektorými úložiskami, ktoré nepodporujú kódovanie Unicode. Keď je táto možnosť zvolená, budete musieť manuálne premenovať priečinky zdrojov a mangy tak, že nahradíte znaky, ktoré nie sú podporované v kódovaní ASCII, ich malými hexadecimálnymi reprezentáciami. Súbory kapitol netreba premenovávať.</string>
-    <string name="ext_permission_install_apps_warning">Na inštaláciu rozšírení sú potrebné povolenia. Ťuknite sem, aby ste ich udelili.</string>
-    <string name="ext_revoke_trust">Odstrániť status \"dôveryhodné\" z neznámych rozšírení</string>
     <string name="pref_page_rotate_invert">Preklopiť orientáciu otočených širokých strán</string>
     <string name="pref_double_tap_zoom">Dvojťuk pre priblíženie</string>
     <string name="pref_flash_page">Prebliknúť pri zmene strany</string>

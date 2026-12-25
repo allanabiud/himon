@@ -393,7 +393,7 @@ class DownloadCache(
                 _isInitializing.emit(true)
             }
 
-            // Try to wait until extensions and sources have loaded
+            // Try to wait until sources have loaded
             var sources = emptyList<Source>()
             withTimeoutOrNull(30.seconds) {
                 sources = getSources()

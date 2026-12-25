@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="other">Có %d bản cập nhật cho phần mở rộng sẵn sàng</item>
-    </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="other">%1$d chương mới có</item>
     </plurals>
@@ -41,9 +38,6 @@
     </plurals>
     <plurals name="missing_issues">
         <item quantity="other">Đang thiếu %1$s chương</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="other">%d cửa hàng</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="other">Trong %1$d ngày</item>

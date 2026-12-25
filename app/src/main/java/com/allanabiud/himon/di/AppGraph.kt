@@ -14,15 +14,13 @@ import com.allanabiud.himon.data.download.DownloadWorker
 import com.allanabiud.himon.data.library.LibraryUpdateWorker
 import com.allanabiud.himon.data.library.MetadataUpdateWorker
 import com.allanabiud.himon.data.notification.NotificationReceiver
+import com.allanabiud.himon.data.source.Servers
 import com.allanabiud.himon.data.updater.AppUpdateChecker
 import com.allanabiud.himon.domain.backup.service.BackupPreferences
 import com.allanabiud.himon.domain.base.BasePreferences
 import com.allanabiud.himon.domain.category.interactor.GetCategories
 import com.allanabiud.himon.domain.category.interactor.ResetCategoryFlags
 import com.allanabiud.himon.domain.download.service.DownloadPreferences
-import com.allanabiud.himon.domain.extension.interactor.GetExtensionStoreCountAsFlow
-import com.allanabiud.himon.domain.extension.interactor.TrustExtension
-import com.allanabiud.himon.domain.extension.repository.ExtensionStoreRepository
 import com.allanabiud.himon.domain.issue.service.ReadingProgressWorker
 import com.allanabiud.himon.domain.library.service.LibraryPreferences
 import com.allanabiud.himon.domain.series.interactor.GetFavorites
@@ -31,9 +29,6 @@ import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
 import com.allanabiud.himon.domain.storage.service.StoragePreferences
 import com.allanabiud.himon.domain.ui.UiPreferences
-import com.allanabiud.himon.extension.ExtensionManager
-import com.allanabiud.himon.extension.util.ExtensionInstallActivity
-import com.allanabiud.himon.extension.util.ExtensionSourceContext
 import com.allanabiud.himon.local.LocalSources
 import com.allanabiud.himon.network.NetworkHelper
 import com.allanabiud.himon.network.NetworkPreferences
@@ -67,7 +62,6 @@ interface AppGraph : ViewModelGraph {
     fun inject(readingProgressWorker: ReadingProgressWorker)
     fun inject(notificationReceiver: NotificationReceiver)
     fun inject(notificationReceiver: SecureActivityDelegateImpl)
-    fun inject(extensionInstallActivity: ExtensionInstallActivity)
 
     val context: Context
 
@@ -90,12 +84,9 @@ interface AppGraph : ViewModelGraph {
 
     val updateChecker: AppUpdateChecker
 
-    val trustExtension: TrustExtension
-    val extensionStoreRepository: ExtensionStoreRepository
-
     val sourceManager: SourceManager
     val localSources: LocalSources
-    val extensionManager: ExtensionManager
+    val servers: Servers
     val issueCache: IssueCache
     val coverCache: CoverCache
     val downloadCache: DownloadCache
@@ -104,14 +95,11 @@ interface AppGraph : ViewModelGraph {
     val protoBuf: ProtoBuf
     val xml: XML
     val networkHelper: NetworkHelper
-    val extensionSourceContext: ExtensionSourceContext
 
     val getFavorites: GetFavorites
     val getCategories: GetCategories
     val resetViewerFlags: ResetViewerFlags
     val resetCategoryFlags: ResetCategoryFlags
-
-    val getExtensionStoreCountAsFlow: GetExtensionStoreCountAsFlow
 
     @DependencyGraph.Factory
     fun interface Factory {

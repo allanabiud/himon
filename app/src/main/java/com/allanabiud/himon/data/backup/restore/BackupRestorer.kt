@@ -6,15 +6,14 @@ import com.allanabiud.himon.core.common.i18n.stringResource
 import com.allanabiud.himon.core.common.util.system.logcat
 import com.allanabiud.himon.data.backup.BackupDecoder
 import com.allanabiud.himon.data.backup.BackupNotifier
+import com.allanabiud.himon.data.backup.models.Backup
 import com.allanabiud.himon.data.backup.models.BackupCategory
-import com.allanabiud.himon.data.backup.models.BackupExtensionStore
 import com.allanabiud.himon.data.backup.models.BackupPreference
 import com.allanabiud.himon.data.backup.models.BackupSource
-import com.allanabiud.himon.data.backup.models.BackupSourcePreferences
 import com.allanabiud.himon.data.backup.restore.restorers.CategoriesRestorer
-import com.allanabiud.himon.data.backup.restore.restorers.ExtensionStoreRestorer
 import com.allanabiud.himon.data.backup.restore.restorers.PreferenceRestorer
 import com.allanabiud.himon.data.backup.restore.restorers.SeriesRestorer
+import com.allanabiud.himon.data.backup.restore.restorers.ServerRestorer
 import com.allanabiud.himon.data.download.DownloadCache
 import com.allanabiud.himon.domain.source.repository.StubSourceRepository
 import com.allanabiud.himon.domain.source.service.SourceManager
@@ -48,7 +47,7 @@ class BackupRestorer(
     private val downloadCache: DownloadCache,
     private val categoriesRestorer: CategoriesRestorer,
     private val preferenceRestorer: PreferenceRestorer,
-    private val extensionStoreRestorer: ExtensionStoreRestorer,
+    private val serverRestorer: ServerRestorer,
     private val seriesRestorer: SeriesRestorer,
     private val backupDecoder: BackupDecoder,
     private val sourceManager: SourceManager,
@@ -113,10 +112,7 @@ class BackupRestorer(
         if (options.appSettings) {
             restoreAmount += 1
         }
-        if (options.extensionStores) {
-            restoreAmount += backup.backupExtensionStores.size
-        }
-        if (options.sourceSettings) {
+        if (options.servers) {
             restoreAmount += 1
         }
 
@@ -133,8 +129,8 @@ class BackupRestorer(
                     restoreCategoriesJob,
                 )
             }
-            if (options.sourceSettings) {
-                restoreSourcePreferences(backup.backupSourcePreferences)
+            if (options.servers) {
+                restoreServers(backup)
             }
             if (options.libraryEntries) {
                 restoreSeries(
@@ -142,9 +138,6 @@ class BackupRestorer(
                     if (options.categories) backup.backupCategories else emptyList(),
                     restoreCategoriesJob,
                 )
-            }
-            if (options.extensionStores) {
-                restoreExtensionStores(backup.backupExtensionStores)
             }
 
             // TODO: optionally trigger online library + tracker update
@@ -237,43 +230,17 @@ class BackupRestorer(
         )
     }
 
-    private fun CoroutineScope.restoreSourcePreferences(preferences: List<BackupSourcePreferences>) = launch {
+    private fun CoroutineScope.restoreServers(backup: Backup) = launch {
         ensureActive()
-        preferenceRestorer.restoreSource(preferences)
+        serverRestorer(backup)
 
         val progress = restoreProgress.incrementAndFetch()
         notifier.showRestoreProgress(
-            context.stringResource(MR.strings.source_settings),
+            context.stringResource(MR.strings.servers),
             progress,
             restoreAmount,
             isSync,
         )
-    }
-
-    private fun CoroutineScope.restoreExtensionStores(
-        backupExtensionStores: List<BackupExtensionStore>,
-    ) = launch {
-        backupExtensionStores
-            .chunked(100)
-            .forEach { chunk ->
-                chunk.forEach {
-                    ensureActive()
-
-                    try {
-                        extensionStoreRestorer(it)
-                    } catch (e: Exception) {
-                        errors.add(Date() to "Error Adding Repo: ${it.name} : ${e.message}")
-                    }
-
-                    restoreProgress.incrementAndFetch()
-                }
-                notifier.showRestoreProgress(
-                    context.stringResource(MR.strings.extensionStores),
-                    restoreProgress.load(),
-                    restoreAmount,
-                    isSync,
-                )
-            }
     }
 
     private fun writeErrorLog(): File {

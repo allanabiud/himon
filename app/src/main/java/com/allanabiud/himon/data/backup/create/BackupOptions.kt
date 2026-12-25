@@ -10,8 +10,7 @@ data class BackupOptions(
     val history: Boolean = true,
     val readEntries: Boolean = true,
     val appSettings: Boolean = true,
-    val extensionStores: Boolean = true,
-    val sourceSettings: Boolean = true,
+    val servers: Boolean = true,
     val privateSettings: Boolean = false,
 ) {
 
@@ -22,12 +21,11 @@ data class BackupOptions(
         history,
         readEntries,
         appSettings,
-        extensionStores,
-        sourceSettings,
+        servers,
         privateSettings,
     )
 
-    fun canCreate() = libraryEntries || categories || appSettings || extensionStores || sourceSettings
+    fun canCreate() = libraryEntries || categories || appSettings || servers
 
     companion object {
         val libraryOptions = listOf(
@@ -68,20 +66,15 @@ data class BackupOptions(
                 setter = { options, enabled -> options.copy(appSettings = enabled) },
             ),
             Entry(
-                label = MR.strings.extensionStores,
-                getter = BackupOptions::extensionStores,
-                setter = { options, enabled -> options.copy(extensionStores = enabled) },
-            ),
-            Entry(
-                label = MR.strings.source_settings,
-                getter = BackupOptions::sourceSettings,
-                setter = { options, enabled -> options.copy(sourceSettings = enabled) },
+                label = MR.strings.servers,
+                getter = BackupOptions::servers,
+                setter = { options, enabled -> options.copy(servers = enabled) },
             ),
             Entry(
                 label = MR.strings.private_settings,
                 getter = BackupOptions::privateSettings,
                 setter = { options, enabled -> options.copy(privateSettings = enabled) },
-                enabled = { it.appSettings || it.sourceSettings },
+                enabled = { it.appSettings },
             ),
         )
 
@@ -92,9 +85,8 @@ data class BackupOptions(
             history = array[3],
             readEntries = array[4],
             appSettings = array[5],
-            extensionStores = array[6],
-            sourceSettings = array[7],
-            privateSettings = array[8],
+            servers = array[6],
+            privateSettings = array[7],
         )
     }
 

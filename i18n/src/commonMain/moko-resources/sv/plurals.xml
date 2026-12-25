@@ -16,10 +16,6 @@
         <item quantity="one">För %d post</item>
         <item quantity="other">För %d poster</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Tilläggsuppdatering tillgänglig</item>
-        <item quantity="other">%d tilläggsuppdateringar tillgängliga</item>
-    </plurals>
     <plurals name="download_queue_summary">
         <item quantity="one">%1$s återstående</item>
         <item quantity="other">%1$s återstående</item>
@@ -55,10 +51,6 @@
     <plurals name="download_amount">
         <item quantity="one">Nästa kapitel</item>
         <item quantity="other">Nästa %d kapitel</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d förråd</item>
-        <item quantity="other">%d förråd</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">Imorgon</item>

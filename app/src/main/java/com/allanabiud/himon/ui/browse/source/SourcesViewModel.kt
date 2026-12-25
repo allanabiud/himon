@@ -4,20 +4,24 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.allanabiud.himon.core.common.util.system.logcat
-import com.allanabiud.himon.domain.source.interactor.GetEnabledSources
-import com.allanabiud.himon.domain.source.interactor.ToggleSource
+import com.allanabiud.himon.data.source.Servers
+import com.allanabiud.himon.domain.source.interactor.GetSources
 import com.allanabiud.himon.domain.source.interactor.ToggleSourcePin
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
+import com.allanabiud.himon.domain.source.model.Server
 import com.allanabiud.himon.domain.source.model.Source
+import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.local.LocalSources
 import com.allanabiud.himon.local.isLocal
+import com.allanabiud.himon.source.LibraryScan
+import com.allanabiud.himon.source.SourceSymbol
 import dev.icerock.moko.resources.StringResource
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +34,8 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import kotlin.time.Duration.Companion.seconds
 
@@ -37,10 +43,11 @@ import kotlin.time.Duration.Companion.seconds
 @ViewModelKey
 @ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
 class SourcesViewModel(
-    private val getEnabledSources: GetEnabledSources,
-    private val toggleSource: ToggleSource,
+    getSources: GetSources,
     private val toggleSourcePin: ToggleSourcePin,
+    private val sourceManager: SourceManager,
     private val localSources: LocalSources,
+    private val servers: Servers,
 ) : ViewModel() {
 
     private val _events = Channel<Event>(Int.MAX_VALUE)
@@ -48,14 +55,14 @@ class SourcesViewModel(
 
     private val dialog = MutableStateFlow<Dialog?>(null)
 
-    private val enabledSources = getEnabledSources.subscribe()
+    private val sources = getSources.subscribe()
         .catch {
             logcat(LogPriority.ERROR, it)
             _events.send(Event.FailedFetchingSources)
         }
 
     val state: StateFlow<State> = combine(
-        enabledSources,
+        sources,
         dialog,
     ) { items, dialog ->
         State(dialog = dialog, isLoading = false, items = items)
@@ -63,20 +70,49 @@ class SourcesViewModel(
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), State())
 
-    fun toggleSource(source: Source) {
-        toggleSource.await(source)
-    }
-
     fun togglePin(source: Source) {
         toggleSourcePin.await(source)
     }
 
-    fun edit(source: Source, name: String, icon: LocalSourceIcon) {
-        localSources.edit(source.id, name, icon)
+    fun editFolder(source: Source, name: String, symbol: SourceSymbol) {
+        localSources.edit(source.id, name, symbol)
+    }
+
+    fun addFolder(uri: String) {
+        localSources.add(uri)
+    }
+
+    fun getServer(source: Source): Server? = servers.get(source.id)
+
+    fun remove(source: Source) {
+        if (source.isLocal()) localSources.remove(source.id) else servers.remove(source.id)
+    }
+
+    fun scan(source: Source) {
+        viewModelScope.launch {
+            val scanner = sourceManager.get(source.id) as? LibraryScan ?: return@launch
+            _events.send(Event.Scanning)
+            val event = try {
+                withContext(Dispatchers.IO) { scanner.scanLibrary() }
+                Event.Scanned
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Event.Failed(e)
+            }
+            _events.send(event)
+        }
+    }
+
+    fun openAddSheet() {
+        dialog.update { Dialog.Add }
     }
 
     fun showSourceDialog(source: Source) {
-        dialog.update { Dialog(source) }
+        viewModelScope.launch {
+            val canScan = sourceManager.get(source.id) is LibraryScan
+            dialog.update { Dialog.Options(source, canScan) }
+        }
     }
 
     fun closeDialog() {
@@ -85,9 +121,15 @@ class SourcesViewModel(
 
     sealed interface Event {
         data object FailedFetchingSources : Event
+        data object Scanning : Event
+        data object Scanned : Event
+        data class Failed(val error: Exception) : Event
     }
 
-    data class Dialog(val source: Source)
+    sealed interface Dialog {
+        data object Add : Dialog
+        data class Options(val source: Source, val canScan: Boolean) : Dialog
+    }
 
     @Immutable
     data class State(
@@ -95,7 +137,7 @@ class SourcesViewModel(
         val isLoading: Boolean = true,
         val items: List<Source> = listOf(),
     ) {
-        val isEmpty = items.isEmpty()
+        val hasServers = items.any { !it.isLocal() }
 
         val sections: List<Pair<Section, List<Source>>> = items
             .groupBy {

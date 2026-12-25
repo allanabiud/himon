@@ -6,7 +6,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.net.toUri
 import com.allanabiud.himon.core.common.Constants
-import com.allanabiud.himon.extension.util.ExtensionInstaller
 import com.allanabiud.himon.ui.main.MainActivity
 
 /**

@@ -27,7 +27,6 @@ import com.allanabiud.himon.data.cache.CoverCache
 import com.allanabiud.himon.data.download.DownloadCache
 import com.allanabiud.himon.data.download.DownloadManager
 import com.allanabiud.himon.data.download.model.Download
-import com.allanabiud.himon.data.source.getNameForSeriesInfo
 import com.allanabiud.himon.domain.base.BasePreferences
 import com.allanabiud.himon.domain.category.interactor.GetCategories
 import com.allanabiud.himon.domain.category.interactor.SetSeriesCategories
@@ -60,6 +59,7 @@ import com.allanabiud.himon.domain.series.model.applyFilter
 import com.allanabiud.himon.domain.series.model.downloadedFilter
 import com.allanabiud.himon.domain.series.model.issuesFiltered
 import com.allanabiud.himon.domain.source.interactor.UpdateSeriesFromRemote
+import com.allanabiud.himon.domain.source.model.visualName
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
 import com.allanabiud.himon.i18n.MR
@@ -220,7 +220,7 @@ class SeriesViewModel(
         SeriesAndIssues(
             series = series,
             source = source,
-            sourceName = source.getNameForSeriesInfo(sourcePreferences),
+            sourceName = source.visualName,
             issues = issues.toIssueListItems(series),
         )
     }

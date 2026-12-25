@@ -8,35 +8,29 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.allanabiud.himon.domain.source.model.Source
 import com.allanabiud.himon.presentation.core.components.material.padding
 import com.allanabiud.himon.presentation.core.util.secondaryItemAlpha
-import com.allanabiud.himon.util.system.LocaleHelper
 
 @Composable
 fun BaseSourceItem(
     source: Source,
     modifier: Modifier = Modifier,
-    showLanguageInContent: Boolean = true,
     onClickItem: () -> Unit = {},
     onLongClickItem: () -> Unit = {},
     icon: @Composable RowScope.(Source) -> Unit = defaultIcon,
     action: @Composable RowScope.(Source) -> Unit = {},
-    content: @Composable RowScope.(Source, String?) -> Unit = defaultContent,
+    content: @Composable RowScope.(Source) -> Unit = defaultContent,
 ) {
-    val sourceLangString = LocaleHelper.getSourceDisplayName(source.lang, LocalContext.current).takeIf {
-        showLanguageInContent
-    }
     BaseBrowseItem(
         modifier = modifier,
         onClickItem = onClickItem,
         onLongClickItem = onLongClickItem,
         icon = { icon.invoke(this, source) },
         action = { action.invoke(this, source) },
-        content = { content.invoke(this, source, sourceLangString) },
+        content = { content.invoke(this, source) },
     )
 }
 
@@ -44,7 +38,7 @@ private val defaultIcon: @Composable RowScope.(Source) -> Unit = { source ->
     SourceIcon(source = source, modifier = Modifier.size(40.dp))
 }
 
-private val defaultContent: @Composable RowScope.(Source, String?) -> Unit = { source, sourceLangString ->
+private val defaultContent: @Composable RowScope.(Source) -> Unit = { source ->
     Column(
         modifier = Modifier
             .padding(horizontal = MaterialTheme.padding.medium)
@@ -56,14 +50,13 @@ private val defaultContent: @Composable RowScope.(Source, String?) -> Unit = { s
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodyLarge,
         )
-        val detail = source.path ?: sourceLangString
-        if (detail != null) {
+        source.location?.let {
             Text(
                 modifier = Modifier.secondaryItemAlpha(),
-                text = detail,
+                text = it,
                 maxLines = 1,
                 // The end tells folders apart best
-                overflow = if (source.path != null) TextOverflow.StartEllipsis else TextOverflow.Ellipsis,
+                overflow = TextOverflow.StartEllipsis,
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

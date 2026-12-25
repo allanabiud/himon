@@ -42,12 +42,6 @@
         <item quantity="many">%d įrašų</item>
         <item quantity="other">%d įrašų</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">%d plėtinio atnaujinimas pasiekiamas</item>
-        <item quantity="few">%d plėtinių atnaujinimai pasiekiami</item>
-        <item quantity="many">%d plėtinių atnaujinimai pasiekiami</item>
-        <item quantity="other">%d plėtinių atnaujinimai pasiekiami</item>
-    </plurals>
     <plurals name="series_num_issues">
         <item quantity="one">%1$s skyrius</item>
         <item quantity="few">%1$s skyriai</item>

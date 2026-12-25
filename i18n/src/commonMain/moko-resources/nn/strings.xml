@@ -10,7 +10,6 @@
     <string name="issues">Kapittel</string>
     <string name="history">Historikk</string>
     <string name="label_default">Standard</string>
-    <string name="label_warning">Åtvaring</string>
     <string name="confirm_lock_change">Autentiser for å stadfesta endring</string>
     <string name="action_filter">Filter</string>
     <string name="action_filter_bookmarked">Bokmerket</string>
@@ -26,8 +25,6 @@
     <string name="action_remove_bookmark">Fjern bokmerke</string>
     <string name="action_delete">Slett</string>
     <string name="action_update_library">Oppdater bibliotek</string>
-    <string name="action_enable_all">Aktiver alle</string>
-    <string name="action_disable_all">Deaktiver alle</string>
     <string name="action_edit">Rediger</string>
     <string name="action_add">Legg til</string>
     <string name="action_add_category">Legg til kategori</string>
@@ -44,7 +41,6 @@
     <string name="action_migrate">Migrer</string>
     <string name="action_display_mode">Visningsmodus</string>
     <string name="action_display">Vis</string>
-    <string name="action_display_language_badge">Språk</string>
     <string name="action_display_show_tabs">Vis kategorifaner</string>
     <string name="action_display_show_number_of_items">Vis talet på gjenstandar</string>
     <string name="action_cancel">Avbryt</string>
@@ -106,20 +102,7 @@
     <string name="none">Ingen</string>
     <string name="include">Inkluder: %s</string>
     <string name="exclude">Utelat: %s</string>
-    <string name="ext_update">Oppdater</string>
-    <string name="ext_update_all">Oppdater alle</string>
-    <string name="ext_install">Installer</string>
-    <string name="ext_downloading">Lastar ned</string>
-    <string name="ext_installing">Installerer</string>
-    <string name="ext_installed">Installert</string>
-    <string name="ext_trust">Tiltru</string>
     <string name="update_72hour">Kvar tredje dag</string>
-    <string name="ext_untrusted">Ikkje-tiltrudd</string>
-    <string name="ext_uninstall">Avinstaller</string>
-    <string name="untrusted_extension">Ikkje-tiltrudd utvidelse</string>
-    <string name="extension_api_error">Kunne ikkje henta utvidingslista</string>
-    <string name="ext_install_service_notif">Installerer utviding…</string>
-    <string name="ext_installer_pref">Installatør</string>
     <string name="pref_show_page_number">Vis sidetal</string>
     <string name="off">Av</string>
     <string name="pref_grayscale">Gråtonar</string>
@@ -172,8 +155,6 @@
     <string name="restore_duration">%1$02d min, %2$02d sek</string>
     <string name="creating_backup">Lagar reservekopi</string>
     <string name="restoring_backup">Gjenoppretter reservekopi</string>
-    <string name="label_network">Nettverk</string>
-    <string name="pref_dns_over_https">DNS over HTTPS (DoH)</string>
     <string name="label_data">Data</string>
     <string name="used_cache">Brukt: %1$s</string>
     <string name="clear_database_source_item_count">%1$d ikkje-bibliotek manga i databasen</string>
@@ -199,7 +180,6 @@
     <string name="update_never">Av</string>
     <string name="update_6hour">Kvar sjette time</string>
     <string name="update_12hour">Kvar tolvte time</string>
-    <string name="obsolete_extension_message">Denne utvidinga er ikkje lengre tilgjengeleg.</string>
     <string name="pref_category_delete_issues">Slett kapittel</string>
     <string name="pref_download_new_categories_details">Manga i utelatne kategoriar vil ikkje bli nedlasta sjølv om dei òg er i inkluderte kategoriar.</string>
     <string name="pref_backup_interval">Reservekopifrekvens</string>
@@ -218,7 +198,6 @@
     <string name="snack_add_to_library">Legg manga til i bibliotek?</string>
     <string name="series_info_collapse">Mindre</string>
     <string name="clipboard_copy_error">Kunne ikkje kopiera til utklippstavla</string>
-    <string name="source_not_installed">Kjelde ikkje installert: %1$s</string>
     <string name="in_library">I biblioteket</string>
     <string name="issue_error">Feil</string>
     <string name="sort_by_source">Etter kjelde</string>

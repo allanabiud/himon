@@ -1,19 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="obsolete_extension_message">ይህ ቅጥያ ከእንግዲህ አይገኝም።</string>
-    <string name="untrusted_extension_message">ይህ ቅጥያ ባልታመነ የእውቅና ማረጋገጫ ተፈርሟል እና አልነቃም። \n \nተንኮል አዘል ቅጥያ በታቺሚሚ ውስጥ የተከማቸውን ማንኛውንም የመግቢያ ማስረጃዎችን በማንበብ ወይም የዘፈቀደ ኮድን ሊፈጽም ይችላል ፡፡ \n \nበዚህ የምስክር ወረቀት በመተማመን እነዚህን አደጋዎች ይቀበላሉ ፡፡</string>
-    <string name="untrusted_extension">የማይታመን ቅጥያ</string>
-    <string name="ext_uninstall">ማራገፍ</string>
-    <string name="ext_untrusted">የማይታመን</string>
-    <string name="ext_trust">አደራ</string>
-    <string name="ext_installed">ተጭኗል</string>
-    <string name="ext_installing">በመጫን ላይ</string>
-    <string name="ext_downloading">በማውረድ ላይ</string>
-    <string name="ext_pending">በመጠባበቅ ላይ</string>
-    <string name="ext_install">ጫን</string>
-    <string name="ext_obsolete">ጊዜ ያለፈበት</string>
-    <string name="ext_update">አዘምን</string>
-    <string name="ext_updates_pending">ዝመናዎች በመጠባበቅ ላይ ናቸው</string>
     <string name="all">ሁሉም</string>
     <string name="default_category_summary">ሁል ጊዜም ይጠይቁ</string>
     <string name="default_category">ነባሪ ምድብ</string>
@@ -70,7 +56,6 @@
     <string name="action_cancel">ሰርዝ</string>
     <string name="action_unpin">ይንቀሉ</string>
     <string name="action_pin">ሚስማር</string>
-    <string name="action_disable">አሰናክል</string>
     <string name="action_display_show_tabs">የምድብ ትሮችን አሳይ</string>
     <string name="action_display_download_badge">ባጆችን ያውርዱ</string>
     <string name="action_display_list">ዝርዝር</string>
@@ -93,8 +78,6 @@
     <string name="action_add_category">ምድብ አክል</string>
     <string name="action_add">አክል</string>
     <string name="action_edit">አርትዕ</string>
-    <string name="action_disable_all">ሁሉንም ያሰናክሉ</string>
-    <string name="action_enable_all">ሁሉንም አንቃ</string>
     <string name="action_update_library">ቤተ-መጽሐፍት ያዘምኑ</string>
     <string name="action_delete">ደምስስ</string>
     <string name="action_remove_bookmark">የደንበኝነት ምዝገባ ምልክት ያድርጉበት</string>
@@ -117,7 +100,6 @@
     <string name="action_filter">ማጣሪያ</string>
     <string name="action_menu">ምናሌ</string>
     <string name="action_settings">ማስተካከያዎች</string>
-    <string name="label_extensions">ኢክስቴንሽኖች</string>
     <string name="history">ታሪክ</string>
     <string name="issues">ምዕራፎች</string>
     <string name="series">ማንጋ</string>
@@ -128,7 +110,6 @@
     <string name="information_no_recent">የቅርብ ጊዜ ዝመናዎች የሉም</string>
     <string name="information_no_downloads">ምንም የሚወርድ የለም</string>
     <string name="label_help">እገዛ</string>
-    <string name="label_extension_info">የኤክስቴንሽን መረጃ</string>
     <string name="label_migration">ፍልሰት</string>
     <string name="label_backup">ምትኬ</string>
     <string name="label_sources">ምንጮች</string>
@@ -201,7 +182,6 @@
     <string name="tapping_inverted_horizontal">አግድም</string>
     <string name="tapping_inverted_none">የለም</string>
     <string name="pref_read_with_tapping_inverted">ተገልብጦ መታ ማድረግ</string>
-    <string name="channel_ext_updates">የቅጥያ ዝመናዎች</string>
     <string name="channel_new_issues">የምዕራፍ ዝመናዎች</string>
     <string name="channel_errors">ስህተቶች</string>
     <string name="channel_complete">ተጠናቀቀ</string>
@@ -228,7 +208,6 @@
     <string name="download_notifier_title_error">ስህተት</string>
     <string name="download_notifier_downloader_title">አውራጅ</string>
     <string name="issue_settings_updated">ነባሪ የምዕራፍ ቅንጅቶች ተዘምነዋል</string>
-    <string name="label_network">አውታረ መረብ</string>
     <string name="restoring_backup_canceled">ተሰርዟል ወደነበረበት መመለስ</string>
     <string name="restoring_backup_error">ምትኬን ወደነበረበት መመለስ አልተሳካም</string>
     <string name="restoring_backup">ምትኬን ወደነበረበት መመለስ</string>

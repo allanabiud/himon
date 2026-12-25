@@ -15,7 +15,7 @@ class LocalSourceIdTest {
     }
 
     @Test
-    fun `series of extensions and of no source aren't`() {
+    fun `series of servers and of no source aren't`() {
         isLocal(5) shouldBe false
         isLocal(Long.MAX_VALUE) shouldBe false
         isLocal(-1) shouldBe false

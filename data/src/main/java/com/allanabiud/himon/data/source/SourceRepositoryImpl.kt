@@ -87,6 +87,7 @@ class SourceRepositoryImpl(
     private fun mapSourceToDomainSource(source: Source): DomainSource = DomainSource(
         id = source.id,
         lang = source.language,
+        symbol = source.symbol,
         name = source.name,
         isStub = false,
     )

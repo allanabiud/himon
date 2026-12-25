@@ -34,10 +34,7 @@ import com.allanabiud.himon.data.cache.CoverCache
 import com.allanabiud.himon.data.cache.IssueCache
 import com.allanabiud.himon.data.coil.BufferedSourceFetcher
 import com.allanabiud.himon.data.coil.CoverRequestInterceptor
-import com.allanabiud.himon.data.coil.ExtensionIconFetcher
 import com.allanabiud.himon.data.coil.ImageDecoder
-import com.allanabiud.himon.data.coil.InstalledExtensionIconKeyer
-import com.allanabiud.himon.data.coil.InstalledSourceSymbolKeyer
 import com.allanabiud.himon.data.coil.IssueThumbnailFetcher
 import com.allanabiud.himon.data.coil.IssueThumbnailKeyer
 import com.allanabiud.himon.data.coil.SeriesCoverFetcher
@@ -50,7 +47,6 @@ import com.allanabiud.himon.domain.base.BasePreferences
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.ui.UiPreferences
 import com.allanabiud.himon.domain.ui.model.setAppCompatDelegateThemeMode
-import com.allanabiud.himon.extension.ExtensionManager
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.network.NetworkHelper
 import com.allanabiud.himon.network.NetworkPreferences
@@ -95,8 +91,6 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
     @Inject private lateinit var networkHelper: Lazy<NetworkHelper>
 
     @Inject private lateinit var sourceManager: Lazy<SourceManager>
-
-    @Inject private lateinit var extensionManager: Lazy<ExtensionManager>
 
     @Inject private lateinit var downloadProvider: Lazy<DownloadProvider>
 
@@ -219,14 +213,10 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
                         graph.libraryPreferences,
                     ),
                 )
-                add(ExtensionIconFetcher.ExtensionFactory(context))
-                add(ExtensionIconFetcher.SymbolFactory(context, extensionManager))
                 // Keyer
                 add(SeriesCoverKeyer(coverCache))
                 add(SeriesKeyer(coverCache))
                 add(IssueThumbnailKeyer())
-                add(InstalledExtensionIconKeyer())
-                add(InstalledSourceSymbolKeyer())
                 // Interceptor
                 add(CoverRequestInterceptor())
             }

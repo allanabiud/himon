@@ -2,13 +2,11 @@ package com.allanabiud.himon.data.backup.restore.restorers
 
 import android.content.Context
 import android.util.Log
-import com.allanabiud.himon.core.common.preference.AndroidPreferenceStore
 import com.allanabiud.himon.core.common.preference.PreferenceStore
 import com.allanabiud.himon.core.common.preference.plusAssign
 import com.allanabiud.himon.data.backup.create.BackupCreateWorker
 import com.allanabiud.himon.data.backup.models.BackupCategory
 import com.allanabiud.himon.data.backup.models.BackupPreference
-import com.allanabiud.himon.data.backup.models.BackupSourcePreferences
 import com.allanabiud.himon.data.backup.models.BooleanPreferenceValue
 import com.allanabiud.himon.data.backup.models.FloatPreferenceValue
 import com.allanabiud.himon.data.backup.models.IntPreferenceValue
@@ -20,7 +18,6 @@ import com.allanabiud.himon.domain.category.interactor.GetCategories
 import com.allanabiud.himon.domain.category.model.Category
 import com.allanabiud.himon.domain.download.service.DownloadPreferences
 import com.allanabiud.himon.domain.library.service.LibraryPreferences
-import com.allanabiud.himon.extension.util.ExtensionSourceContext
 import dev.zacsweers.metro.Inject
 
 @Inject
@@ -28,7 +25,6 @@ class PreferenceRestorer(
     private val context: Context,
     private val getCategories: GetCategories,
     private val preferenceStore: PreferenceStore,
-    private val extensionSourceContext: ExtensionSourceContext,
 ) {
     suspend fun restoreApp(
         preferences: List<BackupPreference>,
@@ -42,13 +38,6 @@ class PreferenceRestorer(
 
         LibraryUpdateWorker.setupTask(context)
         BackupCreateWorker.setupTask(context)
-    }
-
-    suspend fun restoreSource(preferences: List<BackupSourcePreferences>) {
-        preferences.forEach {
-            val sourcePrefs = AndroidPreferenceStore(extensionSourceContext.getPreferences(it.sourceKey))
-            restorePreferences(it.prefs, sourcePrefs)
-        }
     }
 
     private suspend fun restorePreferences(

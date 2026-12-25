@@ -7,10 +7,11 @@ import com.allanabiud.himon.core.common.preference.getLongArray
 import com.allanabiud.himon.domain.library.model.LibraryDisplayMode
 import com.allanabiud.himon.domain.migration.models.MigrationFlag
 import com.allanabiud.himon.domain.source.interactor.SetMigrateSorting
-import com.allanabiud.himon.util.system.LocaleHelper
+import com.allanabiud.himon.domain.source.model.Server
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import kotlinx.serialization.json.Json
 
 @Inject
 @SingleIn(AppScope::class)
@@ -29,20 +30,14 @@ class SourcePreferences(
 
     val landscapeColumns: Preference<Int> = preferenceStore.getInt("pref_source_columns_landscape", 0)
 
-    val enabledLanguages: Preference<Set<String>> = preferenceStore.getStringSet(
-        "source_languages",
-        LocaleHelper.getDefaultEnabledLanguages(),
-    )
-
-    val disabledSources: Preference<Set<String>> = preferenceStore.getStringSet("hidden_catalogues", emptySet())
-
-    val incognitoExtensions: Preference<Set<String>> = preferenceStore.getStringSet("incognito_extensions", emptySet())
-
     val pinnedSources: Preference<Set<String>> = preferenceStore.getStringSet("pinned_catalogues", emptySet())
 
-    val defaultExtensionStoreAdded: Preference<Boolean> = preferenceStore.getBoolean(
-        Preference.appStateKey("default_extension_store_added"),
-        false,
+    /** Those that were removed as well. */
+    val servers: Preference<List<Server>> = preferenceStore.getObjectFromString(
+        key = Preference.appStateKey("servers"),
+        defaultValue = emptyList(),
+        serializer = { Json.encodeToString(it) },
+        deserializer = { Json.decodeFromString(it) },
     )
 
     val migrationSortingMode: Preference<SetMigrateSorting.Mode> = preferenceStore.getEnum(
@@ -56,13 +51,6 @@ class SourcePreferences(
     )
 
     val hideInLibraryItems: Preference<Boolean> = preferenceStore.getBoolean("browse_hide_in_library_items", false)
-
-    val extensionUpdatesCount: Preference<Int> = preferenceStore.getInt("ext_updates_count", 0)
-
-    val trustedExtensions: Preference<Set<String>> = preferenceStore.getStringSet(
-        Preference.appStateKey("trusted_extensions"),
-        emptySet(),
-    )
 
     val globalSearchFilterState: Preference<Boolean> = preferenceStore.getBoolean(
         Preference.appStateKey("has_filters_toggle_state"),

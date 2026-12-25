@@ -21,11 +21,9 @@ import com.allanabiud.himon.core.common.i18n.pluralStringResource
 import com.allanabiud.himon.core.common.i18n.stringResource
 import com.allanabiud.himon.core.security.SecurityPreferences
 import com.allanabiud.himon.data.download.Downloader
-import com.allanabiud.himon.data.notification.NotificationHandler
 import com.allanabiud.himon.data.notification.NotificationReceiver
 import com.allanabiud.himon.data.notification.Notifications
 import com.allanabiud.himon.domain.issue.model.Issue
-import com.allanabiud.himon.domain.library.model.LibrarySeries
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.i18n.MR
@@ -122,33 +120,6 @@ class LibraryUpdateNotifier(
                 .setProgress(total, current, false)
                 .build(),
         )
-    }
-
-    /**
-     * Warn when excessively checking any single source.
-     */
-    suspend fun showQueueSizeWarningNotificationIfNeeded(seriesToUpdate: List<LibrarySeries>) {
-        val maxUpdatesFromSource = seriesToUpdate
-            .groupBy { it.series.source }
-            .filter { (sourceId, _) -> sourceManager.get(sourceId)?.isPersonalServer != true }
-            .maxOfOrNull { it.value.size } ?: 0
-
-        if (maxUpdatesFromSource <= SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD) {
-            return
-        }
-
-        context.notify(
-            Notifications.ID_LIBRARY_SIZE_WARNING,
-            Notifications.CHANNEL_LIBRARY_PROGRESS,
-        ) {
-            setContentTitle(context.stringResource(MR.strings.label_warning))
-            setStyle(
-                NotificationCompat.BigTextStyle().bigText(context.stringResource(MR.strings.notification_size_warning)),
-            )
-            setSmallIcon(MaterialSymbolsR.drawable.rounded_filled_warning)
-            setTimeoutAfter(Downloader.WARNING_NOTIF_TIMEOUT_MS)
-            setContentIntent(NotificationHandler.openUrl(context, HELP_WARNING_URL))
-        }
     }
 
     /**
@@ -389,12 +360,10 @@ class LibraryUpdateNotifier(
     }
 
     companion object {
-        const val HELP_WARNING_URL = "https://github.com/allanabiud/himon/wiki/Help#large-updates"
     }
 }
 
 private const val NOTIF_MAX_ISSUES = 5
 private const val NOTIF_TITLE_MAX_LEN = 45
 private const val NOTIF_ICON_SIZE = 192
-private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 private const val NOTIF_PROGRESS_INTERVAL_MS = 500L

@@ -32,8 +32,6 @@ fun TabbedScreen(
     titleRes: StringResource,
     tabs: List<TabContent>,
     state: PagerState = rememberPagerState { tabs.size },
-    searchQuery: String? = null,
-    onChangeSearchQuery: (String?) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -41,16 +39,15 @@ fun TabbedScreen(
     Scaffold(
         topBar = {
             val tab = tabs[state.currentPage]
-            val searchEnabled = tab.searchEnabled
-
             SearchToolbar(
                 titleContent = { AppBarTitle(stringResource(titleRes), fontWeight = FontWeight.Bold) },
-                searchEnabled = searchEnabled,
-                searchQuery = if (searchEnabled) searchQuery else null,
-                onChangeSearchQuery = onChangeSearchQuery,
+                searchEnabled = false,
+                searchQuery = null,
+                onChangeSearchQuery = {},
                 actions = { AppBarActions(tab.actions) },
             )
         },
+        floatingActionButton = { tabs[state.currentPage].floatingActionButton() },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { contentPadding ->
         Column(
@@ -61,7 +58,7 @@ fun TabbedScreen(
             ),
         ) {
             IconTabs(
-                tabs = tabs.map { IconTab(stringResource(it.titleRes), it.icon, it.badgeNumber) },
+                tabs = tabs.map { IconTab(stringResource(it.titleRes), it.icon) },
                 selectedIndex = state.currentPage,
                 onSelect = { scope.launch { state.animateScrollToPage(it) } },
                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 4.dp, bottom = 8.dp),
@@ -84,8 +81,7 @@ fun TabbedScreen(
 data class TabContent(
     val titleRes: StringResource,
     val icon: ImageVector,
-    val badgeNumber: Int? = null,
-    val searchEnabled: Boolean = false,
     val actions: List<AppBar.AppBarAction> = listOf(),
+    val floatingActionButton: @Composable () -> Unit = {},
     val content: @Composable (contentPadding: PaddingValues, snackbarHostState: SnackbarHostState) -> Unit,
 )

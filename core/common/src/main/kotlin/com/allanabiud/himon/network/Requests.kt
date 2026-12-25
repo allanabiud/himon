@@ -24,7 +24,6 @@ fun GET(
 }
 
 /**
- * @since extensions-lib 1.4
  */
 fun GET(
     url: HttpUrl,

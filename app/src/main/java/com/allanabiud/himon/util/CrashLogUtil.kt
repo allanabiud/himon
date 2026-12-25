@@ -4,8 +4,6 @@ import android.content.Context
 import android.os.Build
 import com.allanabiud.himon.BuildConfig
 import com.allanabiud.himon.domain.base.BasePreferences
-import com.allanabiud.himon.extension.ExtensionManager
-import com.allanabiud.himon.extension.model.Extension
 import com.allanabiud.himon.network.NetworkPreferences
 import com.allanabiud.himon.util.storage.getUriCompat
 import com.allanabiud.himon.util.system.createFileInCacheDir
@@ -22,7 +20,6 @@ import kotlin.time.Clock
 @Inject
 class CrashLogUtil(
     private val context: Context,
-    private val extensionManager: ExtensionManager,
     private val preferences: BasePreferences,
     private val networkPreferences: NetworkPreferences,
 ) {
@@ -32,7 +29,6 @@ class CrashLogUtil(
             val file = context.createFileInCacheDir("himon_crash_logs.txt")
 
             file.appendText(getDebugInfo() + "\n\n")
-            getExtensionsInfo()?.let { file.appendText("$it\n\n") }
             exception?.let { file.appendText("$it\n\n") }
 
             val logPriority = if (networkPreferences.verboseLogging.get()) "V" else "E"
@@ -61,57 +57,4 @@ class CrashLogUtil(
             Current time: ${now.toLocalDateTime(tz)}${tz.offsetAt(now)}
         """.trimIndent()
     }
-
-    private suspend fun getExtensionsInfo(): String? {
-        val availableExtensions = extensionManager.availableExtensionsFlow.value.associateBy { it.pkgName }
-
-        val outdatedInfoList = extensionManager.getLoadedExtensions()
-            .sortedBy { it.name }
-            .mapNotNull {
-                val availableExtension = availableExtensions[it.pkgName]
-                val hasUpdate = (availableExtension?.versionCode ?: 0) > it.versionCode
-
-                if (!hasUpdate && !it.isObsolete) return@mapNotNull null
-
-                """
-                    - ${it.name}
-                      Installed: ${it.versionName} / Available: ${availableExtension?.versionName ?: "?"}
-                      Orphaned: ${it.isObsolete}
-                """.trimIndent()
-            }
-
-        val notLoadedInfoList = extensionManager.getNotLoadedExtensions()
-            .sortedBy { it.name }
-            .map { extension ->
-                buildString {
-                    appendLine("- ${extension.name}")
-                    appendLine("  Installed: ${extension.versionName} (lib ${extension.apiVersion ?: "?"})")
-                    append("  Not loaded: ${extension.reason.description}")
-
-                    val reason = extension.reason
-                    if (reason is Extension.NotLoaded.Reason.Failed) {
-                        appendLine()
-                        append(reason.stackTrace.trimEnd().prependIndent("  "))
-                    }
-                }
-            }
-
-        val extensionInfoList = outdatedInfoList + notLoadedInfoList
-
-        return if (extensionInfoList.isNotEmpty()) {
-            (listOf("Problematic extensions:") + extensionInfoList)
-                .joinToString("\n")
-        } else {
-            null
-        }
-    }
 }
-
-private val Extension.NotLoaded.Reason.description: String
-    get() = when (this) {
-        is Extension.NotLoaded.Reason.Untrusted -> "Untrusted"
-        Extension.NotLoaded.Reason.Unsigned -> "Unsigned"
-        Extension.NotLoaded.Reason.UnsupportedApiVersion -> "Unsupported API version"
-        Extension.NotLoaded.Reason.Malformed -> "Malformed"
-        is Extension.NotLoaded.Reason.Failed -> "Failed ($message)"
-    }

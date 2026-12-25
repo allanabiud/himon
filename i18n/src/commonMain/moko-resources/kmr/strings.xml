@@ -21,11 +21,8 @@
     <string name="label_data_storage">Dane û Depo</string>
     <string name="label_stats">Amar</string>
     <string name="label_migration">Veguhezîne</string>
-    <string name="label_extensions">Pêvek</string>
-    <string name="label_extension_info">Agahiyên pêvekê</string>
     <string name="label_help">Alîkarî</string>
     <string name="label_default">Herdemî</string>
-    <string name="label_warning">Hişyarî</string>
     <string name="label_auto">Xwekar</string>
     <string name="label_started">Dest pê kir</string>
     <string name="label_local">Heremî</string>
@@ -60,8 +57,6 @@
     <string name="action_remove_bookmark">Nîşana beşê rake</string>
     <string name="action_delete">Rake</string>
     <string name="action_update_library">Pirtûkxaneyê nû bike</string>
-    <string name="action_enable_all">Hemûyan çalak bike</string>
-    <string name="action_disable_all">Hemûyan neçalak bike</string>
     <string name="action_edit">Serast bike</string>
     <string name="action_add">Nû</string>
     <string name="action_update_category">Komê nû bike</string>
@@ -91,10 +86,8 @@
     <string name="action_display_list">Lîste</string>
     <string name="action_display_download_badge">Beşên daxistî</string>
     <string name="action_display_unread_badge">Beşên nexwendî</string>
-    <string name="action_display_language_badge">Ziman</string>
     <string name="action_display_show_number_of_items">Jimara hêmanan nîşan bide</string>
     <string name="action_display_show_continue_reading_button">Bişkoka berdewamkirinê</string>
-    <string name="action_disable">Neçalak bike</string>
     <string name="action_pin">Bicebîne</string>
     <string name="action_unpin">Bicebînê rake</string>
     <string name="action_cancel">Betal bike</string>
@@ -129,7 +122,6 @@
     <string name="onboarding_storage_action_select">Peldankekê hilbijêre</string>
     <string name="onboarding_storage_help_action">Rêbera hilanînê</string>
     <string name="onboarding_permission_install_apps">Destûra sazkirina sepanan</string>
-    <string name="onboarding_permission_install_apps_description">Ji bo sazkirina pêveka.</string>
     <string name="onboarding_permission_notifications">Destûra agahdarîyan</string>
     <string name="onboarding_permission_notifications_description">Ji bo beşên nû û hê bêhtir, agahdarîyan bistîne.</string>
     <string name="onboarding_permission_ignore_battery_opts">Bikaranîna pîlê ya li paşplanê</string>
@@ -151,7 +143,6 @@
     <string name="pref_library_summary">Kom, nûkirina giştî, beş kişandin</string>
     <string name="pref_reader_summary">Şêwaza xwendinê, dîmen, gerìn</string>
     <string name="pref_downloads_summary">Daxistina xwekar, peşwext daxistin</string>
-    <string name="pref_browse_summary">Çavkanî, pêvek, gera giştî</string>
     <string name="pref_security_summary">Kilîta sepanê, ekrana ewle</string>
     <string name="pref_advanced_summary">Derxistina rojaneyên têkçûnê, başkirina bikaranîna pîlê</string>
     <string name="pref_category_theme">Tema</string>

@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">1 налично обновление за разширение</item>
-        <item quantity="other">%d налични обновления за разширения</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Глави %1$s и още 1</item>
         <item quantity="other">Глави %1$s и още %2$d</item>
@@ -55,10 +51,6 @@
     <plurals name="download_amount">
         <item quantity="one">Следваща глава</item>
         <item quantity="other">Следващи %d глави</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d хранилище</item>
-        <item quantity="other">%d хранилища</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">1 страница</item>

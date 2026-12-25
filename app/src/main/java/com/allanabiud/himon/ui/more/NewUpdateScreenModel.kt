@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.allanabiud.himon.core.common.util.system.logcat
 import com.allanabiud.himon.domain.base.BasePreferences
-import com.allanabiud.himon.extension.util.ExtensionInstaller
 import com.allanabiud.himon.network.GET
 import com.allanabiud.himon.network.NetworkHelper
 import com.allanabiud.himon.network.ProgressListener
@@ -105,7 +104,7 @@ class NewUpdateScreenModel(
 
     fun installUpdate() {
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(apkFile.getUriCompat(context), ExtensionInstaller.APK_MIME)
+            setDataAndType(apkFile.getUriCompat(context), APK_MIME)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
         }
         context.startActivity(intent)
@@ -125,3 +124,5 @@ class NewUpdateScreenModel(
         Failed,
     }
 }
+
+private const val APK_MIME = "application/vnd.android.package-archive"

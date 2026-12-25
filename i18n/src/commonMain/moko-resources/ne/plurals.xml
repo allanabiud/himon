@@ -20,10 +20,6 @@
         <item quantity="one">%1$d नयाँ अध्याय</item>
         <item quantity="other">%1$d नयाँ अध्यायहरू</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">एक्सटेन्शन अपडेट उपलब्ध छ</item>
-        <item quantity="other">%d एक्सटेन्शन अपडेटहरू उपलब्ध छन्</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">अध्याय %1$s र 1 थप</item>
         <item quantity="other">अध्याय %1$s र %2$d थप</item>
@@ -55,10 +51,6 @@
     <plurals name="missing_issues">
         <item quantity="one">%1$s अध्याय छुटेको छ</item>
         <item quantity="other">%1$s अध्यायहरू छुटेका छन्</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d रेपो</item>
-        <item quantity="other">%d रेपोहरु</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">भोलि</item>

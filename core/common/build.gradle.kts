@@ -27,8 +27,6 @@ dependencies {
 
     api(libs.okhttp.core)
     api(libs.okhttp.logging)
-    api(libs.okhttp.brotli)
-    api(libs.okhttp.dnsOverHttps)
     api(libs.okio)
 
     implementation(libs.image.decoder)
@@ -42,12 +40,8 @@ dependencies {
 
     api(libs.androidx.preference)
 
-    implementation(libs.jsoup)
-
     // Sort
     implementation(libs.natural.comparator)
-
-    // JavaScript engine
 
     testImplementation(libs.bundles.test)
     testImplementation(libs.kotlinx.coroutines.test)

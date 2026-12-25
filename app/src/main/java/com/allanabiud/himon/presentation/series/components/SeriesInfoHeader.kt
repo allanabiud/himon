@@ -84,11 +84,8 @@ import com.allanabiud.himon.icons.materialsymbols.rounded.Schedule
 import com.allanabiud.himon.icons.materialsymbols.roundedfilled.Favorite
 import com.allanabiud.himon.icons.materialsymbols.roundedfilled.Pause
 import com.allanabiud.himon.icons.materialsymbols.roundedfilled.Warning
-import com.allanabiud.himon.local.isLocal
 import com.allanabiud.himon.presentation.components.DropdownMenu
-import com.allanabiud.himon.presentation.components.SourceSymbol
 import com.allanabiud.himon.presentation.components.imageVector
-import com.allanabiud.himon.presentation.components.localIcon
 import com.allanabiud.himon.presentation.core.components.GroupedRows
 import com.allanabiud.himon.presentation.core.components.material.padding
 import com.allanabiud.himon.presentation.core.i18n.pluralStringResource
@@ -587,20 +584,8 @@ private fun SourceIcon(source: Source) {
     val modifier = Modifier
         .padding(end = MaterialTheme.padding.small)
         .size(16.dp)
-    if (source.isLocal()) {
-        Icon(imageVector = source.localIcon.imageVector, contentDescription = null, modifier = modifier)
-    } else {
-        SourceSymbol(
-            sourceId = source.id,
-            color = LocalContentColor.current,
-            fill = SOURCE_ICON_FILL,
-            modifier = modifier,
-        )
-    }
+    Icon(imageVector = source.symbol.imageVector, contentDescription = null, modifier = modifier)
 }
-
-/** As much as Material symbols fill of their own size. */
-private const val SOURCE_ICON_FILL = 20 / 24f
 
 private fun Source.query(): String = """src:"$name" lang:$language""".takeIf { name.isNotBlank() } ?: "srcid:$id"
 

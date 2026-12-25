@@ -56,7 +56,6 @@ import com.allanabiud.himon.icons.materialsymbols.rounded.Close
 import com.allanabiud.himon.icons.materialsymbols.rounded.Code
 import com.allanabiud.himon.icons.materialsymbols.rounded.CollectionsBookmark
 import com.allanabiud.himon.icons.materialsymbols.rounded.Download
-import com.allanabiud.himon.icons.materialsymbols.rounded.Explore
 import com.allanabiud.himon.icons.materialsymbols.rounded.Palette
 import com.allanabiud.himon.icons.materialsymbols.rounded.Security
 import com.allanabiud.himon.icons.materialsymbols.rounded.Storage
@@ -318,7 +317,6 @@ private val settingScreens = listOf(
     SettingsLibraryScreen to MaterialSymbols.Rounded.CollectionsBookmark,
     SettingsReaderScreen to MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
     SettingsDownloadScreen to MaterialSymbols.Rounded.Download,
-    SettingsBrowseScreen to MaterialSymbols.Rounded.Explore,
     SettingsDataScreen to MaterialSymbols.Rounded.Storage,
     SettingsSecurityScreen to MaterialSymbols.Rounded.Security,
     SettingsAdvancedScreen to MaterialSymbols.Rounded.Code,

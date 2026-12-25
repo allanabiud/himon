@@ -24,12 +24,6 @@
         <item quantity="many">Для %d записів</item>
         <item quantity="other">Для %d записів</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">%d розширення має оновлення</item>
-        <item quantity="few">%d розширення мають оновлення</item>
-        <item quantity="many">%d розширень мають оновлення</item>
-        <item quantity="other">%d розширень мають оновлення</item>
-    </plurals>
     <plurals name="num_categories">
         <item quantity="one">%d категорія</item>
         <item quantity="few">%d категорії</item>
@@ -83,12 +77,6 @@
         <item quantity="few">Відсутні %1$s розділи</item>
         <item quantity="many">Відсутні %1$s розділів</item>
         <item quantity="other">Відсутні %1$s розділів</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d репозиторій</item>
-        <item quantity="few">%d репозиторії</item>
-        <item quantity="many">%d репозиторіїв</item>
-        <item quantity="other">%d репозиторіїв</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">%1$s сторінка</item>

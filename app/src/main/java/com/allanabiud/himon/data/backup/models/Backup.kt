@@ -10,6 +10,8 @@ data class Backup(
     // @ProtoNumber(100) var backupBrokenSources, legacy source model with non-compliant proto number,
     @ProtoNumber(101) var backupSources: List<BackupSource> = emptyList(),
     @ProtoNumber(104) var backupPreferences: List<BackupPreference> = emptyList(),
+    // Only in backups of version 0.3.0 and older
     @ProtoNumber(105) var backupSourcePreferences: List<BackupSourcePreferences> = emptyList(),
-    @ProtoNumber(106) var backupExtensionStores: List<BackupExtensionStore> = emptyList(),
+    // @ProtoNumber(106) var backupExtensionStores, removed with extensions
+    @ProtoNumber(107) var backupServers: List<BackupServer> = emptyList(),
 )

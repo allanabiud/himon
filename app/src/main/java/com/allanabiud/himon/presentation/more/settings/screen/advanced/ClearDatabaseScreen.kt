@@ -215,7 +215,7 @@ private fun ClearDatabaseItem(
                 .weight(1f),
         ) {
             Text(
-                text = source.visualName,
+                text = source.name.ifBlank { source.id.toString() },
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(text = stringResource(MR.strings.clear_database_source_item_count, count))

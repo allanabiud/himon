@@ -4,13 +4,13 @@ import androidx.annotation.FloatRange
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.allanabiud.himon.core.common.util.system.logcat
-import com.allanabiud.himon.data.source.getNameForSeriesInfo
 import com.allanabiud.himon.domain.issue.interactor.GetIssueSummaryBySeriesId
 import com.allanabiud.himon.domain.migration.usecases.MigrateSeriesUseCase
 import com.allanabiud.himon.domain.series.interactor.GetSeries
 import com.allanabiud.himon.domain.series.interactor.NetworkToLocalSeries
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.source.interactor.UpdateSeriesFromRemote
+import com.allanabiud.himon.domain.source.model.visualName
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
 import com.allanabiud.himon.feature.migration.list.models.MigratingSeries
@@ -94,7 +94,7 @@ class MigrationListViewModel(
                             series = series,
                             issueCount = issueInfo.issueCount,
                             latestIssue = issueInfo.latestIssue,
-                            source = sourceManager.getOrStub(series.source).getNameForSeriesInfo(preferences),
+                            source = sourceManager.getOrStub(series.source).visualName,
                             parentContext = viewModelScope.coroutineContext,
                         )
                     }
@@ -115,7 +115,7 @@ class MigrationListViewModel(
 
     private suspend fun Series.toSuccessSearchResult(): SearchResult.Success {
         val issueInfo = getIssueInfo(id)
-        val source = sourceManager.getOrStub(source).getNameForSeriesInfo(preferences)
+        val source = sourceManager.getOrStub(source).visualName
         return SearchResult.Success(
             series = this,
             issueCount = issueInfo.issueCount,

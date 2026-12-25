@@ -68,7 +68,6 @@ internal fun LibraryList(
                     DownloadsBadge(count = libraryItem.badges.downloadCount)
                     UnreadBadge(count = libraryItem.badges.unreadCount)
                     SourceBadge(source = libraryItem.badges.source)
-                    LanguageBadge(sourceLanguage = libraryItem.badges.sourceLanguage)
                 },
                 onLongClick = { onLongClick(libraryItem.librarySeries) },
                 onClick = { onClick(libraryItem.librarySeries) },

@@ -4,10 +4,6 @@
         <item quantity="one">Na %1$s minuut</item>
         <item quantity="other">Na %1$s minuten</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Extensie-update beschikbaar</item>
-        <item quantity="other">%d extensie-updates beschikbaar</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Hoofdstukken %1$s en 1 meer</item>
         <item quantity="other">Hoofdstukken %1$s en %2$d meer</item>
@@ -63,10 +59,6 @@
     <plurals name="pref_pages">
         <item quantity="one">1 pagina</item>
         <item quantity="other">%1$s pagina\'s</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d winkel</item>
-        <item quantity="other">%d winkels</item>
     </plurals>
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
         <item quantity="one">%1$d item migreren?</item>

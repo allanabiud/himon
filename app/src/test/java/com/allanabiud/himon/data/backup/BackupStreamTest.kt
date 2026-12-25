@@ -2,11 +2,11 @@ package com.allanabiud.himon.data.backup
 
 import com.allanabiud.himon.data.backup.models.Backup
 import com.allanabiud.himon.data.backup.models.BackupCategory
-import com.allanabiud.himon.data.backup.models.BackupExtensionStore
 import com.allanabiud.himon.data.backup.models.BackupHistory
 import com.allanabiud.himon.data.backup.models.BackupIssue
 import com.allanabiud.himon.data.backup.models.BackupPreference
 import com.allanabiud.himon.data.backup.models.BackupSeries
+import com.allanabiud.himon.data.backup.models.BackupServer
 import com.allanabiud.himon.data.backup.models.BackupSource
 import com.allanabiud.himon.data.backup.models.BackupSourcePreferences
 import com.allanabiud.himon.data.backup.models.BooleanPreferenceValue
@@ -107,7 +107,7 @@ class BackupStreamTest {
             .write(encode(Backup(listOf(second), backupCategories = backup.backupCategories)))
             .writeByte(5 shl 3 or 5).writeIntLe(42)
             .write(encode(Backup(emptyList(), backupPreferences = backup.backupPreferences)))
-            .write(encode(Backup(listOf(third), backupExtensionStores = backup.backupExtensionStores)))
+            .write(encode(Backup(listOf(third), backupServers = backup.backupServers)))
             .write(encode(Backup(emptyList(), backupSourcePreferences = backup.backupSourcePreferences)))
             .readByteArray()
 
@@ -226,16 +226,8 @@ class BackupStreamTest {
         backupSourcePreferences = listOf(
             BackupSourcePreferences("source_1", listOf(BackupPreference("lang", StringPreferenceValue("en")))),
         ),
-        backupExtensionStores = listOf(
-            BackupExtensionStore(
-                indexUrl = "https://example.org/index.min.json",
-                name = "Store",
-                badgeLabel = null,
-                signingKey = "key",
-                contactWebsite = "https://example.org",
-                contactDiscord = null,
-                extensionListUrl = null,
-            ),
+        backupServers = listOf(
+            BackupServer(id = 5, kind = "YACREADER", address = "http://192.168.1.10:8080", name = "YACReader"),
         ),
     )
 }

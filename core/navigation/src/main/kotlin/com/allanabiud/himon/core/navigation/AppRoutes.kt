@@ -18,7 +18,6 @@ data class SeriesRoute(
 @Serializable
 data class GlobalSearchRoute(
     val searchQuery: String = "",
-    val extensionFilter: String? = null,
 ) : NavKey
 
 @Serializable
@@ -32,12 +31,6 @@ data class BrowseSourceRoute(
     val sourceId: Long,
     val searchQuery: String? = null,
 ) : NavKey
-
-@Serializable
-data class ExtensionDetailsRoute(val pkgName: String) : NavKey
-
-@Serializable
-data object ExtensionFilterRoute : NavKey
 
 @Serializable
 data class MigrateSeriesRoute(val sourceId: Long) : NavKey
@@ -63,11 +56,9 @@ data class MigrationListRoute(
     val extraSearchQuery: String?,
 ) : NavKey
 
+/** To add a server of [kind], or to edit the one with [serverId]. */
 @Serializable
-data object SourcesFilterRoute : NavKey
-
-@Serializable
-data class SourcePreferencesRoute(val sourceId: Long) : NavKey
+data class ServerRoute(val kind: String, val serverId: Long? = null) : NavKey
 
 @Serializable
 data object CategoryRoute : NavKey
@@ -108,9 +99,6 @@ data object CreateBackupRoute : NavKey
 
 @Serializable
 data object DebugInfoRoute : NavKey
-
-@Serializable
-data object ExtensionStoresRoute : NavKey
 
 @Serializable
 data object OpenSourceLicensesRoute : NavKey

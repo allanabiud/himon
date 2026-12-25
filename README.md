@@ -5,7 +5,7 @@
 # Himon
 
 ### Comic reader for Android
-Read comics on your device. Based on [Mihon](https://github.com/mihonapp/mihon).
+Read comics on your device and from your own server. Based on [Mihon](https://github.com/mihonapp/mihon).
 
 [![License: AGPL-3.0](https://img.shields.io/github/license/allanabiud/himon?labelColor=27303D&color=0877d2)](/LICENSE)
 
@@ -17,6 +17,7 @@ Read comics on your device. Based on [Mihon](https://github.com/mihonapp/mihon).
 
 * Issues shown with their own covers, in a list or a cover grid.
 * Local reading of content.
+* Reading from your own YACReader server, with your progress kept in sync.
 * A configurable reader with multiple viewers, reading directions and other settings.
 * Publishers, creators, release dates and missing issues, from `ComicInfo.xml` files or your server.
 * Restores Himon and Mihon backups.
@@ -25,9 +26,8 @@ Read comics on your device. Based on [Mihon](https://github.com/mihonapp/mihon).
 * Schedule updating your library for new issues.
 * Create backups locally to read offline or to your desired cloud service.
 
-There are no built-in trackers. Connecting to servers, reading progress included, is left to extensions. They're made for Himon,
-and Mihon's don't work: see [himon-extensions](https://github.com/allanabiud/himon-extensions) for the ones there are
-and how to write one.
+There are no built-in trackers and no extensions. Comic servers are built in: YACReader for now, with Komga and Kavita
+planned.
 
 See [Getting started](https://github.com/allanabiud/himon/wiki/Getting-started) and [Help](https://github.com/allanabiud/himon/wiki/Help).
 

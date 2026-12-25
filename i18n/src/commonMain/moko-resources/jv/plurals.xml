@@ -45,12 +45,6 @@
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="other">Bab %1$s lan %2$d liyane</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="other">Wonten %d Nganyari ekstensi</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="other">%d repo</item>
-    </plurals>
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
         <item quantity="other">Pindhah %1$d entri?</item>
     </plurals>

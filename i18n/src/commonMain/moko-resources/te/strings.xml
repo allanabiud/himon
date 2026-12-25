@@ -2,8 +2,6 @@
 <resources>
     <string name="information_no_downloads">దిగుమతులు ఏమి లేవు</string>
     <string name="label_help">సహాయము</string>
-    <string name="label_extension_info">పొడిగింపు యొక్క సమాచారము</string>
-    <string name="label_extensions">పొడిగింపులు</string>
     <string name="label_migration">వలస</string>
     <string name="label_backup">భద్రపరచడము మరియు పునరుద్ధారణ</string>
     <string name="label_sources">మూలాలు</string>
@@ -19,8 +17,6 @@
     <string name="action_add_category">విభాగమును జోడించుము</string>
     <string name="action_add">జోడించుము</string>
     <string name="action_edit">సవరించుము</string>
-    <string name="action_disable_all">అన్నిటిని అచైతన్న పరుచుము</string>
-    <string name="action_enable_all">అన్నిటిని చైతన్న పరుచుము</string>
     <string name="action_update_library">గ్రంథాలయాన్ని నవీకరించుము</string>
     <string name="action_delete">తొలగించుము</string>
     <string name="action_remove_bookmark">అధ్యాయ గుర్తు చిహ్నాన్ని తొలగించుము</string>
@@ -63,7 +59,6 @@
     <string name="action_sort_issue_fetch_date">పొందబడిన తేదీ</string>
     <string name="label_default">ప్రమాణము</string>
     <string name="action_sort_count">మొత్తం ఎంట్రీలు</string>
-    <string name="label_warning">హెచ్చరిక</string>
     <string name="confirm_lock_change">మార్పును నిర్ధారించడానికి ప్రమాణీకరించండి</string>
     <string name="action_open_in_browser">జాలసంచారకములో తెరువుము</string>
     <string name="action_newest">నూతనమైనది</string>
@@ -78,7 +73,6 @@
     <string name="action_display_list">జాబితా</string>
     <string name="action_display_show_tabs">విభాగ మీటలను చూపుము</string>
     <string name="action_display_show_number_of_items">వస్తు సంఖ్యను చూపుము</string>
-    <string name="action_disable">అశక్త పరుచుము</string>
     <string name="action_pin">పిన్</string>
     <string name="action_unpin">పిన్నును తీయుము</string>
     <string name="action_cancel">రద్దు చెయ్యుము</string>
@@ -102,7 +96,6 @@
     <string name="pref_category_downloads">దిగుమతులు</string>
     <string name="pref_category_advanced">ఆధునికము</string>
     <string name="action_display_download_badge">దిగుమతి చేసిన అధ్యాయములు</string>
-    <string name="action_display_language_badge">భాష</string>
     <string name="pref_category_about">గురించి</string>
     <string name="pref_category_theme">వీక్షణము</string>
     <string name="theme_system">పరికరమును అనుసరించుము</string>

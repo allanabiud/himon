@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Getting started
     url: https://github.com/allanabiud/himon/wiki/Getting-started
-    about: Add comics from your device or with extensions
+    about: Add comics from your device or your own server
   - name: Help
     url: https://github.com/allanabiud/himon/wiki/Help
     about: Solutions to common problems

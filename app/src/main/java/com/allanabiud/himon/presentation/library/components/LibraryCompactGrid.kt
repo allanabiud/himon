@@ -52,7 +52,6 @@ internal fun LibraryCompactGrid(
                 },
                 coverBadgeEnd = {
                     SourceBadge(source = libraryItem.badges.source)
-                    LanguageBadge(sourceLanguage = libraryItem.badges.sourceLanguage)
                 },
                 onLongClick = { onLongClick(libraryItem.librarySeries) },
                 onClick = { onClick(libraryItem.librarySeries) },

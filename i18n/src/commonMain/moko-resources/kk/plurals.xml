@@ -40,10 +40,6 @@
         <item quantity="one">%1$d жаңа тарау</item>
         <item quantity="other">%1$d жаңа тарау</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Кеңейту үшін жаңарту бар</item>
-        <item quantity="other">%d кеңейту үшін жаңарту бар</item>
-    </plurals>
     <plurals name="notification_new_issues_summary">
         <item quantity="one">%d жазбасы үшін</item>
         <item quantity="other">%d жазбасы үшін</item>

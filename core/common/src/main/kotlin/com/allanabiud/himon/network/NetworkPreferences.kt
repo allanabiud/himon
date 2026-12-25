@@ -23,6 +23,4 @@ class NetworkPreferences(
         "verbose_logging",
         isDebugBuild,
     )
-
-    val dohProvider: Preference<Int> = preferenceStore.getInt("doh_provider", -1)
 }

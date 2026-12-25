@@ -45,7 +45,7 @@ import com.allanabiud.himon.domain.series.interactor.GetSeries
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.series.model.SeriesStatus
 import com.allanabiud.himon.domain.source.interactor.UpdateSeriesFromRemote
-import com.allanabiud.himon.domain.source.model.SourceNotInstalledException
+import com.allanabiud.himon.domain.source.model.SourceNotFoundException
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.util.storage.getUriCompat
@@ -200,8 +200,6 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
             }
             .sortedBy { it.series.title }
 
-        notifier.showQueueSizeWarningNotificationIfNeeded(seriesToUpdate)
-
         if (skippedUpdates.isNotEmpty()) {
             // TODO: surface skipped reasons to user?
             logcat {
@@ -275,7 +273,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
                                                 MR.strings.no_issues_error,
                                             )
                                             // failedUpdates will already have the source, don't need to copy it into the message
-                                            is SourceNotInstalledException -> context.stringResource(
+                                            is SourceNotFoundException -> context.stringResource(
                                                 MR.strings.loader_not_implemented_error,
                                             )
                                             else -> e.message
@@ -396,8 +394,6 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         private const val TAG = "LibraryUpdate"
         private const val WORK_NAME_AUTO = "LibraryUpdate-auto"
         private const val WORK_NAME_MANUAL = "LibraryUpdate-manual"
-
-        private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 
         /**
          * Key for category to update.

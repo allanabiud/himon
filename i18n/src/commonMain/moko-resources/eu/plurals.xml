@@ -36,10 +36,6 @@
         <item quantity="one">Kapitulu berri bat</item>
         <item quantity="other">%1$d kapitulu berri</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Luzapen baten eguneraketa eskuragarri</item>
-        <item quantity="other">%d luzapenen eguneraketak eskuragarri</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s kapituluak eta bat gehiago</item>
         <item quantity="other">%1$s kapituluak eta %2$d gehiago</item>

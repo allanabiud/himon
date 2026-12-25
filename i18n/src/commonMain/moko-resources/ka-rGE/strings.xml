@@ -101,13 +101,6 @@
     <string name="default_category">ნაგულისხმევი კატეგორია</string>
     <string name="default_category_summary">ყოველთვის მკითხე</string>
     <string name="all">ყველა</string>
-    <string name="ext_update">განაცლება</string>
-    <string name="ext_install">დაინსტალირება</string>
-    <string name="ext_installing">ინსტალირდება</string>
-    <string name="ext_installed">დაისნტალირებული</string>
-    <string name="ext_downloading">იტვირთება</string>
-    <string name="ext_pending">მოლოდინში</string>
-    <string name="ext_uninstall">წაშლა</string>
     <string name="pref_fullscreen">მთლიან ეკრანზე</string>
     <string name="pref_cutout_short">კონტენტის ჩვენება ჩამოჭრილ ადგილზე</string>
     <string name="pref_page_transitions">გვერდის გადასვლების ანიმირება</string>
@@ -214,7 +207,6 @@
     <string name="series_info_collapse">ნაკლები ინფორმაციის ჩვენება</string>
     <string name="delete_downloads_for_series">წაიშალოს გადმოწერილი თავები?</string>
     <string name="copied_to_clipboard">დაკოპირებულია ბუფერში: \n%1$s</string>
-    <string name="source_not_installed">წყარო არ არის დაინსტალირებული: %1$s</string>
     <string name="snack_add_to_library">დავამატო ბიბლიოთეკაში?</string>
     <string name="display_mode_issue">თავი %1$s</string>
     <string name="issue_downloading_progress">მიმდინარეობს გადმოწერა (%1$d/%2$d)</string>
@@ -269,12 +261,9 @@
     <string name="download_notifier_download_paused">გადმოწერა შეჩერებულია</string>
     <string name="channel_common">საერთო</string>
     <string name="channel_new_issues">თავების განახლებები</string>
-    <string name="channel_ext_updates">გავრცობის განახლებები</string>
     <string name="issues">თავები</string>
     <string name="label_sources">წყაროები</string>
     <string name="label_backup">რეზერვი</string>
-    <string name="label_extensions">გავრცობები</string>
-    <string name="label_extension_info">გავრცობის შესახებ</string>
     <string name="action_global_search">გლობალური ძებნა</string>
     <string name="action_move_category">კატეგორიების მინიჭება</string>
     <string name="action_edit_cover">ყდის რედაქტირება</string>
@@ -282,12 +271,6 @@
     <string name="action_pin">მიმაგრება</string>
     <string name="action_unpin">მიმაგრების მოხსნა</string>
     <string name="pref_library_update_refresh_metadata_summary">ბიბლიოთეკის განახლებისას მოძებნე ახალი ყდები და დეტალები</string>
-    <string name="ext_updates_pending">განახლებები მოლოდინის რეჟიმშია</string>
-    <string name="ext_obsolete">მოძველებული</string>
-    <string name="ext_trust">ნდობა</string>
-    <string name="ext_untrusted">არასანდო</string>
-    <string name="untrusted_extension">არასანდო დამატება</string>
-    <string name="obsolete_extension_message">დამატება ხელმისაწვდომი აღარაა. მან შეიძლება არასწორად იმუშაოს და აპლიკაციას პრობლემები შეუქმნას. გირჩევთ, წაშალოთ ის.</string>
     <string name="pref_double_tap_anim_speed">ორჯერ დაჭერისას ანიმაციის სისწრაფე</string>
     <string name="pref_custom_color_filter">გამოიყენე პერსონალიზებული ფერთა ფილტრი</string>
     <string name="pref_color_filter_mode">ფერთა ფილტრის შეხამების რეჟიმი</string>
@@ -307,10 +290,7 @@
     <string name="download_notifier_downloader_title">გადმომწერი</string>
     <string name="download_notifier_title_error">შეცდომა</string>
     <string name="download_notifier_unknown_error">გაუთვალისწინებელი შეცდომის გამო თავის გადმოწერა ვერ მოხერხდა</string>
-    <string name="action_enable_all">ჩართე ყველა</string>
-    <string name="action_disable_all">გამორთე ყველა</string>
     <string name="secure_screen_summary">აპლიკაციებს შორის გადართვისას შემადგენლობის დამალვა და სკრინშოტების დაბლოკვა</string>
-    <string name="untrusted_extension_message">ეს დამატება ხელმოწერილია უცნობი სერთიფიკატის მიერ და არ არის აქტივირებული. \n \nმავნე დამატებას შეუძლია წაიკითხოს შესვლის მონაცემები შენახული ამ აპლიკაციაში ან გაუშვას თავისი კოდი. \n \nამ სერტიფიკატის ნდობით თქვენ თქვენს თავზე იღებთ რისკებს და პასუხისმგებლობას.</string>
     <string name="filter_mode_overlay">გადაფარება</string>
     <string name="tapping_inverted_both">ორივე</string>
     <string name="tapping_inverted_vertical">ვერტიკალური</string>
@@ -322,9 +302,7 @@
     <string name="action_global_search_query">მოიძებნოს \"%1$s\"-თვის გლობალურად</string>
     <string name="whats_new">რა არის ახალი</string>
     <string name="requires_app_restart">ასამოქმედებლად საჭიროა აპლიკაციის გადატვირთვა</string>
-    <string name="label_network">ქსელი</string>
     <string name="pref_category_theme">თემა</string>
-    <string name="action_disable">გამორთვა</string>
     <string name="action_start">დაწყება</string>
     <string name="action_sort_date_added">დამატების თარიღი</string>
     <string name="pref_remove_bookmarked_issues">მონიშნული თავების წაშლა</string>
@@ -336,7 +314,6 @@
     <string name="theme_greenapple">მწვანე ვაშლი</string>
     <string name="theme_monet">დინამიური</string>
     <string name="pref_app_theme">აპლიკაციის თემა</string>
-    <string name="label_warning">გაფრთხილება</string>
     <string name="confirm_lock_change">აუთენტიკაცია ცვლილების დასადასტურებლად</string>
     <string name="pref_category_appearance">გარეგნობა</string>
     <string name="label_default">ნაგულისხმევი</string>

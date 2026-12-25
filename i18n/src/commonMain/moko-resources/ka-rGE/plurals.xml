@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">ნაპოვნია გაფართოების განახლება</item>
-        <item quantity="other">ნაპოვნია %d გაფართოების განახლება</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">თავები %1$s და კიდევ 1</item>
         <item quantity="other">თავები %1$s და კიდევ %2$d</item>
@@ -63,9 +59,5 @@
     <plurals name="missing_issues_warning">
         <item quantity="one">გამოტოვებულია %d ტავი. ან წყარო აღმოჩენილი არაა, ან ფილტრში მოჰყვა</item>
         <item quantity="other">გამოტოვებულია %d ტავი. ან წყარო აღმოჩენილი არაა, ან ფილტრში მოჰყვა</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d რეპო</item>
-        <item quantity="other">%d რეპო</item>
     </plurals>
 </resources>

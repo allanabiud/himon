@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="label_default">بنەڕەتی</string>
-    <string name="label_warning">ئاگاداری</string>
     <string name="name">ناو</string>
     <string name="label_more">زیاتر</string>
     <string name="label_settings">سازکارییەکان</string>
@@ -11,8 +10,6 @@
     <string name="action_mark_previous_as_read">ئاماژەکردنی پێشوو وەک خوێندراو</string>
     <string name="action_bookmark">نیشانکردنی چاپتەر</string>
     <string name="action_update_library">نوێکردنەوەی کۆکراوەکان</string>
-    <string name="action_enable_all">گشتی چالاک بکە</string>
-    <string name="action_disable_all">گشتی ناچالاک بکە</string>
     <string name="action_add">زیادکردن</string>
     <string name="action_add_category">زیادکردنی کاتیگۆری</string>
     <string name="action_edit_categories">دەستکاریکردنی کاتیگۆری</string>
@@ -21,7 +18,6 @@
     <string name="label_recent_updates">نوێکارییەکان</string>
     <string name="label_backup">یەدەگ کردن و گەڕانەوە بۆ باری سەرەکی</string>
     <string name="label_migration">گواستنەوە</string>
-    <string name="label_extensions">زیادکراوەکان</string>
     <string name="label_recent_series">تۆماری ڕابردوو</string>
     <string name="series">مانگا</string>
     <string name="issues">چاپتەرەکان</string>
@@ -50,7 +46,6 @@
     <string name="information_no_recent">هێج نوێکارییەک نییە لەم دواییانەدا</string>
     <string name="label_sources">سەرچاوەکان</string>
     <string name="information_no_recent_series">هیچ مانگایەکت لەم دواییانە نەخوێندووەتەوە</string>
-    <string name="label_extension_info">زانیاری زیادکراو</string>
     <string name="label_help">یارمەتی</string>
     <string name="information_empty_library">تۆماری ڕابردووەکەت بەتاڵە</string>
     <string name="action_search_settings">گەڕان لە ناو سازکارییەکان</string>
@@ -89,13 +84,11 @@
     <string name="action_retry">دووبارەکردنەوە</string>
     <string name="action_display">پیشاندان</string>
     <string name="action_display_list">لیست</string>
-    <string name="action_display_language_badge">زمان</string>
     <string name="action_display_show_tabs">پیشاندانی خشتەبەندی کاتیگۆرییەکان</string>
     <string name="action_order_by_issue_number">بە پێی ژمارەی چاپتەر</string>
     <string name="action_move_to_top">گواستنەوە بۆ سەرەوە</string>
     <string name="action_display_download_badge">چاپتەری داونلۆد کراو</string>
     <string name="action_display_show_number_of_items">پیشاندانی ژمارەی ئایتمەکان</string>
-    <string name="action_disable">ناچالاککردن</string>
     <string name="action_pin">جێگیرکردن</string>
     <string name="loading">دۆخی بارکردن…</string>
     <string name="action_order_by_upload_date">بە پێی بەرواری بەردەست بوون</string>
@@ -167,7 +160,6 @@
     <string name="add_to_library">کردنە ناو کۆکراوەکان</string>
     <string name="notification_first_add_to_library">تکایە مانگا بۆ کۆکراوەکان زیاد بکە پێش کردنی ئەمە</string>
     <string name="snack_add_to_library">زیادکردنی مانگا بۆ کۆکراوەکان؟</string>
-    <string name="ext_downloading">داونلۆدکردن</string>
     <string name="label_downloaded_only">تەنها داونلۆدکراوەکان</string>
     <string name="automatic_background">ئۆتۆماتیک</string>
     <string name="l_nav">شێوە L</string>

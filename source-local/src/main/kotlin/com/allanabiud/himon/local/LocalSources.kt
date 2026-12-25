@@ -4,11 +4,11 @@ import android.content.Context
 import androidx.core.net.toUri
 import com.allanabiud.himon.core.common.preference.getAndSet
 import com.allanabiud.himon.core.common.storage.displayablePath
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
 import com.allanabiud.himon.domain.storage.service.StorageManager
 import com.allanabiud.himon.domain.storage.service.StoragePreferences
 import com.allanabiud.himon.local.image.LocalCoverManager
 import com.allanabiud.himon.local.io.LocalSourceFileSystem
+import com.allanabiud.himon.source.SourceSymbol
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -30,11 +30,11 @@ class LocalSources(
     private val xml: XML,
 ) {
 
-    val main: LocalSource = create(LocalSource.ID, name = "", path = null, LocalSourceIcon.FOLDER) {
+    val main: LocalSource = create(LocalSource.ID, name = "", path = null, SourceSymbol.FOLDER) {
         storageManager.getLocalSourceDirectory()
     }
 
-    private val extra = ConcurrentHashMap<Triple<String, String, LocalSourceIcon>, LocalSource>()
+    private val extra = ConcurrentHashMap<Triple<String, String, SourceSymbol>, LocalSource>()
 
     fun subscribe(): Flow<List<LocalSource>> = combine(
         storagePreferences.extraLocalFolders.changes(),
@@ -47,14 +47,22 @@ class LocalSources(
         storagePreferences.extraLocalFolderIcons.get(),
     ).find { it.id == id }
 
-    fun edit(id: Long, name: String, icon: LocalSourceIcon) {
-        val folder = storagePreferences.extraLocalFolders.get().keys.find { localFolderId(it) == id } ?: return
-        edit(folder, name, icon)
+    fun add(folder: String) {
+        storagePreferences.extraLocalFolders.getAndSet { mapOf(folder to "") + it }
     }
 
-    fun edit(folder: String, name: String, icon: LocalSourceIcon) {
-        storagePreferences.extraLocalFolderIcons.getAndSet { it + (folder to icon) }
+    fun edit(id: Long, name: String, symbol: SourceSymbol) {
+        val folder = storagePreferences.extraLocalFolders.get().keys.find { localFolderId(it) == id } ?: return
+        edit(folder, name, symbol)
+    }
+
+    fun edit(folder: String, name: String, symbol: SourceSymbol) {
+        storagePreferences.extraLocalFolderIcons.getAndSet { it + (folder to symbol) }
         storagePreferences.extraLocalFolders.getAndSet { it + (folder to name) }
+    }
+
+    fun remove(id: Long) {
+        storagePreferences.extraLocalFolders.get().keys.find { localFolderId(it) == id }?.let(::remove)
     }
 
     fun remove(folder: String) {
@@ -62,11 +70,11 @@ class LocalSources(
         storagePreferences.extraLocalFolderIcons.getAndSet { it - folder }
     }
 
-    private fun from(folders: Map<String, String>, icons: Map<String, LocalSourceIcon>): List<LocalSource> =
+    private fun from(folders: Map<String, String>, icons: Map<String, SourceSymbol>): List<LocalSource> =
         listOf(main) + folders.map { (folder, name) ->
-            val icon = icons[folder] ?: LocalSourceIcon.FOLDER
-            extra.getOrPut(Triple(folder, name, icon)) {
-                create(localFolderId(folder), name, path = getPath(folder), icon) {
+            val symbol = icons[folder] ?: SourceSymbol.FOLDER
+            extra.getOrPut(Triple(folder, name, symbol)) {
+                create(localFolderId(folder), name, path = getPath(folder), symbol) {
                     // Missing while its SD card is out
                     UniFile.fromUri(context, folder.toUri())?.takeIf { it.exists() }
                 }
@@ -79,7 +87,7 @@ class LocalSources(
         id: Long,
         name: String,
         path: String?,
-        icon: LocalSourceIcon,
+        symbol: SourceSymbol,
         getFolder: () -> UniFile?,
     ): LocalSource {
         val fileSystem = LocalSourceFileSystem(getFolder)
@@ -91,7 +99,7 @@ class LocalSources(
             id = id,
             name = name,
             path = path,
-            icon = icon,
+            symbol = symbol,
         )
     }
 }

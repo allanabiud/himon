@@ -17,25 +17,10 @@ import com.allanabiud.himon.core.navigation.LocalNavigator
 import com.allanabiud.himon.core.navigation.OnboardingRoute
 import com.allanabiud.himon.data.library.MetadataUpdateWorker
 import com.allanabiud.himon.di.appGraph
-import com.allanabiud.himon.domain.base.BasePreferences
 import com.allanabiud.himon.domain.library.service.LibraryPreferences
 import com.allanabiud.himon.i18n.MR
-import com.allanabiud.himon.network.NetworkPreferences
-import com.allanabiud.himon.network.PREF_DOH_360
-import com.allanabiud.himon.network.PREF_DOH_ADGUARD
-import com.allanabiud.himon.network.PREF_DOH_ALIDNS
-import com.allanabiud.himon.network.PREF_DOH_CLOUDFLARE
-import com.allanabiud.himon.network.PREF_DOH_CONTROLD
-import com.allanabiud.himon.network.PREF_DOH_DNSPOD
-import com.allanabiud.himon.network.PREF_DOH_GOOGLE
-import com.allanabiud.himon.network.PREF_DOH_MULLVAD
-import com.allanabiud.himon.network.PREF_DOH_NJALLA
-import com.allanabiud.himon.network.PREF_DOH_QUAD101
-import com.allanabiud.himon.network.PREF_DOH_QUAD9
-import com.allanabiud.himon.network.PREF_DOH_SHECAN
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.more.settings.Preference
-import com.allanabiud.himon.util.system.isReleaseBuildType
 import com.allanabiud.himon.util.system.powerManager
 import com.allanabiud.himon.util.system.toast
 import com.allanabiud.himon.util.system.workManager
@@ -108,9 +93,7 @@ data object SettingsAdvancedScreen : SearchableSettings {
             ),
             getBackgroundActivityGroup(),
             getDataGroup(),
-            getNetworkGroup(networkPreferences = networkPreferences),
             getLibraryGroup(libraryPreferences = libraryPreferences),
-            getExtensionsGroup(basePreferences = basePreferences),
         )
     }
 
@@ -179,41 +162,6 @@ data object SettingsAdvancedScreen : SearchableSettings {
     }
 
     @Composable
-    private fun getNetworkGroup(
-        networkPreferences: NetworkPreferences,
-    ): Preference.PreferenceGroup {
-        val context = LocalContext.current
-        return Preference.PreferenceGroup(
-            title = stringResource(MR.strings.label_network),
-            preferenceItems = listOf(
-                Preference.PreferenceItem.ListPreference(
-                    preference = networkPreferences.dohProvider,
-                    entries = mapOf(
-                        -1 to stringResource(MR.strings.disabled),
-                        PREF_DOH_CLOUDFLARE to "Cloudflare",
-                        PREF_DOH_GOOGLE to "Google",
-                        PREF_DOH_ADGUARD to "AdGuard",
-                        PREF_DOH_QUAD9 to "Quad9",
-                        PREF_DOH_ALIDNS to "AliDNS",
-                        PREF_DOH_DNSPOD to "DNSPod",
-                        PREF_DOH_360 to "360",
-                        PREF_DOH_QUAD101 to "Quad 101",
-                        PREF_DOH_MULLVAD to "Mullvad",
-                        PREF_DOH_CONTROLD to "Control D",
-                        PREF_DOH_NJALLA to "Njalla",
-                        PREF_DOH_SHECAN to "Shecan",
-                    ),
-                    title = stringResource(MR.strings.pref_dns_over_https),
-                    onValueChanged = {
-                        context.toast(MR.strings.requires_app_restart)
-                        true
-                    },
-                ),
-            ),
-        )
-    }
-
-    @Composable
     private fun getLibraryGroup(
         libraryPreferences: LibraryPreferences,
     ): Preference.PreferenceGroup {
@@ -256,40 +204,6 @@ data object SettingsAdvancedScreen : SearchableSettings {
                     preference = libraryPreferences.enableIssueNameHash,
                     title = stringResource(MR.strings.pref_enable_issue_name_hash),
                     subtitle = stringResource(MR.strings.pref_enable_issue_name_hash_details),
-                ),
-            ),
-        )
-    }
-
-    @Composable
-    private fun getExtensionsGroup(
-        basePreferences: BasePreferences,
-    ): Preference.PreferenceGroup {
-        val context = LocalContext.current
-        val uriHandler = LocalUriHandler.current
-        val extensionInstallerPref = basePreferences.extensionInstaller
-        val trustExtension = remember { context.appGraph.trustExtension }
-
-        return Preference.PreferenceGroup(
-            title = stringResource(MR.strings.label_extensions),
-            preferenceItems = listOf(
-                Preference.PreferenceItem.ListPreference(
-                    preference = extensionInstallerPref,
-                    entries = extensionInstallerPref.entries
-                        .filter {
-                            // TODO: allow private option in stable versions once URL handling is more fleshed out
-                            if (isReleaseBuildType) {
-                                it != BasePreferences.ExtensionInstaller.PRIVATE
-                            } else {
-                                true
-                            }
-                        }
-                        .associateWith { stringResource(it.titleRes) },
-                    title = stringResource(MR.strings.ext_installer_pref),
-                ),
-                Preference.PreferenceItem.TextPreference(
-                    title = stringResource(MR.strings.ext_revoke_trust),
-                    onClick = { trustExtension.revokeAll() },
                 ),
             ),
         )

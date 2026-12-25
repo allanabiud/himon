@@ -5,11 +5,6 @@
         <item quantity="many">Dopo %1$s minuti</item>
         <item quantity="other">Dopo %1$s minuti</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Aggiornamento estensione disponibile</item>
-        <item quantity="many">%d estensioni hanno aggiornamenti disponibili</item>
-        <item quantity="other">%d estensioni hanno aggiornamenti disponibili</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Capitoli %1$s e un altro</item>
         <item quantity="many">Capitoli %1$s e altri %2$d</item>
@@ -74,11 +69,6 @@
         <item quantity="one">Domani</item>
         <item quantity="many">Tra %1$d giorni</item>
         <item quantity="other">Tra %1$d giorni</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d repository</item>
-        <item quantity="many">%d repository</item>
-        <item quantity="other">%d repository</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">1 pagina</item>

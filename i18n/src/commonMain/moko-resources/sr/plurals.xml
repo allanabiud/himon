@@ -15,11 +15,6 @@
         <item quantity="few">За %d наслова</item>
         <item quantity="other">За %d наслова</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Доступно је %d ново ажурирање додатака</item>
-        <item quantity="few">Доступна су %d нова ажурирања додатака</item>
-        <item quantity="other">Доступно је %d нових ажурирања додатака</item>
-    </plurals>
     <plurals name="num_categories">
         <item quantity="one">%d категорија</item>
         <item quantity="few">%d категорије</item>
@@ -69,11 +64,6 @@
         <item quantity="one">Недостаје %1$s поглавље</item>
         <item quantity="few">Недостају %1$s поглавља</item>
         <item quantity="other">Недостаје %1$s поглавља</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d репозиторија</item>
-        <item quantity="few">%d репозиторија</item>
-        <item quantity="other">%d репозиторија</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">За %1$d дан</item>

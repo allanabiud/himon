@@ -34,8 +34,8 @@ android {
     defaultConfig {
         applicationId = "com.allanabiud.himon"
 
-        versionCode = 45
-        versionName = "0.3.0"
+        versionCode = 46
+        versionName = "0.4.0"
 
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
 
@@ -190,8 +190,9 @@ dependencies {
     implementation(projects.core.metro)
     implementation(projects.core.navigation)
     implementation(projects.coreMetadata)
-    implementation(projects.extensionApi)
+    implementation(projects.sourceApi)
     implementation(projects.sourceLocal)
+    implementation(projects.sourceYacreader)
     implementation(projects.data)
     implementation(projects.domain)
     implementation(projects.presentationCore)
@@ -212,8 +213,6 @@ dependencies {
 
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
-
-    implementation(libs.kotlin.reflect)
 
     implementation(libs.bundles.kotlinx.coroutines)
 
@@ -245,9 +244,6 @@ dependencies {
 
     // Data serialization (JSON, protobuf, xml)
     implementation(libs.bundles.serialization)
-
-    // HTML parser
-    implementation(libs.jsoup)
 
     // Disk
     implementation(libs.unifile)

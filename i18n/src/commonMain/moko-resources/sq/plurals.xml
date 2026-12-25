@@ -24,10 +24,6 @@
         <item quantity="one">Përfunduar në %1$s me %2$s gabim</item>
         <item quantity="other">Përfunduar në %1$s me %2$s gabime</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Ofrohet përditësim i shtesës</item>
-        <item quantity="other">Ofrohen %d përditësime shtesë</item>
-    </plurals>
     <plurals name="missing_issues_warning">
         <item quantity="one">Po kalon %d kapitull, ose i mungon burimi ose është filtruar</item>
         <item quantity="other">Po kalon %d kapituj, ose i mungon burimi ose është filtruar</item>

@@ -45,7 +45,6 @@ import com.allanabiud.himon.data.export.LibraryExporter.ExportOptions
 import com.allanabiud.himon.di.appGraph
 import com.allanabiud.himon.domain.backup.service.BackupPreferences
 import com.allanabiud.himon.domain.series.model.Series
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
 import com.allanabiud.himon.domain.storage.service.StoragePreferences
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.icons.materialsymbols.MaterialSymbols
@@ -60,6 +59,7 @@ import com.allanabiud.himon.presentation.core.util.collectAsState
 import com.allanabiud.himon.presentation.more.settings.Preference
 import com.allanabiud.himon.presentation.more.settings.screen.data.StorageInfo
 import com.allanabiud.himon.presentation.util.relativeTimeSpanString
+import com.allanabiud.himon.source.SourceSymbol
 import com.allanabiud.himon.util.system.DeviceUtil
 import com.allanabiud.himon.util.system.toast
 import com.allanabiud.himon.util.system.workManager
@@ -115,7 +115,7 @@ data object SettingsDataScreen : SearchableSettings {
     ): ManagedActivityResultLauncher<Uri?, Uri?> = folderPicker(storageDirPref::set)
 
     @Composable
-    private fun folderPicker(onPick: (uri: String) -> Unit): ManagedActivityResultLauncher<Uri?, Uri?> {
+    fun folderPicker(onPick: (uri: String) -> Unit): ManagedActivityResultLauncher<Uri?, Uri?> {
         val context = LocalContext.current
 
         return rememberLauncherForActivityResult(
@@ -192,13 +192,13 @@ data object SettingsDataScreen : SearchableSettings {
             folders.keys.map { it to (UniFile.fromUri(context, it.toUri())?.displayablePath ?: it) }
                 .sortedBy { (_, path) -> path.lowercase() }
         }
-        val pickFolder = folderPicker { foldersPref.set(mapOf(it to "") + foldersPref.get()) }
+        val pickFolder = folderPicker(localSources::add)
 
         var toEdit by remember { mutableStateOf<String?>(null) }
         toEdit?.let { folder ->
             EditSourceDialog(
                 name = folders[folder].orEmpty(),
-                icon = icons[folder] ?: LocalSourceIcon.FOLDER,
+                icon = icons[folder] ?: SourceSymbol.FOLDER,
                 onEdit = { name, icon -> localSources.edit(folder, name, icon) },
                 onDismissRequest = { toEdit = null },
             )
@@ -234,7 +234,7 @@ data object SettingsDataScreen : SearchableSettings {
                 Preference.PreferenceItem.TextPreference(
                     title = folders[folder].orEmpty().ifBlank { stringResource(MR.strings.local_source) },
                     subtitle = path,
-                    icon = (icons[folder] ?: LocalSourceIcon.FOLDER).imageVector,
+                    icon = (icons[folder] ?: SourceSymbol.FOLDER).imageVector,
                     widget = {
                         IconButton(onClick = { toRemove = folder to path }) {
                             Icon(

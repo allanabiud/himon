@@ -47,7 +47,6 @@ import com.allanabiud.himon.presentation.core.i18n.pluralStringResource
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.core.util.isTabletUi
 import com.allanabiud.himon.presentation.util.rememberAnimatedVectorPainter
-import com.allanabiud.himon.ui.browse.BrowseShowExtensionsEvent
 import com.allanabiud.himon.ui.browse.BrowseTab
 import com.allanabiud.himon.ui.library.LibrarySearchEvent
 import com.allanabiud.himon.ui.library.LibraryTab
@@ -177,10 +176,7 @@ fun HomeScreen() {
                 if (it.query != null) resultEventBus.sendResult(LibrarySearchEvent(it.query))
                 TopLevelRoute.Library
             }
-            is TabEvent.Browse -> {
-                if (it.toExtensions) resultEventBus.sendResult(BrowseShowExtensionsEvent)
-                TopLevelRoute.Browse
-            }
+            is TabEvent.Browse -> TopLevelRoute.Browse
             is TabEvent.More -> TopLevelRoute.More
         }
         tabNavigator.replaceAll(route)
@@ -251,11 +247,6 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
                     .collectLatest { value = it }
             }
 
-            is TopLevelRoute.Browse -> {
-                graph.sourcePreferences.extensionUpdatesCount.changes()
-                    .collectLatest { value = it }
-            }
-
             else -> value = 0
         }
     }
@@ -265,12 +256,6 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
             val desc = when (tab) {
                 is TopLevelRoute.More -> pluralStringResource(
                     MR.plurals.notification_issues_generic,
-                    count = count,
-                    count,
-                )
-
-                is TopLevelRoute.Browse -> pluralStringResource(
-                    MR.plurals.update_check_notification_ext_updates,
                     count = count,
                     count,
                 )
@@ -289,7 +274,7 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
 
 sealed interface TabEvent {
     data class Library(val seriesIdToOpen: Long? = null, val query: String? = null) : TabEvent
-    data class Browse(val toExtensions: Boolean = false) : TabEvent
+    data object Browse : TabEvent
     data class More(val toDownloads: Boolean) : TabEvent
 }
 

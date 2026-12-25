@@ -15,9 +15,6 @@
     <plurals name="num_categories">
         <item quantity="other">%d 件のカテゴリー</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="other">%d 件の拡張機能の更新が利用可能です</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="other">%1$s 章とその他 %2$d 章</item>
     </plurals>
@@ -41,9 +38,6 @@
     </plurals>
     <plurals name="missing_issues">
         <item quantity="other">%1$s 章が存在しません</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="other">%d 件の拡張機能ストア</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="other">%1$d 日後</item>

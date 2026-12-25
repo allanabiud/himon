@@ -32,8 +32,6 @@
     <string name="information_no_recent_series">अलीकडे काहीही वाचले नाही</string>
     <string name="information_no_recent">कोणतेही अलीकडील अद्यतने नाही</string>
     <string name="information_no_downloads">डाऊनलोड नाहीत</string>
-    <string name="label_extension_info">एक्स्टेन्शन माहिती</string>
-    <string name="label_extensions">एक्स्टेन्शन</string>
     <string name="label_migration">स्त्रोत स्तालांतर</string>
     <string name="label_sources">स्त्रोत</string>
     <string name="label_recent_updates">अपडेट्स</string>
@@ -104,20 +102,6 @@
     <string name="pref_double_tap_anim_speed">दोनदा टॅप साठी अ‍ॅनिमेशन गती</string>
     <string name="pref_page_transitions">पृष्ठ संक्रमण संजीवित करा</string>
     <string name="pref_cutout_short">कटआउट क्षेत्रात सामग्री दर्शवा</string>
-    <string name="obsolete_extension_message">हे एक्सटेन्शन उपलब्ध नाही.</string>
-    <string name="untrusted_extension_message">हे एक्सटेन्शन एका अविश्वासू प्रमानपत्रासहित आले आहे म्हणून हे स्थापित होऊ शकले नाही. \n \nअसे अविश्वासू एक्सटेन्शन आपले लॉगिन बाबत माहिती चोरू शकते. \n \nव अश्या एक्सटेन्शन वर विश्वास करून तुम्ही ह्या सगद्या जोखीम घेत आहेत.</string>
-    <string name="untrusted_extension">अविश्वासू एक्सटेन्शन</string>
-    <string name="ext_uninstall">विस्थापित करा</string>
-    <string name="ext_untrusted">अविश्वासू</string>
-    <string name="ext_trust">विश्वास</string>
-    <string name="ext_installed">स्थापित झाले</string>
-    <string name="ext_installing">स्थापित होत आहे</string>
-    <string name="ext_downloading">डाउनलोड होत आहेत</string>
-    <string name="ext_pending">प्रलंबित</string>
-    <string name="ext_install">स्थापित करा</string>
-    <string name="ext_obsolete">कालबाह्य</string>
-    <string name="ext_update">अध्यातणीत करा</string>
-    <string name="ext_updates_pending">प्रलंबित अध्यातणे</string>
     <string name="all">सगडे</string>
     <string name="default_category_summary">नेहमी विचारायचे</string>
     <string name="default_category">मूलभूत श्रेणी</string>
@@ -182,13 +166,11 @@
     <string name="kindlish_nav">किंडल सारख</string>
     <string name="pref_category_appearance">प्रदर्शन</string>
     <string name="last_read_issue">शेवटी वाचलेला पाठ</string>
-    <string name="label_network">नेटवर्क</string>
     <string name="label_downloaded_only">केवळ डाउनलोड केलेले</string>
     <string name="pref_category_theme">थीम</string>
     <string name="label_started">चालु केले</string>
     <string name="label_local">लोकल</string>
     <string name="label_downloaded">डाऊनलोड झाले</string>
     <string name="confirm_lock_change">बदलांची पुष्टी करण्यासाठी प्रमाणीकरण करा</string>
-    <string name="label_warning">चेतावणी</string>
     <string name="off">बंद</string>
 </resources>

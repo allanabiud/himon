@@ -49,7 +49,6 @@ import com.allanabiud.himon.domain.source.model.StubSource
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.feature.library.matches
 import com.allanabiud.himon.local.isLocal
-import com.allanabiud.himon.presentation.components.localIcon
 import com.allanabiud.himon.presentation.library.components.LibraryToolbarTitle
 import com.allanabiud.himon.presentation.series.DownloadAction
 import com.allanabiud.himon.util.issue.getNextUnread
@@ -331,7 +330,6 @@ class LibraryViewModel(
             libraryPreferences.downloadBadge.changes(),
             libraryPreferences.unreadBadge.changes(),
             libraryPreferences.sourceBadge.changes(),
-            libraryPreferences.languageBadge.changes(),
 
             preferences.downloadedOnly.changes(),
             libraryPreferences.filterDownloaded.changes(),
@@ -344,13 +342,12 @@ class LibraryViewModel(
                 downloadBadge = it[0] as Boolean,
                 unreadBadge = it[1] as Boolean,
                 sourceBadge = it[2] as Boolean,
-                languageBadge = it[3] as Boolean,
-                globalFilterDownloaded = it[4] as Boolean,
-                filterDownloaded = it[5] as TriState,
-                filterUnread = it[6] as TriState,
-                filterStarted = it[7] as TriState,
-                filterBookmarked = it[8] as TriState,
-                filterCompleted = it[9] as TriState,
+                globalFilterDownloaded = it[3] as Boolean,
+                filterDownloaded = it[4] as TriState,
+                filterUnread = it[5] as TriState,
+                filterStarted = it[6] as TriState,
+                filterBookmarked = it[7] as TriState,
+                filterCompleted = it[8] as TriState,
             )
         }
     }
@@ -370,7 +367,7 @@ class LibraryViewModel(
                         lang = source.language,
                         name = source.name,
                         isStub = source is StubSource,
-                        localIcon = source.localIcon,
+                        symbol = source.symbol,
                     )
                 }
             val downloadCounts = downloadManager.getDownloadCounts(librarySeries.map { it.series })
@@ -396,11 +393,6 @@ class LibraryViewModel(
                             0
                         },
                         source = source.takeIf { preferences.sourceBadge },
-                        sourceLanguage = if (preferences.languageBadge && source.hasLanguage) {
-                            source.lang
-                        } else {
-                            ""
-                        },
                     ),
                 )
             }
@@ -699,7 +691,6 @@ class LibraryViewModel(
         val downloadBadge: Boolean,
         val unreadBadge: Boolean,
         val sourceBadge: Boolean,
-        val languageBadge: Boolean,
 
         val globalFilterDownloaded: Boolean,
         val filterDownloaded: TriState,

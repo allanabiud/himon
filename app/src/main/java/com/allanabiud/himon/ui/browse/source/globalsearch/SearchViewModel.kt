@@ -12,8 +12,6 @@ import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.source.model.toSeries
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
-import com.allanabiud.himon.extension.ExtensionManager
-import com.allanabiud.himon.local.isLocal
 import com.allanabiud.himon.source.Source
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -32,7 +30,6 @@ abstract class SearchViewModel(
     initialState: State = State(),
     sourcePreferences: SourcePreferences,
     private val sourceManager: SourceManager,
-    private val extensionManager: ExtensionManager,
     private val networkToLocalSeries: NetworkToLocalSeries,
     private val getSeries: GetSeries,
     private val preferences: SourcePreferences,
@@ -50,20 +47,16 @@ abstract class SearchViewModel(
     private val coroutineDispatcher = Dispatchers.IO.limitedParallelism(5)
     private var searchJob: Job? = null
 
-    private val enabledLanguages = sourcePreferences.enabledLanguages.get()
-    private val disabledSources = sourcePreferences.disabledSources.get()
     protected val pinnedSources = sourcePreferences.pinnedSources.get()
 
     private var lastQuery: String? = null
     private var lastSourceFilter: SourceFilter? = null
 
-    protected var extensionFilter: String? = null
-
     open val sortComparator = { map: Map<Source, SearchItemResult> ->
         compareBy<Source>(
             { (map[it] as? SearchItemResult.Success)?.isEmpty ?: true },
             { "${it.id}" !in pinnedSources },
-            { "${it.name.lowercase()} (${it.language})" },
+            { it.name.lowercase() },
         )
     }
 
@@ -86,29 +79,14 @@ abstract class SearchViewModel(
         }
     }
 
-    open suspend fun getEnabledSources(): List<Source> {
+    open suspend fun getSearchedSources(): List<Source> {
         return sourceManager.getAll()
-            .filter { (it.language in enabledLanguages || it.isLocal()) && "${it.id}" !in disabledSources }
             .sortedWith(
                 compareBy(
                     { "${it.id}" !in pinnedSources },
-                    { "${it.name.lowercase()} (${it.language})" },
+                    { it.name.lowercase() },
                 ),
             )
-    }
-
-    private suspend fun getSelectedSources(): List<Source> {
-        val enabledSources = getEnabledSources()
-
-        val filter = extensionFilter
-        if (filter.isNullOrEmpty()) {
-            return enabledSources
-        }
-
-        return extensionManager.getLoadedExtensions()
-            .filter { it.pkgName == filter }
-            .flatMap { it.sources }
-            .filter { it in enabledSources }
     }
 
     fun updateSearchQuery(query: String?) {
@@ -139,7 +117,7 @@ abstract class SearchViewModel(
         searchJob?.cancel()
 
         searchJob = viewModelScope.launch(Dispatchers.IO) {
-            val sources = getSelectedSources()
+            val sources = getSearchedSources()
 
             // Reuse previous results if possible
             if (sameQuery) {

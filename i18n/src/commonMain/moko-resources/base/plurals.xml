@@ -85,16 +85,7 @@
         <item quantity="other">Issues %1$s and %2$d more</item>
     </plurals>
 
-    <!--Extension Updates Notifications-->
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Extension update available</item>
-        <item quantity="other">%d extension updates available</item>
-    </plurals>
 
-    <plurals name="num_repos">
-        <item quantity="one">%d store</item>
-        <item quantity="other">%d stores</item>
-    </plurals>
 
     <!--Migration-->
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
@@ -113,5 +104,13 @@
     <plurals name="notification_update_error">
         <item quantity="one">%1$d update failed</item>
         <item quantity="other">%1$d updates failed</item>
+    </plurals>
+    <plurals name="num_libraries">
+        <item quantity="one">%1$s library</item>
+        <item quantity="other">%1$s libraries</item>
+    </plurals>
+    <plurals name="num_comics">
+        <item quantity="one">%1$s comic</item>
+        <item quantity="other">%1$s comics</item>
     </plurals>
 </resources>

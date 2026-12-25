@@ -16,7 +16,6 @@ import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.ui.browse.source.globalsearch.SearchItemResult
 import com.allanabiud.himon.ui.browse.source.globalsearch.SearchViewModel
 import com.allanabiud.himon.ui.browse.source.globalsearch.SourceFilter
-import com.allanabiud.himon.util.system.LocaleHelper
 
 @Composable
 fun GlobalSearchScreen(
@@ -79,7 +78,6 @@ internal fun GlobalSearchContent(
                     title = fromSourceId?.let {
                         "▶ ${source.name}".takeIf { source.id == fromSourceId }
                     } ?: source.name,
-                    subtitle = LocaleHelper.getLocalizedDisplayName(source.language),
                     onClick = { onClickSource(source) },
                     modifier = Modifier.animateItem(),
                 ) {

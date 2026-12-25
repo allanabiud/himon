@@ -1,6 +1,7 @@
 package com.allanabiud.himon.data.backup
 
 import android.net.Uri
+import com.allanabiud.himon.data.backup.restore.restorers.getServers
 import com.allanabiud.himon.domain.source.service.SourceManager
 import dev.zacsweers.metro.Inject
 
@@ -22,9 +23,10 @@ class BackupFileValidator(
             throw IllegalStateException(e)
         }
 
+        val restoredIds = getServers(backup).map { it.id }
         val sources = backup.backupSources.associate { it.sourceId to it.name }
         val missingSources = sources
-            .filterKeys { sourceManager.get(it) == null }
+            .filterKeys { it !in restoredIds && sourceManager.get(it) == null }
             .map { (id, name) ->
                 // Some backups store the id as the name, and sources without a stub were backed up with no name
                 if (name.isBlank() || name.toLongOrNull() != null) {

@@ -7,8 +7,6 @@
     <string name="label_download_queue">अवारोपणश्रेणिः</string>
     <string name="label_recent_series">चरित्रम्</string>
     <string name="label_migration">स्थानान्तरगमनम्</string>
-    <string name="label_extensions">विस्ताराः</string>
-    <string name="label_extension_info">विस्तारस्य विवरणम्</string>
     <string name="label_help">साहाय्यम्</string>
     <string name="series">ग्रन्थालय-प्रविष्ट्यः</string>
     <string name="categories">वर्गाः</string>
@@ -18,7 +16,6 @@
     <string name="label_default">प्राथमिकम्</string>
     <string name="label_library">ग्रन्थालयः</string>
     <string name="label_backup">प्रतिलेखनं प्रतिसंस्कारं च</string>
-    <string name="label_warning">पूर्वसूचना</string>
     <string name="confirm_lock_change">परिवर्तनं दृढीकर्तुं प्रमाणीकरोतु</string>
     <string name="action_menu">सूचिः</string>
     <string name="action_filter">शोधकम्</string>
@@ -34,7 +31,6 @@
     <string name="action_download">अवतारयतु</string>
     <string name="action_bookmark">अध्यायम् अङ्कयतु</string>
     <string name="action_update_library">ग्रन्थालयं नवीकरोतु</string>
-    <string name="action_enable_all">सर्वाणि सशक्तं करोतु</string>
     <string name="action_edit">सम्पादयतु</string>
     <string name="action_add">योजयतु</string>
     <string name="action_add_category">वर्गं योजयतु</string>
@@ -61,7 +57,6 @@
     <string name="action_mark_previous_as_read">पूर्वतमं पठितमिति अङ्कयतु</string>
     <string name="action_view_issues">अध्यायाः दर्शयतु</string>
     <string name="action_remove_bookmark">अध्यायपुटचिह्नं निष्करोतु</string>
-    <string name="action_disable_all">सर्वाणि अशक्तं करोतु</string>
     <string name="action_next_issue">अग्रिमः अध्यायः</string>
     <string name="action_open_in_browser">जालसञ्चारके उद्घाटयतु</string>
     <string name="information_no_downloads">अवारोपितानि न सन्ति</string>
@@ -69,7 +64,6 @@
     <string name="action_display_list">सूची</string>
     <string name="action_display_download_badge">अवारोपिताः अध्यायाः</string>
     <string name="action_display_show_tabs">वर्गीयाः पीठिकाः दर्शयतु</string>
-    <string name="action_disable">अशक्तं करोतु</string>
     <string name="action_pin">उपरि उद्वर्णयतु</string>
     <string name="action_unpin">उद्वर्णं निष्करोतु</string>
     <string name="action_cancel">लुम्पतु</string>
@@ -82,7 +76,6 @@
     <string name="information_no_recent">सद्यः नवीकरणानि न सन्ति</string>
     <string name="information_empty_category">तव वर्गाः एव न सन्ति। नूतनं निर्माणं कृत्वा व्यवस्थापयितुम् अधिकचिह्नं नोदयतु॥</string>
     <string name="action_display_mode">प्रदर्शनस्य अवस्था</string>
-    <string name="action_display_language_badge">भाषा</string>
     <string name="action_display_show_number_of_items">वस्तूनां सङ्ख्यां दर्शयतु</string>
     <string name="cancel_all_for_series">अस्य धारावाहिकस्य कृते सर्वाणि लुम्पतु</string>
     <string name="action_order_by_upload_date">उपारोपणदिनाङ्केन</string>
@@ -158,29 +151,10 @@
     <string name="all">सर्वाणि</string>
     <string name="exclude">वर्जयतु - %s</string>
     <string name="include">संयोजयतु - %s</string>
-    <string name="ext_updates_pending">करणीयनवीकरणानि सन्ति</string>
-    <string name="ext_obsolete">लुप्तम्</string>
-    <string name="ext_downloading">अवतारयति</string>
-    <string name="ext_installing">प्रतिष्ठापयति</string>
-    <string name="ext_installed">प्रतिष्ठापितम्</string>
-    <string name="ext_untrusted">अविश्वस्तम्</string>
-    <string name="ext_app_info">अनुप्रयोगविवरणम्</string>
-    <string name="ext_install_service_notif">विस्तारं प्रतिष्ठापयति …</string>
-    <string name="ext_installer_legacy">क्रमगतम्</string>
     <string name="pref_fullscreen">पूर्णपटलम्</string>
     <string name="pref_library_update_refresh_metadata">प्रदत्तांशं स्वयञ्चालितं नवीकरोतु</string>
     <string name="categorized_display_settings">प्रतिवर्गं विन्यासस्य प्रदर्शनस्य च कृते समायोजनानि</string>
-    <string name="untrusted_extension">अविश्वस्तविस्तारः</string>
-    <string name="extension_api_error">विस्तारसूच्याः प्राप्तिः अनुत्तीर्णा</string>
     <string name="pref_library_update_categories_details">माङ्गाः याः वर्जितवर्गेषु सन्ति ताः अन्तर्भूतवर्गेषु सन्ति चेदपि तासां नवीकरणं न भविष्यति।</string>
-    <string name="obsolete_extension_message">अयं विस्तारः इतःपरं न उपलभ्यः।</string>
-    <string name="ext_trust">विश्वासः</string>
-    <string name="ext_update_all">सर्वाणि नवीकरोतु</string>
-    <string name="ext_update">नवीकरोतु</string>
-    <string name="ext_install">प्रतिस्थायतु</string>
-    <string name="ext_pending">अपूर्णम्</string>
-    <string name="ext_uninstall">निष्कासयतु</string>
-    <string name="ext_installer_pref">प्रतिष्ठापनसहायकम्</string>
     <string name="pref_show_navigation_mode">मार्गणविन्यासस्य उपरिस्तरं दर्शयतु</string>
     <string name="pref_dual_page_invert">द्विपुटविभाजनस्य स्थापनं व्यत्यासं कुरु</string>
     <string name="pref_cutout_short">खण्डितक्षेत्रे वस्तु दर्शयतु</string>
@@ -298,7 +272,6 @@
     <string name="invalid_backup_file">अनाप्ता प्रतिलेखनसञ्चिका</string>
     <string name="backup_restore_missing_sources">मूलानि विहीनानि -</string>
     <string name="creating_backup">प्रतिलेखनं निर्माति</string>
-    <string name="label_network">जालम्</string>
     <string name="pinned_sources">अग्रिमस्थकृतानि</string>
     <string name="latest">नविष्ठम्</string>
     <string name="browse">गवेषयतु</string>
@@ -384,8 +357,6 @@
     <string name="notification_issues_multiple">अध्यायाः %1$s</string>
     <string name="channel_complete">पूर्णम्</string>
     <string name="channel_new_issues">अध्यायनवीकरणानि</string>
-    <string name="channel_ext_updates">विस्तारनवीकरणानि</string>
-    <string name="pref_dns_over_https">HTTPS उपरि DNS (DoH)</string>
     <string name="getting_started_guide">प्रारम्भिकमार्गदर्शनम्</string>
     <string name="battery_optimization_setting_activity_not_found">साधनसमायोजनानि उद्घाटयितुं न अशक्नोम्</string>
     <string name="pref_verbose_logging">अतिविस्तीर्णेतिवृत्तलेखनम्</string>
@@ -411,7 +382,6 @@
     <string name="error_no_match">समः न लभ्यः</string>
     <string name="migration_help_guide">मूलस्य सङ्क्रमणमार्गदर्शनम्</string>
     <string name="action_global_search_query">\"%1$s\" कृते सार्वत्रिकेण अवेक्षताम्</string>
-    <string name="source_not_installed">मूलं न प्रतिष्ठापितम् - %1$s</string>
     <string name="snack_add_to_library">माङ्गां ग्रन्थालये योजयानि किम्</string>
     <string name="notification_cover_update_failed">मुखचित्रनवीकरणम् अनुत्तीर्णम्</string>
     <string name="no_next_issue">अग्रिमाध्यायः न लभ्यः</string>
@@ -444,7 +414,6 @@
     <string name="downloaded_only_summary">तव ग्रन्थालये सर्वाः माङ्गाः शोधनीकरोति</string>
     <string name="pref_clear_database_summary">तव ग्रन्थालये न रक्षितानां माङ्गानां चरित्रं नाशय</string>
     <string name="confirm_delete_issues">त्वं निश्चितरूपेण सङ्गृहीतान् अध्यायान् नाशयितुम् इच्छसि किम् ?</string>
-    <string name="download_queue_size_warning">पूर्वसूचना -- महद्भाराणि अवारोपणानि कुर्यात् मूलानि मन्दानि। अपि च %s निवारयेत्॥</string>
     <string name="pref_dump_crash_logs_summary">व्युत्पादकेभ्यः प्रसारयितुं दोषदत्तम् एकस्यां सञ्चिकायां रक्षति</string>
     <string name="confirm_set_issue_settings">इमानि समायोजनानि प्राथमिकानि इव रक्षितुं त्वं निश्चितं किम्</string>
     <string name="pref_disable_battery_optimization_summary">पृष्ठभूमौ ग्रन्थालयस्य नवीकरणेषु प्रतिलेखनेषु च साहाय्यं करोति</string>
@@ -461,7 +430,6 @@
     <string name="skipped_reason_not_caught_up">अपठिताध्यायाः सन्ति अतः लङ्घितम्</string>
     <string name="skipped_reason_not_started">काः अपि अध्यायाः न पठिताः अतः लङ्घितम्</string>
     <string name="migration_selection_prompt">यस्मात् स्थानान्तरगमनं करणीयं तत् चिनोतु</string>
-    <string name="notification_size_warning">पूर्वसूचना -- मूलेभ्यः महद्नवीकरणानि हानिकारकाणि भवन्ति तस्मात् नवीकरणानि मन्दानि भवेयुः अपि च विद्युत्कोषोपयोगः अधिकं भवेत्</string>
     <string name="action_move_to_top_all_for_series">धारावाहिकम् अग्रस्थानं चालयतु</string>
     <string name="rotation_reverse_portrait">विपरीतं लम्बदर्शनम्</string>
     <string name="label_local">स्थानीयम्</string>

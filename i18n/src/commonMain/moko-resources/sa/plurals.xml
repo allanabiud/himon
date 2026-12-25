@@ -24,10 +24,6 @@
         <item quantity="one">%1$s शेषः अस्ति</item>
         <item quantity="other">%1$s शेषः अस्ति</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">विस्तार-संशोधनम् उपलब्धम्</item>
-        <item quantity="other">%d विस्तार-संशोधनानि उपलब्धानि</item>
-    </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="one">%1$d नव अध्यायः</item>
         <item quantity="other">%1$d नव अध्यायाः</item>
@@ -55,10 +51,6 @@
     <plurals name="download_amount">
         <item quantity="one">अगला अध्यायः</item>
         <item quantity="other">अगले %d अध्यायाः</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d रिपोज़िटरी</item>
-        <item quantity="other">%d रिपोज़िटरिस्</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">1 पृष्ठम्</item>

@@ -8,10 +8,6 @@
         <item quantity="one">Για %d καταχώριση</item>
         <item quantity="other">Για %d καταχωρίσεις</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Διαθέσιμη ενημέρωση επέκτασης</item>
-        <item quantity="other">%d διαθέσιμες ενημερώσεις επεκτάσεων</item>
-    </plurals>
     <plurals name="lock_after_mins">
         <item quantity="one">Μετά από %1$s λεπτό</item>
         <item quantity="other">Μετά από %1$s λεπτά</item>
@@ -55,10 +51,6 @@
     <plurals name="missing_issues">
         <item quantity="one">Λείπει %1$s κεφάλαιο</item>
         <item quantity="other">Λείπουν %1$s κεφάλαια</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d αποθετήριο</item>
-        <item quantity="other">%d αποθετήρια</item>
     </plurals>
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
         <item quantity="one">Μεταφορά %1$d καταχώρησης;</item>

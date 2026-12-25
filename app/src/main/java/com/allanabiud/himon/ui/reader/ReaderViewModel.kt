@@ -40,7 +40,6 @@ import com.allanabiud.himon.domain.series.interactor.UpdateSeries
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.series.model.readerOrientation
 import com.allanabiud.himon.domain.series.model.readingMode
-import com.allanabiud.himon.domain.source.interactor.GetIncognitoState
 import com.allanabiud.himon.domain.source.model.toSourceIssue
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.local.LocalSource
@@ -122,7 +121,6 @@ class ReaderViewModel(
     private val updateIssue: UpdateIssue,
     private val syncReadingProgress: SyncReadingProgress,
     private val setSeriesViewerFlags: SetSeriesViewerFlags,
-    private val getIncognitoState: GetIncognitoState,
     private val libraryPreferences: LibraryPreferences,
     private val localSources: LocalSources,
     private val updateSeries: UpdateSeries,
@@ -366,7 +364,7 @@ class ReaderViewModel(
                 }
                 val series = getSeries.await(seriesId) ?: error("Requested series of id $seriesId not found")
                 val source = sourceManager.getOrStub(series.source)
-                incognitoMode = getIncognitoState.await(series.source)
+                incognitoMode = basePreferences.incognitoMode.get()
                 mutableState.update { it.copy(series = series, source = source) }
                 if (issueId == -1L) issueId = initialIssueId
 

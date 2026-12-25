@@ -34,18 +34,18 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.presentation.components.imageVector
 import com.allanabiud.himon.presentation.components.labelRes
 import com.allanabiud.himon.presentation.core.i18n.stringResource
+import com.allanabiud.himon.source.SourceSymbol
 
 /** Changes how the local source of a folder is shown, where an empty name brings back the usual one. */
 @Composable
 fun EditSourceDialog(
     name: String,
-    icon: LocalSourceIcon,
-    onEdit: (String, LocalSourceIcon) -> Unit,
+    icon: SourceSymbol,
+    onEdit: (String, SourceSymbol) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     val defaultName = stringResource(MR.strings.local_source)
@@ -97,15 +97,16 @@ fun EditSourceDialog(
 }
 
 @Composable
-private fun IconPicker(
-    selected: LocalSourceIcon,
-    onSelect: (LocalSourceIcon) -> Unit,
+fun IconPicker(
+    selected: SourceSymbol,
+    onSelect: (SourceSymbol) -> Unit,
+    symbols: List<SourceSymbol> = FolderSymbols,
 ) {
     Column(
         modifier = Modifier.selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        LocalSourceIcon.entries.chunked(ICONS_PER_ROW).forEach { icons ->
+        symbols.chunked(ICONS_PER_ROW).forEach { icons ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 icons.forEach { icon ->
                     val isSelected = icon == selected
@@ -136,3 +137,5 @@ private fun IconPicker(
 }
 
 private const val ICONS_PER_ROW = 5
+
+private val FolderSymbols = SourceSymbol.entries - setOf(SourceSymbol.SERVER, SourceSymbol.YACREADER)

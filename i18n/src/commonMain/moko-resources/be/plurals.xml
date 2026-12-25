@@ -96,18 +96,6 @@
         <item quantity="many">Раздзелы %1$s і яшчэ %2$d</item>
         <item quantity="other">Раздзелы %1$s і яшчэ %2$d</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Даступна абнаўленне пашырэння</item>
-        <item quantity="few">Даступна %d абнаўленні пашырэнняў</item>
-        <item quantity="many">Даступна %d абнаўленняў пашырэнняў</item>
-        <item quantity="other">Даступна %d абнаўленняў пашырэнняў</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d рэпазіторый</item>
-        <item quantity="few">%d рэпазіторыі</item>
-        <item quantity="many">%d рэпазіторыяў</item>
-        <item quantity="other">%d рэпазіторыяў</item>
-    </plurals>
     <plurals name="migrationListScreen.migrateDialog.migrateTitle">
         <item quantity="one">Перанесці %1$d твор?</item>
         <item quantity="few">Перанесці %1$d творы?</item>

@@ -25,11 +25,6 @@
         <item quantity="few">%1$s preostala</item>
         <item quantity="other">%1$s preostalih</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Dostupna je %d nova verzija proširenja</item>
-        <item quantity="few">Dostupne su %d nove verzije proširenja</item>
-        <item quantity="other">Dostupno je %d novih verzija proširenja</item>
-    </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="one">%1$d novo poglavlje</item>
         <item quantity="few">%1$d nova poglavlja</item>
@@ -69,11 +64,6 @@
         <item quantity="one">Nedostaje %1$s poglavlje</item>
         <item quantity="few">Nedostaju %1$s poglavlja</item>
         <item quantity="other">Nedostaje %1$s poglavlja</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d repozitorij</item>
-        <item quantity="few">%d repozitorija</item>
-        <item quantity="other">%d repozitorija</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">Sutra</item>

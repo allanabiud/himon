@@ -1,6 +1,7 @@
 package com.allanabiud.himon.domain.source.model
 
-import com.allanabiud.himon.source.Source as ExtensionSource
+import com.allanabiud.himon.source.SourceSymbol
+import com.allanabiud.himon.source.Source as ApiSource
 
 data class Source(
     val id: Long,
@@ -8,20 +9,11 @@ data class Source(
     val name: String,
     val isStub: Boolean,
     val isPinned: Boolean = false,
-    /** Of the folder a local source reads, if it was added by the user. */
-    val path: String? = null,
-    /** Of a local source. */
-    val localIcon: LocalSourceIcon = LocalSourceIcon.FOLDER,
-) {
+    /** The folder or address the user added. */
+    val location: String? = null,
+    val symbol: SourceSymbol = SourceSymbol.SERVER,
+)
 
-    val visualName: String
-        get() = if (hasLanguage) "$name (${lang.uppercase()})" else name
-
-    /** Whether [lang] names a language, rather than standing for several or none. */
-    val hasLanguage: Boolean
-        get() = lang !in setOf("", "all", "other")
-}
-
-/** Its name, with its language if that tells it apart. */
-val ExtensionSource.visualName: String
-    get() = Source(id = id, lang = language, name = name.ifBlank { id.toString() }, isStub = false).visualName
+/** Its name, or its id if the name isn't known. */
+val ApiSource.visualName: String
+    get() = name.ifBlank { id.toString() }

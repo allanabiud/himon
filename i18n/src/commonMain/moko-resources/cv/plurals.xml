@@ -12,10 +12,6 @@
         <item quantity="one">%1$s хушши %2$s йӑнӑшпа тӑвӑннӑ</item>
         <item quantity="other">%1$s хушши %2$s йӑнӑшпа тӑвӑннӑ</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Хушма валли ҫӗнетӳ пур</item>
-        <item quantity="other">%d хушма валли ҫӗнетӳ пур</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">%1$s сыпӑкӗсем тата тепӗр 1</item>
         <item quantity="other">%1$s сыпӑкӗсем тата тепӗр %2$d</item>
@@ -55,9 +51,5 @@
     <plurals name="download_amount">
         <item quantity="one">Тепӗр сыпӑк</item>
         <item quantity="other">Тепӗр %d сыпӑк</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d усрав</item>
-        <item quantity="other">%d усрав</item>
     </plurals>
 </resources>

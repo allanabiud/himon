@@ -12,7 +12,6 @@ import com.allanabiud.himon.core.metadata.comicinfo.COMIC_INFO_FILE
 import com.allanabiud.himon.core.metadata.comicinfo.ComicInfo
 import com.allanabiud.himon.core.metadata.comicinfo.copyFromComicInfo
 import com.allanabiud.himon.domain.series.model.Series
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
 import com.allanabiud.himon.i18n.MR
 import com.allanabiud.himon.local.image.LocalCoverManager
 import com.allanabiud.himon.local.io.Archive
@@ -20,6 +19,7 @@ import com.allanabiud.himon.local.io.Format
 import com.allanabiud.himon.local.io.LocalSourceFileSystem
 import com.allanabiud.himon.local.metadata.fillMetadata
 import com.allanabiud.himon.source.Source
+import com.allanabiud.himon.source.SourceSymbol
 import com.allanabiud.himon.source.model.Filter
 import com.allanabiud.himon.source.model.Listing
 import com.allanabiud.himon.source.model.Page
@@ -53,12 +53,10 @@ class LocalSource internal constructor(
     name: String,
     /** Of the folder, if it's one that was added to the one in the storage location. */
     val path: String?,
-    val icon: LocalSourceIcon,
+    override val symbol: SourceSymbol,
 ) : Source() {
 
     override val name: String = name.ifBlank { context.stringResource(MR.strings.local_source) }
-
-    override val isPersonalServer: Boolean = true
 
     override val client: OkHttpClient
         get() = error("The local source has no client")

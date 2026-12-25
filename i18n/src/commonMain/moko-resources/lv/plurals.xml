@@ -45,11 +45,6 @@
         <item quantity="one">%1$s nodaļa</item>
         <item quantity="other">%1$s nodaļas</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="zero">Pieejami %d paplašinājumi atjaunināšanai</item>
-        <item quantity="one">Pieejams %d paplašinājums atjaunināšanai</item>
-        <item quantity="other">Pieejami %d paplašinājumi atjaunināšanai</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="zero">Nodaļu %1$s</item>
         <item quantity="one">Nodaļa %1$s un vēl 1</item>

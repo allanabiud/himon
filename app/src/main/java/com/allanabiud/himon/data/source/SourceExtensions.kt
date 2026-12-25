@@ -1,8 +1,6 @@
 package com.allanabiud.himon.data.source
 
 import com.allanabiud.himon.domain.source.model.StubSource
-import com.allanabiud.himon.domain.source.model.visualName
-import com.allanabiud.himon.domain.source.service.SourcePreferences
 import com.allanabiud.himon.local.isLocal
 import com.allanabiud.himon.network.ProgressListener
 import com.allanabiud.himon.network.awaitSuccess
@@ -10,23 +8,9 @@ import com.allanabiud.himon.network.newCachelessCallWithProgress
 import com.allanabiud.himon.source.Source
 import okhttp3.Response
 
-fun Source.getNameForSeriesInfo(preferences: SourcePreferences): String {
-    val enabledLanguages = preferences.enabledLanguages.get()
-        .filterNot { it in listOf("all", "other") }
-    val hasOneActiveLanguages = enabledLanguages.size == 1
-    val isInEnabledLanguages = language in enabledLanguages
-    return when {
-        // For edge cases where user disables a source they got series of in their library.
-        hasOneActiveLanguages && !isInEnabledLanguages -> visualName
-        // Hide the language tag when only one language is used.
-        hasOneActiveLanguages && isInEnabledLanguages -> name
-        else -> visualName
-    }
-}
-
 fun Source.isLocalOrStub(): Boolean = isLocal() || this is StubSource
 
-/** Whether an installed extension provides it. */
+/** Whether it reads from a server. */
 fun Source.isOnline(): Boolean = !isLocalOrStub()
 
 /**

@@ -28,7 +28,6 @@ import com.allanabiud.himon.icons.materialsymbols.automirroredrounded.ChromeRead
 import com.allanabiud.himon.icons.materialsymbols.rounded.Code
 import com.allanabiud.himon.icons.materialsymbols.rounded.CollectionsBookmark
 import com.allanabiud.himon.icons.materialsymbols.rounded.Download
-import com.allanabiud.himon.icons.materialsymbols.rounded.Explore
 import com.allanabiud.himon.icons.materialsymbols.rounded.Info
 import com.allanabiud.himon.icons.materialsymbols.rounded.Palette
 import com.allanabiud.himon.icons.materialsymbols.rounded.Search
@@ -178,12 +177,6 @@ data object SettingsMainScreen : NavKey {
                 subtitleRes = MR.strings.pref_downloads_summary,
                 icon = MaterialSymbols.Rounded.Download,
                 screen = SettingsDownloadScreen,
-            ),
-            Item(
-                titleRes = MR.strings.browse,
-                subtitleRes = MR.strings.pref_browse_summary,
-                icon = MaterialSymbols.Rounded.Explore,
-                screen = SettingsBrowseScreen,
             ),
             Item(
                 titleRes = MR.strings.label_data_storage,

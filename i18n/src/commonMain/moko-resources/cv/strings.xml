@@ -2,7 +2,6 @@
 <resources>
     <string name="series">Вулавӑшри хайлавсем</string>
     <string name="used_cache">Усӑ курнӑ: %1$s</string>
-    <string name="label_network">Тетел</string>
     <string name="restore_duration">%1$02d мин, %2$02d ҫек</string>
     <string name="pref_download_new">Ҫӗнӗ сыпӑксене тийесе илмелле</string>
     <string name="last_read_issue">Йулашки вуланӑ сыпăк</string>
@@ -24,12 +23,6 @@
     <string name="pref_reader_theme">Ӳкерчĕк хыҫӑн тӗсӗ</string>
     <string name="filter_mode_screen">Ыкран</string>
     <string name="filter_mode_multiply">Хутлани</string>
-    <string name="ext_uninstall">Катерт</string>
-    <string name="ext_installed">Лартнӑ</string>
-    <string name="ext_installing">Лартӑнать</string>
-    <string name="ext_downloading">Тийесе илӗнет</string>
-    <string name="ext_install">Ларт</string>
-    <string name="ext_update">Ҫӗнет</string>
     <string name="all">Пурне те</string>
     <string name="default_category_summary">Кашнинчех ыйтмалла</string>
     <string name="charging">Петтерей тулнӑ чух</string>
@@ -64,7 +57,6 @@
     <string name="action_cancel_all">Пурне те пӑрахӑҫла</string>
     <string name="action_cancel">Пӑрахӑҫла</string>
     <string name="action_pin">Ҫаклат</string>
-    <string name="action_disable">Сӳнтер</string>
     <string name="action_display_download_badge">Тийенӗ сыпӑксен шучӗ</string>
     <string name="action_display_list">Йат-йыш</string>
     <string name="action_display">Кӑтарт</string>
@@ -84,8 +76,6 @@
     <string name="action_add">Хуш</string>
     <string name="action_mark_previous_as_read">Умӗнхине вуланӑ тесе палӑрт</string>
     <string name="action_edit">Улӑштар</string>
-    <string name="action_disable_all">Пурне те сӳнтер</string>
-    <string name="action_enable_all">Пурне те ҫут</string>
     <string name="action_update_library">Вулавӑша ҫӗнет</string>
     <string name="action_delete">Катерт</string>
     <string name="action_remove_bookmark">Сыпӑк картнине катерт</string>
@@ -122,8 +112,6 @@
     <string name="information_no_recent">Пӗр ҫӗнетӳ те ҫук</string>
     <string name="information_no_downloads">Пӗр тийев те ҫук</string>
     <string name="label_help">Пулӑшу</string>
-    <string name="label_extension_info">Хушма ҫинчен</string>
-    <string name="label_extensions">Хушмасем</string>
     <string name="label_sources">Ҫӑл куҫсем</string>
     <string name="label_recent_updates">Ҫӗнӗлӗх</string>
     <string name="label_library">Вулавӑш</string>
@@ -151,16 +139,11 @@
     <string name="information_empty_category">Санӑн пухмӑшсем ҫук. Хӑвӑн вулавӑша пухмӑшсем туса йӗркелеме «Хуш» пускӑч ҫине пус.</string>
     <string name="label_migration">Куҫару</string>
     <string name="label_backup">Йантӑлав тата тавӑру</string>
-    <string name="ext_obsolete">Кивелнӗ</string>
-    <string name="ext_updates_pending">Ҫӗнетӳ пур</string>
     <string name="default_category">Йаланхилле пухмӑш</string>
     <string name="pref_library_update_refresh_metadata_summary">Вулавӑша ҫӗнетнӗ чухне ҫӗнӗ хуплашка тата вак-тӗвек пуррине тӗрӗслени</string>
     <string name="pref_library_update_refresh_metadata">Хӑй-халлӗн метта пӗлӗмсене ҫӗнетмелле</string>
     <string name="pref_update_only_non_completed">Вӗҫленнисене сиктермелле</string>
     <string name="pref_category_about">Ап ҫинчен</string>
-    <string name="ext_untrusted">Шанчӑклӑ мар</string>
-    <string name="ext_trust">Шанчӑклӑ</string>
-    <string name="ext_pending">Кӗтет</string>
     <string name="backup_restore_missing_sources">Ҫук ҫӑл куҫсем:</string>
     <string name="fifth_to_last">Вуланӑ сыпӑкран пиллӗкмӗшӗ</string>
     <string name="fourth_to_last">Вуланӑ сыпӑкран тӑваттӑмӗшӗ</string>
@@ -172,7 +155,6 @@
     <string name="pref_show_reading_mode_summary">Вулӑш уҫӑ пулсан хальхи тытӑма кӗскен палӑртмалла</string>
     <string name="pref_show_reading_mode">Вулав тытӑма кӑтарт</string>
     <string name="pref_fullscreen">Тулли ыкран</string>
-    <string name="untrusted_extension">Шанчӑклӑ мар хушма</string>
     <string name="lock_when_idle">Ним туман чух ҫаклатни</string>
     <string name="display_mode_issue">%1$s-мӗш сыпӑк</string>
     <string name="lock_with_biometrics">Ҫаклатӑва уҫма пӳрне йӗрре ыйтни</string>
@@ -209,8 +191,6 @@
     <string name="pref_show_page_number">Ел шутне кӑтартни</string>
     <string name="pref_double_tap_anim_speed">Икӗ хут пуссан эним хӑвӑртлӑхӗ</string>
     <string name="pref_page_transitions">Елсем хушшипе енимлӗ куҫни</string>
-    <string name="obsolete_extension_message">Ҫак хушмана урӑх кӗме май ҫук. Вӑл тӗрӗс мар ӗҫлеме тата апа йӑнӑшлаттарма пултарать. Ӑна катертме сӗнетпӗр.</string>
-    <string name="untrusted_extension_message">Сийенлӗ хушма упранакан кирек мӗнле шут пӗлӗмӗсене шута илме йе хӑй ирӗклӗ йума пурнӑҫлама пултарать. \n \nҪак ӗнентерӳ хутне шаннипе есӗ ҫав теветкеле йышӑнатӑн.</string>
     <string name="label_downloaded_only">Тиенӗсене ҫеҫ</string>
     <string name="dialog_with_checkbox_reset">Ҫак манкӑн пур сыпӑка тасат</string>
     <string name="pref_cutout_short">Каснӑ тӑрӑхра шалашне кӑтарт</string>
@@ -219,7 +199,6 @@
     <string name="tapping_inverted_vertical">Урлӑ</string>
     <string name="tapping_inverted_horizontal">Тӑрӑх</string>
     <string name="tapping_inverted_none">Ҫук</string>
-    <string name="channel_ext_updates">Хушмасен ҫӗнетӗвӗсем</string>
     <string name="channel_new_issues">Сыпӑксен ҫӗнетӗвӗсем</string>
     <string name="channel_common">Яланхи</string>
     <string name="download_notifier_download_paused">Тийеве вӑхӑтлӑха чарнӑ</string>
@@ -271,7 +250,6 @@
     <string name="issue_error">Йӑнӑш</string>
     <string name="issue_downloading_progress">Тиенет (%1$d/%2$d)</string>
     <string name="snack_add_to_library">Манкка вулавăша хушмалла-и?</string>
-    <string name="source_not_installed">Ҫӑл куҫа лартман: %1$s</string>
     <string name="copied_to_clipboard">Пайлашу буфере ӑтавланӑ: \n%1$s</string>
     <string name="delete_downloads_for_series">Тиенӗ сыпӑксене катертмелле-и?</string>
     <string name="series_info_collapse">Сахалрах</string>
@@ -369,7 +347,6 @@
     <string name="nav_zone_left">Сулахай</string>
     <string name="nav_zone_next">Хыҫҫӑнхи</string>
     <string name="nav_zone_prev">Умӗнхи</string>
-    <string name="pref_dns_over_https">HTTPS урлӑ DNS</string>
     <string name="pref_category_auto_download">Хӑй халлӗн тийени</string>
     <string name="exclude">Кӑлармалла: %s</string>
     <string name="include">Кӗртмелле: %s</string>
@@ -392,11 +369,9 @@
     <string name="action_remove_everything">Пурне те катерт</string>
     <string name="delete_category_confirmation">«%s» пухмӑша катертесшӗн-и?</string>
     <string name="delete_category">Пухмӑша катерт</string>
-    <string name="label_warning">Асӑрхаттару</string>
     <string name="action_move_to_top_all_for_series">Хайлава пуҫа куҫар</string>
     <string name="confirm_lock_change">Улшӑнӑва ҫирӗплетме есӗлӗхе ҫирӗплет</string>
     <string name="action_show_series">Хайлава кӑтарт</string>
-    <string name="action_display_language_badge">Чӗлхе</string>
     <string name="action_search_hint">Шыра…</string>
     <string name="action_close">Хуп</string>
     <string name="action_start_downloading_now">Тийеве халех пуҫла</string>
@@ -423,7 +398,6 @@
     <string name="relative_time_today">Пайан</string>
     <string name="theme_lavender">Лавантӑ</string>
     <string name="theme_yinyang">Ин тата Йан</string>
-    <string name="pref_browse_summary">Ҫӑл куҫсем, хушмасем, пӗтӗмӗшле шырав</string>
     <string name="theme_greenapple">Симӗс пан улми</string>
     <string name="theme_yotsuba">Йутсупа</string>
     <string name="network_not_metered">Чараксӑр тетел урлӑ ҫеҫ</string>
@@ -445,18 +419,10 @@
     <string name="multi_lang">Нумай чӗлхеллӗ</string>
     <string name="automatic_background">Хӑй халлӗн</string>
     <string name="disabled_nav">Сӳнтернӗ</string>
-    <string name="extension_api_error">Хушмасен йат-йышне илесси пулаймарӗ</string>
     <string name="categorized_display_settings">Кашни пухмӑшӑн хӑйӗн ала ӗнерӗвӗсем</string>
-    <string name="ext_app_info">Ап ҫинчен</string>
-    <string name="ext_info_language">Чӗлхе</string>
-    <string name="ext_info_version">Верҫҫи</string>
-    <string name="ext_update_all">Пурне те ҫӗнет</string>
     <string name="delete_downloaded">Тийесе илнисене катерт</string>
     <string name="pref_issue_swipe_end">Сылтӑмалла туртсан сыпӑк</string>
     <string name="pref_issue_swipe_start">Сулахайалла туртсан сыпӑк</string>
-    <string name="ext_installer_pref">Ларткӑч</string>
-    <string name="ext_install_service_notif">Хушма лартни…</string>
-    <string name="ext_installer_legacy">Малтанхилле</string>
     <string name="action_ok">Йурӗ</string>
     <string name="unlock_app_title">%s уҫ</string>
     <string name="action_move_to_bottom_all_for_series">Хайлава вӗҫе куҫар</string>
@@ -473,7 +439,6 @@
     <string name="onboarding_storage_action_select">Папкӑ суйла</string>
     <string name="onboarding_storage_help_action">Усрав пӗлкӗчӗ</string>
     <string name="onboarding_permission_install_apps">Апсене лартма ирӗк</string>
-    <string name="onboarding_permission_install_apps_description">Ҫӑл куҫсен хушмисене лартма ирӗк парӗ.</string>
     <string name="onboarding_permission_notifications">Систерӳсем килме ирӗк</string>
     <string name="onboarding_permission_notifications_description">Вулавӑшри ҫӗнетӳсем пурри пирки тата ытти пирки пӗлтерӗ.</string>
     <string name="onboarding_permission_ignore_battery_opts">Петтерейе хыҫра усӑ курма ирӗк</string>
@@ -501,8 +466,6 @@
     <string name="pref_mark_duplicate_read_issue_read_existing">Сыпӑк вуланӑ хыҫҫӑн</string>
     <string name="pref_mark_duplicate_read_issue_read_new">Ҫӗнӗ сыпӑк илнӗ хыҫҫӑн</string>
     <string name="pref_hide_missing_issue_indicators">Ҫук сыпӑксен палӑрткӑчне кӑтартмалла мар</string>
-    <string name="ext_permission_install_apps_warning">Хушмасене лартма ирӗксем кирлӗ. Ирӗксене пама кунта пус.</string>
-    <string name="ext_revoke_trust">Шанчӑклӑ мар хушмасенчен шанчӑк туртса илмелле</string>
     <string name="pref_double_tap_zoom">Пысӑклатма икӗ хут пусмалла</string>
     <string name="pref_flash_duration_summary">%1$s мҫ</string>
     <string name="pref_flash_style_black">Хура</string>
@@ -515,7 +478,6 @@
     <string name="action_create">Ту</string>
     <string name="invalid_backup_file_error">Тулли йӑнӑш:</string>
     <string name="app_settings">Ап ӗнерӗвӗ</string>
-    <string name="source_settings">Ҫӑл куҫ ӗнерӗвӗ</string>
     <string name="non_library_settings">Пур вуланӑ серилӗх</string>
     <string name="library_list">Вулавӑш йат-йышӗ</string>
 </resources>

@@ -94,7 +94,6 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
      */
     private suspend fun addSeriesToQueue() {
         seriesToUpdate = getLibrarySeries.await()
-        notifier.showQueueSizeWarningNotificationIfNeeded(seriesToUpdate)
     }
 
     private suspend fun updateMetadata() {
@@ -170,8 +169,6 @@ class MetadataUpdateWorker(context: Context, workerParams: WorkerParameters) :
     companion object {
         private const val TAG = "MetadataUpdate"
         private const val WORK_NAME_MANUAL = "MetadataUpdate"
-
-        private const val SERIES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 60
 
         suspend fun startNow(workManager: WorkManager): Boolean {
             if (workManager.isRunning(TAG)) {

@@ -34,7 +34,6 @@ import com.allanabiud.himon.core.navigation.CategoryRoute
 import com.allanabiud.himon.core.navigation.LocalAssistUrl
 import com.allanabiud.himon.core.navigation.LocalNavigator
 import com.allanabiud.himon.core.navigation.SeriesRoute
-import com.allanabiud.himon.core.navigation.SourcePreferencesRoute
 import com.allanabiud.himon.domain.series.model.Series
 import com.allanabiud.himon.domain.source.model.StubSource
 import com.allanabiud.himon.feature.migration.dialog.MigrateSeriesDialog
@@ -127,7 +126,6 @@ fun BrowseSourceScreen(
                     navigateUp = navigateUp,
                     onOpenInBrowser = onOpenInBrowser,
                     onHelpClick = onHelpClick,
-                    onSettingsClick = { navigator.push(SourcePreferencesRoute(sourceId)) },
                     onSearch = viewModel::search,
                 )
 

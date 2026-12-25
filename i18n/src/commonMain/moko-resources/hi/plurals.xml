@@ -16,10 +16,6 @@
         <item quantity="one">%d प्रविष्टि के लिए</item>
         <item quantity="other">%d प्रविष्टियों के लिए</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">एक्सटेंशन अपडेट उपलब्ध है</item>
-        <item quantity="other">%d एक्सटेंशन अपडेट उपलब्ध हैं</item>
-    </plurals>
     <plurals name="download_queue_summary">
         <item quantity="one">%1$s बचा हुआ</item>
         <item quantity="other">%1$s बचे हुए</item>
@@ -51,10 +47,6 @@
     <plurals name="download_amount">
         <item quantity="one">अगला अध्याय</item>
         <item quantity="other">अगले %d अध्याय</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d रेपो</item>
-        <item quantity="other">%d रेपोज़</item>
     </plurals>
     <plurals name="pref_pages">
         <item quantity="one">1 पृष्ठ</item>

@@ -10,6 +10,22 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
+## [v0.4.0] - Unreleased
+### Added
+- Add YACReader servers in Browse, as many as you want, each with its own name and icon
+- Add folders as sources of their own, for comics stored outside the storage folder
+- Open a comic from a file manager to read it right away
+- Show two pages side by side on wide screens
+- Continue reading from a section at the top of the library
+
+### Changed
+- Redesign the library, the reader's controls and the settings
+- Move to the GNU Affero General Public License v3.0
+- Change the app's package to `com.allanabiud.himon`, which installs as a new app: move over with a backup
+
+### Removed
+- Remove extensions, and with them the extension stores, source languages and DNS over HTTPS
+
 ## [v0.3.0] - Unreleased
 ### Added
 - Read panel by panel with guided reading, by double tapping a panel once that's chosen in the reader's settings

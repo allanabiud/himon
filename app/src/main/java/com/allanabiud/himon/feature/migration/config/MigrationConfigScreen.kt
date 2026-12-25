@@ -19,7 +19,6 @@ import androidx.compose.material3.SmallExtendedFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,13 +48,11 @@ import com.allanabiud.himon.presentation.browse.components.SourceIcon
 import com.allanabiud.himon.presentation.components.AppBar
 import com.allanabiud.himon.presentation.components.AppBarActions
 import com.allanabiud.himon.presentation.core.components.FastScrollLazyColumn
-import com.allanabiud.himon.presentation.core.components.Pill
 import com.allanabiud.himon.presentation.core.components.material.Scaffold
 import com.allanabiud.himon.presentation.core.components.material.padding
 import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.core.screens.LoadingScreen
 import com.allanabiud.himon.presentation.core.util.shouldExpandFAB
-import com.allanabiud.himon.util.system.LocaleHelper
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -101,11 +98,6 @@ fun MigrationConfigScreen(seriesIds: Collection<Long>) {
     }
 
     val (selectedSources, availableSources) = state.sources.partition { it.isSelected }
-    val showLanguage by remember(state) {
-        derivedStateOf {
-            state.sources.distinctBy { it.source.lang }.size > 1
-        }
-    }
 
     val lazyListState = rememberLazyListState()
     Scaffold(
@@ -126,12 +118,6 @@ fun MigrationConfigScreen(seriesIds: Collection<Long>) {
                                 title = stringResource(MR.strings.migrationConfigScreen_selectNoneLabel),
                                 icon = MaterialSymbols.Rounded.Deselect,
                                 onClick = { viewModel.toggleSelection(MigrationConfigViewModel.SelectionConfig.None) },
-                            ),
-                            AppBar.OverflowAction(
-                                title = stringResource(MR.strings.migrationConfigScreen_selectEnabledLabel),
-                                onClick = {
-                                    viewModel.toggleSelection(MigrationConfigViewModel.SelectionConfig.Enabled)
-                                },
                             ),
                             AppBar.OverflowAction(
                                 title = stringResource(MR.strings.migrationConfigScreen_selectPinnedLabel),
@@ -198,7 +184,6 @@ fun MigrationConfigScreen(seriesIds: Collection<Long>) {
                         firstItem = index == 0,
                         lastItem = index == (sources.size - 1),
                         source = item,
-                        showLanguage = showLanguage,
                         dragEnabled = selectedSourceList && sources.size > 1,
                         state = reorderableState,
                         key = { if (selectedSourceList) it.id else "available-${it.id}" },
@@ -226,7 +211,6 @@ private fun LazyItemScope.SourceItemContainer(
     firstItem: Boolean,
     lastItem: Boolean,
     source: MigrationSource,
-    showLanguage: Boolean,
     dragEnabled: Boolean,
     state: ReorderableLazyListState,
     key: (MigrationSource) -> Any,
@@ -251,7 +235,6 @@ private fun LazyItemScope.SourceItemContainer(
         ) {
             SourceItem(
                 source = source,
-                showLanguage = showLanguage,
                 dragEnabled = dragEnabled,
                 scope = this@ReorderableItem,
                 onClick = onClick,
@@ -267,7 +250,6 @@ private fun LazyItemScope.SourceItemContainer(
 @Composable
 private fun SourceItem(
     source: MigrationSource,
-    showLanguage: Boolean,
     dragEnabled: Boolean,
     scope: ReorderableCollectionItemScope,
     onClick: () -> Unit,
@@ -301,12 +283,6 @@ private fun SourceItem(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            if (showLanguage) {
-                Pill(
-                    text = LocaleHelper.getShortDisplayName(source.shortLanguage, uppercase = true),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
         }
     }
 }
@@ -326,7 +302,7 @@ class MigrationConfigViewModel(
         compareBy<MigrationSource>(
             { !it.isSelected },
             { includedSources.indexOf(it.id) },
-            { with(it) { "$name ($shortLanguage)" } },
+            { it.name },
         )
     }
 
@@ -347,27 +323,24 @@ class MigrationConfigViewModel(
     }
 
     private suspend fun initSources() {
-        val languages = sourcePreferences.enabledLanguages.get()
         val pinnedSources = sourcePreferences.pinnedSources.get().mapNotNull { it.toLongOrNull() }
         val includedSources = sourcePreferences.migrationSources.get()
-        val disabledSources = sourcePreferences.disabledSources.get()
-            .mapNotNull { it.toLongOrNull() }
         val sources = sourceManager.getOnlineSources()
             .asSequence()
-            .filter { it.language in languages }
             .map {
                 val source = Source(
                     id = it.id,
                     lang = it.language,
                     name = it.name,
                     isStub = false,
+                    symbol = it.symbol,
                 )
                 MigrationSource(
                     source = source,
                     isSelected = when {
                         includedSources.isNotEmpty() -> source.id in includedSources
                         pinnedSources.isNotEmpty() -> source.id in pinnedSources
-                        else -> source.id !in disabledSources
+                        else -> true
                     },
                 )
             }
@@ -388,13 +361,11 @@ class MigrationConfigViewModel(
 
     fun toggleSelection(config: SelectionConfig) {
         val pinnedSources = sourcePreferences.pinnedSources.get().mapNotNull { it.toLongOrNull() }
-        val disabledSources = sourcePreferences.disabledSources.get().mapNotNull { it.toLongOrNull() }
         val isSelected: (Long) -> Boolean = {
             when (config) {
                 SelectionConfig.All -> true
                 SelectionConfig.None -> false
                 SelectionConfig.Pinned -> it in pinnedSources
-                SelectionConfig.Enabled -> it !in disabledSources
             }
         }
         updateSources { sources ->
@@ -430,7 +401,6 @@ class MigrationConfigViewModel(
         All,
         None,
         Pinned,
-        Enabled,
     }
 }
 
@@ -443,6 +413,4 @@ data class MigrationSource(
 
     val name: String
         inline get() = source.name
-
-    val shortLanguage: String = LocaleHelper.getShortDisplayName(source.lang)
 }

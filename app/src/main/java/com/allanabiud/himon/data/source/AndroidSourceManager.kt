@@ -5,7 +5,6 @@ import com.allanabiud.himon.data.download.DownloadManager
 import com.allanabiud.himon.domain.source.model.StubSource
 import com.allanabiud.himon.domain.source.repository.StubSourceRepository
 import com.allanabiud.himon.domain.source.service.SourceManager
-import com.allanabiud.himon.extension.ExtensionManager
 import com.allanabiud.himon.local.LocalSources
 import com.allanabiud.himon.local.isLocal
 import com.allanabiud.himon.source.Source
@@ -29,14 +28,14 @@ import java.util.concurrent.ConcurrentHashMap
 @ContributesBinding(AppScope::class)
 class AndroidSourceManager(
     @AppCoroutineScope private val scope: CoroutineScope,
-    private val extensionManager: ExtensionManager,
+    private val servers: Servers,
     private val sourceRepository: StubSourceRepository,
     private val localSources: LocalSources,
     private val downloadManager: Lazy<DownloadManager>,
 ) : SourceManager {
 
     /**
-     * Null until the extensions have loaded, so that nothing observes the empty seed value.
+     * Null until the sources have loaded, so that nothing observes the empty seed value.
      */
     private val sourcesMapFlow = MutableStateFlow<Map<Long, Source>?>(null)
 
@@ -48,16 +47,10 @@ class AndroidSourceManager(
 
     init {
         scope.launch {
-            combine(extensionManager.loadedExtensionsFlow, localSources.subscribe(), ::Pair)
-                .collectLatest { (extensions, locals) ->
-                    val mutableMap = ConcurrentHashMap<Long, Source>(locals.associateBy { it.id })
-                    extensions.forEach { extension ->
-                        extension.sources.forEach {
-                            mutableMap[it.id] = it
-                            registerStubSource(StubSource.from(it))
-                        }
-                    }
-                    sourcesMapFlow.value = mutableMap
+            combine(servers.subscribe(), localSources.subscribe(), ::Pair)
+                .collectLatest { (servers, locals) ->
+                    servers.forEach { registerStubSource(StubSource.from(it)) }
+                    sourcesMapFlow.value = (servers + locals).associateBy { it.id }
                 }
         }
 
@@ -72,7 +65,7 @@ class AndroidSourceManager(
     }
 
     /**
-     * Awaits the extensions to have loaded before returning the sources.
+     * Awaits the sources to have loaded.
      */
     private suspend fun sourcesMap(): Map<Long, Source> = sourcesMapFlow.filterNotNull().first()
 
@@ -112,10 +105,6 @@ class AndroidSourceManager(
 
     private suspend fun createStubSource(id: Long): StubSource {
         sourceRepository.getStubSource(id)?.let {
-            return it
-        }
-        extensionManager.getSourceData(id)?.let {
-            registerStubSource(it)
             return it
         }
         val stub = StubSource(id = id, language = "", name = "")

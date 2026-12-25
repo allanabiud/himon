@@ -155,7 +155,7 @@ class SyncReadingProgressTest {
     }
 
     @Test
-    fun `progress without its extension stays queued without retrying`() = runTest {
+    fun `progress of a removed server stays queued without retrying`() = runTest {
         queued(issue(1, page = 12))
         coEvery { sourceManager.get(10) } returns null
 

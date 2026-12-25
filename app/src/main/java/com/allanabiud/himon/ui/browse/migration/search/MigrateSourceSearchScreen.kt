@@ -144,7 +144,7 @@ fun MigrateSourceSearchScreen(
                 onDismissRequest = onDismissRequest,
                 onComplete = {
                     navigator.popToRoot()
-                    resultEventBus.sendResult<TabEvent>(TabEvent.Browse())
+                    resultEventBus.sendResult<TabEvent>(TabEvent.Browse)
                     navigator.push(SeriesRoute(dialog.target.id))
                 },
             )

@@ -5,7 +5,6 @@ import com.allanabiud.himon.domain.series.interactor.GetSeries
 import com.allanabiud.himon.domain.series.interactor.NetworkToLocalSeries
 import com.allanabiud.himon.domain.source.service.SourceManager
 import com.allanabiud.himon.domain.source.service.SourcePreferences
-import com.allanabiud.himon.extension.ExtensionManager
 import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.ui.browse.source.globalsearch.SearchItemResult
 import com.allanabiud.himon.ui.browse.source.globalsearch.SearchViewModel
@@ -22,7 +21,6 @@ import kotlinx.coroutines.launch
 class MigrateSearchViewModel(
     @Assisted val seriesId: Long,
     sourcePreferences: SourcePreferences,
-    extensionManager: ExtensionManager,
     networkToLocalSeries: NetworkToLocalSeries,
     getSeries: GetSeries,
     preferences: SourcePreferences,
@@ -30,7 +28,6 @@ class MigrateSearchViewModel(
 ) : SearchViewModel(
     sourcePreferences = sourcePreferences,
     sourceManager = sourceManager,
-    extensionManager = extensionManager,
     networkToLocalSeries = networkToLocalSeries,
     getSeries = getSeries,
     preferences = preferences,
@@ -64,7 +61,7 @@ class MigrateSearchViewModel(
         }
     }
 
-    override suspend fun getEnabledSources(): List<Source> {
+    override suspend fun getSearchedSources(): List<Source> {
         return migrationSources.mapNotNull { sourceManager.get(it) }
     }
 }

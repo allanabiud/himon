@@ -2,8 +2,6 @@
 <resources>
     <string name="action_add">Киллэр</string>
     <string name="action_edit">Уларыт</string>
-    <string name="action_disable_all">Барытын араар</string>
-    <string name="action_enable_all">Барытын холбоо</string>
     <string name="action_update_library">Бэбэлэтиэкэ саҥардыы</string>
     <string name="action_delete">Сотон кэбис</string>
     <string name="action_remove_bookmark">Түһүмэх кыбытыытын ылан кэбис</string>
@@ -36,8 +34,6 @@
     <string name="information_no_recent">Саҥардыылар суохтар</string>
     <string name="information_no_downloads">Хачаайдааһын суох</string>
     <string name="label_help">Көмө</string>
-    <string name="label_extension_info">Кэҥэтии туһунан</string>
-    <string name="label_extensions">Кэҥэтии</string>
     <string name="label_migration">Көһүү</string>
     <string name="label_backup">Хаппаас куопуйа</string>
     <string name="label_sources">Төрүттэр</string>
@@ -103,7 +99,6 @@
     <string name="action_cancel">Уларытыы</string>
     <string name="action_unpin">Уһул</string>
     <string name="action_pin">Иҥиннэр</string>
-    <string name="action_disable">Араар</string>
     <string name="action_display_show_tabs">Бөлөхтөр кыбытыктарын көрдөр</string>
     <string name="action_display_download_badge">Бэлиэлэри хачайдаа</string>
     <string name="action_display_list">Испииһэк</string>
@@ -179,22 +174,7 @@
     <string name="pref_page_transitions">Хамсааһыннах, сирэй арыйыыта</string>
     <string name="pref_cutout_short">Быһыллыбыт хонууга баары көрдөр</string>
     <string name="pref_fullscreen">Толору экран</string>
-    <string name="obsolete_extension_message">Бу кэҥэтии кыаллыбат буолла.</string>
-    <string name="untrusted_extension_message">Бу кэҥэтии эрэлэ суох туоһу суругунан бэлиэтэммит уонна холбоммотох. \n \nКуһаҕан кэҥэтии ханнык баҕар, киирэргэ наадалах даннайдары, устуон сөп уонна бэйэтэ киириэн сөп. \n \nБу туоһу сурукка эрэнэр буоллаххына, бэйэҕин кутталга угаҕын.</string>
-    <string name="untrusted_extension">Эрэлэ суох кэҥэтии</string>
-    <string name="ext_uninstall">Сотон кэбис</string>
-    <string name="ext_untrusted">Эрэлэ суох</string>
-    <string name="ext_trust">Эрэллээх</string>
-    <string name="ext_installed">Турда</string>
-    <string name="ext_installing">ТуруорааҺын</string>
-    <string name="ext_downloading">Хачайдааһын</string>
-    <string name="ext_pending">Кэтэһэбит</string>
-    <string name="ext_install">Туруор</string>
-    <string name="ext_obsolete">Эргэрбит</string>
-    <string name="ext_update">Саҥардыы</string>
-    <string name="ext_updates_pending">Саҥардыылары кэтэһэбит</string>
     <string name="all">Барыта</string>
-    <string name="label_network">Ситим</string>
     <string name="restoring_backup_canceled">Төнүҥнэри тохтоото</string>
     <string name="restoring_backup_error">Хаппаас куопуйа төнүҥнэриитэ туолбата</string>
     <string name="restoring_backup">Хаппаас куопуйаны төнүҥнэри туола турар</string>
@@ -274,7 +254,6 @@
     <string name="issue_downloading_progress">Хачайдааһын (%1$d/%2$d)</string>
     <string name="display_mode_issue">Түһүмэх %1$s</string>
     <string name="snack_add_to_library">Маанганы Бэбэлэтиэкэҕэ киллэрэбит дуу?</string>
-    <string name="source_not_installed">Төрүт туруоруллубатах: %1$s</string>
     <string name="copied_to_clipboard">Хоспоххо куопуйаланна: \n %1$s</string>
     <string name="picture_saved">Хартыыҥка оннунан хаалла</string>
     <string name="dialog_with_checkbox_reset">Бу маанга бары түһүмэхтэрин түһэрии</string>

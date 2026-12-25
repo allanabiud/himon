@@ -1,7 +1,6 @@
 package com.allanabiud.himon.presentation.browse
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -42,7 +41,6 @@ import com.allanabiud.himon.presentation.core.i18n.stringResource
 import com.allanabiud.himon.presentation.core.screens.EmptyScreen
 import com.allanabiud.himon.presentation.core.screens.LoadingScreen
 import com.allanabiud.himon.presentation.core.util.plus
-import com.allanabiud.himon.presentation.core.util.secondaryItemAlpha
 import com.allanabiud.himon.ui.browse.migration.sources.MigrateSourceViewModel
 import com.allanabiud.himon.util.system.copyToClipboard
 
@@ -159,7 +157,6 @@ private fun MigrateSourceItem(
     BaseSourceItem(
         modifier = modifier,
         source = source,
-        showLanguageInContent = source.lang != "",
         onClickItem = onClickItem,
         onLongClickItem = onLongClickItem,
         icon = { SourceIcon(source = source, modifier = Modifier.size(40.dp)) },
@@ -168,7 +165,7 @@ private fun MigrateSourceItem(
                 Badge(text = "$count")
             }
         },
-        content = { _, sourceLangString ->
+        content = {
             Column(
                 modifier = Modifier
                     .padding(horizontal = MaterialTheme.padding.medium)
@@ -180,29 +177,14 @@ private fun MigrateSourceItem(
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodyLarge,
                 )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (sourceLangString != null) {
-                        Text(
-                            modifier = Modifier.secondaryItemAlpha(),
-                            text = sourceLangString,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                    if (source.isStub) {
-                        Text(
-                            modifier = Modifier.secondaryItemAlpha(),
-                            text = stringResource(MR.strings.not_installed),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
+                if (source.isStub) {
+                    Text(
+                        text = stringResource(MR.strings.source_removed),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
                 }
             }
         },

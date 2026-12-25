@@ -12,10 +12,6 @@
         <item quantity="one">%d ವರ್ಗ</item>
         <item quantity="other">%d ವರ್ಗಗಳು</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">ವಿಸ್ತರಣೆ ನವೀಕರಣ ಲಭ್ಯವಿದೆ</item>
-        <item quantity="other">%d ವಿಸ್ತರಣೆ ನವೀಕರಣಗಳು ಲಭ್ಯವಿದೆ</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">ಅಧ್ಯಾಯಗಳು %1$s ಮತ್ತು 1 ಹೆಚ್ಚು</item>
         <item quantity="other">ಅಧ್ಯಾಯಗಳು %1$s ಮತ್ತು %2$d ಹೆಚ್ಚು</item>

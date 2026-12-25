@@ -6,12 +6,6 @@
         <item quantity="many">Pre %d titulov</item>
         <item quantity="other">Pre %d titulov</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Dostupná aktualizácia rozšírenia</item>
-        <item quantity="few">%d dostupných aktualizácii rozšírenia</item>
-        <item quantity="many">%d dostupné aktualizácie rozšírenia</item>
-        <item quantity="other">%d dostupné aktualizácie rozšírenia</item>
-    </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="one">%1$d nová kapitola</item>
         <item quantity="few">%1$d nové kapitoly</item>

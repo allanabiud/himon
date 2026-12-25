@@ -23,7 +23,7 @@ class SmartSourceSearchEngine(extraSearchParams: String?) : BaseSmartSearchEngin
         }
     }
 
-    // Extensions may block on the network
+    // Sources may block on the network
     private fun makeSearchAction(source: Source): SearchAction<SourceSeries> = { query ->
         withContext(Dispatchers.IO) { source.search(query, source.getFilters(), 1).series }
     }

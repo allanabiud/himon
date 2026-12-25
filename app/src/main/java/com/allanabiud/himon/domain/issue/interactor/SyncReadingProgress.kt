@@ -64,7 +64,7 @@ class SyncReadingProgress(
             .filterKeys { seriesId == null || it == seriesId }
             .forEach { (id, issues) ->
                 val series = seriesRepository.getSeriesById(id)
-                // Stays queued in case the extension comes back
+                // Stays queued in case the server is added back
                 val source = sourceManager.get(series.source) ?: return@forEach
                 if (source !is ProgressSync) return@forEach
                 try {
@@ -84,7 +84,7 @@ class SyncReadingProgress(
      * Updates the series' issues with the progress its source has. Progress that couldn't be sent yet is kept.
      */
     suspend fun pull(series: Series) = withContext(Dispatchers.IO) {
-        // On IO as extensions may block on the network
+        // On IO as sources may block on the network
         try {
             val source = sourceManager.get(series.source) as? ProgressSync ?: return@withContext
             push(series.id)

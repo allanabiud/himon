@@ -16,10 +16,6 @@
         <item quantity="one">%1$s মিনিট পর</item>
         <item quantity="other">%1$s মিনিট পর</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">এক্সটেনশন হালনাগাদ উপলব্ধ</item>
-        <item quantity="other">%d এক্সটেনশন হালনাগাদ উপলব্ধ</item>
-    </plurals>
     <plurals name="notification_issues_generic">
         <item quantity="one">১টি নতুন অধ্যায়</item>
         <item quantity="other">%1$dটি নতুন অধ্যায়</item>
@@ -55,10 +51,6 @@
     <plurals name="missing_issues">
         <item quantity="one">১ টি অধ্যায় নেই</item>
         <item quantity="other">%1$s টি অধ্যায় নেই</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">১ রিপো</item>
-        <item quantity="other">%d রিপো</item>
     </plurals>
     <plurals name="upcoming_relative_time">
         <item quantity="one">আগামীকাল</item>

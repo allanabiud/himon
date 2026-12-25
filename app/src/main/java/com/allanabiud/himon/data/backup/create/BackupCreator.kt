@@ -8,17 +8,17 @@ import com.allanabiud.himon.core.common.util.system.logcat
 import com.allanabiud.himon.data.backup.BackupFileValidator
 import com.allanabiud.himon.data.backup.BackupWriter
 import com.allanabiud.himon.data.backup.create.creators.CategoriesBackupCreator
-import com.allanabiud.himon.data.backup.create.creators.ExtensionStoresBackupCreator
 import com.allanabiud.himon.data.backup.create.creators.PreferenceBackupCreator
 import com.allanabiud.himon.data.backup.create.creators.SeriesBackupCreator
 import com.allanabiud.himon.data.backup.create.creators.SourcesBackupCreator
 import com.allanabiud.himon.data.backup.models.Backup
 import com.allanabiud.himon.data.backup.models.BackupCategory
-import com.allanabiud.himon.data.backup.models.BackupExtensionStore
 import com.allanabiud.himon.data.backup.models.BackupPreference
 import com.allanabiud.himon.data.backup.models.BackupSeries
+import com.allanabiud.himon.data.backup.models.BackupServer
 import com.allanabiud.himon.data.backup.models.BackupSource
-import com.allanabiud.himon.data.backup.models.BackupSourcePreferences
+import com.allanabiud.himon.data.backup.models.toBackup
+import com.allanabiud.himon.data.source.Servers
 import com.allanabiud.himon.domain.backup.service.BackupPreferences
 import com.allanabiud.himon.domain.series.interactor.GetFavorites
 import com.allanabiud.himon.domain.series.model.Series
@@ -52,7 +52,7 @@ class BackupCreator(
     private val categoriesBackupCreator: CategoriesBackupCreator,
     private val seriesBackupCreator: SeriesBackupCreator,
     private val preferenceBackupCreator: PreferenceBackupCreator,
-    private val extensionStoresBackupCreator: ExtensionStoresBackupCreator,
+    private val servers: Servers,
     private val sourcesBackupCreator: SourcesBackupCreator,
     private val backupFileValidator: BackupFileValidator,
 ) {
@@ -110,8 +110,7 @@ class BackupCreator(
                             backupCategories = backupCategories(options),
                             backupSources = backupSources(sourceIds),
                             backupPreferences = backupAppPreferences(options),
-                            backupExtensionStores = backupExtensionStores(options),
-                            backupSourcePreferences = backupSourcePreferences(options),
+                            backupServers = backupServers(options),
                         ),
                     )
                     if (writer.isEmpty) {
@@ -157,16 +156,10 @@ class BackupCreator(
         return preferenceBackupCreator.createApp(includePrivatePreferences = options.privateSettings)
     }
 
-    private suspend fun backupExtensionStores(options: BackupOptions): List<BackupExtensionStore> {
-        if (!options.extensionStores) return emptyList()
+    private fun backupServers(options: BackupOptions): List<BackupServer> {
+        if (!options.servers) return emptyList()
 
-        return extensionStoresBackupCreator()
-    }
-
-    private suspend fun backupSourcePreferences(options: BackupOptions): List<BackupSourcePreferences> {
-        if (!options.sourceSettings) return emptyList()
-
-        return preferenceBackupCreator.createSource(includePrivatePreferences = options.privateSettings)
+        return servers.getAll().map { it.toBackup() }
     }
 
     companion object {

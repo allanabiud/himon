@@ -13,6 +13,5 @@ object Constants {
     const val SHORTCUT_UPDATES = "com.allanabiud.himon.SHOW_RECENTLY_UPDATED"
     const val SHORTCUT_HISTORY = "com.allanabiud.himon.SHOW_RECENTLY_READ"
     const val SHORTCUT_SOURCES = "com.allanabiud.himon.SHOW_CATALOGUES"
-    const val SHORTCUT_EXTENSIONS = "com.allanabiud.himon.EXTENSIONS"
     const val SHORTCUT_DOWNLOADS = "com.allanabiud.himon.SHOW_DOWNLOADS"
 }

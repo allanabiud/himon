@@ -16,7 +16,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(projects.extensionApi)
+    implementation(projects.sourceApi)
     implementation(projects.i18n)
 
     implementation(projects.core.archive)

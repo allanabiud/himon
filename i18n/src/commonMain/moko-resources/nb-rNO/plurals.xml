@@ -32,10 +32,6 @@
         <item quantity="one">Hopper over %d kapittel, enten så mangler kilden den eller så har den blitt filtrert ut</item>
         <item quantity="other">Hopper over %d kapitler, enten så mangler kilden de eller så har de blitt filtrert ut</item>
     </plurals>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">Utvidelsesoppdatering tilgjengelig</item>
-        <item quantity="other">%d utvidelsesoppdateringer tilgjengelige</item>
-    </plurals>
     <plurals name="notification_issues_multiple_and_more">
         <item quantity="one">Kapittel %1$s og 1 til</item>
         <item quantity="other">Kapitler %1$s og %2$d til</item>
@@ -55,9 +51,5 @@
     <plurals name="missing_issues">
         <item quantity="one">Mangler %1$s kapittel</item>
         <item quantity="other">Mangler %1$s kapitler</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d pakkebrønn</item>
-        <item quantity="other">%d pakkebrønner</item>
     </plurals>
 </resources>

@@ -18,6 +18,5 @@ data class LibraryItem(
         val downloadCount: Int,
         val unreadCount: Long,
         val source: Source?,
-        val sourceLanguage: String,
     )
 }

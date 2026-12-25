@@ -188,19 +188,6 @@
     <string name="download_notifier_download_paused">डाउनलोड रोक दिया है</string>
     <string name="channel_common">सामान्य</string>
     <string name="label_migration">प्रवास</string>
-    <string name="label_extensions">विस्तार</string>
-    <string name="label_extension_info">विस्तार की जानकारी</string>
-    <string name="ext_update">अद्यतन</string>
-    <string name="ext_install">स्थापित करें</string>
-    <string name="ext_pending">अपूर्ण</string>
-    <string name="ext_downloading">डाउनलोड कर रहा है</string>
-    <string name="ext_installing">स्थापना</string>
-    <string name="ext_installed">स्थापित</string>
-    <string name="ext_trust">भरोसा</string>
-    <string name="ext_untrusted">अविश्वस्त</string>
-    <string name="ext_uninstall">स्थापना रद्द करें</string>
-    <string name="untrusted_extension">अविश्वस्त एक्सटेंशन</string>
-    <string name="untrusted_extension_message">यह एक्सटेंशन एक अविश्वस्त प्रमाणपत्र के साथ हस्ताक्षरित हुआ था और सक्रिय नहीं हुआ था। \n \nदुर्भावनापूर्ण विस्तार, किसी भी लॉगिन क्रेडेंशियल्स को ताचियोमी में संग्रहीत या मनमाना कोड निष्पादित कर सकता है \n \nइस प्रमाणपत्र पर विश्वास करके आप इन जोखिमों को स्वीकार करते हैं।</string>
     <string name="pref_double_tap_anim_speed">डबल टैप एनीमेशन गति</string>
     <string name="double_tap_anim_speed_0">कोई एनीमेशन नहीं</string>
     <string name="double_tap_anim_speed_normal">साधारण</string>
@@ -209,7 +196,6 @@
     <string name="migration_dialog_what_to_include">शामिल करने के लिए डेटा का चयन करें</string>
     <string name="migrate">प्रवास</string>
     <string name="copy">नकल</string>
-    <string name="source_not_installed">स्रोत स्थापित नहीं है : %1$s</string>
     <string name="transition_finished">समाप्त:</string>
     <string name="transition_current">प्रचलित:</string>
     <string name="transition_next">अगला:</string>
@@ -232,8 +218,6 @@
     <string name="action_webview_back">पिछली तरफ</string>
     <string name="action_webview_refresh">रीफ़्रेश करें</string>
     <string name="pref_category_library">पुस्तकालय</string>
-    <string name="ext_obsolete">अनाथ</string>
-    <string name="obsolete_extension_message">यह एक्सटेंशन किसी भी स्टोर से संबद्ध नहीं है। इसे अपडेट नहीं मिलेंगे, यह ठीक से काम नहीं कर सकता और ऐप में समस्याएँ पैदा कर सकता है। इसे अनइंस्टॉल करने की सलाह दी जाती है।</string>
     <string name="pref_date_format">दिनांक स्वरूप</string>
     <string name="pref_category_library_update">वैश्विक अपडेट</string>
     <string name="paused">रोका हुआ</string>
@@ -251,7 +235,6 @@
     <string name="lock_always">हमेशा</string>
     <string name="lock_never">कभी नहीँ</string>
     <string name="secure_screen">स्क्रीन सुरक्षित करें</string>
-    <string name="ext_updates_pending">अपडेट लंबित हैं</string>
     <string name="pref_cutout_short">कटआउट क्षेत्र में सामग्री दिखाएं</string>
     <string name="channel_new_issues">अध्याय अद्यतन</string>
     <string name="secure_screen_summary">सुरक्षित स्क्रीन एप्लिकेशन स्विच करते समय एप्लिकेशन सामग्री छिपाता हैं और स्क्रीनशॉट ब्लॉक करता हैं</string>
@@ -269,7 +252,6 @@
     <string name="action_oldest">सबसे पुराना</string>
     <string name="action_move_to_top">शीर्ष पर ले जाएँ</string>
     <string name="action_move_to_bottom">नीचे की ओर ले जाएं</string>
-    <string name="channel_ext_updates">एक्सटेंशन अपडेट</string>
     <string name="updating_library">अद्यतन पुस्तकालय</string>
     <string name="pref_skip_filtered_issues">फ़िल्टर किए गए अध्यायों को छोड़ें</string>
     <string name="label_sources">स्रोत</string>
@@ -308,14 +290,10 @@
     <string name="tabs_header">टैब</string>
     <string name="action_display_show_tabs">श्रेणी टैब दिखाएं</string>
     <string name="page_list_empty_error">कोई पृष्ठ नहीं मिला</string>
-    <string name="action_disable_all">सभी को अक्षम करें</string>
-    <string name="action_enable_all">सभी को सक्षम करें</string>
     <string name="pref_show_reading_mode_summary">पाठक के खुलने पर संक्षेप में वर्तमान मोड दिखाएं</string>
     <string name="pref_show_reading_mode">रीडिंग मोड दिखाएं</string>
     <string name="loader_not_implemented_error">स्रोत नहीं मिला</string>
-    <string name="action_disable">बंद करें</string>
     <string name="action_start">प्रारंभ</string>
-    <string name="label_network">नेटवर्क</string>
     <string name="tapping_inverted_both">दोनों</string>
     <string name="tapping_inverted_vertical">शीर्ष से असंतत</string>
     <string name="tapping_inverted_horizontal">क्षैतिज</string>
@@ -363,7 +341,6 @@
     <string name="action_order_by_issue_number">अध्याय संख्या से</string>
     <string name="action_order_by_upload_date">अपलोड तिथि से</string>
     <string name="action_display_show_number_of_items">वस्तुओं की संख्या दिखाएं</string>
-    <string name="backup_restore_content_full">आपको किसी भी गायब एक्सटेंशनों को स्थापित करने की आवश्यकता हो सकती है और उन्हें उपयोग करने के लिए बाद में ट्रैकिंग सेवाओं में लॉग इन करना पड़ सकता है।</string>
     <string name="pref_dual_page_invert_summary">यदि स्प्लिट वाइड पेजों का प्लेसमेंट पढ़ने की दिशा से मेल नहीं खाता है</string>
     <string name="pref_dual_page_invert">स्प्लिट पेज प्लेसमेंट को उल्टा करें</string>
     <string name="action_start_downloading_now">अभी डाउनलोड करना शुरू करें</string>
@@ -388,9 +365,6 @@
     <string name="pref_show_navigation_mode">टैप ज़ोन ओवरले दिखाएं</string>
     <string name="label_default">डिफॉल्ट</string>
     <string name="pref_remove_exclude_categories">बहिष्कृत श्रेणियां</string>
-    <string name="ext_install_service_notif">एक्सटेंशन इंस्टॉल किया जा रहा है…</string>
-    <string name="ext_installer_pref">इंस्टालर</string>
-    <string name="ext_installer_legacy">विरासत</string>
     <string name="pref_hide_threshold">स्क्रॉल पर मेनू छिपाने की संवेदनशीलता</string>
     <string name="pref_highest">उच्चतम</string>
     <string name="pref_low">कम</string>
@@ -408,7 +382,6 @@
     <string name="theme_midnightdusk">मिडनाइट डस्क</string>
     <string name="relative_time_today">आज</string>
     <string name="include">शामिल करें: %s</string>
-    <string name="ext_app_info">ऐप की जानकारी</string>
     <string name="pref_inverted_colors">उल्टी</string>
     <string name="pref_grayscale">काला और सफेद</string>
     <string name="pref_create_folder_per_series_summary">आइटम के शीर्षक अनुसार फोल्डर बनाता है</string>
@@ -431,7 +404,6 @@
     <string name="pref_create_folder_per_series">पृष्ठों को अलग-अलग फ़ोल्डरों में सहेजें</string>
     <string name="pref_download_new_categories_details">बहिष्कृत श्रेणियों की आइटम डाउनलोड नहीं की जाएंगी, भले ही वे शामिल श्रेणियों में भी हों।</string>
     <string name="pref_verbose_logging_summary">सिस्टम लॉग में वर्बोज़ लॉग प्रिंट करें (ऐप प्रदर्शन को कम करता है)</string>
-    <string name="pref_dns_over_https">HTTPS उपर DNS (DoH)</string>
     <string name="pref_verbose_logging">वर्बोज़ लॉगिंग</string>
     <string name="notification_incognito_text">गुप्त मोड अक्षम करें</string>
     <string name="issue_not_found">अध्याय नहीं मिला</string>
@@ -441,12 +413,7 @@
     <string name="getting_started_guide">प्रारंभिक मार्गदर्शन</string>
     <string name="pref_show_navigation_mode_summary">रीडर खोले जाने पर थोड़ी देर दिखाएं</string>
     <string name="categorized_display_settings">सॉर्ट और डिस्प्ले के लिए प्रति-श्रेणी सेटिंग्स</string>
-    <string name="ext_update_all">सभी अद्यतन करें</string>
-    <string name="label_warning">चेतावनी</string>
-    <string name="action_display_language_badge">भाषा</string>
     <string name="backup_info">आपको अन्य स्थानों पर भी बैकअप की प्रतियाँ रखनी चाहिए।</string>
-    <string name="download_queue_size_warning">चेतावनी: बड़े पैमाने पर डाउनलोड से स्रोत धीमे हो सकते हैं और/या %s को ब्लॉक कर सकते हैं। अधिक जानने के लिए टैप करें।</string>
-    <string name="notification_size_warning">बड़े अपडेट स्रोतों को नुकसान पहुंचाते हैं और इससे धीमे अपडेट हो सकते हैं, और बैटरी का उपयोग भी बढ़ सकता है। अधिक जानने के लिए टैप करें ।</string>
     <string name="update_72hour">हर 3 दिन</string>
     <string name="connected_to_wifi">केवल वाई-फ़ाई पर</string>
     <string name="clear_database_source_item_count">डेटाबेस में %1$d गैर-पुस्तकालय आइटम</string>
@@ -455,7 +422,6 @@
     <string name="pref_update_only_completely_read">अपठित अध्याय हैं</string>
     <string name="save_issue_as_cbz">CBZ आर्कैव के रूप में सहेजें</string>
     <string name="library_errors_help">लाइब्रेरी अपडेट त्रुटियों को ठीक करने के तरीके पर सहायता के लिए, %1$s देखें</string>
-    <string name="extension_api_error">एक्सटेंशन सूची प्राप्त करने में विफल</string>
     <string name="cancelled">रद्द किया गया</string>
     <string name="on_hiatus">अंतराल पर है</string>
     <string name="publishing_finished">प्रकाशन समाप्त</string>
@@ -468,16 +434,12 @@
     <string name="rotation_reverse_portrait">रिवर्स पोर्ट्रेट</string>
     <string name="pref_landscape_zoom">ज़ूम लैंडस्केप इमेज</string>
     <string name="action_move_to_top_all_for_series">श्रृंखला को शीर्ष पर ले जाएं</string>
-    <string name="source_empty_screen">कोई स्रोत नहीं मिला</string>
-    <string name="source_filter_empty_screen">कोई स्थापित स्रोत नहीं मिला</string>
     <string name="action_sort_last_series_update">आखिरी आइटम अद्यतन</string>
     <string name="action_sort_unread_count">अपठित गिनती</string>
     <string name="update_check_open">गिटहब में खोलें</string>
     <string name="error_saving_picture">चित्र सहेजने में त्रुटि</string>
     <string name="action_close">बंद करे</string>
     <string name="empty_backup_error">बैकअप करने के लिए कोई पुस्तकालय प्रविष्टि नहीं</string>
-    <string name="ext_info_version">संस्करण</string>
-    <string name="ext_info_language">भाषा</string>
     <string name="theme_lavender">लैवेंडर</string>
     <string name="pref_app_language">ऐप की भाषा</string>
     <string name="delete_category">श्रेणी हटाएँ</string>
@@ -487,7 +449,6 @@
     <string name="pref_reset_viewer_flags_summary">सभी श्रृंखलाओं के रीडिंग मोड और ओरिएंटेशन को रीसेट करता है</string>
     <string name="pref_reset_viewer_flags_success">सभी रीडर सेटिंग्स रीसेट करें</string>
     <string name="pref_reset_viewer_flags_error">पाठक सेटिंग रीसेट नहीं की जा सकी</string>
-    <string name="not_installed">इनस्टॉल नहीं हुआ है</string>
     <string name="empty_screen">खैर, यह अजीब है</string>
     <string name="internal_error">आंतरिक त्रुटि : अधिक जानकारी के लिए क्रैश लॉग की जाँच करें</string>
     <string name="network_not_metered">केवल अनमीटर्ड कनेक्शन पर</string>
@@ -515,7 +476,6 @@
     <string name="action_open_random_series">कोई भी प्रविष्टि खोलें</string>
     <string name="pref_skip_dupe_issues">डुप्लिकेट अध्याय छोड़ें</string>
     <string name="action_not_now">अभी नहीं</string>
-    <string name="pref_browse_summary">स्रोत, विस्तार, वैश्विक खोज</string>
     <string name="invalid_location">अवैध स्थान: %s</string>
     <string name="action_update_category">श्रेणी अपडेट करें</string>
     <string name="pref_appearance_summary">थीम, दिनांक और समय प्रारूप</string>
@@ -560,9 +520,7 @@
     <string name="onboarding_action_finish">शुरू करें</string>
     <string name="onboarding_storage_action_select">एक फ़ोल्डर चुनें</string>
     <string name="possible_duplicates_summary">आपकी पुस्तकालय में एक समान नाम वाली प्रविष्टियाँ हैं।\n\nस्थानांतरित करने के लिए एक प्रविष्टि चुनें या फिर भी जोड़ें।</string>
-    <string name="ext_permission_install_apps_warning">एक्सटेंशन स्थापित करने के लिए अनुमतियाँ आवश्यक हैं। अनुमति देने के लिए यहाँ टैप करें।</string>
     <string name="onboarding_permission_install_apps">अनुप्रयोग संस्थापित करने की अनुमति</string>
-    <string name="onboarding_permission_install_apps_description">स्रोत विस्तार संस्थापित करने हेतु।</string>
     <string name="onboarding_permission_notifications">अधिसूचना अनुमति</string>
     <string name="onboarding_permission_notifications_description">पुस्तकालय अपडेट और बाकी की सूचनाएँ पाएँ।</string>
     <string name="onboarding_permission_ignore_battery_opts">पृष्ठभूमि में बैटरी का उपयोग</string>
@@ -580,7 +538,6 @@
     <string name="pref_security">सुरक्षा</string>
     <string name="pref_library_update_smart_update">स्मार्ट अपडेट</string>
     <string name="pref_hide_missing_issue_indicators">गुम हुए अध्याय के संकेत छुपाएँ</string>
-    <string name="ext_revoke_trust">विश्वसनीय अज्ञात एक्सटेंशन्स रद्द करें</string>
     <string name="pref_page_rotate_invert">घुमाए गए चौड़े पृष्ठों की ओरिएंटेशन उलटें</string>
     <string name="pref_double_tap_zoom">दुबारा टैप करके ज़ूम करें</string>
     <string name="pref_flash_page">पृष्ठ बदलने पर फ्लैश करें</string>
@@ -604,7 +561,6 @@
     <string name="invalid_backup_file_json">JSON बैकअप समर्थित नहीं है</string>
     <string name="invalid_backup_file_unknown">बैकअप फ़ाइल भ्रष्ट हो गई है</string>
     <string name="app_settings">ऐप सेटिंग्स</string>
-    <string name="source_settings">स्रोत सेटिंग्स</string>
     <string name="private_settings">संवेदनशील सेटिंग्स शामिल करें (जैसे, ट्रैकर लॉगिन टोकन)</string>
     <string name="non_library_settings">सभी पढ़ी गई प्रविष्टियाँ</string>
     <string name="create_backup_file_error">बैकअप फ़ाइल बनाने में असमर्थ</string>
@@ -621,7 +577,6 @@
     <string name="clear_db_exclude_read">पढ़े गए अध्याय वाली प्रविष्टियाँ रखें</string>
     <string name="pref_update_library_series_titles">पुस्तकालय मंगा शीर्षक स्रोत से मेल खाने के लिए अपडेट करें</string>
     <string name="pref_update_library_series_titles_summary">चेतावनी: यदि किसी मंगा का नाम बदला जाता है, तो वह डाउनलोड कतार से हटा दिया जाएगा (यदि मौजूद हो)।</string>
-    <string name="pref_incognito_mode_extension_summary">एक्सटेंशन के लिए पढ़ने के इतिहास को रोकें</string>
     <string name="overlay_header">ओवरले</string>
     <string name="has_results">परिणाम हैं</string>
     <string name="author">लेखक</string>
@@ -659,7 +614,6 @@
     <string name="migrationConfigScreen.availableHeader">उपलब्ध</string>
     <string name="migrationConfigScreen.selectAllLabel">सभी चुनें</string>
     <string name="migrationConfigScreen.selectNoneLabel">कोई नहीं चुनें</string>
-    <string name="migrationConfigScreen.selectEnabledLabel">सक्षम स्रोत चुनें</string>
     <string name="migrationConfigScreen.selectPinnedLabel">पिन किए गए स्रोत चुनें</string>
     <string name="migrationConfigScreen.continueButtonText">जारी रखें</string>
     <string name="migrationConfigScreen.dataToMigrateHeader">स्थानांतरित करने के लिए डेटा</string>
@@ -699,23 +653,13 @@
     <string name="pref_download_concurrent_pages">एक साथ पेज डाउनलोड</string>
     <string name="pref_download_concurrent_pages_summary">प्रति स्रोत एक साथ डाउनलोड किए जाने वाले पृष्ठ</string>
     <string name="webgpu_viewer">वेबजीपीयू</string>
-    <string name="extensionStoresScreen.deleteStore.body">क्या आप एक्सटेंशन स्टोर \"%1$s\" (%2$s) को हटाना चाहते हैं?</string>
     <string name="downloading_with_progress">डाउनलोड हो रहा है… (%d%%)</string>
-    <string name="extensionStoresScreen.addStore.processing">प्रोसेसिंग…</string>
-    <string name="extensionStores">एक्सटेंशन स्टोर्स</string>
     <string name="download_bookmarked">बुकमार्क किया गया</string>
-    <string name="extensionStoresScreen.addStoreInput.inputLabel">स्टोर इंडेक्स URL</string>
     <string name="dual_page_view_never">कभी नहीं</string>
     <string name="dual_page_view_wide">चौड़ी स्क्रीन होने पर</string>
     <string name="dual_page_view_always">हमेशा</string>
-    <string name="extensionStoresScreen.addStoreDeeplink.bodyText">क्या आप नीचे दिए गए एक्सटेंशन स्टोर को जोड़ना चाहते हैं?</string>
-    <string name="action.addExtensionStore">एक्सटेंशन स्टोर जोड़ें</string>
-    <string name="extensionStoresScreen.deleteStore.title">एक्सटेंशन स्टोर हटाएँ</string>
     <string name="theme_tokyonight">टोक्यो नाइट</string>
-    <string name="extensionStoresScreen.addStore.alreadyExists">यह एक्सटेंशन स्टोर पहले से मौजूद है</string>
     <string name="pref_dual_page_view">दो पृष्ठों का दृश्य</string>
     <string name="pref_vertical_navigator_height">वर्टिकल नेविगेटर की ऊँचाई</string>
     <string name="pref_filter_update_categories_details">बहिष्कृत श्रेणियों के अपडेट नहीं दिखाए जाएंगे, भले ही वे किसी शामिल श्रेणी में भी हों।</string>
-    <string name="extensionStoresScreen.addStore.title">एक्सटेंशन स्टोर जोड़ें</string>
-    <string name="extensionStoresScreen.emptyLabel">आपने अभी तक कोई एक्सटेंशन स्टोर नहीं जोड़ा है</string>
 </resources>

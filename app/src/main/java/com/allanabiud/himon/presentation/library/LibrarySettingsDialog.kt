@@ -18,7 +18,6 @@ import com.allanabiud.himon.icons.materialsymbols.rounded.Event
 import com.allanabiud.himon.icons.materialsymbols.rounded.FilterList
 import com.allanabiud.himon.icons.materialsymbols.rounded.GridView
 import com.allanabiud.himon.icons.materialsymbols.rounded.History
-import com.allanabiud.himon.icons.materialsymbols.rounded.Language
 import com.allanabiud.himon.icons.materialsymbols.rounded.MarkEmailUnread
 import com.allanabiud.himon.icons.materialsymbols.rounded.NewReleases
 import com.allanabiud.himon.icons.materialsymbols.rounded.PlayCircle
@@ -238,11 +237,6 @@ private fun DisplayPage(
             label = stringResource(MR.strings.action_display_source_badge),
             icon = MaterialSymbols.Rounded.Storage,
             pref = preferences.sourceBadge,
-        )
-        SwitchItem(
-            label = stringResource(MR.strings.action_display_language_badge),
-            icon = MaterialSymbols.Rounded.Language,
-            pref = preferences.languageBadge,
         )
         SwitchItem(
             label = stringResource(MR.strings.action_display_show_continue_reading_button),

@@ -66,9 +66,9 @@ internal class ThemeStep : OnboardingStep {
                 value = appTheme,
                 onItemClick = { changeTheme { appThemePref.set(it) } },
                 // Leaves room for the rest of the step, so that it doesn't scroll on most phones
-                previewHeight = (windowHeight - 440.dp).coerceIn(200.dp, 300.dp),
+                previewHeight = (windowHeight - 456.dp).coerceIn(200.dp, 300.dp),
                 horizontalPadding = MaterialTheme.padding.large,
-                modifier = Modifier.padding(top = MaterialTheme.padding.small),
+                modifier = Modifier.padding(top = MaterialTheme.padding.large),
             )
         }
     }

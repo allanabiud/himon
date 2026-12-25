@@ -69,6 +69,6 @@ class IssuesToContinueTest {
         isLocal = false,
         sourceName = "",
         sourceLanguage = "",
-        badges = LibraryItem.Badges(downloadCount = 0, unreadCount = 0, source = null, sourceLanguage = ""),
+        badges = LibraryItem.Badges(downloadCount = 0, unreadCount = 0, source = null),
     )
 }

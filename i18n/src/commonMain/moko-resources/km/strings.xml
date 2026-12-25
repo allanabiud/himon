@@ -3,7 +3,6 @@
     <string name="label_download_queue">កំពុងទាញយក</string>
     <string name="action_search_settings">ស្វែងរកក្នុងការកំណត់</string>
     <string name="issues">ភាគ</string>
-    <string name="label_warning">បំរាម</string>
     <string name="action_filter_unread">មិនទាន់អាន</string>
     <string name="action_sort_last_read">អានចុងក្រោយគេ</string>
     <string name="action_previous_issue">ភាគមុន</string>
@@ -18,7 +17,6 @@
     <string name="label_library">បណ្ណាល័យ</string>
     <string name="label_recent_updates">បច្ចុប្បន្នភាព</string>
     <string name="label_migration">ផ្លាស់ប្ដូរ</string>
-    <string name="label_extensions">ប្រភពម៊េងហ្គា</string>
     <string name="label_help">ជំនួយ</string>
     <string name="label_default">លំនាំដើម</string>
     <string name="action_filter">តម្រង</string>
@@ -45,9 +43,7 @@
     <string name="action_display">ការបង្ហាញ</string>
     <string name="action_display_list">បញ្ជី</string>
     <string name="action_display_download_badge">ភាគដែលបានទាញយក</string>
-    <string name="action_display_language_badge">ភាសា</string>
     <string name="action_display_show_tabs">បង្ហាញtabនៃថ្នាក់</string>
-    <string name="action_disable">បិទ</string>
     <string name="action_pin">ខ្ទាស់</string>
     <string name="action_unpin">ឈប់ខ្ទាស់</string>
     <string name="action_cancel">ឈប់ធ្វើ</string>
@@ -63,7 +59,6 @@
     <string name="information_no_downloads">មិនមានការទាញយក</string>
     <string name="information_no_recent">មិនមានបច្ចុប្បន្នភាពថ្មីៗ</string>
     <string name="information_no_recent_series">អ្នកពុំបានអានអ្វីថ្មីឡើយ</string>
-    <string name="label_extension_info">អំពីប្រភពម៊េងហ្គា</string>
     <string name="information_empty_library">បណ្ណាល័យរបស់អ្នកទទេស្អាត</string>
     <string name="information_empty_category">អ្នកពុំមានការទម្រៀបម៊េងហ្គាឡើយ។ ចុចប៊ូតុងសញ្ញាបូកដើម្បីទម្រៀបម៊េងហ្គាសម្រាប់បណ្ណាល័យរបស់អ្នក។</string>
     <string name="series">បណ្តុំក្នុងបណ្ណាល័យ</string>
@@ -78,9 +73,7 @@
     <string name="action_remove_bookmark">លែងចំណាំភាគនេះ</string>
     <string name="action_mark_as_unread">បញ្ជាក់ថាមិនទាន់បានអាន</string>
     <string name="action_update_library">ធ្វើបច្ចុប្បន្នភាពបណ្ណាល័យ</string>
-    <string name="action_enable_all">បើកទាំងអស់</string>
     <string name="action_add_category">បន្ថែមថ្នាក់ក្រម</string>
-    <string name="action_disable_all">បិទទាំងអស់</string>
     <string name="action_edit">ផ្លាស់ប្ដូរ</string>
     <string name="action_add">បញ្ចូល</string>
     <string name="action_edit_categories">កែប្រែ</string>

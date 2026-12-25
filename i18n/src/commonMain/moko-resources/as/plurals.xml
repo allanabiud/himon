@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="update_check_notification_ext_updates">
-        <item quantity="one">এক্সটেনচন আপডেট উপলব্ধ</item>
-        <item quantity="other">%d এক্সটেনচন আপডেটসমূহ উপলব্ধ</item>
-    </plurals>
-    <plurals name="num_repos">
-        <item quantity="one">%d ৰেপো</item>
-        <item quantity="other">%d ৰেপোসমূহ</item>
-    </plurals>
     <plurals name="lock_after_mins">
         <item quantity="one">%1$s মিনিট পিছত</item>
         <item quantity="other">%1$s মিনিটৰ পিছত</item>

@@ -26,14 +26,12 @@ fun BrowseSourceToolbar(
     navigateUp: () -> Unit,
     onOpenInBrowser: () -> Unit,
     onHelpClick: () -> Unit,
-    onSettingsClick: () -> Unit,
     onSearch: (String) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
     // Avoid capturing unstable source in actions lambda
     val title = source?.name
     val isLocalSource = source is LocalSource
-    val hasSettings = source?.settings.orEmpty().isNotEmpty()
     val hasHomeUrl = source?.homeUrl != null
 
     SearchToolbar(
@@ -67,14 +65,6 @@ fun BrowseSourceToolbar(
                             AppBar.OverflowAction(
                                 title = stringResource(MR.strings.action_open_in_browser),
                                 onClick = onOpenInBrowser,
-                            ),
-                        )
-                    }
-                    if (hasSettings) {
-                        add(
-                            AppBar.OverflowAction(
-                                title = stringResource(MR.strings.action_settings),
-                                onClick = onSettingsClick,
                             ),
                         )
                     }

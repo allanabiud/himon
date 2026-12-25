@@ -11,8 +11,6 @@ import com.allanabiud.himon.core.metadata.comicinfo.ComicInfo
 import com.allanabiud.himon.core.metro.AppCoroutineScope
 import com.allanabiud.himon.data.cache.IssueCache
 import com.allanabiud.himon.data.download.model.Download
-import com.allanabiud.himon.data.library.LibraryUpdateNotifier
-import com.allanabiud.himon.data.notification.NotificationHandler
 import com.allanabiud.himon.data.page.Page
 import com.allanabiud.himon.data.source.fetchImage
 import com.allanabiud.himon.data.source.isOnline
@@ -379,25 +377,6 @@ class Downloader(
 
             // Start downloader if needed
             if (autoStart && wasEmpty) {
-                val queuedDownloads = queueState.value.count { !it.source.isPersonalServer }
-                val maxDownloadsFromSource = queueState.value
-                    .groupBy { it.source }
-                    .filterKeys { !it.isPersonalServer }
-                    .maxOfOrNull { it.value.size }
-                    ?: 0
-                if (
-                    queuedDownloads > DOWNLOADS_QUEUED_WARNING_THRESHOLD ||
-                    maxDownloadsFromSource > ISSUES_PER_SOURCE_QUEUE_WARNING_THRESHOLD
-                ) {
-                    notifier.onWarning(
-                        context.stringResource(
-                            MR.strings.download_queue_size_warning,
-                            context.stringResource(MR.strings.app_name),
-                        ),
-                        WARNING_NOTIF_TIMEOUT_MS,
-                        NotificationHandler.openUrl(context, LibraryUpdateNotifier.HELP_WARNING_URL),
-                    )
-                }
                 return true
             }
         }
@@ -925,9 +904,7 @@ class Downloader(
 
     companion object {
         const val TMP_DIR_SUFFIX = "_tmp"
-        const val WARNING_NOTIF_TIMEOUT_MS = 30_000L
         const val ISSUES_PER_SOURCE_QUEUE_WARNING_THRESHOLD = 15
-        private const val DOWNLOADS_QUEUED_WARNING_THRESHOLD = 30
     }
 }
 

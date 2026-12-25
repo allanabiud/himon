@@ -30,11 +30,8 @@
     <string name="label_data_storage">Data and storage</string>
     <string name="label_stats">Statistics</string>
     <string name="label_migration">Migrate</string>
-    <string name="label_extensions">Extensions</string>
-    <string name="label_extension_info">Extension info</string>
     <string name="label_help">Help</string>
     <string name="label_default">Default</string>
-    <string name="label_warning">Warning</string>
     <string name="label_auto">Auto</string>
 
     <!-- Shared labels -->
@@ -92,8 +89,6 @@
     <string name="action_remove_bookmark">Unbookmark issue</string>
     <string name="action_delete">Delete</string>
     <string name="action_update_library">Update library</string>
-    <string name="action_enable_all">Enable all</string>
-    <string name="action_disable_all">Disable all</string>
     <string name="action_edit">Edit</string>
     <string name="action_add">Add</string>
     <string name="action_update_category">Update category</string>
@@ -132,14 +127,12 @@
     <string name="action_display_download_badge">Downloaded issues</string>
     <string name="action_display_unread_badge">Unread issues</string>
     <string name="action_display_source_badge">Source</string>
-    <string name="action_display_language_badge">Language</string>
     <string name="action_display_show_tabs">Show category tabs</string>
     <string name="action_display_show_number_of_items">Show number of items</string>
     <string name="continue_reading_covers">Covers</string>
     <string name="continue_reading_cards">Cards</string>
     <string name="continue_reading_hidden">Hidden</string>
     <string name="action_display_show_continue_reading_button">Continue reading button</string>
-    <string name="action_disable">Disable</string>
     <string name="action_pin">Pin</string>
     <string name="action_unpin">Unpin</string>
     <string name="action_cancel">Cancel</string>
@@ -197,7 +190,7 @@
     <string name="onboarding_permission_description">These help %s work smoothly. You can change them at any time.</string>
     <string name="onboarding_permission_granted">Granted</string>
     <string name="onboarding_permission_install_apps">Install apps</string>
-    <string name="onboarding_permission_install_apps_description">To install source extensions.</string>
+    <string name="onboarding_permission_install_apps_description">To install updates of the app.</string>
     <string name="onboarding_permission_notifications">Notifications</string>
     <string name="onboarding_permission_notifications_description">Get notified for library updates and more.</string>
     <string name="onboarding_permission_ignore_battery_opts">Background usage</string>
@@ -221,7 +214,6 @@
     <string name="pref_library_summary">Categories, global update, issue swipe</string>
     <string name="pref_reader_summary">Reading mode, display, navigation</string>
     <string name="pref_downloads_summary">Automatic download, download ahead</string>
-    <string name="pref_browse_summary">Sources, extensions, global search</string>
     <string name="pref_backup_summary">Manual &amp; automatic backups, storage space</string>
     <string name="pref_security_summary">App lock, secure screen</string>
     <string name="pref_advanced_summary">Dump crash logs, battery optimizations</string>
@@ -332,58 +324,10 @@
     <string name="pref_enable_issue_name_hash">Enable issue name hash suffix</string>
     <string name="pref_enable_issue_name_hash_details">Ensures a unique hash suffix is added to issue names to prevent naming conflicts. If disabled, issues with identical names cannot be downloaded.</string>
 
-      <!-- Extension section -->
     <string name="multi_lang">Multi</string>
-    <string name="ext_updates_pending">Updates pending</string>
-    <string name="ext_update">Update</string>
-    <string name="ext_update_all">Update all</string>
-    <string name="ext_obsolete">Orphaned</string>
-    <string name="ext_install">Install</string>
-    <string name="ext_pending">Pending</string>
-    <string name="ext_downloading">Downloading</string>
-    <string name="ext_installing">Installing</string>
-    <string name="ext_installed">Installed</string>
-    <string name="ext_trust">Trust</string>
-    <string name="ext_untrusted">Untrusted</string>
-    <string name="ext_not_loaded">Not loaded</string>
-    <string name="ext_not_loaded_dialog">Couldn\'t load</string>
-    <string name="ext_not_loaded_details">Why it isn\'t loaded</string>
-    <string name="ext_copy_stacktrace">Copy stack trace</string>
-    <string name="ext_unsigned_message">This extension isn\'t signed, so there\'s no signature to check it against.</string>
-    <string name="ext_unsupported_message">This extension was built for a version of the extension library this app version can\'t load. Updating the app or the extension may help.</string>
-    <string name="ext_malformed_message">This extension is missing information the app needs to load it.</string>
-    <string name="ext_load_failed_message">This extension threw an error while loading, so none of its sources are available.</string>
-    <string name="ext_uninstall">Uninstall</string>
-    <string name="ext_confirm_uninstall">Uninstall this extension?</string>
-    <string name="ext_app_info">App info</string>
-    <string name="untrusted_extension">Untrusted extension</string>
-    <string name="untrusted_extension_message">Malicious extensions can read any stored login credentials or execute arbitrary code.\n\nBy trusting this extension, you accept these risks.</string>
-    <string name="obsolete_extension_message">This extension is not associated with any store. It will not receive updates, may not function properly, and can cause issues with the app. Uninstalling it is recommended.</string>
-    <string name="extension_api_error">Failed to fetch available extensions</string>
-    <string name="ext_info_version">Version</string>
-    <string name="ext_info_language">Language</string>
-    <string name="ext_permission_install_apps_warning">Permissions are needed to install extensions. Tap here to grant.</string>
-    <string name="ext_install_service_notif">Installing extension…</string>
-    <string name="ext_installer_pref">Installer</string>
-    <string name="ext_installer_legacy">Legacy</string>
-    <string name="ext_installer_packageinstaller" translatable="false">PackageInstaller</string>
-    <string name="ext_installer_private" translatable="false">Private</string>
-    <string name="ext_revoke_trust">Revoke trusted unknown extensions</string>
     <string name="downloading_with_progress">Downloading… (%d%%)</string>
 
-    <!-- Extension repos -->
 
-    <!-- Extension store -->
-    <string name="extensionStores">Extension stores</string>
-    <string name="action.addExtensionStore">Add extension store</string>
-    <string name="extensionStoresScreen.emptyLabel">You haven\'t added an extension store yet</string>
-    <string name="extensionStoresScreen.addStore.title">Add extension store</string>
-    <string name="extensionStoresScreen.addStore.alreadyExists">This extension store already exists</string>
-    <string name="extensionStoresScreen.addStore.processing">Processing…</string>
-    <string name="extensionStoresScreen.addStoreInput.inputLabel">Store index URL</string>
-    <string name="extensionStoresScreen.addStoreDeeplink.bodyText">Do you wish to add the extension store below?</string>
-    <string name="extensionStoresScreen.deleteStore.title">Remove extension store</string>
-    <string name="extensionStoresScreen.deleteStore.body">Do you wish to remove the extension store \"%1$s\" (%2$s)?</string>
 
       <!-- Reader section -->
     <string name="pref_fullscreen">Fullscreen</string>
@@ -611,12 +555,11 @@
     <string name="invalid_backup_file_json">JSON backup not supported</string>
     <string name="invalid_backup_file_unknown">Backup file is corrupted</string>
     <string name="backup_restore_missing_sources">Missing sources:</string>
-    <string name="backup_restore_content_full">You may need to install any missing extensions and log in to tracking services afterwards to use them.</string>
+    <string name="backup_restore_content_full">Add them again in Browse afterwards to open their series.</string>
     <string name="restore_completed">Restore completed</string>
     <string name="restore_duration">%1$02d min, %2$02d sec</string>
     <string name="backup_in_progress">Backup is already in progress</string>
     <string name="app_settings">App settings</string>
-    <string name="source_settings">Source settings</string>
     <string name="private_settings">Include sensitive settings (e.g., tracker login tokens)</string>
     <string name="non_library_settings">All read series</string>
     <string name="creating_backup">Creating backup</string>
@@ -647,8 +590,6 @@
     <string name="library_sync_complete">Library sync complete</string>
 
       <!-- Advanced section -->
-    <string name="label_network">Networking</string>
-    <string name="pref_dns_over_https">DNS over HTTPS (DoH)</string>
     <string name="requires_app_restart">Requires app restart to take effect</string>
     <string name="pref_invalidate_download_cache">Reindex downloads</string>
     <string name="pref_invalidate_download_cache_summary">Force app to recheck downloaded issues</string>
@@ -695,7 +636,6 @@
     <string name="label_downloaded_only">Downloaded only</string>
     <string name="pref_incognito_mode">Incognito mode</string>
     <string name="pref_incognito_mode_summary">Pauses reading history</string>
-    <string name="pref_incognito_mode_extension_summary">Pause reading history for extension</string>
     <string name="notification_incognito_text">Disable incognito mode</string>
     <string name="downloaded_only_summary">Filters all series in your library</string>
 
@@ -727,11 +667,37 @@
     <string name="source_icon_collection">Collection</string>
     <string name="source_icon_reader">Reader</string>
     <string name="source_icon_star">Star</string>
+    <string name="source_icon_server">Server</string>
+    <string name="source_icon_yacreader">YACReader</string>
+    <string name="servers">Servers</string>
+    <string name="server">Server</string>
+    <string name="server_address">Address</string>
+    <string name="server_in_himon">In Himon</string>
+    <string name="server_icon">Icon</string>
+    <string name="action_add_source">Add source</string>
+    <string name="add_source_title">Add a source</string>
+    <string name="add_source_servers">Comic servers</string>
+    <string name="add_source_device">On this device</string>
+    <string name="add_source_folder_info">Comics stored somewhere else on this device</string>
+    <string name="server_yacreader_info">YACReaderLibrary on your computer</string>
+    <string name="server_yacreader_address_info">The one YACReaderLibrary shows under Server</string>
+    <string name="add_server">Add %s</string>
+    <string name="edit_server">Edit %s</string>
+    <string name="server_already_added">Already added as %s</string>
+    <string name="connection_failed">Can\'t reach the server</string>
+    <string name="connection_failed_info">Check the address, and that the device is on the same network or connected through Tailscale.</string>
+    <string name="edit_server_info">Address, name and icon</string>
+    <string name="edit_folder_info">Name and icon</string>
+    <string name="remove_source_hint">Your library and progress stay in Himon</string>
+    <string name="remove_server">Remove server?</string>
+    <string name="remove_server_info">Series from %s stay in your library with their progress, but can\'t be opened until you add the server again.</string>
+    <string name="no_servers_title">Read from your comic server</string>
+    <string name="no_servers_info">Connect YACReader to browse it here and keep your reading progress in sync.</string>
+    <string name="source_removed">Removed</string>
     <string name="remote_sources">Remote</string>
     <string name="action_global_search_hint">Global search…</string>
     <string name="action_global_search_query">Search for \"%1$s\" globally</string>
     <string name="latest">Latest</string>
-    <string name="not_set">Not set</string>
     <string name="action_check_connection">Check connection</string>
     <string name="connection_checking">Checking…</string>
     <string name="connection_works">Connected</string>
@@ -787,7 +753,7 @@
     <string name="delete_downloads_for_series">Delete downloaded issues?</string>
     <string name="copied_to_clipboard">Copied to clipboard:\n%1$s</string>
     <string name="clipboard_copy_error">Failed to copy to clipboard</string>
-    <string name="source_not_installed">Source not installed: %1$s</string>
+    <string name="source_not_installed">%1$s was removed. Add it again in Browse to open its series.</string>
     <string name="snack_add_to_library">Add to library?</string>
     <string name="description_placeholder">No description</string>
 
@@ -881,10 +847,8 @@
     <string name="clear_history_confirmation">Are you sure? All history will be lost.</string>
 
     <!-- Source Screen -->
-    <string name="source_empty_screen">No source found</string>
 
     <!-- Source Filter Screen -->
-    <string name="source_filter_empty_screen">No installed source found</string>
 
     <!-- Source migration screen -->
     <string name="migration_help_guide">Source migration guide</string>
@@ -895,7 +859,6 @@
     <!-- Make a copy (noun) when migrating. Don't use for copying to clipboard. -->
     <string name="copy">Copy</string>
     <string name="empty_screen">Well, this is awkward</string>
-    <string name="not_installed">Not installed</string>
 
     <!-- Crash screen -->
     <string name="crash_screen_title">Whoops!</string>
@@ -918,11 +881,9 @@
 
     <!-- Downloads activity and service -->
     <string name="download_insufficient_space">Couldn\'t download issues due to low storage space</string>
-    <string name="download_queue_size_warning">Warning: large bulk downloads may lead to sources becoming slower and/or blocking %s. Tap to learn more.</string>
 
     <!-- Library update service notifications -->
     <string name="notification_updating_progress">Updating library… (%s)</string>
-    <string name="notification_size_warning">Large updates harm sources and may lead to slower updates and also increased battery usage. Tap to learn more.</string>
     <string name="notification_new_issues">New issues found</string>
     <string name="notification_issues_single">Issue %1$s</string>
     <string name="notification_issues_single_and_more">Issue %1$s and %2$d more</string>
@@ -981,7 +942,6 @@
     <string name="channel_complete">Complete</string>
     <string name="channel_errors">Errors</string>
     <string name="channel_new_issues">Issue updates</string>
-    <string name="channel_ext_updates">Extension updates</string>
 
     <!-- S Pen actions -->
     <string name="spen_previous_page">Previous page</string>
@@ -1005,7 +965,6 @@
     <string name="migrationConfigScreen.availableHeader">Available</string>
     <string name="migrationConfigScreen.selectAllLabel">Select all</string>
     <string name="migrationConfigScreen.selectNoneLabel">Select none</string>
-    <string name="migrationConfigScreen.selectEnabledLabel">Select enabled sources</string>
     <string name="migrationConfigScreen.selectPinnedLabel">Select pinned sources</string>
     <string name="migrationConfigScreen.continueButtonText">Continue</string>
     <string name="migrationConfigScreen.dataToMigrateHeader">Data to migrate</string>

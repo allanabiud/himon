@@ -50,7 +50,6 @@
     <string name="issue_downloading_progress">درحال بارگیری (%1$d/%2$d)</string>
     <string name="display_mode_issue">قسمت %1$s</string>
     <string name="snack_add_to_library">مانگا به کتابخانه اضافه شود؟</string>
-    <string name="source_not_installed">منبع نصب نشده است: %1$s</string>
     <string name="copied_to_clipboard">کپی شد: \n%1$s</string>
     <string name="delete_downloads_for_series">قسمتهای بارگیری شده را نیز حذف شوند؟</string>
     <string name="series_info_collapse">نمایش اطلاعات کمتر</string>
@@ -67,8 +66,6 @@
     <string name="information_no_recent">هیچ قسمت جدیدی یافت نشد</string>
     <string name="information_no_downloads">لیست دانلود خالی است</string>
     <string name="label_help">راهنما</string>
-    <string name="label_extension_info">اطلاعات افزونه</string>
-    <string name="label_extensions">افزونه‌ها</string>
     <string name="label_migration">تغییر منبع</string>
     <string name="label_backup">پشتیبان گیری و بازیابی</string>
     <string name="label_sources">منابع</string>
@@ -111,9 +108,7 @@
     <string name="filter_mode_multiply">ضرب کردن</string>
     <string name="filter_mode_overlay">پوشش</string>
     <string name="pref_double_tap_anim_speed">سرعت انیمیشن دو بار ضربه زدن</string>
-    <string name="ext_install">نصب</string>
     <string name="action_bookmark">نشانک قسمت</string>
-    <string name="channel_ext_updates">آپدیت افزونه‌ها</string>
     <string name="channel_new_issues">به روزرسانی قسمت‌ها</string>
     <string name="channel_common">عمومی</string>
     <string name="download_notifier_download_paused">دانلود متوقف شد</string>
@@ -167,19 +162,6 @@
     <string name="pref_show_page_number">نمایش شماره صفحه</string>
     <string name="pref_page_transitions">انمیشن‌های تغییر صفحه</string>
     <string name="pref_fullscreen">تمام صفحه</string>
-    <string name="obsolete_extension_message">این افزونه به هیچ فروشگاهی وابسته نیست. به‌روزرسانی دریافت نخواهد کرد، ممکن است به‌درستی کار نکند و می‌تواند باعث بروز مشکلاتی در برنامه شود. حذف آن توصیه می‌شود.</string>
-    <string name="untrusted_extension_message">یک افزونه مخرب می تواند هر گونه طلاعات ورود به سیستم زخیره شده را بخواند یا اختیاری یک کد را اجرا کند. \n \nبا اعتماد به این گواهی شما این خطرات را می‌پذیرید.</string>
-    <string name="untrusted_extension">افزونه نامطمئن</string>
-    <string name="ext_uninstall">حذف نصب</string>
-    <string name="ext_untrusted">نامطمئن</string>
-    <string name="ext_trust">مورد اعتماد</string>
-    <string name="ext_installed">نصب شده</string>
-    <string name="ext_installing">در حال نصب</string>
-    <string name="ext_downloading">در حال بارگیری</string>
-    <string name="ext_pending">در انتظار</string>
-    <string name="ext_obsolete">بدون منبع</string>
-    <string name="ext_update">آپدیت</string>
-    <string name="ext_updates_pending">آپدیت‌های در انتظار</string>
     <string name="all">همه</string>
     <string name="default_category_summary">همیشه بپرس</string>
     <string name="default_category">دسته بندی پیشفرض</string>
@@ -287,8 +269,6 @@
     <string name="action_add_category">افزودن دسته</string>
     <string name="action_add">افزودن</string>
     <string name="action_edit">ویرایش</string>
-    <string name="action_disable_all">غیر فعال کردن همه</string>
-    <string name="action_enable_all">فعال کردن همه</string>
     <string name="action_update_library">آپدیت کتابخانه</string>
     <string name="action_delete">پاک کردن</string>
     <string name="action_remove_bookmark">حذف نشانک قسمت</string>
@@ -321,9 +301,7 @@
     <string name="action_global_search_query">«%1$s» در همه منابع جستجو شود</string>
     <string name="whats_new">موارد جدید</string>
     <string name="requires_app_restart">برای اعمال تغییرات، به راه اندازی مجدد برنامه نیاز است</string>
-    <string name="label_network">شبکه</string>
     <string name="pref_category_theme">تم</string>
-    <string name="action_disable">غیرفعال کردن</string>
     <string name="action_sort_date_added">تاریخ اضافه شدن</string>
     <string name="action_search_settings">جست و جوی تنضیمات</string>
     <string name="downloaded_issues">قسمت های دانلود شده</string>
@@ -353,18 +331,12 @@
     <string name="pref_clear_history">پاک کردن سابقه</string>
     <string name="nav_zone_left">چپ</string>
     <string name="nav_zone_right">راست</string>
-    <string name="ext_installer_legacy">قدیمی</string>
-    <string name="ext_installer_pref">نصب کننده</string>
     <string name="pref_create_folder_per_series_summary">ساخت پوشه بر اساس عنوان ورودی</string>
-    <string name="ext_update_all">آپدیت همگی</string>
     <string name="label_background_activity">فعالیت در پس زمینه</string>
     <string name="action_sort_count">مجموع ورودی ها</string>
     <string name="label_default">پیش فرض</string>
     <string name="pref_create_folder_per_series">ذخیره صفحات در پوشه های جداگانه</string>
     <string name="error_no_match">هیچ مورد مشابهی پیدا نشد</string>
-    <string name="ext_install_service_notif">در حال نصب کردن افزونه …</string>
-    <string name="extension_api_error">دریافت لیست افزونه ها ناموفق بود</string>
-    <string name="label_warning">اخطار</string>
     <string name="confirm_lock_change">احراز هویت جهت تایید تغییرات</string>
     <string name="unread">خوانده نشده</string>
     <string name="update_check_eol">این نسخه آندروید دیگر پشتیبانی نمی‌شود</string>
@@ -382,7 +354,6 @@
     <string name="action_order_by_upload_date">بر اساس تاریخ آپلود</string>
     <string name="action_order_by_issue_number">بر اساس شماره‌ی قسمت</string>
     <string name="action_asc">صعودی</string>
-    <string name="action_display_language_badge">زبان</string>
     <string name="action_show_series">نمایش ورودی</string>
     <string name="cancel_all_for_series">لغو همه برای این سری</string>
     <string name="pref_dark_theme_pure_black">حالت تاریک مشکی خالص</string>
@@ -406,12 +377,9 @@
     <string name="update_72hour">هر 3 روز</string>
     <string name="connected_to_wifi">فقط روی Wi-Fi</string>
     <string name="categorized_display_settings">تنظیمات بر اساس دسته‌بندی برای ترتیب و نمایش</string>
-    <string name="ext_app_info">اطلاعات برنامه</string>
     <string name="pref_dual_page_invert">معکوس کردن جای دو صفحه‌ی تقسیم شده</string>
     <string name="nav_zone_next">بعدی</string>
     <string name="pref_show_navigation_mode_summary">یک لحظه هنگام باز شدن متن‌خوان نمایش بده</string>
-    <string name="ext_info_version">نسخه</string>
-    <string name="ext_info_language">زبان</string>
     <string name="kindlish_nav">شبیه Kindle</string>
     <string name="rotation_landscape">افقی</string>
     <string name="rotation_reverse_portrait">عمودی معکوس</string>
@@ -465,7 +433,6 @@
     <string name="action_remove_everything">حذف همه‌چیز</string>
     <string name="internal_error">خطای داخلی: برای اطلاعات بیشتر گزارش خطا را بررسی کنید</string>
     <string name="pref_downloads_summary">دانلود خودکار، دانلود از قبل</string>
-    <string name="pref_browse_summary">منابع، برنامه های افزودنی، جستجوی سراسری</string>
     <string name="pref_backup_summary">پشتیبان گیری دستی و خودکار</string>
     <string name="pref_library_update_show_tab_badge">نمایش تعداد خوانده نشده در نماد به‌روزرسانی‌ها</string>
     <string name="label_stats">آمار</string>
@@ -475,7 +442,6 @@
     <string name="action_not_now">الان نه</string>
     <string name="action_display_show_continue_reading_button">نمایش دکمه ادامه خواندن</string>
     <string name="download_ahead_info">اگر قسمت فعلی و بعدی دانلود شده باشند، تنها برای ورودی‌های کتابخانه کار می‌کند.</string>
-    <string name="backup_restore_content_full">ممکن است لازم باشد افزونه‌های احتمالیِ موجود نبودن را نصب کنید و پس از آن، برای استفاده از سرویس‌های ردیابی، به آن‌ها وارد شوید.</string>
     <string name="tracking_guide">راهنمای ردیابی</string>
     <string name="pref_skip_dupe_issues">چپتر های تکراری را رد کن</string>
     <string name="empty_backup_error">هیچ داده کتابخانه ای نیست که پشتیبانی شود</string>
@@ -493,7 +459,6 @@
     <string name="action_bar_up_description">برو به بالا</string>
     <string name="label_data_storage">داده های و ذخیره سازی</string>
     <string name="action_ok">باشه</string>
-    <string name="download_queue_size_warning">هشدار: حجم زیاد بارگیری ممکن است باعث اهسته تر شدن سرعت ویا مسدود کردن %s از منبع شود. برای اطلاعات بیشتر لمس کنید.</string>
     <string name="skipped_reason_not_always_update">به دلیل این که این سری نیازی به به روز رسانی نداشت رد شد</string>
     <string name="skipped_reason_not_caught_up">به دلیل وجود چپتر های خوانده نشده رد شد</string>
     <string name="skipped_reason_not_started">به دلیل این که هیچ چپتری خوانده نشده بود رد شد</string>
@@ -507,7 +472,6 @@
     <string name="onboarding_heading">خوش آمدید!</string>
     <string name="onboarding_description">بیاید برخی چیز ها را تنظیم کنیم. شما همیشه میتوانید این تنظیمات را در بخش تنظیمات تغییر دهید.</string>
     <string name="onboarding_action_next">بعدی</string>
-    <string name="onboarding_permission_install_apps_description">برای نصب افزانه منبع.</string>
     <string name="onboarding_permission_notifications">دسترسی اعلان ها</string>
     <string name="onboarding_permission_notifications_description">برای به روز رسانی های کتابخانه و بیشتر مطلع شوید.</string>
     <string name="onboarding_permission_ignore_battery_opts">استفاده از باطری</string>
@@ -517,13 +481,11 @@
     <string name="onboarding_guides_returning_user">نصب مجدد %s؟</string>
     <string name="pref_relative_format">زمان بندی های نسبی</string>
     <string name="pref_library_update_smart_update">به روز رسانی هوشمند</string>
-    <string name="ext_revoke_trust">لغو اعتماد افزونه های ناشناخته</string>
     <string name="pref_page_rotate_invert">جهت چرخش صفحات گسترده را برعکس کن</string>
     <string name="no_location_set">مکان ذخیره سازی تنظیم نشده است</string>
     <string name="pref_hide_in_library_items">اجرای داخل کتاب خانه را مخفی کن</string>
     <string name="pref_storage_location">محل زخیره سازی</string>
     <string name="onboarding_action_finish">شروع کنید</string>
-    <string name="ext_permission_install_apps_warning">مجوز برای نصب افزونه ها لازم است. به اینجا ضربه بزنید تا اعطا کنید.</string>
     <string name="pref_flash_page_summ">مقدار رد باقی مانده در نمایش گر های E-ink کاهش میابد</string>
     <string name="onboarding_storage_action_select">انتخاب یک پوشه</string>
     <string name="onboarding_storage_help_action">راهنمای زخیره سازی</string>
@@ -531,7 +493,6 @@
     <string name="action_create">ایجاد کردن</string>
     <string name="invalid_backup_file_error">خطای کامل:</string>
     <string name="app_settings">تنظیمات برنامه</string>
-    <string name="source_settings">تنظیمات منبع</string>
     <string name="private_settings">حاوی تنظیمات حساس (یه عنوان مثال رمز ورود ناظر)</string>
     <string name="create_backup_file_error">فایل پشتیبانی ایجاد نشد</string>
     <string name="pref_storage_usage">استفاده از فظای زخیره سازی</string>
@@ -540,10 +501,8 @@
     <string name="syncing_library">درحال همگام سازی کتاب خانه</string>
     <string name="pref_storage_location_info">قابل استفاده برای به روز رسانی خودکار، بارگیری قسمت ها، و منابع محلی.</string>
     <string name="last_auto_backup_info">آخرین پشتیبان گیری خودکار: %s</string>
-    <string name="pref_dns_over_https">DNS بیش از HTTPS (DoH)</string>
     <string name="library_sync_complete">همگام سازی کتاب خانه کامل شد</string>
     <string name="webgpu_viewer">پردازش گرافیکی وب</string>
-    <string name="extensionStoresScreen.deleteStore.body">آیا می‌خواهید فروشگاه افزونه \"%1$s\" (%2$s) را حذف کنید؟</string>
     <string name="crash_screen_title">اوه!</string>
     <string name="library_exported">کتابخانه صادر شد</string>
     <string name="information_no_entries_found">هیچ موردی در این دسته‌بندی یافت نشد</string>
@@ -552,7 +511,6 @@
     <string name="pref_reset_viewer_flags_error">امکان بازنشانی تنظیمات خواندن وجود نداشت</string>
     <string name="downloading_with_progress">در حال بارگیری... (%d%%)</string>
     <string name="migrationListScreen.unknownLatestIssue">ناشناخته</string>
-    <string name="extensionStoresScreen.addStore.processing">در حال پردازش…</string>
     <string name="migrationConfigScreen.deepSearchModeSubtitle">عنوان را برای جستجوی گسترده‌تر به کلمات کلیدی تجزیه می‌کند</string>
     <string name="are_you_sure">مطمئن هستید؟</string>
     <string name="pref_onboarding_guide">راهنمای آشناسازی</string>
@@ -569,7 +527,6 @@
     <string name="migrationConfigScreen.prioritizeByIssuesTitle">تطبیق بر اساس شماره چپتر</string>
     <string name="migrationConfigScreen.prioritizeByIssuesSubtitle">در صورت فعال بودن، عنوانی را انتخاب می‌کند که در دورترین فاصله در پیش‌رو قرار دارد. در غیر این صورت، بر اساس اولویت منبع، اولین مورد منطبق را انتخاب می‌کند.</string>
     <string name="file_picker_uri_permission_unsupported">دسترسی پایدار به پوشه برقرار نشد. ممکن است برنامه رفتار غیرمنتظره‌ای داشته باشد.</string>
-    <string name="extensionStores">فروشگاه‌های افزونه</string>
     <string name="pref_debug_info">اطلاعات عیب‌یابی</string>
     <string name="pref_reset_viewer_flags">بازنشانی تنظیمات خواندن برای هر سری</string>
     <string name="pref_dump_crash_logs_summary">گزارش‌های خطا را برای اشتراک‌گذاری با توسعه‌دهندگان در یک فایل ذخیره می‌کند</string>
@@ -583,12 +540,10 @@
     <string name="pref_behavior">رفتار</string>
     <string name="pref_download_concurrent_pages">بارگیری همزمان صفحات</string>
     <string name="migrationListScreen.latestIssueLabel">جدیدترین‌ها: %1$s</string>
-    <string name="pref_incognito_mode_extension_summary">توقف ثبت تاریخچه مطالعه برای افزونه</string>
     <string name="pref_hide_missing_issue_indicators">پنهان‌سازی نشانگرهای چپترهای مفقود</string>
     <string name="day_short">%dروز</string>
     <string name="download_bookmarked">نشان‌گذاری شد</string>
     <string name="error_saving_cover">خطا در ذخیره‌سازی جلد</string>
-    <string name="not_installed">نصب‌نشده</string>
     <string name="migrationConfigScreen.selectNoneLabel">انتخاب هیچ‌‎کدام</string>
     <string name="appwidget_updates_description">موارد به‌تازگی به‌روزرسانی‌شده در کتابخانه خود را مشاهده کنید</string>
     <string name="pref_webtoon_disable_zoom_out">غیرفعال‌سازی کوچک‌نمایی</string>
@@ -598,14 +553,11 @@
     <string name="export">صادرات</string>
     <string name="notification_incognito_text">غیرفعال کردن حالت ناشناس</string>
     <string name="clear_db_exclude_read">عناوین دارای چپترهای خوانده‌شده را نگه دارید</string>
-    <string name="migrationConfigScreen.selectEnabledLabel">انتخاب منابع فعال</string>
     <string name="local_filter_order_by">مرتب‌سازی بر اساس</string>
     <string name="invalid_backup_file_json">پشتیبان‌گیری JSON پشتیبانی نمی‌شود</string>
     <string name="download_notifier_cache_renewal">بررسی بارگیری‌ها</string>
     <string name="database_clean">چیزی برای پاک‌سازی وجود ندارد</string>
-    <string name="extensionStoresScreen.addStoreInput.inputLabel">ذخیره نشانی اینترنتی فهرست</string>
     <string name="label_read_issues">خواندن</string>
-    <string name="source_filter_empty_screen">هیچ منبع نصب‌شده‌ای یافت نشد</string>
     <string name="invalid_backup_file_unknown">فایل پشتیبان آسیب‌دیده است</string>
     <string name="overlay_header">پوشش</string>
     <string name="dual_page_view_never">هرگز</string>
@@ -622,7 +574,6 @@
     <string name="pref_flash_style_white_black">سفید و سیاه</string>
     <string name="migrationListScreenTitleWithProgress">مهاجرت (%1$d/%2$d)</string>
     <string name="clear_database_source_item_count">%1$d ورودی غیرکتابخانه‌ای در پایگاه داده</string>
-    <string name="source_empty_screen">هیچ منبعی یافت نشد</string>
     <string name="pref_flash_duration_summary">%1$s میلی‌ثانیه</string>
     <string name="unknown_title">عنوان نامشخص</string>
     <string name="migrationConfigScreen.selectPinnedLabel">انتخاب منابع سنجاق‌شده</string>
@@ -634,9 +585,7 @@
     <string name="migrationConfigScreen.hideWithoutUpdatesTitle">پنهان‌سازی موارد فاقد چپترهای جدیدتر</string>
     <string name="dual_page_view_always">همیشه</string>
     <string name="library_list">فهرست کتابخانه</string>
-    <string name="extensionStoresScreen.addStoreDeeplink.bodyText">آیا می‌خواهید فروشگاه افزونه‌های زیر را اضافه کنید؟</string>
     <string name="pref_download_concurrent_sources">دانلود هم‌زمان از منابع</string>
-    <string name="action.addExtensionStore">افزودن فروشگاه افزونه‌ها</string>
     <string name="pref_flash_page_interval">فلاش هرکدام</string>
     <string name="notification_updating_progress">در حال به‌روزرسانی کتابخانه… (%s)</string>
     <string name="label_titles_section">عناوین</string>
@@ -650,9 +599,7 @@
     <string name="remove_series">شما در حال حذف «%s» از کتابخانه خود هستید</string>
     <string name="pref_verbose_logging_summary">چاپ گزارش‌های مشروح در گزارش سیستم (عملکرد برنامه را کاهش می‌دهد)</string>
     <string name="artist">هنرمند</string>
-    <string name="notification_size_warning">به‌روزرسانی‌های حجیم به منابع سیستم آسیب می‌رسانند و ممکن است منجر به کندی روند به‌روزرسانی و افزایش مصرف باتری شوند. برای کسب اطلاعات بیشتر، ضربه بزنید.</string>
     <string name="library_errors_help">برای راهنمایی در مورد نحوه رفع خطاهای به‌روزرسانی کتابخانه، به %1$s مراجعه کنید</string>
-    <string name="extensionStoresScreen.deleteStore.title">حذف فروشگاه افزونه‌ها</string>
     <string name="file_null_uri_error">هیچ فایلی انتخاب نشده</string>
     <string name="pref_download_new_unread_issues_only">صرف‌نظر از بارگیری چپترهای خوانده‌شده‌ تکراری</string>
     <string name="description_placeholder">بدون توضیحات</string>
@@ -669,7 +616,6 @@
     <string name="pref_verbose_logging">گزارش‌گیری طولانی</string>
     <string name="hour_short">%dساعت</string>
     <string name="migrationConfigScreen.availableHeader">در‌دسترس</string>
-    <string name="extensionStoresScreen.addStore.alreadyExists">این فروشگاه افزونه از قبل وجود دارد</string>
     <string name="about_dont_kill_my_app">برخی از سازندگان محدودیت‌های اضافی برای برنامه‌ها اعمال می‌کنند که باعث متوقف شدن سرویس‌های پس‌زمینه می‌شود. این وب‌سایت اطلاعات بیشتری درباره نحوه رفع این مشکل ارائه می‌دهد.</string>
     <string name="action_display_unread_badge">چپتر‌های خوانده‌نشده</string>
     <string name="notes_placeholder">از آن بخشی که خوشم آمد…</string>
@@ -697,7 +643,6 @@
     <string name="seconds_short">%dثانیه</string>
     <string name="migrationListScreen.exitDialog.cancelLabel">لغو</string>
     <string name="migrationListScreen.exitDialogTitle">توقف مهاجرت؟</string>
-    <string name="extensionStoresScreen.addStore.title">افزودن فروشگاه افزونه‌ها</string>
     <string name="pref_flash_duration">مدت‌زمان فلاش</string>
     <string name="author">نویسنده</string>
     <string name="action_notes">یادداشت‌ها</string>
@@ -713,7 +658,6 @@
     <string name="error_saving_picture">خطا در ذخیره تصویر</string>
     <string name="migrationListScreenTitle">مهاجرت</string>
     <string name="pref_update_library_series_titles">به‌روزرسانی عناوین مانگای کتابخانه برای مطابقت با منبع</string>
-    <string name="extensionStoresScreen.emptyLabel">هنوز فروشگاه افزونه‌ای اضافه نکرده‌اید</string>
     <string name="crash_screen_restart_application">راه‌اندازی مجدد برنامه</string>
     <string name="migrationConfigScreen.enhancedOptionsWarning">این گزینه‌ها کند و خطرناک هستند و ممکن است منجر به اعمال محدودیت‌هایی از سوی منابع شوند</string>
     <string name="migrationListScreen.progressDialog.cancelLabel">لغو</string>

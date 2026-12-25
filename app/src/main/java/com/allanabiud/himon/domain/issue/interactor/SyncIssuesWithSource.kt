@@ -19,7 +19,6 @@ import com.allanabiud.himon.source.Source
 import com.allanabiud.himon.source.model.IssueFormat
 import com.allanabiud.himon.source.model.SourceIssue
 import dev.zacsweers.metro.Inject
-import java.lang.Long.max
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant

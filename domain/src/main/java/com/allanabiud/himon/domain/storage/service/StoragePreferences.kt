@@ -3,7 +3,7 @@ package com.allanabiud.himon.domain.storage.service
 import com.allanabiud.himon.core.common.preference.Preference
 import com.allanabiud.himon.core.common.preference.PreferenceStore
 import com.allanabiud.himon.core.common.storage.FolderProvider
-import com.allanabiud.himon.domain.source.model.LocalSourceIcon
+import com.allanabiud.himon.source.SourceSymbol
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -30,7 +30,7 @@ class StoragePreferences(
     )
 
     /** The icons chosen for [extraLocalFolders], by their uris. */
-    val extraLocalFolderIcons: Preference<Map<String, LocalSourceIcon>> = preferenceStore.getObjectFromString(
+    val extraLocalFolderIcons: Preference<Map<String, SourceSymbol>> = preferenceStore.getObjectFromString(
         key = Preference.appStateKey("extra_local_folder_icons"),
         defaultValue = emptyMap(),
         serializer = { Json.encodeToString(it) },

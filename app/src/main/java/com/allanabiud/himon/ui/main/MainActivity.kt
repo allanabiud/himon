@@ -64,7 +64,6 @@ import com.allanabiud.himon.core.metro.metroGraph
 import com.allanabiud.himon.core.migration.Migrator
 import com.allanabiud.himon.core.navigation.AssistContentManager
 import com.allanabiud.himon.core.navigation.BrowseSourceRoute
-import com.allanabiud.himon.core.navigation.ExtensionStoresRoute
 import com.allanabiud.himon.core.navigation.GlobalSearchRoute
 import com.allanabiud.himon.core.navigation.HistoryRoute
 import com.allanabiud.himon.core.navigation.HomeRoute
@@ -90,8 +89,6 @@ import com.allanabiud.himon.domain.base.BasePreferences
 import com.allanabiud.himon.domain.database.repository.DatabaseRepository
 import com.allanabiud.himon.domain.library.service.LibraryPreferences
 import com.allanabiud.himon.domain.release.interactor.GetApplicationRelease
-import com.allanabiud.himon.domain.source.interactor.GetIncognitoState
-import com.allanabiud.himon.extension.ExtensionManager
 import com.allanabiud.himon.presentation.components.AppStateBanners
 import com.allanabiud.himon.presentation.components.DownloadedOnlyBannerBackgroundColor
 import com.allanabiud.himon.presentation.components.IncognitoModeBannerBackgroundColor
@@ -100,7 +97,6 @@ import com.allanabiud.himon.presentation.core.components.material.Scaffold
 import com.allanabiud.himon.presentation.core.util.collectAsState
 import com.allanabiud.himon.presentation.core.util.isTabletUi
 import com.allanabiud.himon.presentation.more.AppMigratingScreen
-import com.allanabiud.himon.presentation.more.settings.screen.browse.ExtensionStoreDeepLinkEvent
 import com.allanabiud.himon.presentation.more.settings.screen.openSettings
 import com.allanabiud.himon.ui.base.activity.BaseActivity
 import com.allanabiud.himon.ui.home.TabEvent
@@ -143,10 +139,6 @@ class MainActivity : BaseActivity() {
     @Inject private lateinit var databaseRepository: DatabaseRepository
 
     private val isAppMigrating = MutableStateFlow(Migrator.isRunning)
-
-    @Inject private lateinit var getIncognitoState: GetIncognitoState
-
-    @Inject private lateinit var extensionManager: ExtensionManager
 
     // To be checked by splash screen. If true then splash screen will be removed.
     var ready = false
@@ -214,7 +206,7 @@ class MainActivity : BaseActivity() {
 
             val context = LocalContext.current
 
-            var incognito by remember { mutableStateOf(false) }
+            val incognito by preferences.incognitoMode.collectAsState()
             val downloadOnly by preferences.downloadedOnly.collectAsState()
             val indexing by downloadCache.isInitializing.collectAsState()
 
@@ -257,13 +249,6 @@ class MainActivity : BaseActivity() {
                         // Reset Incognito Mode on relaunch
                         preferences.incognitoMode.set(false)
                     }
-                }
-
-                val currentRoute = navigator.current
-                LaunchedEffect(currentRoute) {
-                    (currentRoute as? BrowseSourceRoute)?.sourceId
-                        .let(getIncognitoState::subscribe)
-                        .collectLatest { incognito = it }
                 }
 
                 val scaffoldInsets = WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal)
@@ -433,15 +418,6 @@ class MainActivity : BaseActivity() {
                 }
             }
         }
-
-        // Extensions updates
-        LaunchedEffect(Unit) {
-            try {
-                extensionManager.checkForUpdates()
-            } catch (e: Exception) {
-                logcat(LogPriority.ERROR, e)
-            }
-        }
     }
 
     @Composable
@@ -528,8 +504,7 @@ class MainActivity : BaseActivity() {
                 navigator.replaceAll(HistoryRoute)
                 null
             }
-            Constants.SHORTCUT_SOURCES -> TabEvent.Browse(false)
-            Constants.SHORTCUT_EXTENSIONS -> TabEvent.Browse(true)
+            Constants.SHORTCUT_SOURCES -> TabEvent.Browse
             Constants.SHORTCUT_DOWNLOADS -> {
                 navigator.popToRoot()
                 TabEvent.More(toDownloads = true)
@@ -553,8 +528,7 @@ class MainActivity : BaseActivity() {
             INTENT_SEARCH -> {
                 val query = intent.getStringExtra(INTENT_SEARCH_QUERY)
                 if (!query.isNullOrEmpty()) {
-                    val filter = intent.getStringExtra(INTENT_SEARCH_FILTER)
-                    navigator.replaceAll(GlobalSearchRoute(query, filter))
+                    navigator.replaceAll(GlobalSearchRoute(query))
                 }
                 null
             }
@@ -562,13 +536,6 @@ class MainActivity : BaseActivity() {
                 // Handling opening of backup files
                 if (intent.data.toString().endsWith(".tachibk")) {
                     navigator.replaceAll(RestoreBackupRoute(intent.data.toString()))
-                }
-                // Deep link to add extension store
-                else if (intent.isAddExtensionStoreIntent()) {
-                    intent.data?.getQueryParameter("url")?.let { repoUrl ->
-                        navigator.replaceAll(ExtensionStoresRoute)
-                        resultEventBus.sendResult(ExtensionStoreDeepLinkEvent(repoUrl))
-                    }
                 }
                 null
             }
@@ -583,14 +550,9 @@ class MainActivity : BaseActivity() {
         return true
     }
 
-    private fun Intent.isAddExtensionStoreIntent(): Boolean {
-        return scheme == "himon" && data?.host == "extension-store"
-    }
-
     companion object {
         const val INTENT_SEARCH = "com.allanabiud.himon.SEARCH"
         const val INTENT_SEARCH_QUERY = "query"
-        const val INTENT_SEARCH_FILTER = "filter"
     }
 }
 
