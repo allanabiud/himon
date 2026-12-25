@@ -1,0 +1,17 @@
+{
+  "uniqueId": "mihonapp:mihon",
+  "name": "Mihon",
+  "description": "The app Himon is based on.",
+  "website": "https://github.com/mihonapp/mihon",
+  "developers": [
+    {
+      "name": "Javier Tomás"
+    },
+    {
+      "name": "Mihon Open Source Project"
+    }
+  ],
+  "licenses": [
+    "Apache-2.0"
+  ]
+}

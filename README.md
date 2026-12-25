@@ -7,7 +7,7 @@
 ### Comic reader for Android
 Read comics on your device. Based on [Mihon](https://github.com/mihonapp/mihon).
 
-[![License: Apache-2.0](https://img.shields.io/github/license/allanabiud/himon?labelColor=27303D&color=0877d2)](/LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/github/license/allanabiud/himon?labelColor=27303D&color=0877d2)](/LICENSE)
 
 *Requires Android 8.0 or higher.*
 
@@ -46,29 +46,26 @@ Please report problems with Himon [here](https://github.com/allanabiud/himon/iss
 Himon is built on the work of the [Mihon](https://github.com/mihonapp/mihon/graphs/contributors) and Tachiyomi
 contributors. It is not affiliated with or endorsed by the Mihon project.
 
+Guided reading finds panels with [comic-panel-bubble-detection-yolo13n](https://huggingface.co/Gunnm92/comic-panel-bubble-detection-yolo13n)
+by Gunnm92, based on [YOLOv13](https://github.com/iMoonLab/yolov13) (AGPL-3.0), and text with
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)'s PP-OCRv3 (Apache-2.0). Both were converted to LiteRT.
+
 ### Disclaimer
 
 The developer(s) of this application does not have any affiliation with the content providers available, and this application hosts zero content.
 
 ### License
 
-Himon is a modified version of [Mihon](https://github.com/mihonapp/mihon). The Git history shows which files were changed.
+Copyright © 2026 allanabiud
+
+Himon is licensed under the [GNU Affero General Public License v3.0](./LICENSE).
+
+It's a modified version of [Mihon](https://github.com/mihonapp/mihon), which is licensed under the
+[Apache License 2.0](./LICENSE-Apache-2.0). The Git history shows which files were changed. Mihon's notices:
 
 <pre>
 Copyright © 2015 Javier Tomás
 Copyright © 2024 Mihon Open Source Project
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
 </pre>
 
 </div>
