@@ -2,8 +2,8 @@ import app.himon.gradle.configurations.configureKotlin
 import app.himon.gradle.extensions.android
 import app.himon.gradle.extensions.configureTest
 import app.himon.gradle.extensions.coreLibraryDesugaring
+import app.himon.gradle.extensions.himonx
 import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.mihonx
 import app.himon.gradle.extensions.release
 import com.android.build.api.dsl.ApplicationDefaultConfig
 import com.android.build.api.dsl.CommonExtension
@@ -21,16 +21,16 @@ class PluginAndroidBase : Plugin<Project> {
 
         android {
             defaultConfig {
-                minSdk = mihonx.versions.android.sdk.min.get().toInt()
+                minSdk = himonx.versions.android.sdk.min.get().toInt()
                 if (this is ApplicationDefaultConfig) {
-                    targetSdk = mihonx.versions.android.sdk.target.get().toInt()
+                    targetSdk = himonx.versions.android.sdk.target.get().toInt()
                 }
 
-                ndkVersion = mihonx.versions.android.ndk.get()
+                ndkVersion = himonx.versions.android.ndk.get()
             }
 
             compileSdk {
-                version = release(mihonx.versions.android.sdk.compile)
+                version = release(himonx.versions.android.sdk.compile)
             }
 
             compileOptions {

@@ -2,8 +2,8 @@ import app.himon.gradle.configurations.configureKotlin
 import app.himon.gradle.extensions.alias
 import app.himon.gradle.extensions.configureTest
 import app.himon.gradle.extensions.coreLibraryDesugaring
+import app.himon.gradle.extensions.himonx
 import app.himon.gradle.extensions.libs
-import app.himon.gradle.extensions.mihonx
 import app.himon.gradle.extensions.plugins
 import app.himon.gradle.extensions.release
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
@@ -31,9 +31,9 @@ class PluginKotlinMultiplatform : Plugin<Project> {
             applyDefaultHierarchyTemplate()
 
             android {
-                minSdk = mihonx.versions.android.sdk.min.get().toInt()
+                minSdk = himonx.versions.android.sdk.min.get().toInt()
                 compileSdk {
-                    version = release(mihonx.versions.android.sdk.compile)
+                    version = release(himonx.versions.android.sdk.compile)
                 }
                 enableCoreLibraryDesugaring = true
             }

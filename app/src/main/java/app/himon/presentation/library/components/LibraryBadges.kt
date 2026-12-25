@@ -16,7 +16,7 @@ import app.himon.local.isLocal
 import app.himon.presentation.components.SourceSymbol
 import app.himon.presentation.components.imageVector
 import app.himon.presentation.core.components.Badge
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 /** The part of a badge's height that Material symbols fill. */
 private const val SYMBOL_FILL = 0.65f
@@ -80,7 +80,7 @@ internal fun LanguageBadge(sourceLanguage: String) {
 @PreviewLightDark
 @Composable
 private fun BadgePreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Column {
             DownloadsBadge(count = 10)
             UnreadBadge(count = 10)

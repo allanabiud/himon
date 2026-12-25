@@ -28,7 +28,7 @@ import app.himon.icons.materialsymbols.rounded.Favorite
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.series.components.SeriesCover
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 import app.himon.presentation.util.formatIssueNumber
 import app.himon.util.lang.toTimestampString
 import java.time.format.DateTimeFormatter
@@ -115,7 +115,7 @@ private fun HistoryItemPreviews(
     @PreviewParameter(HistoryWithRelationsProvider::class)
     historyWithRelations: HistoryWithRelations,
 ) {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface {
             HistoryItem(
                 history = historyWithRelations,

@@ -17,7 +17,7 @@ import app.himon.presentation.core.components.GroupedRows
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.secondaryItemAlpha
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 @Composable
 internal fun InfoWidget(text: String) {
@@ -44,7 +44,7 @@ internal fun InfoWidget(text: String) {
 @PreviewLightDark
 @Composable
 private fun InfoWidgetPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface {
             InfoWidget(text = stringResource(MR.strings.download_ahead_info))
         }

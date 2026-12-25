@@ -20,7 +20,7 @@ import androidx.core.view.inputmethod.EditorInfoCompat
 import app.himon.di.appGraph
 import app.himon.domain.base.BasePreferences
 import app.himon.presentation.theme.ActivityTheme
-import app.himon.presentation.theme.TachiyomiTheme
+import app.himon.presentation.theme.HimonTheme
 import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.launchIn
@@ -48,7 +48,7 @@ fun ComposeView.setComposeContent(
 ) {
     setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
     setContent {
-        TachiyomiTheme {
+        HimonTheme {
             CompositionLocalProvider(
                 LocalTextStyle provides MaterialTheme.typography.bodySmall,
                 LocalContentColor provides MaterialTheme.colorScheme.onBackground,

@@ -96,11 +96,11 @@ fun getComicInfo(
         manga = ComicInfo.Manga("YesAndRightToLeft").takeIf {
             series.readingDirection == ReadingDirection.RIGHT_TO_LEFT
         },
-        publishingStatus = ComicInfo.PublishingStatusTachiyomi(
+        publishingStatus = ComicInfo.PublishingStatus(
             ComicInfoPublishingStatus.toComicInfoValue(series.toSourceSeries().status),
         ),
-        categories = categories?.let { ComicInfo.CategoriesTachiyomi(it.joinToString()) },
-        source = ComicInfo.SourceMihon(sourceName),
+        categories = categories?.let { ComicInfo.Categories(it.joinToString()) },
+        source = ComicInfo.Source(sourceName),
         year = date?.let { ComicInfo.Year(it.year) },
         month = date?.month?.let { ComicInfo.Month(it) },
         day = date?.day?.let { ComicInfo.Day(it) },

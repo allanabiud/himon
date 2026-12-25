@@ -13,7 +13,7 @@ import app.himon.icons.materialsymbols.rounded.History
 import app.himon.icons.materialsymbols.rounded.KeyboardArrowRight
 import app.himon.icons.materialsymbols.rounded.LocalLibrary
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 internal class GuidesStep(
     private val onRestoreBackup: () -> Unit,
@@ -66,7 +66,7 @@ const val GETTING_STARTED_URL = "https://github.com/allanabiud/himon/wiki/Gettin
 @PreviewLightDark
 @Composable
 private fun GuidesStepPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         GuidesStep(
             onRestoreBackup = {},
         ).Content()

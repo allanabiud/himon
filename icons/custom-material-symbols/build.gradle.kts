@@ -1,8 +1,8 @@
 plugins {
-    alias(mihonx.plugins.android.library)
-    alias(mihonx.plugins.compose)
+    alias(himonx.plugins.android.library)
+    alias(himonx.plugins.compose)
 
-    alias(mihonx.plugins.spotless)
+    alias(himonx.plugins.spotless)
 
     alias(libs.plugins.valkyrie)
 }

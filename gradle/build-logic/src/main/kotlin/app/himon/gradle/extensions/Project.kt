@@ -1,8 +1,8 @@
 package app.himon.gradle.extensions
 
 import com.android.build.api.dsl.CommonExtension
+import org.gradle.accessors.dm.LibrariesForHimonx
 import org.gradle.accessors.dm.LibrariesForLibs
-import org.gradle.accessors.dm.LibrariesForMihonx
 import org.gradle.api.Project
 import org.gradle.api.plugins.PluginManager
 import org.gradle.api.tasks.testing.Test
@@ -12,7 +12,7 @@ import org.gradle.kotlin.dsl.the
 import org.gradle.kotlin.dsl.withType
 
 internal val Project.libs get() = the<LibrariesForLibs>()
-internal val Project.mihonx get() = the<LibrariesForMihonx>()
+internal val Project.himonx get() = the<LibrariesForHimonx>()
 
 internal fun Project.plugins(block: PluginManager.() -> Unit) {
     pluginManager.apply(block)

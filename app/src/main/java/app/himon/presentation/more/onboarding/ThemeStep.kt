@@ -27,7 +27,7 @@ import app.himon.presentation.theme.LocalThemeChanger
 internal class ThemeStep : OnboardingStep {
 
     @Composable
-    override fun icon(): Painter = painterResource(R.drawable.ic_mihon)
+    override fun icon(): Painter = painterResource(R.drawable.ic_himon)
 
     override val isComplete: Boolean = true
 

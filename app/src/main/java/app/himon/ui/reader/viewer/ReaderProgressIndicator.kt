@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.isVisible
 import app.himon.presentation.core.components.CombinedCircularProgressIndicator
-import app.himon.presentation.theme.TachiyomiTheme
+import app.himon.presentation.theme.HimonTheme
 import com.google.android.material.progressindicator.CircularProgressIndicator
 
 /**
@@ -37,7 +37,7 @@ class ReaderProgressIndicator @JvmOverloads constructor(
 
     @Composable
     override fun Content() {
-        TachiyomiTheme {
+        HimonTheme {
             CombinedCircularProgressIndicator(progress = { progress })
         }
     }

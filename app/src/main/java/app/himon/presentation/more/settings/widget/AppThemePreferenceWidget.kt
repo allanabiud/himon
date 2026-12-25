@@ -59,7 +59,7 @@ import app.himon.presentation.core.components.Badge
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.series.components.SeriesCover
-import app.himon.presentation.theme.TachiyomiTheme
+import app.himon.presentation.theme.HimonTheme
 import app.himon.util.system.DeviceUtil
 import app.himon.util.system.isDynamicColorAvailable
 
@@ -129,7 +129,7 @@ private fun AppThemeItem(
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
     ) {
-        TachiyomiTheme(appTheme = appTheme) {
+        HimonTheme(appTheme = appTheme) {
             AppThemePreview(selected = selected, scale = scale)
         }
         Text(
@@ -381,7 +381,7 @@ private val PreviewShape = RoundedCornerShape(PreviewCornerSize)
 @Composable
 private fun AppThemePreferenceWidgetPreview() {
     var appTheme by remember { mutableStateOf(AppTheme.DEFAULT) }
-    TachiyomiTheme(appTheme = appTheme) {
+    HimonTheme(appTheme = appTheme) {
         Surface {
             AppThemePreferenceWidget(
                 value = appTheme,

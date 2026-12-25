@@ -12,13 +12,13 @@ import app.himon.domain.ui.model.AppTheme
 import app.himon.presentation.theme.colorscheme.BaseColorScheme
 import app.himon.presentation.theme.colorscheme.CatppuccinColorScheme
 import app.himon.presentation.theme.colorscheme.GreenAppleColorScheme
+import app.himon.presentation.theme.colorscheme.HimonColorScheme
 import app.himon.presentation.theme.colorscheme.LavenderColorScheme
 import app.himon.presentation.theme.colorscheme.MidnightDuskColorScheme
 import app.himon.presentation.theme.colorscheme.MonetColorScheme
 import app.himon.presentation.theme.colorscheme.MonochromeColorScheme
 import app.himon.presentation.theme.colorscheme.NordColorScheme
 import app.himon.presentation.theme.colorscheme.StrawberryColorScheme
-import app.himon.presentation.theme.colorscheme.TachiyomiColorScheme
 import app.himon.presentation.theme.colorscheme.TakoColorScheme
 import app.himon.presentation.theme.colorscheme.TealTurqoiseColorScheme
 import app.himon.presentation.theme.colorscheme.TidalWaveColorScheme
@@ -27,14 +27,14 @@ import app.himon.presentation.theme.colorscheme.YinYangColorScheme
 import app.himon.presentation.theme.colorscheme.YotsubaColorScheme
 
 @Composable
-fun TachiyomiTheme(
+fun HimonTheme(
     appTheme: AppTheme? = null,
     amoled: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val uiPreferences = remember { context.appGraph.uiPreferences }
-    BaseTachiyomiTheme(
+    BaseHimonTheme(
         appTheme = appTheme ?: uiPreferences.appTheme.get(),
         isAmoled = amoled ?: uiPreferences.themeDarkAmoled.get(),
         isDark = isSystemInDarkTheme(),
@@ -43,14 +43,14 @@ fun TachiyomiTheme(
 }
 
 @Composable
-fun TachiyomiPreviewTheme(
+fun HimonPreviewTheme(
     appTheme: AppTheme = AppTheme.DEFAULT,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
-) = BaseTachiyomiTheme(appTheme, isAmoled, isSystemInDarkTheme(), content)
+) = BaseHimonTheme(appTheme, isAmoled, isSystemInDarkTheme(), content)
 
 @Composable
-internal fun BaseTachiyomiTheme(
+internal fun BaseHimonTheme(
     appTheme: AppTheme,
     isAmoled: Boolean,
     isDark: Boolean,
@@ -79,7 +79,7 @@ private fun getThemeColorScheme(
     val colorScheme = if (appTheme == AppTheme.MONET) {
         MonetColorScheme(context)
     } else {
-        colorSchemes.getOrDefault(appTheme, TachiyomiColorScheme)
+        colorSchemes.getOrDefault(appTheme, HimonColorScheme)
     }
     return colorScheme.getColorScheme(
         isDark = isDark,
@@ -89,7 +89,7 @@ private fun getThemeColorScheme(
 }
 
 private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
-    AppTheme.DEFAULT to TachiyomiColorScheme,
+    AppTheme.DEFAULT to HimonColorScheme,
     AppTheme.CATPPUCCIN to CatppuccinColorScheme,
     AppTheme.TOKYONIGHT to TokyoNightColorScheme,
     AppTheme.GREEN_APPLE to GreenAppleColorScheme,

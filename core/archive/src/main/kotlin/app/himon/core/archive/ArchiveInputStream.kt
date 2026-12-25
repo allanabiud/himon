@@ -6,7 +6,7 @@ import me.zhanghai.android.libarchive.ArchiveException
 import java.io.InputStream
 import java.nio.ByteBuffer
 import kotlin.concurrent.Volatile
-import app.himon.core.archive.ArchiveEntry as MihonArchiveEntry
+import app.himon.core.archive.ArchiveEntry as ReaderEntry
 
 internal class ArchiveInputStream(
     buffer: Long,
@@ -61,11 +61,11 @@ internal class ArchiveInputStream(
         onClosed()
     }
 
-    fun getNextEntry(): MihonArchiveEntry? {
+    fun getNextEntry(): ReaderEntry? {
         return Archive.readNextHeader(archive).takeUnless { it == 0L }?.let { entry ->
             val name = ArchiveEntry.pathnameUtf8(entry) ?: ArchiveEntry.pathname(entry)?.decodeToString() ?: return null
             val isFile = ArchiveEntry.filetype(entry) == ArchiveEntry.AE_IFREG
-            MihonArchiveEntry(name, isFile)
+            ReaderEntry(name, isFile)
         }
     }
 }

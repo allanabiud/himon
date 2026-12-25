@@ -547,7 +547,6 @@
     <string name="crash_screen_title">اوه!</string>
     <string name="library_exported">کتابخانه صادر شد</string>
     <string name="information_no_entries_found">هیچ موردی در این دسته‌بندی یافت نشد</string>
-    <string name="supportUsScreen.currentlySupportedBy">میهون در حال حاضر از حمایت %d+ حامی برخوردار است. می‌خواهیم از تک‌تک شما تشکر کنیم. بیایید با هم میهون را حتی بهتر کنیم.</string>
     <string name="label_overview_section">نمای کلی</string>
     <string name="relative_time_span_never">هرگز</string>
     <string name="pref_reset_viewer_flags_error">امکان بازنشانی تنظیمات خواندن وجود نداشت</string>
@@ -555,7 +554,6 @@
     <string name="migrationListScreen.unknownLatestIssue">ناشناخته</string>
     <string name="extensionStoresScreen.addStore.processing">در حال پردازش…</string>
     <string name="migrationConfigScreen.deepSearchModeSubtitle">عنوان را برای جستجوی گسترده‌تر به کلمات کلیدی تجزیه می‌کند</string>
-    <string name="donationCampaign.paragraph2">می‌توانید از طریق Patreon (که روش پیشنهادی است) یا اوپن‌کالکتیو کمک مالی کنید. اگر سؤالی دارید یا مایلید از روش‌های دیگری حمایت کنید، می‌توانید به‌راحتی از طریق سرور دیسکورد Mihon با من در تماس باشید.</string>
     <string name="are_you_sure">مطمئن هستید؟</string>
     <string name="pref_onboarding_guide">راهنمای آشناسازی</string>
     <string name="pref_disallow_non_ascii_filenames_details">این قابلیت سازگاری با برخی رسانه‌های ذخیره‌سازی را که از یونیکد پشتیبانی نمی‌کنند، تضمین می‌کند. با فعال‌سازی این گزینه، باید نام پوشه‌های منبع و مانگا را به‌صورت دستی تغییر دهید و کاراکترهای غیر-ASCII را با معادل‌های هگزادسیمال UTF-8 آن‌ها (به‌صورت حروف کوچک) جایگزین کنید. نیازی به تغییر نام فایل‌های فصل‌ها نیست.</string>
@@ -569,16 +567,13 @@
     <string name="appwidget_unavailable_locked">هنگامی که قفل برنامه فعال است، ابزارک در دسترس نیست</string>
     <string name="theme_monochrome">تک‌رنگ</string>
     <string name="migrationConfigScreen.prioritizeByIssuesTitle">تطبیق بر اساس شماره چپتر</string>
-    <string name="donationCampaign.dismiss">نادیده‌‎گرفتن</string>
     <string name="migrationConfigScreen.prioritizeByIssuesSubtitle">در صورت فعال بودن، عنوانی را انتخاب می‌کند که در دورترین فاصله در پیش‌رو قرار دارد. در غیر این صورت، بر اساس اولویت منبع، اولین مورد منطبق را انتخاب می‌کند.</string>
     <string name="file_picker_uri_permission_unsupported">دسترسی پایدار به پوشه برقرار نشد. ممکن است برنامه رفتار غیرمنتظره‌ای داشته باشد.</string>
     <string name="extensionStores">فروشگاه‌های افزونه</string>
-    <string name="supportUsScreen.contactPlatform">دیسکورد</string>
     <string name="pref_debug_info">اطلاعات عیب‌یابی</string>
     <string name="pref_reset_viewer_flags">بازنشانی تنظیمات خواندن برای هر سری</string>
     <string name="pref_dump_crash_logs_summary">گزارش‌های خطا را برای اشتراک‌گذاری با توسعه‌دهندگان در یک فایل ذخیره می‌کند</string>
     <string name="onboarding_storage_help_info">قصد به‌روزرسانی از نسخه‌ای قدیمی‌تر را دارید و نمی‌دانید چه گزینه‌ای را انتخاب کنید؟ برای کسب اطلاعات بیشتر، به راهنمای فضای ذخیره‌سازی مراجعه کنید.</string>
-    <string name="donationCampaign.paragraph3">به هر حال، پشتیبانی از می‌هون توسط من و داوطلبان ادامه خواهد یافت و این پروژه همچنان متن‌باز باقی خواهد ماند.</string>
     <string name="action_add_anyway">به هر حال اضافه کن</string>
     <string name="pref_security">امنیت</string>
     <string name="clear_database_history_warning">اطلاعات مربوط به چپترهای خوانده‌شده و میزان پیشرفت در موارد خارج از کتابخانه، از دست خواهد رفت</string>
@@ -628,7 +623,6 @@
     <string name="migrationListScreenTitleWithProgress">مهاجرت (%1$d/%2$d)</string>
     <string name="clear_database_source_item_count">%1$d ورودی غیرکتابخانه‌ای در پایگاه داده</string>
     <string name="source_empty_screen">هیچ منبعی یافت نشد</string>
-    <string name="supportUsScreen.perks">حامیان به کانال‌های اختصاصی دسترسی پیدا می‌کنند و مزایای بیشتری نیز در راه است.</string>
     <string name="pref_flash_duration_summary">%1$s میلی‌ثانیه</string>
     <string name="unknown_title">عنوان نامشخص</string>
     <string name="migrationConfigScreen.selectPinnedLabel">انتخاب منابع سنجاق‌شده</string>
@@ -650,8 +644,6 @@
     <string name="migrationConfigScreen.dataToMigrateHeader">داده‌های قابل انتقال</string>
     <string name="possible_duplicates_summary">موارد مشابهی با این نام در کتابخانه شما وجود دارد.\n\nیک مورد را برای انتقال انتخاب کنید یا آن را به هر حال اضافه نمایید.</string>
     <string name="custom_cover">جلد سفارشی</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">اوپن کالکتیو</string>
-    <string name="supportUsScreen.donationPlatform.patreon">پتریون (ترجیحی)</string>
     <string name="label_read_duration">مدت زمان مطالعه</string>
     <string name="pref_invalidate_download_cache_summary">اجبار برنامه به بررسی مجدد چپترهای دانلودشده</string>
     <string name="pref_mark_duplicate_read_issue_read_existing">پس از خواندن یک چپتر</string>
@@ -708,18 +700,15 @@
     <string name="extensionStoresScreen.addStore.title">افزودن فروشگاه افزونه‌ها</string>
     <string name="pref_flash_duration">مدت‌زمان فلاش</string>
     <string name="author">نویسنده</string>
-    <string name="donationCampaign.title">از برنامه لذت می‌برید؟</string>
     <string name="action_notes">یادداشت‌ها</string>
     <string name="pref_flash_with">فلاش با</string>
     <string name="non_library_settings">همهٔ موارد خوانده‌شده</string>
-    <string name="donationCampaign.paragraph1">سلام! من توسعه‌دهنده اصلی «می‌هون» هستم و می‌خواهم از شما درخواست کنم که حمایت مالی از توسعه آن را مد نظر قرار دهید. با حمایت کافی، می‌توانم به‌صورت تمام‌وقت روی «می‌هون» کار کنم و بر رفع مشکلات قدیمی و همچنین پیاده‌سازی قابلیت‌هایی که بسیار مورد تقاضا بوده‌اند، تمرکز کنم.</string>
     <string name="pref_mark_duplicate_read_issue_read">علامت‌گذاری چپتر تکراری خوانده شده به عنوان خوانده شده</string>
     <string name="migrationConfigScreen.selectedHeader">انتخاب‌شده</string>
     <string name="exception_unknown_host">امکان ارتباط با %s وجود نداشت</string>
     <string name="clipboard_copy_error">رونوشت بریده‌دان شکست خورد</string>
     <string name="action_edit_notes">ویرایش یادداشت‌ها</string>
     <string name="migrationListScreen.copyActionLabel">کپی‌کردن</string>
-    <string name="donationCampaign.contactPlatform">دیسکورد</string>
     <string name="migrationConfigScreen.continueButtonText">ادامه</string>
     <string name="error_saving_picture">خطا در ذخیره تصویر</string>
     <string name="migrationListScreenTitle">مهاجرت</string>
@@ -728,6 +717,5 @@
     <string name="crash_screen_restart_application">راه‌اندازی مجدد برنامه</string>
     <string name="migrationConfigScreen.enhancedOptionsWarning">این گزینه‌ها کند و خطرناک هستند و ممکن است منجر به اعمال محدودیت‌هایی از سوی منابع شوند</string>
     <string name="migrationListScreen.progressDialog.cancelLabel">لغو</string>
-    <string name="supportUsScreen.contactForDetailsMessage">برای گزینه‌های جایگزین یا هرگونه سؤال مرتبط، به سرور دیسکورد ما بپیوندید.</string>
     <string name="theme_nord">نورد</string>
 </resources>

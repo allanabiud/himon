@@ -84,7 +84,7 @@ fun ActivityTheme(activity: ComponentActivity, content: @Composable () -> Unit) 
         propagateMinConstraints = true,
     ) {
         CompositionLocalProvider(LocalThemeChanger provides changer) {
-            BaseTachiyomiTheme(appTheme, isAmoled, isSystemInDarkTheme(), content)
+            BaseHimonTheme(appTheme, isAmoled, isSystemInDarkTheme(), content)
         }
     }
 }

@@ -9,12 +9,12 @@ import app.himon.icons.materialsymbols.automirroredrounded.Help
 import app.himon.icons.materialsymbols.rounded.Refresh
 import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.screens.EmptyScreenAction
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 @PreviewLightDark
 @Composable
 private fun NoActionPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface {
             EmptyScreen(
                 stringRes = MR.strings.empty_screen,
@@ -26,7 +26,7 @@ private fun NoActionPreview() {
 @PreviewLightDark
 @Composable
 private fun WithActionPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface {
             EmptyScreen(
                 stringRes = MR.strings.empty_screen,

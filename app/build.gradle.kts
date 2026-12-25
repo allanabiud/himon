@@ -10,9 +10,9 @@ import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
-    alias(mihonx.plugins.android.application)
-    alias(mihonx.plugins.compose)
-    alias(mihonx.plugins.spotless)
+    alias(himonx.plugins.android.application)
+    alias(himonx.plugins.compose)
+    alias(himonx.plugins.spotless)
 
     alias(libs.plugins.metro)
     alias(libs.plugins.aboutLibraries)

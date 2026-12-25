@@ -50,7 +50,7 @@ import app.himon.icons.materialsymbols.rounded.SkipNext
 import app.himon.icons.materialsymbols.rounded.SkipPrevious
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.reader.appbars.ReaderBarColor
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 import kotlin.math.roundToInt
 
 enum class IssueNavigatorType {
@@ -315,7 +315,7 @@ private fun VerticalIssueNavigator(
 @Composable
 private fun IssueNavigatorPreview() {
     var currentPage by remember { mutableIntStateOf(1) }
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         IssueNavigator(
             type = IssueNavigatorType.VERTICAL_RIGHT,
             onNextIssue = {},

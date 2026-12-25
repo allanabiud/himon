@@ -1,6 +1,6 @@
 package app.himon.gradle.configurations
 
-import app.himon.gradle.extensions.mihonx
+import app.himon.gradle.extensions.himonx
 import com.gradleup.tapmoc.configureJavaCompatibility
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinBaseExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinCommonCompilerOptions
 
 fun Project.configureKotlin() {
-    configureJavaCompatibility(mihonx.versions.java.get().toInt())
+    configureJavaCompatibility(himonx.versions.java.get().toInt())
 }
 
 @Suppress("Unused")

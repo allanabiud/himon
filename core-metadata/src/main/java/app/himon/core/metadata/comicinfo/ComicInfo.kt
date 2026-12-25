@@ -132,9 +132,9 @@ data class ComicInfo(
     val year: Year? = null,
     val month: Month? = null,
     val day: Day? = null,
-    val publishingStatus: PublishingStatusTachiyomi? = null,
-    val categories: CategoriesTachiyomi? = null,
-    val source: SourceMihon? = null,
+    val publishingStatus: PublishingStatus? = null,
+    val categories: Categories? = null,
+    val source: Source? = null,
 ) {
     @XmlElement(false)
     @XmlSerialName("xmlns:xsd", "", "")
@@ -249,18 +249,18 @@ data class ComicInfo(
     @XmlSerialName("Day", "", "")
     data class Day(@XmlValue(true) val value: Int = -1)
 
-    // The spec doesn't have a good field for this
+    // The spec has no good fields for these. The names are the ones other apps read and write.
     @Serializable
     @XmlSerialName("PublishingStatusTachiyomi", "http://www.w3.org/2001/XMLSchema", "ty")
-    data class PublishingStatusTachiyomi(@XmlValue(true) val value: String = "")
+    data class PublishingStatus(@XmlValue(true) val value: String = "")
 
     @Serializable
     @XmlSerialName("Categories", "http://www.w3.org/2001/XMLSchema", "ty")
-    data class CategoriesTachiyomi(@XmlValue(true) val value: String = "")
+    data class Categories(@XmlValue(true) val value: String = "")
 
     @Serializable
     @XmlSerialName("SourceMihon", "http://www.w3.org/2001/XMLSchema", "mh")
-    data class SourceMihon(@XmlValue(true) val value: String = "")
+    data class Source(@XmlValue(true) val value: String = "")
 }
 
 enum class ComicInfoPublishingStatus(

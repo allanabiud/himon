@@ -20,7 +20,7 @@ import app.himon.icons.materialsymbols.rounded.BugReport
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.screens.InfoScreen
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 import kotlinx.coroutines.launch
 
 @Composable
@@ -65,7 +65,7 @@ fun CrashScreen(
 @PreviewLightDark
 @Composable
 private fun CrashScreenPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         CrashScreen(exception = RuntimeException("Dummy")) {}
     }
 }

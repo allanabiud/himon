@@ -35,7 +35,7 @@ import app.himon.presentation.core.screens.EmptyScreen
 import app.himon.presentation.core.screens.LoadingScreen
 import app.himon.presentation.core.util.collectAsState
 import app.himon.presentation.history.components.HistoryItem
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 import app.himon.presentation.util.rememberIs24HourSystem
 import app.himon.ui.history.HistoryViewModel
 import kotlinx.datetime.LocalDate
@@ -175,7 +175,7 @@ internal fun HistoryScreenPreviews(
     @PreviewParameter(HistoryviewModelStateProvider::class)
     historyState: HistoryViewModel.State,
 ) {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         HistoryScreen(
             state = historyState,
             snackbarHostState = SnackbarHostState(),

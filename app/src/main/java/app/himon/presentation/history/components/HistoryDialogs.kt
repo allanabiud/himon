@@ -16,7 +16,7 @@ import app.himon.i18n.MR
 import app.himon.presentation.core.components.LabeledCheckbox
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.stringResource
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 @Composable
 fun HistoryDeleteDialog(
@@ -91,7 +91,7 @@ fun HistoryDeleteAllDialog(
 @PreviewLightDark
 @Composable
 private fun HistoryDeleteDialogPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         HistoryDeleteDialog(
             onDismissRequest = {},
             onDelete = {},

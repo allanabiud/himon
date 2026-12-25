@@ -39,7 +39,7 @@ import app.himon.icons.materialsymbols.roundedfilled.Warning
 import app.himon.presentation.core.i18n.pluralStringResource
 import app.himon.presentation.core.i18n.stringResource
 import app.himon.presentation.core.util.secondaryItemAlpha
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 import app.himon.ui.reader.model.IssueTransition
 import app.himon.ui.reader.model.ReaderIssue
 
@@ -304,7 +304,7 @@ private val FakeIssueLongTitle = previewIssue(
 @PreviewLightDark
 @Composable
 private fun TransitionTextPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface(modifier = Modifier.padding(48.dp)) {
             IssueTransition(
                 transition = IssueTransition.Next(ReaderIssue(FakeIssue), ReaderIssue(FakeIssue)),
@@ -318,7 +318,7 @@ private fun TransitionTextPreview() {
 @PreviewLightDark
 @Composable
 private fun TransitionTextLongTitlePreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface(modifier = Modifier.padding(48.dp)) {
             IssueTransition(
                 transition = IssueTransition.Next(ReaderIssue(FakeIssueLongTitle), ReaderIssue(FakeIssue)),
@@ -332,7 +332,7 @@ private fun TransitionTextLongTitlePreview() {
 @PreviewLightDark
 @Composable
 private fun TransitionTextWithGapPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface(modifier = Modifier.padding(48.dp)) {
             IssueTransition(
                 transition = IssueTransition.Next(ReaderIssue(FakeIssue), ReaderIssue(FakeGapIssue)),
@@ -346,7 +346,7 @@ private fun TransitionTextWithGapPreview() {
 @PreviewLightDark
 @Composable
 private fun TransitionTextNoNextPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface(modifier = Modifier.padding(48.dp)) {
             IssueTransition(
                 transition = IssueTransition.Next(ReaderIssue(FakeIssue), null),
@@ -360,7 +360,7 @@ private fun TransitionTextNoNextPreview() {
 @PreviewLightDark
 @Composable
 private fun TransitionTextNoPreviousPreview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface(modifier = Modifier.padding(48.dp)) {
             IssueTransition(
                 transition = IssueTransition.Prev(ReaderIssue(FakeIssue), null),

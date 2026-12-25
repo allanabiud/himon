@@ -15,7 +15,7 @@ import app.himon.i18n.MR
 import app.himon.presentation.core.components.material.padding
 import app.himon.presentation.core.i18n.pluralStringResource
 import app.himon.presentation.core.util.secondaryItemAlpha
-import app.himon.presentation.theme.TachiyomiPreviewTheme
+import app.himon.presentation.theme.HimonPreviewTheme
 
 @Composable
 fun MissingIssueCountListItem(
@@ -44,7 +44,7 @@ fun MissingIssueCountListItem(
 @PreviewLightDark
 @Composable
 private fun Preview() {
-    TachiyomiPreviewTheme {
+    HimonPreviewTheme {
         Surface {
             MissingIssueCountListItem(count = 42)
         }
