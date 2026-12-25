@@ -34,8 +34,8 @@ android {
     defaultConfig {
         applicationId = "com.allanabiud.himon"
 
-        versionCode = 46
-        versionName = "0.4.0"
+        versionCode = 47
+        versionName = "0.5.0"
 
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
 

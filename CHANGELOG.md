@@ -10,7 +10,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Fixed` - for any bug fixes.
 - `Other` - for technical stuff.
 
-## [Unreleased]
+## [v0.5.0] - Unreleased
 ### Added
 - Scan the QR code of YACReaderLibrary to add a server
 - Long press an issue in Continue reading for the same actions as on the series page
